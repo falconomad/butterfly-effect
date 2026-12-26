@@ -1,0 +1,45 @@
+{
+ "id": "cost-exposure-stock-reaction-2018",
+ "question": "Did stocks with a higher estimated tariff cost fall more when the 2018 and 2019 tariffs were announced?",
+ "claim": "In the two days after each announcement, the abnormal return is lower where our cost is higher.",
+ "about": "stock price",
+ "companies": "S&P 500 members on each day",
+ "variables": {
+  "exposure": "Our cost for the list that was announced",
+  "outcome": "Abnormal return in sessions 0 to 1"
+ },
+ "examples": [
+  "Announcements of lists 1 to 4, 2018 and 2019"
+ ],
+ "controls": [
+  "Market",
+  "Sector",
+  "Quiet days"
+ ],
+ "would_reject": "The slope is not below that of quiet days at p below 0.05.",
+ "sources": [
+  {
+   "url": "https://www.federalregister.gov/documents/2018/06/20/2018-13248",
+   "publisher": "Federal Register",
+   "title": "Section 301 action, list 1",
+   "published_at": "2018-06-20",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2018/09/21/2018-20610",
+   "publisher": "Federal Register",
+   "title": "Section 301 action, list 3",
+   "published_at": "2018-09-21",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  }
+ ],
+ "verdict": "Not tested yet.",
+ "caveats": [
+  "A price test comes second. Only returns before 2025 may be used.",
+  "About eight announcements: a small effect cannot be seen."
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "List of events with numbers per stock",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "impacts"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "impacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "impact_id",
+     "title",
+     "status",
+     "first",
+     "summary",
+     "totals",
+     "sources",
+     "companies",
+     "file"
+    ],
+    "properties": {
+     "impact_id": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "title": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "first": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "summary": {
+      "type": "string"
+     },
+     "totals": {
+      "type": "object"
+     },
+     "sources": {
+      "type": "array"
+     },
+     "companies": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "file": {
+      "type": "string",
+      "pattern": "^impacts/[A-Za-z0-9-]+\\.json$"
+     }
+    }
+   }
+  },
+  "model_version": {
+   "type": "string"
+  }
+ }
+}

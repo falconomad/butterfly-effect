@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Links of companies with evidence",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "links"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "links": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "from",
+     "to",
+     "kind",
+     "link",
+     "confidence",
+     "as_of",
+     "valid_from",
+     "quote",
+     "sources"
+    ],
+    "properties": {
+     "from": {
+      "type": "string",
+      "minLength": 1
+     },
+     "to": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kind": {
+      "enum": [
+       "supplier",
+       "customer",
+       "contract_manufacturer",
+       "plant_in",
+       "sells_in",
+       "uses_commodity",
+       "makes_commodity",
+       "competitor"
+      ]
+     },
+     "link": {
+      "$ref": "common.json#/$defs/link_class"
+     },
+     "confidence": {
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "as_of": {
+      "$ref": "common.json#/$defs/maybe_time"
+     },
+     "valid_from": {
+      "$ref": "common.json#/$defs/maybe_time"
+     },
+     "quote": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/source"
+      }
+     }
+    }
+   }
+  }
+ }
+}

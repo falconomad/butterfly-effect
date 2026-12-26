@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Profile of each S&P 500 company",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "companies"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "companies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "ticker"
+    ],
+    "properties": {
+     "ticker": {
+      "$ref": "common.json#/$defs/ticker"
+     }
+    }
+   }
+  }
+ }
+}

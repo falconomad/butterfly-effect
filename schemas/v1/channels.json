@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Per event: the steps from event to industry to company. The list is called events",
+ "type": "object",
+ "required": [
+  "built_at",
+  "unit",
+  "events"
+ ],
+ "properties": {
+  "built_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "unit": {
+   "type": "string"
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "event_id",
+     "title",
+     "scenario",
+     "channels"
+    ],
+    "properties": {
+     "event_id": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "title": {
+      "type": "string"
+     },
+     "scenario": {
+      "type": "boolean"
+     },
+     "channels": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

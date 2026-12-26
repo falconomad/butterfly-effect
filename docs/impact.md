@@ -6,6 +6,8 @@ The engine turns an event into dollars per company with government statistics an
 
 ```
 python -m globalintel.impact tables                # once: builds the tables from the raw files
+python -m globalintel.impact buyers                # once: who buys what at the end (channel demand)
+python -m globalintel.debt                         # debt per company (channel interest_rate)
 python -m globalintel.impact run --out results     # one CSV per file in shocks/
 ```
 
@@ -16,6 +18,7 @@ python -m globalintel.impact run --out results     # one CSV per file in shocks/
 | BEA input-output tables 2017, about 400 industries, before redefinitions, producers' prices | What each industry buys, and how much of it is imported |
 | CEPII BACI 2024 (Etalab Open Licence 2.0: name BACI and CEPII) | US trade by product and country |
 | Census concordance 2022 | Product codes to industries |
+| SEC XBRL frames (data.sec.gov) | Debt, and the part due within a year |
 | Company accounts and China sales shares from SEC filings | Dollars per company |
 
 Product codes that span several industries are split so that industry totals move towards the BEA import table. BACI holds oil products only as `271000`.
@@ -32,7 +35,10 @@ Product codes that span several industries are split so that industry totals mov
 | `data/country_sales.csv` | Newer sales shares by country, over the filing data |
 | `shocks/*.json` | The events. Format: `docs/shocks.md` |
 
-Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`. Countries are ISO2 codes. `input_price` also accepts `users` (who pays), `makers_share` (part of the makers' sales that is this product) and `not_makers`. Sales limits accept `servicing` and `not_makers`.
+| `data/links.csv` | Optional. Rows of kind `made_in` or `contract_manufacturer` to a country say where a product is made. Low confidence is ignored |
+| `DATA/debt.csv` | `ticker, total_debt, debt_due_1y, interest_expense, as_of, bank, tags`. Empty means not reported |
+
+Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`, and the five below. Countries are ISO2 codes. `input_price` also accepts `users` (who pays), `makers_share` (part of the makers' sales that is this product) and `not_makers`. Sales limits accept `servicing` and `not_makers`.
 
 ## Method
 
@@ -51,6 +57,49 @@ Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`. C
 - A maker of a protected good pays nothing for imports of that same good. Its possible gain is noted, not counted.
 - Solar panels and LEDs are kept apart from chips.
 - A world price change hits the whole business, not only the US part. Resellers sell at the new price, so they show no direct effect.
+
+## Five more channels
+
+All results of these channels are inference. The assumed numbers are constants at the top of `impact.py`.
+
+| Channel | What it says | Needs |
+| --- | --- | --- |
+| `freight` | Dearer sea freight, as a share of the value of goods (`rate`). Worked out like a duty, but no duty is paid. `sea_share` gives the part that comes by sea, by product code. Without a list, goods that mostly fly are left out | |
+| `supply_loss` | Imports of a good are missing for some months | `share`, `months`, `users` |
+| `interest_rate` | Rates change by `change` (0.01 is one percentage point) | `DATA/debt.csv` |
+| `currency` | The dollar rises by `change` against the money of `countries`, or `*` for all | |
+| `demand` | One `buyer` changes its orders by `change`: `consumer`, `investment`, `exports`, `defence`, `federal_civil`, `state_local` | `buyers.npz` |
+
+**Supply loss.** Sales at risk = share of the good that is missing x (months minus stocks) / 12 x how much the user needs it.
+
+- The missing share is the country's share of imports, times the imported part of what an industry uses. `import_share` replaces the trade figure when the last stop is not the maker.
+- `users` are industries that cannot sell without the good. `soft_users` can mostly do without it. All others count as zero, because the BEA tables spread small purchases in odd ways: they show chips bought by drink makers.
+- Makers of the good do not stop. Their gain from scarcity is not counted.
+- Customers of a supplier that is short lose sales too, for one step only.
+- `made_there` in the file, or a row in `data/links.csv`, says how much of a company's product is made there. This replaces the trade share.
+- `world_share` is used for products put together abroad. `reliance` is used for small goods that the tables do not show, such as magnets.
+
+**Interest.** Extra interest = change x (debt due within a year + a small floating part of the rest). Banks and lenders get no figure: we do not estimate what they earn on loans. Interest earned on cash is left out, so companies with much cash look worse than they are. Lending arms such as those of car makers pass part of it on.
+
+**Currency.** Sales abroad x the part priced in local money x the change in value. Known country shares are used. If not, the company's industry is spread like US exports, from zero to twice that. A stronger dollar lowers sales. Profit changes with the usual margin.
+
+**Demand.** The order goes first to the industries that make the goods, then through the BEA tables to their suppliers. `stated_share` replaces this for a company that reports its share of sales to the buyer. Imported goods are left out. A rise in sales is in the columns `sales_change_*`, not in sales at risk.
+
+| Unknown | Low | Central | High |
+| --- | --- | --- | --- |
+| Months that stocks last | 3 | 1.5 | 0.5 |
+| Output lost per unit of an essential input that is missing | 50% | 100% | 100% |
+| The same for an input that can be replaced | 0% | 10% | 30% |
+| Part of a supplier's lost output that its customers lose | 0% | 50% | 100% |
+| Product share made in a country, when a link gives none | 50% | 75% | 100% |
+| Part of the year that debt due soon pays the new rate | 50% | 100% | 100% |
+| Later debt that floats | 0% | 5% | 15% |
+| Debt due within a year, when not reported | 0% | 7% | 14% |
+| Sales abroad priced in local money | 50% | 80% | 100% |
+| The same for oil, metals, chips, chip tools, aircraft | 0% | 10% | 30% |
+| Profit change per dollar of sales, against the usual margin | 0.5 | 1 | 2 |
+
+Support for the choices is in `data/mechanisms.csv`. Most are our judgement, not measured values. None of the five channels has been compared with reported company figures.
 
 ## Low, central, high
 
@@ -95,6 +144,10 @@ One row per ticker. Profit effects (gain minus cost) and sales at risk are separ
 - A small case is worked out by hand in `tests/test_impact.py`.
 
 ## Known limits
+
+- Alphabet, Fox and News Corp are listed twice, once per share class, each with the full accounts. Sums over all stocks count them twice.
+- Industry averages give pure defence firms too little and civil firms too much of a rise in defence orders, unless the file states a share.
+- A supply loss does not count higher prices, lost growth of cloud companies, or lost sales in the country.
 
 - Input shares are from 2017, and an industry average hides large differences between companies.
 - BEA assumes that all users of a good import the same share of it.

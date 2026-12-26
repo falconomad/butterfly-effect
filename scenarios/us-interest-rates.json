@@ -1,0 +1,109 @@
+{
+ "id": "us-interest-rates",
+ "title": "US interest rates in 2027",
+ "impact_id": null,
+ "as_of": "2026-12-26",
+ "summary": "The Federal Reserve raised its rate to 4.00 to 4.25% on 9 December 2026 because inflation is high. The cases show the extra interest that companies pay.",
+ "sources": [
+  {
+   "url": "https://stockanalysis.com/news/fed-raises-rates-december-2026/",
+   "what it shows": "9 December 2026: rate raised to 4.00 to 4.25%. Officials' median for the end of 2027 is 4.6%. Prices rose 3.8% in the year to October."
+  },
+  {
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html",
+   "what it shows": "Dear fuel adds up to about 0.65 to 0.85 points to core prices by 2027."
+  },
+  {
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/potential-increase-in-corporate-debt-interest-rate-payments-from-changes-in-the-federal-funds-rate-20171115.htm",
+   "what it shows": "About 98% of US corporate bonds pay a fixed rate (2017)."
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/frames/us-gaap/LongTermDebtNoncurrent/USD/CY2026Q3I.json",
+   "what it shows": "Debt of each company as filed."
+  }
+ ],
+ "assumptions": [
+  "Only interest on debt due within a year, and on a small part that floats (5%, 0 to 15%, our estimate), changes.",
+  "Debt that is replaced may have carried a much lower rate than today's. That larger rise is not caused by the event and is not counted.",
+  "Interest that companies earn on their cash is not counted, so companies with much cash look worse than they are.",
+  "For banks and lenders we give no figure, because we do not estimate what they earn on loans.",
+  "Weaker demand from higher rates is not counted."
+ ],
+ "alternative_explanations": [
+  "Interest costs also rise because old cheap debt runs out, with no change in rates.",
+  "Lenders can ask more from weak companies at the same policy rate."
+ ],
+ "cases": [
+  {
+   "id": "resolves",
+   "title": "If inflation falls and rates drop by half a point",
+   "horizon": "6 to 18 months",
+   "needs": [
+    "Oil prices fall.",
+    "Inflation moves towards 2%."
+   ],
+   "evidence_for": [
+    "Officials expect prices to rise 2.4% in 2027, after 3.8%."
+   ],
+   "invalidated_by": [
+    "Another rate rise."
+   ],
+   "channels": [
+    {
+     "type": "interest_rate",
+     "change_low": -0.0025,
+     "change": -0.005,
+     "change_high": -0.01
+    }
+   ]
+  },
+  {
+   "id": "continues",
+   "title": "If rates rise by half a point as officials expect",
+   "horizon": "12 months",
+   "needs": [
+    "Two more rises of a quarter point in 2027."
+   ],
+   "evidence_for": [
+    "17 of 18 officials expect a higher rate at the end of 2027."
+   ],
+   "invalidated_by": [
+    "A pause at the first two meetings of 2027."
+   ],
+   "channels": [
+    {
+     "type": "interest_rate",
+     "change_low": 0.0025,
+     "change": 0.005,
+     "change_high": 0.0075
+    }
+   ]
+  },
+  {
+   "id": "escalates",
+   "title": "If inflation stays high and rates rise by one and a half points",
+   "horizon": "12 to 24 months",
+   "needs": [
+    "Fuel costs keep spreading to other prices.",
+    "The labour market stays tight."
+   ],
+   "evidence_for": [
+    "Fuel costs pass on more when inflation is already high (Federal Reserve staff)."
+   ],
+   "invalidated_by": [
+    "Core inflation below 2.5%."
+   ],
+   "assumptions": [
+    "One and a half points is our judgement. No source forecasts it."
+   ],
+   "channels": [
+    {
+     "type": "interest_rate",
+     "change_low": 0.01,
+     "change": 0.015,
+     "change_high": 0.02
+    }
+   ]
+  }
+ ]
+}

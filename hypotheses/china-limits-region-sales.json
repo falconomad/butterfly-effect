@@ -1,0 +1,34 @@
+{
+ "id": "china-limits-region-sales",
+ "question": "Do chip export limits show up in reported China sales?",
+ "claim": "Companies with more sales at risk in our figures report a larger fall in China sales in the two years after the limits.",
+ "about": "economic result",
+ "companies": "Makers of chips and chip equipment that report China sales",
+ "variables": {
+  "exposure": "Our sales at risk, percent of revenue",
+  "outcome": "Change of the China share of sales"
+ },
+ "examples": [
+  "Chip limits of October 2022 and October 2023"
+ ],
+ "controls": [
+  "The same change for sales to Taiwan and South Korea",
+  "Chip makers without limited products"
+ ],
+ "would_reject": "China sales of the most exposed half do not fall more than those of the other half.",
+ "sources": [
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/",
+   "publisher": "US Securities and Exchange Commission",
+   "title": "Company accounts in XBRL",
+   "published_at": null,
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  }
+ ],
+ "verdict": "Not tested yet.",
+ "caveats": [
+  "Few companies. Buyers bought early before the limits, which raised China sales in 2023."
+ ]
+}

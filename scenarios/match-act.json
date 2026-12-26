@@ -1,0 +1,114 @@
+{
+ "id": "match-act",
+ "title": "MATCH Act: chipmaking tools for China",
+ "impact_id": "match-act-2026",
+ "as_of": "2026-12-26",
+ "summary": "Congress passed a bill that would stop key chipmaking tools for Chinese plants. The President has not signed it.",
+ "sources": [
+  {
+   "url": "https://legis1.com/news/chip-export-bill-trump-weighs-after-congress",
+   "what it shows": "The House passed the bill 331 to 0. The President has until 1 January 2027 to act."
+  },
+  {
+   "url": "https://cryptobriefing.com/trump-ai-chip-export-control-bill/",
+   "what it shows": "22 December 2026: the President said 'we'll see' about signing. The bill can also lapse without a signature if Congress adjourns."
+  },
+  {
+   "url": "https://stockanalysis.com/news/us-china-extend-trade-truce-july-2027/",
+   "what it shows": "24 December 2026: the US and China moved the end of their trade truce from 10 January to 10 July 2027. China is reported to weigh a ban on rare earth exports if the chip bill becomes law."
+  },
+  {
+   "url": "https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/selling-the-forges-of-the-future.pdf",
+   "what it shows": "69% of the 2024 China revenue of five toolmakers came from state-owned companies."
+  },
+  {
+   "url": "https://libertystreeteconomics.newyorkfed.org/2024/04/the-anatomy-of-export-controls",
+   "what it shows": "US suppliers hit by export controls did not find new customers within three years."
+  },
+  {
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+   "what it shows": "The US imported 67% of the rare earth compounds and metals it used in 2025. China supplied 71% of those imports in 2021 to 2024."
+  },
+  {
+   "url": "https://www.energypolicy.columbia.edu/chinese-customs-data-reveal-deeper-us-dependence-on-chinese-rare-earths/",
+   "what it shows": "China makes 94% of the world's strongest magnets."
+  }
+ ],
+ "assumptions": [
+  "The figures are for a full year after the rules take effect.",
+  "The law leaves the list of tools and plants to the government. The shares are the same as in the event file."
+ ],
+ "alternative_explanations": [
+  "Chinese chip plants may buy fewer tools anyway, because they bought ahead or have local suppliers."
+ ],
+ "cases": [
+  {
+   "id": "resolves",
+   "title": "If the bill does not become law",
+   "horizon": "Days to weeks",
+   "needs": [
+    "The President vetoes it, or it lapses without a signature."
+   ],
+   "evidence_for": [
+    "He has not said that he will sign.",
+    "The US and China extended their trade truce on 23 December 2026."
+   ],
+   "invalidated_by": [
+    "The bill is signed.",
+    "The Commerce Department writes the same limits without the law."
+   ],
+   "channels": []
+  },
+  {
+   "id": "continues",
+   "title": "If the bill becomes law and is applied in part",
+   "horizon": "5 to 12 months",
+   "needs": [
+    "The President signs.",
+    "The government names some tools and plants, and other countries follow."
+   ],
+   "evidence_for": [
+    "The House passed it 331 to 0."
+   ],
+   "invalidated_by": [
+    "Wide licences or exemptions."
+   ],
+   "channels": [
+    {
+     "use": "match-act-2026"
+    }
+   ]
+  },
+  {
+   "id": "escalates",
+   "title": "If the bill is applied in full and China cuts off rare earths",
+   "horizon": "6 to 18 months",
+   "needs": [
+    "All sales to Chinese state-owned plants stop.",
+    "China answers with a stop of rare earth and magnet exports."
+   ],
+   "evidence_for": [
+    "China is reported to weigh a rare earth export ban if the bill becomes law."
+   ],
+   "invalidated_by": [
+    "China answers only with words, or with limits on other goods."
+   ],
+   "assumptions": [
+    "The rare earth part is the same as in the case of a full stop in the rare earth scenario."
+   ],
+   "channels": [
+    {
+     "use": "match-act-2026",
+     "set": {
+      "share_low": 0.35,
+      "share": 0.69,
+      "share_high": 1.0
+     }
+    },
+    {
+     "case": "rare-earths/escalates"
+    }
+   ]
+  }
+ ]
+}

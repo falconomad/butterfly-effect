@@ -1,0 +1,125 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "What we said, when, and how it turned out. The list is called statements",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "message",
+  "ledger",
+  "statements",
+  "outcomes",
+  "calibration",
+  "reading"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "message": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "ledger": {
+   "type": "object",
+   "required": [
+    "entries",
+    "chain_ok",
+    "last_hash",
+    "first_entry_at"
+   ],
+   "properties": {
+    "entries": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "chain_ok": {
+     "const": true
+    },
+    "last_hash": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "first_entry_at": {
+     "$ref": "common.json#/$defs/maybe_time"
+    }
+   }
+  },
+  "statements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "event_id",
+     "title",
+     "versions"
+    ],
+    "properties": {
+     "event_id": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "title": {
+      "type": "string"
+     },
+     "versions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "seq",
+        "said_at",
+        "hash"
+       ],
+       "properties": {
+        "seq": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "said_at": {
+         "$ref": "common.json#/$defs/time"
+        },
+        "hash": {
+         "type": "string"
+        }
+       }
+      },
+      "minItems": 1
+     }
+    }
+   }
+  },
+  "outcomes": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "calibration": {
+   "type": "object",
+   "required": [
+    "checked",
+    "inside_range",
+    "enough_to_judge"
+   ],
+   "properties": {
+    "checked": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "inside_range": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "enough_to_judge": {
+     "type": "boolean"
+    }
+   }
+  },
+  "reading": {
+   "type": "string"
+  }
+ }
+}

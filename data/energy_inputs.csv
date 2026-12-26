@@ -1,0 +1,403 @@
+bea_code,industry,crude oil and natural gas,coal,refined fuels,electricity,piped natural gas
+1111A0,Oilseed farming,0.0,0.0,0.0143,0.004,0.0006
+1111B0,Grain farming,0.0,0.0,0.038,0.0035,0.0056
+111200,Vegetable and melon farming,0.0,0.0,0.02,0.0169,0.0012
+111300,Fruit and tree nut farming,0.0,0.0,0.0092,0.011,0.002
+111400,"Greenhouse, nursery, and floriculture production",0.0,0.0,0.034,0.0038,0.0088
+111900,Other crop farming,0.0,0.0,0.0392,0.0148,0.0046
+112120,Dairy cattle and milk production,0.0,0.0,0.0288,0.0265,0.0018
+1121A0,"Beef cattle ranching and farming, including feedlots and dual-purpose ranching and farming",0.0,0.0,0.0096,0.0021,0.0016
+112300,Poultry and egg production,0.0,0.0096,0.0131,0.0053,0.0041
+112A00,"Animal production, except cattle and poultry and eggs",0.0,0.0,0.0073,0.0046,0.0011
+113000,Forestry and logging,0.0,0.0,0.0019,0.0004,0.0001
+114000,"Fishing, hunting and trapping",0.0,0.0,0.0289,0.001,0.0003
+115000,Support activities for agriculture and forestry,0.0,0.0,0.002,0.0026,0.0002
+211000,Oil and gas extraction,0.0634,0.0003,0.008,0.0103,0.0009
+212100,Coal mining,0.0,0.0614,0.0238,0.0238,0.0003
+212230,"Copper, nickel, lead, and zinc mining",0.0,0.0042,0.0289,0.0239,0.0011
+2122A0,"Iron, gold, silver, and other metal ore mining",0.0,0.0019,0.0417,0.0742,0.0012
+212310,Stone mining and quarrying,0.0,0.0007,0.0276,0.0304,0.0007
+2123A0,Other nonmetallic mineral mining and quarrying,0.0,0.0025,0.0268,0.0357,0.0036
+213111,Drilling oil and gas wells,0.0,0.0002,0.0108,0.0058,0.0001
+21311A,Other support activities for mining,0.0001,0.0002,0.0158,0.0063,0.0004
+221100,"Electric power generation, transmission, and distribution",0.0129,0.0073,0.024,0.0244,0.0001
+221200,Natural gas distribution,0.0524,0.0,0.0,0.0015,0.0
+221300,"Water, sewage and other systems",0.0146,0.0,0.0195,0.0177,0.0027
+233210,Health care structures,0.0,0.0,0.0094,0.0038,0.0001
+233262,Educational and vocational structures,0.0,0.0,0.0114,0.0052,0.0
+230301,Nonresidential maintenance and repair,0.0,0.0,0.0197,0.0053,0.0002
+230302,Residential maintenance and repair,0.0,0.0,0.011,0.005,0.0001
+2332A0,Office and commercial structures,0.0,0.0,0.0136,0.0052,0.0001
+233412,Multifamily residential structures,0.0,0.0,0.0091,0.0062,0.0001
+2334A0,Other residential structures,0.0,0.0,0.0135,0.0058,0.0001
+233230,Manufacturing structures,0.0,0.0,0.0136,0.004,0.0001
+2332D0,Other nonresidential structures,0.0,0.0,0.0129,0.0042,0.0001
+233240,Power and communication structures,0.0,0.0,0.0146,0.0036,0.0001
+233411,Single-family residential structures,0.0,0.0,0.0098,0.0062,0.0001
+2332C0,Transportation structures and highways and streets,0.0,0.0,0.0204,0.005,0.0003
+321100,Sawmills and wood preservation,0.0,0.0001,0.0038,0.0188,0.0015
+321200,"Veneer, plywood, and engineered wood product manufacturing",0.0,0.0002,0.0153,0.0215,0.0019
+321910,Millwork,0.0001,0.0001,0.0019,0.0104,0.0007
+3219A0,All other wood product manufacturing,0.0,0.0001,0.0053,0.0099,0.0011
+327100,Clay product and refractory manufacturing,0.0,0.0124,0.0043,0.0278,0.0045
+327200,Glass and glass product manufacturing,0.0,0.0111,0.0036,0.0428,0.0041
+327310,Cement manufacturing,0.0,0.0383,0.0115,0.0841,0.0141
+327320,Ready-mix concrete manufacturing,0.0,0.004,0.0016,0.0061,0.0015
+327330,"Concrete pipe, brick, and block manufacturing",0.0,0.0033,0.0011,0.0112,0.0012
+327390,Other concrete product manufacturing,0.0,0.0021,0.0009,0.0071,0.0007
+327400,Lime and gypsum product manufacturing,0.0,0.0329,0.0099,0.0293,0.0122
+327910,Abrasive product manufacturing,0.0,0.0017,0.0012,0.0128,0.0006
+327991,Cut stone and stone product manufacturing,0.0,0.0016,0.0014,0.009,0.0008
+327992,Ground or treated mineral and earth manufacturing,0.0,0.0105,0.0032,0.0458,0.0039
+327993,Mineral wool manufacturing,0.0,0.0081,0.0027,0.04,0.003
+327999,Miscellaneous nonmetallic mineral products,0.0,0.0049,0.002,0.0183,0.0018
+331110,Iron and steel mills and ferroalloy manufacturing,0.0,0.0172,0.0015,0.0244,0.0017
+331200,Steel product manufacturing from purchased steel,0.0,0.0019,0.0009,0.014,0.0007
+331314,Secondary smelting and alloying of aluminum,0.0,0.0051,0.001,0.0085,0.0019
+331313,Alumina refining and primary aluminum production,0.0007,0.015,0.0025,0.1538,0.0057
+33131B,Aluminum product manufacturing from purchased aluminum,0.0,0.0032,0.0006,0.0151,0.0012
+331410,Nonferrous metal (except aluminum) smelting and refining,0.0,0.0027,0.0006,0.0275,0.0011
+331420,"Copper rolling, drawing, extruding and alloying",0.0,0.0009,0.0003,0.0077,0.0003
+331490,"Nonferrous metal (except copper and aluminum) rolling, drawing, extruding and alloying",0.0,0.0022,0.0004,0.0122,0.0008
+331510,Ferrous metal foundries,0.0,0.0025,0.0005,0.0272,0.0009
+331520,Nonferrous metal foundries,0.0,0.0038,0.001,0.0242,0.0014
+332114,Custom roll forming,0.0,0.0,0.0029,0.0161,0.0046
+33211A,"All other forging, stamping, and sintering",0.0,0.0002,0.0029,0.0255,0.0044
+332119,"Metal crown, closure, and other metal stamping (except automotive)",0.0,0.0,0.001,0.0128,0.0016
+332200,Cutlery and handtool manufacturing,0.0,0.0,0.0018,0.0115,0.0021
+332310,Plate work and fabricated structural product manufacturing,0.0,0.0,0.0008,0.0073,0.001
+332320,Ornamental and architectural metal products manufacturing,0.0,0.0,0.0007,0.0071,0.001
+332410,Power boiler and heat exchanger manufacturing,0.0,0.0,0.0007,0.0076,0.0008
+332420,Metal tank (heavy gauge) manufacturing,0.0,0.0,0.0011,0.0077,0.0014
+332430,"Metal can, box, and other metal container (light gauge) manufacturing",0.0,0.0,0.0006,0.0112,0.0009
+332500,Hardware manufacturing,0.0,0.0,0.0009,0.0082,0.001
+332600,Spring and wire product manufacturing,0.0,0.0,0.0012,0.0106,0.0016
+332710,Machine shops,0.0,0.0,0.0026,0.0127,0.0015
+332720,"Turned product and screw, nut, and bolt manufacturing",0.0,0.0001,0.0012,0.0161,0.0013
+332800,"Coating, engraving, heat treating and allied activities",0.0,0.0001,0.0112,0.0234,0.0051
+332913,Plumbing fixture fitting and trim manufacturing,0.0,0.0,0.0019,0.0078,0.0012
+33291A,Valve and fittings other than plumbing,0.0,0.0,0.0005,0.0087,0.0007
+332991,Ball and roller bearing manufacturing,0.0,0.0,0.001,0.0156,0.0016
+332996,Fabricated pipe and pipe fitting manufacturing,0.0,0.0002,0.001,0.0085,0.0011
+33299A,"Ammunition, arms, ordnance, and accessories manufacturing",0.0,0.0,0.001,0.0085,0.0012
+332999,Other fabricated metal manufacturing,0.0,0.0,0.0027,0.0107,0.0017
+333111,Farm machinery and equipment manufacturing,0.0,0.0,0.0007,0.005,0.0007
+333112,Lawn and garden equipment manufacturing,0.0,0.0,0.0001,0.0023,0.0001
+333120,Construction machinery manufacturing,0.0,0.0,0.0038,0.0046,0.0006
+333130,Mining and oil and gas field machinery manufacturing,0.0,0.0,0.0009,0.0084,0.001
+333242,Semiconductor machinery manufacturing,0.0,0.0,0.0002,0.0023,0.0001
+33329A,Other industrial machinery manufacturing,0.0,0.0,0.0008,0.0077,0.0007
+333314,Optical instrument and lens manufacturing,0.0,0.0,0.0008,0.0073,0.0006
+333316,Photographic and photocopying equipment manufacturing,0.0,0.0,0.0,0.0024,0.0
+333318,Other commercial and service industry machinery manufacturing,0.0,0.0,0.012,0.0061,0.0006
+333414,Heating equipment (except warm air furnaces) manufacturing,0.0,0.0,0.0013,0.0087,0.0013
+333415,"Air conditioning, refrigeration, and warm air heating equipment manufacturing",0.0,0.0,0.0005,0.0045,0.0005
+333413,Industrial and commercial fan and blower and air purification equipment manufacturing,0.0,0.0,0.0007,0.0066,0.0008
+333511,Industrial mold manufacturing,0.0,0.0,0.0011,0.0162,0.0014
+333514,"Special tool, die, jig, and fixture manufacturing",0.0,0.0,0.0005,0.011,0.0005
+333517,Machine tool manufacturing,0.0,0.0,0.0005,0.0061,0.0005
+33351B,"Cutting and machine tool accessory, rolling mill, and other metalworking machinery manufacturing",0.0,0.0,0.0008,0.013,0.001
+333611,Turbine and turbine generator set units manufacturing,0.0,0.0,0.0005,0.0056,0.0005
+333612,"Speed changer, industrial high-speed drive, and gear manufacturing",0.0,0.0,0.0009,0.0094,0.0009
+333613,Mechanical power transmission equipment manufacturing,0.0,0.0,0.0008,0.0121,0.001
+333618,Other engine equipment manufacturing,0.0,0.0,0.0006,0.0067,0.0006
+333912,Air and gas compressor manufacturing,0.0,0.0,0.0004,0.0046,0.0004
+333914,"Measuring, dispensing, and other pumping equipment manufacturing",0.0,0.0,0.0005,0.0068,0.0006
+333920,Material handling equipment manufacturing,0.0,0.0,0.0005,0.0043,0.0006
+333991,Power-driven handtool manufacturing,0.0,0.0,0.0003,0.0065,0.0006
+333993,Packaging machinery manufacturing,0.0,0.0,0.0004,0.0043,0.0007
+333994,Industrial process furnace and oven manufacturing,0.0,0.0,0.0004,0.0068,0.0008
+33399A,Other general purpose machinery manufacturing,0.0,0.0,0.0017,0.0068,0.0007
+33399B,Fluid power process machinery,0.0,0.0,0.0005,0.0084,0.0006
+334111,Electronic computer manufacturing,0.0,0.0,0.0,0.0002,0.0
+334112,Computer storage device manufacturing,0.0,0.0,0.0,0.0008,0.0002
+334118,Computer terminals and other computer peripheral equipment manufacturing,0.0,0.0,0.0006,0.0013,0.0
+334210,Telephone apparatus manufacturing,0.0,0.0,0.0,0.0009,0.0
+334220,Broadcast and wireless communications equipment,0.0,0.0,0.0,0.0023,0.0
+334290,Other communications equipment manufacturing,0.0,0.0,0.0,0.0005,0.0
+334413,Semiconductor and related device manufacturing,0.0,0.0,0.0006,0.0184,0.0007
+334418,Printed circuit assembly (electronic assembly) manufacturing,0.0,0.0,0.0,0.0019,0.0001
+33441A,Other electronic component manufacturing,0.0,0.0,0.0,0.0038,0.0001
+334510,Electromedical and electrotherapeutic apparatus manufacturing,0.0,0.0,0.0001,0.0027,0.0002
+334511,"Search, detection, and navigation instruments manufacturing",0.0,0.0,0.0002,0.0028,0.0006
+334512,Automatic environmental control manufacturing,0.0,0.0,0.0,0.0,0.0
+334513,Industrial process variable instruments manufacturing,0.0,0.0,0.0001,0.0008,0.0001
+334514,Totalizing fluid meter and counting device manufacturing,0.0,0.0,0.0,0.0017,0.0
+334515,Electricity and signal testing instruments manufacturing,0.0,0.0,0.0,0.0017,0.0
+334516,Analytical laboratory instrument manufacturing,0.0,0.0,0.0002,0.0025,0.0004
+334517,Irradiation apparatus manufacturing,0.0,0.0,0.0,0.0026,0.0
+33451A,"Watch, clock, and other measuring and controlling device manufacturing",0.0,0.0,0.0002,0.0015,0.0
+334300,Audio and video equipment manufacturing,0.0,0.0,0.0,0.0,0.0
+334610,Manufacturing and reproducing magnetic and optical media,0.0,0.0,0.0,0.0016,0.0
+335110,Electric lamp bulb and part manufacturing,0.0,0.0,0.0007,0.0007,0.0007
+335120,Lighting fixture manufacturing,0.0,0.0002,0.0003,0.0044,0.0008
+335210,Small electrical appliance manufacturing,0.0,0.0,0.0,0.0019,0.0
+335220,Major household appliance manufacturing,0.0,0.0,0.0001,0.0038,0.0003
+335311,"Power, distribution, and specialty transformer manufacturing",0.0,0.0,0.0009,0.0039,0.0004
+335312,Motor and generator manufacturing,0.0,0.0,0.0003,0.0043,0.0006
+335313,Switchgear and switchboard apparatus manufacturing,0.0,0.0001,0.0003,0.0044,0.0006
+335314,Relay and industrial control manufacturing,0.0,0.0,0.0001,0.0029,0.0001
+335911,Storage battery manufacturing,0.0,0.0003,0.0019,0.0117,0.0037
+335912,Primary battery manufacturing,0.0,0.0,0.0,0.0005,0.0005
+335920,Communication and energy wire and cable manufacturing,0.0,0.0,0.0003,0.0052,0.0003
+335930,Wiring device manufacturing,0.0,0.0001,0.0002,0.0064,0.0005
+335991,Carbon and graphite product manufacturing,0.0,0.0,0.0012,0.016,0.0026
+335999,All other miscellaneous electrical equipment and component manufacturing,0.0,0.0001,0.0002,0.0068,0.0004
+336111,Automobile manufacturing,0.0,0.0,0.0,0.0013,0.0
+336112,Light truck and utility vehicle manufacturing,0.0,0.0,0.0001,0.0011,0.0002
+336120,Heavy duty truck manufacturing,0.0,0.0,0.0002,0.0012,0.0002
+336211,Motor vehicle body manufacturing,0.0,0.0001,0.0007,0.0042,0.0009
+336212,Truck trailer manufacturing,0.0,0.0,0.0004,0.0042,0.0005
+336213,Motor home manufacturing,0.0,0.0,0.0,0.0002,0.0
+336214,Travel trailer and camper manufacturing,0.0,0.0001,0.0003,0.0036,0.0004
+336310,Motor vehicle gasoline engine and engine parts manufacturing,0.0,0.0001,0.0005,0.0102,0.0008
+336320,Motor vehicle electrical and electronic equipment manufacturing,0.0,0.0001,0.0003,0.0072,0.0005
+336350,Motor vehicle transmission and power train parts manufacturing,0.0,0.0001,0.0004,0.0073,0.0006
+336360,Motor vehicle seating and interior trim manufacturing,0.0,0.0,0.0006,0.0115,0.001
+336370,Motor vehicle metal stamping,0.0,0.0001,0.0006,0.0086,0.0008
+336390,Other motor vehicle parts manufacturing,0.0,0.0001,0.0004,0.0061,0.0005
+3363A0,"Motor vehicle steering, suspension component (except spring), and brake systems manufacturing",0.0,0.0001,0.0004,0.0087,0.0007
+336411,Aircraft manufacturing,0.0,0.0,0.0001,0.0033,0.0002
+336412,Aircraft engine and engine parts manufacturing,0.0,0.0002,0.0008,0.012,0.0013
+336413,Other aircraft parts and auxiliary equipment manufacturing,0.0,0.0,0.0011,0.0051,0.0008
+336414,Guided missile and space vehicle manufacturing,0.0,0.0,0.0005,0.0086,0.0009
+33641A,Propulsion units and parts for space vehicles and guided missiles,0.0,0.0004,0.0014,0.026,0.0029
+336500,Railroad rolling stock manufacturing,0.0,0.0002,0.0011,0.007,0.0012
+336611,Ship building and repairing,0.0,0.0001,0.0006,0.0072,0.0006
+336612,Boat building,0.0,0.0,0.0006,0.0057,0.001
+336991,"Motorcycle, bicycle, and parts manufacturing",0.0,0.0,0.0,0.0051,0.0012
+336992,"Military armored vehicle, tank, and tank component manufacturing",0.0,0.0,0.0003,0.003,0.0007
+336999,All other transportation equipment manufacturing,0.0,0.0,0.0002,0.0032,0.0003
+337110,Wood kitchen cabinet and countertop manufacturing,0.0,0.0002,0.0018,0.0094,0.0013
+337121,Upholstered household furniture manufacturing,0.0,0.0,0.0004,0.0053,0.0005
+337122,Nonupholstered wood household furniture manufacturing,0.0,0.0002,0.0007,0.0086,0.0007
+337127,Institutional furniture manufacturing,0.0,0.0,0.0014,0.009,0.0012
+33712N,Other household nonupholstered furniture,0.0,0.0003,0.0012,0.008,0.0012
+337215,"Showcase, partition, shelving, and locker manufacturing",0.0,0.0001,0.0014,0.0105,0.0015
+33721A,Office furniture and custom architectural woodwork and millwork manufacturing,0.0,0.0001,0.0012,0.0075,0.0012
+337900,Other furniture related product manufacturing,0.0,0.0,0.0007,0.0039,0.0004
+339112,Surgical and medical instrument manufacturing,0.0,0.0,0.0003,0.0044,0.0003
+339113,Surgical appliance and supplies manufacturing,0.0,0.0,0.0003,0.0035,0.0001
+339114,Dental equipment and supplies manufacturing,0.0,0.0,0.0002,0.0063,0.0004
+339115,Ophthalmic goods manufacturing,0.0,0.0,0.0,0.0051,0.0
+339116,Dental laboratories,0.0,0.0,0.0007,0.006,0.0007
+339910,Jewelry and silverware manufacturing,0.0,0.0,0.0004,0.0038,0.0003
+339920,Sporting and athletic goods manufacturing,0.0,0.0,0.0011,0.0102,0.0012
+339930,"Doll, toy, and game manufacturing",0.0,0.0,0.0,0.0025,0.0005
+339940,Office supplies (except paper) manufacturing,0.0,0.0,0.0004,0.0088,0.0007
+339950,Sign manufacturing,0.0,0.0,0.0011,0.006,0.0009
+339990,All other miscellaneous manufacturing,0.0,0.0,0.0012,0.0072,0.0008
+311111,Dog and cat food manufacturing,0.0,0.0013,0.0006,0.006,0.0011
+311119,Other animal food manufacturing,0.0,0.001,0.0006,0.007,0.0009
+311210,Flour milling and malt manufacturing,0.0,0.0011,0.0005,0.0139,0.0009
+311221,Wet corn milling,0.0,0.006,0.0026,0.0292,0.005
+311225,Fats and oils refining and blending,0.0,0.0006,0.0002,0.0023,0.0005
+311224,Soybean and other oilseed processing,0.0,0.0011,0.0004,0.0027,0.0009
+311230,Breakfast cereal manufacturing,0.0,0.0055,0.0028,0.0092,0.0046
+311300,Sugar and confectionery product manufacturing,0.0,0.0041,0.0018,0.0117,0.0034
+311410,Frozen food manufacturing,0.0,0.0017,0.0008,0.0109,0.0014
+311420,"Fruit and vegetable canning, pickling, and drying",0.0,0.0026,0.0012,0.0081,0.0021
+311513,Cheese manufacturing,0.0,0.001,0.0005,0.0057,0.0009
+311514,"Dry, condensed, and evaporated dairy product manufacturing",0.0,0.0022,0.001,0.0078,0.0018
+31151A,Fluid milk and butter manufacturing,0.0,0.0013,0.0007,0.0075,0.001
+311520,Ice cream and frozen dessert manufacturing,0.0,0.0012,0.0004,0.0136,0.001
+311615,Poultry processing,0.0,0.0006,0.0004,0.006,0.0005
+31161A,"Animal (except poultry) slaughtering, rendering, and processing",0.0,0.0008,0.0004,0.0051,0.0007
+311700,Seafood product preparation and packaging,0.0,0.0034,0.0015,0.0074,0.0027
+311810,Bread and bakery product manufacturing,0.0,0.0021,0.0016,0.0112,0.0018
+3118A0,"Cookie, cracker, pasta, and tortilla manufacturing",0.0,0.0015,0.0008,0.0107,0.0013
+311910,Snack food manufacturing,0.0,0.0016,0.0008,0.0063,0.0013
+311920,Coffee and tea manufacturing,0.0,0.0007,0.0004,0.0041,0.0006
+311930,Flavoring syrup and concentrate manufacturing,0.0,0.0008,0.0005,0.0044,0.0006
+311940,Seasoning and dressing manufacturing,0.0,0.0007,0.0005,0.0051,0.0006
+311990,All other food manufacturing,0.0,0.0011,0.0006,0.0069,0.0009
+312110,Soft drink and ice manufacturing,0.0,0.001,0.0007,0.0093,0.0008
+312120,Breweries,0.0,0.0014,0.0009,0.0071,0.001
+312130,Wineries,0.0,0.0005,0.0003,0.0043,0.0004
+312140,Distilleries,0.0,0.001,0.0007,0.003,0.0007
+312200,Tobacco manufacturing,0.0,0.0007,0.0008,0.0035,0.0005
+313100,"Fiber, yarn, and thread mills",0.0,0.0007,0.0006,0.0247,0.0007
+313200,Fabric mills,0.0,0.0017,0.0014,0.0221,0.0016
+313300,Textile and fabric finishing and fabric coating mills,0.0,0.003,0.0023,0.0155,0.0028
+314110,Carpet and rug mills,0.0,0.0003,0.0011,0.0091,0.0007
+314120,Curtain and linen mills,0.0,0.0,0.0009,0.0057,0.0009
+314900,Other textile product mills,0.0,0.0002,0.0009,0.01,0.0007
+315000,Apparel manufacturing,0.0,0.0,0.0,0.0004,0.0001
+316000,Leather and allied product manufacturing,0.0,0.0,0.0002,0.0027,0.0002
+322110,Pulp mills,0.0,0.0148,0.011,0.0337,0.0085
+322120,Paper mills,0.0,0.0165,0.0124,0.033,0.0095
+322130,Paperboard mills,0.0,0.0163,0.0118,0.0694,0.0093
+322210,Paperboard container manufacturing,0.0,0.0021,0.0069,0.0134,0.0012
+322220,Paper bag and coated and treated paper manufacturing,0.0,0.0028,0.0021,0.0116,0.0016
+322230,Stationery product manufacturing,0.0,0.0004,0.0005,0.0139,0.0004
+322291,Sanitary paper product manufacturing,0.0,0.0017,0.0012,0.0118,0.001
+322299,All other converted paper product manufacturing,0.0,0.0035,0.0026,0.023,0.002
+323110,Printing,0.0,0.0,0.0065,0.0158,0.0008
+323120,Support activities for printing,0.0,0.0,0.0013,0.0131,0.0006
+324110,Petroleum refineries,0.5705,0.0024,0.0123,0.0079,0.0023
+324121,Asphalt paving mixture and block manufacturing,0.0,0.0058,0.3294,0.0231,0.0056
+324122,Asphalt shingle and coating materials manufacturing,0.0,0.0013,0.1387,0.009,0.0012
+324190,Other petroleum and coal products manufacturing,0.0652,0.013,0.1169,0.0062,0.0015
+325110,Petrochemical manufacturing,0.0734,0.0014,0.0172,0.0093,0.0116
+325120,Industrial gas manufacturing,0.0085,0.0022,0.0673,0.153,0.0073
+325130,Synthetic dye and pigment manufacturing,0.0007,0.0004,0.0089,0.0189,0.002
+325180,Other basic inorganic chemical manufacturing,0.0066,0.0007,0.0248,0.0507,0.0092
+325190,Other basic organic chemical manufacturing,0.0054,0.002,0.0171,0.0196,0.0049
+325211,Plastics material and resin manufacturing,0.0001,0.0008,0.0193,0.0216,0.0027
+3252A0,Synthetic rubber and artificial and synthetic fibers and filaments manufacturing,0.0003,0.0005,0.0154,0.0173,0.0016
+325411,Medicinal and botanical manufacturing,0.0,0.0001,0.0026,0.0102,0.0004
+325412,Pharmaceutical preparation manufacturing,0.0,0.0,0.0005,0.0029,0.0001
+325413,In-vitro diagnostic substance manufacturing,0.0,0.0,0.0009,0.0021,0.0001
+325414,Biological product (except diagnostic) manufacturing,0.0001,0.0001,0.0023,0.0073,0.0003
+325310,Fertilizer manufacturing,0.0001,0.0007,0.021,0.0252,0.0406
+325320,Pesticide and other agricultural chemical manufacturing,0.0,0.0001,0.038,0.0046,0.0003
+325510,Paint and coating manufacturing,0.0,0.0001,0.0058,0.0045,0.0002
+325520,Adhesive manufacturing,0.0001,0.0001,0.0299,0.0073,0.0003
+325610,Soap and cleaning compound manufacturing,0.0001,0.0002,0.0099,0.0075,0.0005
+325620,Toilet preparation manufacturing,0.0,0.0,0.0064,0.0032,0.0001
+325910,Printing ink manufacturing,0.0,0.0,0.0119,0.0065,0.0
+3259A0,All other chemical product and preparation manufacturing,0.0011,0.0002,0.0112,0.0111,0.0005
+326110,Plastics packaging materials and unlaminated film and sheet manufacturing,0.0,0.0007,0.0012,0.0201,0.0011
+326120,"Plastics pipe, pipe fitting, and unlaminated profile shape manufacturing",0.0,0.0006,0.0012,0.0197,0.0009
+326130,"Laminated plastics plate, sheet (except packaging), and shape manufacturing",0.0,0.0011,0.0025,0.0137,0.0018
+326140,Polystyrene foam product manufacturing,0.0,0.0014,0.0031,0.017,0.0021
+326150,Urethane and other foam product (except polystyrene) manufacturing,0.0,0.0006,0.0078,0.0085,0.001
+326160,Plastics bottle manufacturing,0.0,0.0005,0.0008,0.0395,0.0008
+326190,Other plastics product manufacturing,0.0,0.0006,0.001,0.0197,0.001
+326210,Tire manufacturing,0.0,0.0014,0.0021,0.0139,0.0022
+326220,Rubber and plastics hoses and belting manufacturing,0.0,0.0009,0.0019,0.0127,0.0015
+326290,Other rubber product manufacturing,0.0,0.0008,0.0013,0.015,0.0013
+423100,Motor vehicle and motor vehicle parts and supplies,0.0,0.0,0.0032,0.0068,0.0001
+423400,Professional and commercial equipment and supplies,0.0,0.0,0.0008,0.0046,0.0
+423600,Household appliances and electrical and electronic goods,0.0,0.0,0.0041,0.0045,0.0002
+423800,"Machinery, equipment, and supplies",0.0,0.0,0.0012,0.0071,0.0
+423A00,Other durable goods merchant wholesalers,0.0,0.0,0.0026,0.009,0.0001
+424200,Drugs and druggists' sundries,0.0,0.0,0.0003,0.0053,0.0
+424400,Grocery and related product wholesalers,0.0,0.0,0.0029,0.0119,0.0001
+424700,Petroleum and petroleum products,0.0,0.0,0.0013,0.0021,0.0001
+424A00,Other nondurable goods merchant wholesalers,0.0,0.0,0.0023,0.0083,0.0001
+425000,Wholesale electronic markets and agents and brokers,0.0,0.0,0.0017,0.0086,0.0001
+4200ID,Customs duties,0.0,0.0,0.0,0.0,0.0
+441000,Motor vehicle and parts dealers,0.0,0.0,0.0021,0.0126,0.0006
+445000,Food and beverage stores,0.0,0.0,0.0014,0.0374,0.0001
+452000,General merchandise stores,0.0,0.0,0.001,0.035,0.0001
+444000,Building material and garden equipment and supplies dealers,0.0,0.0,0.0037,0.0142,0.0004
+446000,Health and personal care stores,0.0,0.0,0.0006,0.0184,0.0001
+447000,Gasoline stations,0.0,0.0,0.0021,0.044,0.0
+448000,Clothing and clothing accessories stores,0.0,0.0,0.0004,0.0133,0.0
+454000,Nonstore retailers,0.0,0.0,0.0007,0.0084,0.0
+4B0000,All other retail,0.0,0.0,0.001,0.0142,0.0001
+481000,Air transportation,0.0,0.0,0.1014,0.001,0.0002
+482000,Rail transportation,0.0,0.0,0.0601,0.0003,0.0004
+483000,Water transportation,0.0,0.0,0.0853,0.0019,0.003
+484000,Truck transportation,0.0,0.0,0.0518,0.0099,0.0017
+485000,Transit and ground passenger transportation,0.0,0.0,0.0266,0.0032,0.0002
+486000,Pipeline transportation,0.0001,0.0,0.0016,0.011,0.0034
+48A000,Scenic and sightseeing transportation and support activities,0.0,0.0,0.0111,0.0059,0.0031
+492000,Couriers and messengers,0.0,0.0,0.067,0.0024,0.0006
+493000,Warehousing and storage,0.0006,0.0,0.0361,0.0176,0.0043
+511110,Newspaper publishers,0.0,0.0,0.001,0.0042,0.0002
+511120,Periodical Publishers,0.0,0.0,0.0008,0.0021,0.0
+511130,Book publishers,0.0001,0.0,0.0008,0.0038,0.0001
+5111A0,"Directory, mailing list, and other publishers",0.0,0.0,0.0007,0.0046,0.0001
+511200,Software publishers,0.0,0.0,0.0004,0.0022,0.0
+512100,Motion picture and video industries,0.0,0.0,0.0004,0.0037,0.0
+512200,Sound recording industries,0.0,0.0,0.0005,0.0002,0.0
+515100,Radio and television broadcasting,0.0,0.0,0.0001,0.0031,0.0
+515200,Cable and other subscription programming,0.0,0.0,0.0003,0.0009,0.0
+517110,Wired telecommunications carriers,0.0,0.0,0.0003,0.0075,0.0
+517210,Wireless telecommunications carriers (except satellite),0.0,0.0,0.0005,0.0039,0.0
+517A00,"Satellite, telecommunications resellers, and all other telecommunications",0.0,0.0,0.0012,0.0034,0.0003
+518200,"Data processing, hosting, and related services",0.0,0.0,0.0025,0.0082,0.0
+519130,Internet publishing and broadcasting and Web search portals,0.0,0.0,0.0004,0.0041,0.0
+5191A0,"News syndicates, libraries, archives and all other information services",0.0,0.0,0.0,0.0026,0.0
+522A00,Nondepository credit intermediation and related activities,0.0,0.0,0.0089,0.0018,0.0001
+52A000,Monetary authorities and depository credit intermediation,0.0,0.0,0.0046,0.0052,0.0005
+523900,Other financial investment activities,0.0,0.0,0.0069,0.002,0.0001
+523A00,Securities and commodity contracts intermediation and brokerage,0.0,0.0,0.0021,0.0012,0.0
+524113,Direct life insurance carriers,0.0,0.0,0.0,0.0007,0.0001
+5241XX,"Insurance carriers, except direct life",0.0,0.0,0.0,0.0006,0.0
+524200,"Insurance agencies, brokerages, and related activities",0.0,0.0,0.0001,0.0008,0.0001
+525000,"Funds, trusts, and other financial vehicles",0.0,0.0,0.0065,0.0,0.0081
+531HSO,Owner-occupied housing,0.0,0.0,0.0,0.0,0.0
+531HST,Tenant-occupied housing,0.0,0.0,0.0,0.0013,0.0
+531ORE,Other real estate,0.0,0.0,0.0034,0.0286,0.0038
+532100,Automotive equipment rental and leasing,0.0,0.0,0.008,0.0031,0.0047
+532400,Commercial and industrial machinery and equipment rental and leasing,0.0,0.0,0.005,0.0037,0.0005
+532A00,General and consumer goods rental,0.0,0.0,0.0082,0.009,0.0008
+533000,Lessors of nonfinancial intangible assets,0.0,0.0,0.0011,0.0007,0.0001
+541100,Legal services,0.0,0.0,0.0001,0.0019,0.0
+541511,Custom computer programming services,0.0,0.0,0.0007,0.0016,0.0
+541512,Computer systems design services,0.0,0.0,0.0034,0.0008,0.0
+54151A,"Other computer related services, including facilities management",0.0,0.0,0.0042,0.0009,0.0
+541200,"Accounting, tax preparation, bookkeeping, and payroll services",0.0,0.0,0.0005,0.0022,0.0001
+541300,"Architectural, engineering, and related services",0.0,0.0,0.0019,0.0024,0.0
+541610,Management consulting services,0.0,0.0,0.0002,0.0044,0.0
+5416A0,Environmental and other technical consulting services,0.0,0.0,0.0003,0.0021,0.0
+541700,Scientific research and development services,0.0,0.0003,0.001,0.0075,0.0
+541800,"Advertising, public relations, and related services",0.0,0.0,0.0002,0.0034,0.0
+541400,Specialized design services,0.0,0.0,0.0004,0.0033,0.0001
+541920,Photographic services,0.0,0.0,0.0008,0.0077,0.0001
+541940,Veterinary services,0.0,0.0,0.0008,0.0026,0.0
+5419A0,"All other miscellaneous professional, scientific, and technical services",0.0,0.0,0.0007,0.0045,0.0001
+550000,Management of companies and enterprises,0.0,0.0001,0.0016,0.0089,0.0001
+561300,Employment services,0.0,0.0,0.0002,0.0008,0.0
+561700,Services to buildings and dwellings,0.0,0.0,0.0119,0.0038,0.0006
+561100,Office administrative services,0.0,0.0,0.0013,0.0056,0.0005
+561200,Facilities support services,0.0,0.0002,0.0088,0.0072,0.0015
+561400,Business support services,0.0,0.0,0.0018,0.0055,0.0001
+561500,Travel arrangement and reservation services,0.0,0.0,0.0009,0.0028,0.0001
+561600,Investigation and security services,0.0,0.0,0.0028,0.0022,0.0003
+561900,Other support services,0.0,0.0,0.0026,0.0063,0.0003
+562000,Waste management and remediation services,0.0,0.0001,0.0127,0.0059,0.0017
+611100,Elementary and secondary schools,0.0,0.0002,0.0002,0.005,0.01
+611A00,"Junior colleges, colleges, universities, and professional schools",0.0,0.0,0.0012,0.0106,0.0028
+611B00,Other educational services,0.0023,0.0,0.0108,0.0013,0.001
+621100,Offices of physicians,0.0,0.0,0.0002,0.0032,0.0
+621200,Offices of dentists,0.0,0.0,0.0001,0.003,0.0
+621300,Offices of other health practitioners,0.0,0.0,0.0002,0.0037,0.0
+621400,Outpatient care centers,0.0,0.0,0.0006,0.0092,0.0001
+621500,Medical and diagnostic laboratories,0.0,0.0,0.0001,0.0022,0.0
+621600,Home health care services,0.0,0.0,0.0004,0.0018,0.0
+621900,Other ambulatory health care services,0.0,0.0,0.0031,0.0046,0.0004
+622000,Hospitals,0.0,0.0,0.0015,0.0098,0.0001
+623A00,Nursing and community care facilities,0.0,0.0001,0.0028,0.0168,0.0003
+623B00,"Residential mental health, substance abuse, and other residential care facilities",0.0,0.0,0.0016,0.0087,0.0002
+624100,Individual and family services,0.0,0.0,0.0015,0.0036,0.0001
+624400,Child day care services,0.0,0.0001,0.0023,0.0114,0.0005
+624A00,"Community food, housing, and other relief services, including vocational rehabilitation services",0.0,0.0,0.0014,0.005,0.0001
+711100,Performing arts companies,0.0,0.0,0.0012,0.0028,0.0001
+711200,Spectator sports,0.0,0.0,0.0006,0.0041,0.0
+711500,"Independent artists, writers, and performers",0.0,0.0,0.0003,0.0012,0.0
+711A00,Promoters of performing arts and sports and agents for public figures,0.0,0.0,0.0012,0.0061,0.0001
+712000,"Museums, historical sites, zoos, and parks",0.0,0.0001,0.0026,0.0138,0.0004
+713100,Amusement parks and arcades,0.0,0.0,0.003,0.0156,0.0003
+713200,Gambling industries (except casino hotels),0.0,0.0001,0.0069,0.0116,0.0002
+713900,Other amusement and recreation industries,0.0002,0.0001,0.0042,0.0257,0.0003
+721000,Accommodation,0.0,0.0001,0.0028,0.0206,0.0005
+722110,Full-service restaurants,0.0,0.0011,0.0037,0.0184,0.0005
+722211,Limited-service restaurants,0.0,0.0011,0.0045,0.0307,0.0005
+722A00,All other food and drinking places,0.0,0.001,0.0009,0.0084,0.0001
+811100,Automotive repair and maintenance (including car washes),0.0,0.0,0.0028,0.0103,0.0004
+811200,Electronic and precision equipment repair and maintenance,0.0,0.0,0.0008,0.0046,0.0001
+811300,Commercial and industrial machinery and equipment repair and maintenance,0.0,0.0001,0.0027,0.0052,0.0004
+811400,Personal and household goods repair and maintenance,0.0,0.0,0.0015,0.0075,0.0002
+812100,Personal care services,0.0,0.0,0.0017,0.0127,0.0002
+812200,Death care services,0.0,0.0,0.0005,0.0018,0.0001
+812300,Dry-cleaning and laundry services,0.0,0.0002,0.0088,0.0206,0.0013
+812900,Other personal services,0.0,0.0,0.0016,0.0079,0.0002
+813100,Religious organizations,0.0,0.0,0.0037,0.0005,0.0006
+813A00,"Grantmaking, giving, and social advocacy organizations",0.0,0.0,0.0022,0.0014,0.0
+813B00,"Civic, social, professional, and similar organizations",0.0,0.0001,0.0053,0.0111,0.0005
+814000,Private households,0.0,0.0,0.0,0.0,0.0
+S00500,Federal general government (defense),0.0,0.0,0.0162,0.0025,0.001
+S00600,Federal general government (nondefense),0.0,0.0077,0.0035,0.0007,0.0008
+491000,Postal service,0.0,0.0,0.004,0.0009,0.0047
+S00101,Federal electric utilities,0.0862,0.0,0.0607,0.1085,0.0048
+S00102,Other federal government enterprises,0.0,0.0,0.0122,0.015,0.0148
+GSLGE,State and local government (educational services),0.0,0.0003,0.0282,0.0029,0.0031
+GSLGH,State and local government (hospitals and health services),0.0,0.0012,0.0084,0.002,0.0034
+GSLGO,State and local government (other services),0.0,0.0002,0.0351,0.002,0.0024
+S00201,State and local government passenger transit,0.0,0.0,0.6829,0.0061,0.0025
+S00202,State and local government electric utilities,0.2266,0.079,0.0072,0.0041,0.0
+S00203,Other state and local government enterprises,0.0087,0.0,0.0222,0.0033,0.001

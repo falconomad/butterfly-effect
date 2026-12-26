@@ -1,0 +1,36 @@
+{
+ "id": "oil-shock-2026-margins",
+ "question": "Did the oil price rise of 2026 cut the gross margin of heavy fuel users?",
+ "claim": "Inside a sector, a higher estimated fuel cost goes with a larger fall in gross margin in 2026.",
+ "about": "economic result",
+ "companies": "S&P 500 companies outside energy",
+ "variables": {
+  "exposure": "Our cost for the 2026 oil price rise, percent of revenue",
+  "outcome": "Change of gross margin, fiscal 2025 to 2026"
+ },
+ "examples": [
+  "Oil price rise of 2026",
+  "Oil price rise of 2022"
+ ],
+ "controls": [
+  "Sector",
+  "Size",
+  "Years with a steady oil price"
+ ],
+ "would_reject": "The 90% interval lies above -0.25.",
+ "sources": [
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/",
+   "publisher": "US Securities and Exchange Commission",
+   "title": "Company accounts in XBRL",
+   "published_at": null,
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  }
+ ],
+ "verdict": "Not tested yet.",
+ "caveats": [
+  "Most accounts for 2026 are published from February 2027. Fix the plan before then."
+ ]
+}

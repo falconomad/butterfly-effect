@@ -38,7 +38,7 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 
 ## Limits
 
-- `container-freight-2026` writes extra freight as a duty rate, because the engine has no freight channel. No duty is charged.
+- `container-freight-2026` uses the channel `freight`. Its figures are the same as when it was written as a duty.
 - Exemptions are written at eight or ten digits and we work at six. A six-digit group is exempt if any line in it is listed.
 - Federal Register annexes were not read. Codes for cars come from two trade firms' copies. Codes for the 2025 metal duties come from the White House list of April 2026.
 - Average tariffs stand in for product tariffs where a rate is capped including the normal tariff.
@@ -51,11 +51,11 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 - US AI chip limits on China, and China's stop on Boeing jets: the engine spreads the loss over every company with the same industry code. Qualcomm, First Solar and Lockheed Martin would show losses they do not have.
 - China's stop on US crude oil and LNG in 2025: 2024 exports are divided by 2017 output, which roughly doubles the share for oil, and most cargoes went to other buyers.
 - Companies leaving Russia in 2022: our trade data is for 2024, after they left, so the figures would be close to zero.
-- China's limits on rare earths, gallium, germanium and antimony: the industry codes cover far more than these metals.
+- China's limits on gallium, germanium and antimony: the industry codes cover far more than these metals. Rare earths are in `scenarios/rare-earths.json`.
 - China's stop on US soybeans: no S&P 500 company in our data grows them, so every figure would be zero. Grain traders are not counted.
 - The European gas price rise of 2022: costs of factories abroad are not in the engine.
 - The aluminium price rise of spring 2026: by 24 December the price was below its level before the war.
 - China's robot export limits from 29 December 2026: no price or trade figure was found.
 - Red Sea attacks of 2024: the water transport code also covers river barges and cruises, and misses freight inside import prices. The 2026 container file covers freight instead.
 
-- A Taiwan blockade: we could only count sales to Taiwan, not the loss of chips made there. That would show the smallest part of the damage, so it waits for a supply loss channel.
+- A Taiwan blockade: it has not happened. It is in `scenarios/taiwan-chips.json`.

@@ -1,0 +1,45 @@
+{
+ "id": "tariffs-2025-reported-costs",
+ "question": "Is our cost close to what companies said the 2025 tariffs cost them?",
+ "claim": "Our central figure is between half and double the stated figure for most companies.",
+ "about": "economic result",
+ "companies": "30 companies with a full-year figure",
+ "variables": {
+  "exposure": "Our cost for the August 2025 duties",
+  "outcome": "Cost that the company stated"
+ },
+ "examples": [
+  "the US tariffs of 2025"
+ ],
+ "controls": [
+  "Company size alone"
+ ],
+ "would_reject": "No rule was written down before the first look.",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/07/further-modifying-the-reciprocal-tariff-rates/",
+   "publisher": "White House",
+   "title": "Further modifying the reciprocal tariff rates",
+   "published_at": "2025-07-31",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  }
+ ],
+ "known_status": "inconclusive",
+ "verdict": "Promising, but not a fair test. 22 of 30 companies are within double, and the median ratio is 1.01. The method was corrected after a first look at these same figures. The ledger will test it on new statements.",
+ "known_result": {
+  "effect": 1.01,
+  "unit": "median of our figure over theirs",
+  "within_2x": 22,
+  "inside_range": 19,
+  "n": 30,
+  "sample": "30 companies",
+  "rank_correlation_percent_of_revenue": 0.67,
+  "file": "docs/impact.md"
+ },
+ "caveats": [
+  "Not a blind test.",
+  "Many stated figures cover part of a year."
+ ]
+}

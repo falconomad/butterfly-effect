@@ -1,0 +1,363 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Sources, files, runs, versions and evaluation",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "generated_at",
+  "model_version",
+  "package",
+  "commit",
+  "changed_since_commit",
+  "python",
+  "status",
+  "problems",
+  "collected_at",
+  "sources",
+  "failures",
+  "files",
+  "steps",
+  "runs",
+  "documents",
+  "evaluation",
+  "missing"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "v1"
+  },
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "model_version": {
+   "type": "string"
+  },
+  "package": {
+   "type": "string"
+  },
+  "commit": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "changed_since_commit": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "python": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "ok",
+    "degraded",
+    "failed"
+   ]
+  },
+  "problems": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "collected_at": {
+   "$ref": "common.json#/$defs/maybe_time"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "job",
+     "name",
+     "status",
+     "reason",
+     "expected_every_hours",
+     "last_run",
+     "last_success",
+     "age_hours",
+     "seen",
+     "added",
+     "seconds",
+     "error",
+     "newest_item"
+    ],
+    "properties": {
+     "job": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "quiet",
+       "running",
+       "stale",
+       "failing",
+       "never_run"
+      ]
+     },
+     "reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "expected_every_hours": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "last_run": {
+      "$ref": "common.json#/$defs/maybe_time"
+     },
+     "last_success": {
+      "$ref": "common.json#/$defs/maybe_time"
+     },
+     "age_hours": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "seen": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "added": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "seconds": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "error": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "newest_item": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "failures": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "job",
+     "at",
+     "error"
+    ],
+    "properties": {
+     "job": {
+      "type": "string"
+     },
+     "at": {
+      "$ref": "common.json#/$defs/time"
+     },
+     "error": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "files": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "status",
+     "bytes",
+     "generated_at",
+     "age_hours",
+     "max_age_hours",
+     "records",
+     "schema_errors"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "stale",
+       "missing",
+       "unreadable",
+       "invalid"
+      ]
+     },
+     "bytes": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "generated_at": {
+      "$ref": "common.json#/$defs/maybe_time"
+     },
+     "age_hours": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "max_age_hours": {
+      "type": "number"
+     },
+     "records": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "schema_errors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "steps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "step",
+     "status",
+     "finished_at",
+     "seconds",
+     "note",
+     "last_success"
+    ],
+    "properties": {
+     "step": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "partial",
+       "failed",
+       "timed out",
+       "blocked",
+       "not due",
+       "not installed"
+      ]
+     },
+     "finished_at": {
+      "$ref": "common.json#/$defs/time"
+     },
+     "seconds": {
+      "type": "number"
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "last_success": {
+      "$ref": "common.json#/$defs/maybe_time"
+     }
+    }
+   }
+  },
+  "runs": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "documents": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "evaluation": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "readable",
+     "results"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "readable": {
+      "type": "boolean"
+     },
+     "results": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    }
+   }
+  },
+  "missing": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "what",
+     "count",
+     "of",
+     "examples"
+    ],
+    "properties": {
+     "what": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "of": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "examples": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

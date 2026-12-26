@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Questions, tests and verdicts",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "hypotheses"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "hypotheses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "runs",
+     "evidence_class",
+     "verdict",
+     "caveats"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "status": {
+      "type": "string"
+     },
+     "runs": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "evidence_class": {
+      "const": "hypothesis"
+     },
+     "verdict": {
+      "type": "string"
+     },
+     "caveats": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

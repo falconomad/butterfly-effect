@@ -166,3 +166,144 @@ def test_every_event_file_is_usable(t):
         event = json.loads(path.read_text())
         assert event["id"] == path.stem and event["sources"] and event["assumptions"]
         evaluate(t, event, [company()])
+
+
+def test_freight_counts_only_what_comes_by_sea(t):
+    ship = {"type": "freight", "countries": ["CN"], "hs": ["72"], "rate": 0.2}
+    as_duty, paid = one(t, DUTY, company())
+    row, totals = one(t, ship, company())
+    assert row["profit_effect_central_usd"] == as_duty["profit_effect_central_usd"]
+    assert totals["duty_usd"] == 0 and totals["freight_usd"] == paid["duty_usd"]
+    half, _ = one(t, ship | {"sea_share": {"*": 1.0, "72": 0.5}}, company())
+    assert half["profit_effect_central_usd"] == pytest.approx(-5.5e6)
+    # Cars are on the list of goods that do not travel in containers.
+    cars = {"type": "freight", "countries": ["DE"], "hs": ["*"], "rate": 0.1}
+    assert im.duty_costs(t, [cars])["rate"][:, 1] == pytest.approx([0, 0, 0])
+
+
+LOSS = {"type": "supply_loss", "countries": ["CN"], "bea": ["331"], "share": 1.0, "months": 6,
+        "users": ["336"]}
+
+
+def test_supply_loss_by_hand(t):
+    # Half of metal imports are lost for 6 months less stocks of 3, 1.5 and 0.5 months. A third of
+    # the metal that car makers use is imported. Mild case: half of the output can still be made.
+    row, _ = one(t, LOSS, company())
+    third = 100 * 0.5 / 3
+    assert row["sales_at_risk_low_pct_revenue"] == pytest.approx(third * 3 / 12 * 0.5)
+    assert row["sales_at_risk_central_pct_revenue"] == pytest.approx(third * 4.5 / 12)
+    assert row["sales_at_risk_high_pct_revenue"] == pytest.approx(third * 5.5 / 12)
+    assert row["profit_effect_central_usd"] == 0
+    half, _ = one(t, LOSS | {"substitution": 0.5}, company())
+    assert half["sales_at_risk_central_pct_revenue"] == pytest.approx(third * 4.5 / 24)
+    none, _ = one(t, LOSS | {"months": 0.5}, company())
+    assert none["sales_at_risk_high_pct_revenue"] == 0  # stocks last longer
+
+
+def test_makers_and_industries_not_named_do_not_stop(t):
+    maker, _ = one(t, LOSS | {"users": ["33"]}, company(code="331000"))
+    assert maker["sales_at_risk_high_pct_revenue"] == 0
+    other, _ = one(t, LOSS | {"users": ["111"]}, company())
+    assert other["evidence"] == "no link found"
+    soft, _ = one(t, LOSS | {"users": [], "soft_users": ["336"]}, company())
+    assert soft["sales_at_risk_central_pct_revenue"] == pytest.approx(0.1 * 100 * 0.5 / 3 * 4.5 / 12)
+
+
+def test_supply_loss_of_a_product_made_there(t):
+    # By trade data half of the imported metal is Chinese; a link says more; the file is exact.
+    row, _ = one(t, LOSS, company("importer", "331000"))
+    assert row["sales_at_risk_central_pct_revenue"] == pytest.approx(50 * 4.5 / 12)
+    row, _ = one(t, LOSS, company("importer", "331000", made_in={"CN": im.MADE_THERE}))
+    assert row["sales_at_risk_central_pct_revenue"] == pytest.approx(75 * 4.5 / 12)
+    assert row["evidence"] == "company link"
+    row, _ = one(t, LOSS | {"made_there": {"X": [0.8, 0.9, 1.0]}}, company("importer", "331000"))
+    assert row["sales_at_risk_central_pct_revenue"] == pytest.approx(90 * 4.5 / 12)
+    # A car put together abroad: 60% of the world's metal is missing.
+    row, _ = one(t, LOSS | {"world_share": 0.6}, company("importer"))
+    assert row["sales_at_risk_central_pct_revenue"] == pytest.approx(60 * 4.5 / 12)
+
+
+def test_a_supplier_that_is_short_stops_its_customers(t):
+    # Now cars need home metal, and metal makers need an imported ore (336000 stands in for it).
+    t2 = Tables(c=t.c, j=t.j, use=np.array([[0.0, 200.0], [40.0, 0.0]]),
+                imported=np.array([[0.0, 0.0], [40.0, 0.0]]), make=t.make, output=t.output,
+                consumer=t.consumer, consumer_imported=t.consumer_imported,
+                imports_total=t.imports_total, exports_total=t.exports_total, trade=t.trade)
+    shock = {"type": "supply_loss", "countries": ["DE"], "bea": ["336"], "share": 0.5, "months": 12,
+             "cover_months": 0, "users": ["33"]}
+    loss = im.supply_loss(t2, shock)
+    assert loss["first"][1, 0] == pytest.approx(0.5)  # metal makers lose half of their input
+    assert loss["second"][:, 1] == pytest.approx([0.0, 0.25, 0.5])  # half of it, then all
+
+
+def test_interest_by_hand(t):
+    shock = {"type": "interest_rate", "change": 0.01}
+    debt = {"total": 1e8, "due_1y": 4e7, "bank": False}
+    row, _ = one(t, shock, company(debt=debt))
+    assert row["profit_effect_low_usd"] == pytest.approx(-0.2e6)  # half a year on 40
+    assert row["profit_effect_central_usd"] == pytest.approx(-(0.4e6 + 0.03e6))  # and 5% of 60
+    assert row["profit_effect_high_usd"] == pytest.approx(-(0.4e6 + 0.09e6))
+    row, _ = one(t, {"type": "interest_rate", "change": -0.01}, company(debt=debt))
+    assert row["gain_central_usd"] == pytest.approx(0.43e6)
+    row, _ = one(t, shock, company(debt=debt | {"bank": True}))
+    assert row["profit_effect_central_usd"] == 0 and "net interest income" in row["note"]
+    row, _ = one(t, shock, company())
+    assert row["evidence"] == "no link found" and "debt not known" in row["note"]
+
+
+def test_currency_by_hand(t):
+    shock = {"type": "currency", "countries": ["*"], "change": 0.25}
+    # 40% is sold abroad, 80% of that in local money, which is worth a fifth less.
+    row, _ = one(t, shock, company(us_share=0.6))
+    assert row["sales_change_central_usd"] == pytest.approx(-6.4e7)
+    assert row["sales_at_risk_central_usd"] == pytest.approx(6.4e7)
+    assert row["profit_effect_central_usd"] == pytest.approx(-6.4e6)  # at its 10% margin
+    metal, _ = one(t, shock, company(code="331000", us_share=0.6))  # priced in dollars: 10%
+    assert metal["sales_change_central_usd"] == pytest.approx(-0.8e7)
+    row, _ = one(t, shock | {"countries": ["CN"]}, company(country_sales={"CN": 0.1}))
+    assert row["sales_change_central_usd"] == pytest.approx(-1.6e7)
+    assert row["evidence"] == "company filing"
+    row, _ = one(t, shock | {"countries": ["CN"]}, company(us_share=0.6))  # all car exports go there
+    assert row["sales_change_low_usd"] == 0
+    assert row["sales_change_central_usd"] == pytest.approx(-6.4e7)
+    weak, _ = one(t, shock | {"change": -0.2}, company(us_share=0.6))
+    assert weak["profit_effect_central_usd"] == pytest.approx(8e6)
+    assert weak["sales_at_risk_high_usd"] == 0
+
+
+def test_demand_reaches_suppliers(t):
+    t.buyers = {"defence": np.array([0.0, 100.0])}  # a tenth of all cars
+    shock = {"type": "demand", "buyer": "defence", "change": 0.1}
+    row, _ = one(t, shock, company())
+    assert row["sales_change_central_usd"] == pytest.approx(1e7)
+    assert row["profit_effect_central_usd"] == pytest.approx(1e6)
+    # 100 of cars take 20 of home metal out of 400.
+    metal, _ = one(t, shock, company(code="331000"))
+    assert metal["sales_change_central_usd"] == pytest.approx(5e6)
+    cut, _ = one(t, shock | {"change": -0.1}, company())
+    assert cut["sales_at_risk_central_usd"] == pytest.approx(1e7)
+    told, _ = one(t, shock | {"stated_share": {"X": 0.5}}, company())
+    assert told["sales_change_central_usd"] == pytest.approx(5e7)
+    t.buyers = {}
+    with pytest.raises(ValueError, match="impact buyers"):
+        one(t, shock, company())
+
+
+def test_links_file(tmp_path):
+    assert im.read_links(tmp_path / "links.csv") == {}
+    (tmp_path / "links.csv").write_text(
+        "from,to,kind,link,confidence,share\nA,country:TW,made_in,confirmed_direct,high,0.9\n"
+        "B,country:TW,contract_manufacturer,confirmed_direct,medium,\n"
+        "C,country:TW,made_in,confirmed_direct,low,\nD,country:TW,sells_in,confirmed_direct,high,\n")
+    found = im.read_links(tmp_path / "links.csv")
+    assert found == {"A": {"TW": (0.9, 0.9, 0.9)}, "B": {"TW": im.MADE_THERE}}
+
+
+def test_small_goods_that_the_tables_do_not_show(t):
+    # Every car needs a magnet: 90% is bought abroad and 80% of that comes from the country.
+    shock = LOSS | {"reliance": 0.9, "import_share": 0.8, "months": 7.5}
+    row, _ = one(t, shock, company())
+    assert row["sales_at_risk_central_pct_revenue"] == pytest.approx(100 * 0.9 * 0.8 * 6 / 12)
+    # The good itself is counted at its real weight in the commodity (here all of it).
+    row, _ = one(t, shock, company("importer", "331000"))
+    assert row["sales_at_risk_central_pct_revenue"] == pytest.approx(100 * 0.8 * 6 / 12)

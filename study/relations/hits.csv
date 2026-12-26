@@ -1,0 +1,38 @@
+pair,month,direction,what,score,article_z,attention_z,hit,article_hit,rank_in_own_history,article_rank,month_has_data,stories
+RU-UA,2022-02,worse,Russia invades Ukraine,4.4,7.3,9.7,True,True,0.97,0.97,True,24591
+RU-US,2022-02,worse,US sanctions on Russia after the invasion,4.8,3.4,6.0,True,True,0.97,0.93,True,10570
+DE-RU,2022-02,worse,Germany halts Nord Stream 2 and joins sanctions,1.1,4.1,2.7,False,True,0.81,0.97,True,2150
+CN-TW,2022-08,worse,Chinese drills around Taiwan after the Pelosi visit,3.1,8.6,5.5,True,True,0.97,0.97,True,2282
+CN-US,2022-08,worse,China cuts talks with the US after the Pelosi visit,0.3,1.0,0.3,False,False,0.72,0.6,True,2496
+CN-US,2023-02,worse,Chinese balloon shot down over the US,1.4,1.9,1.1,False,False,0.95,0.79,True,3649
+IR-SA,2023-03,better,Iran and Saudi Arabia restore relations in Beijing,0.9,4.3,4.0,False,True,0.71,0.93,True,1129
+JP-KR,2023-03,better,Japan and South Korea summit in Tokyo,0.6,2.6,2.9,False,True,0.5,0.9,True,639
+CA-IN,2023-09,worse,Canada accuses India over the Nijjar killing,4.7,5.2,7.1,True,True,0.97,0.97,True,437
+IL-LB,2023-10,worse,Border fighting starts after 7 October,3.3,4.1,4.0,True,True,0.93,0.93,True,2129
+IR-PK,2024-01,worse,Iran and Pakistan strike each other,3.8,5.6,9.2,True,True,0.97,0.97,True,2124
+IL-IR,2024-04,worse,First direct Iranian attack on Israel,3.1,6.1,6.3,True,True,0.97,0.97,True,12188
+IL-LB,2024-09,worse,Israeli campaign in Lebanon,0.8,1.9,1.8,False,False,0.62,0.72,True,18520
+CA-IN,2024-10,worse,Canada and India expel diplomats,2.9,2.7,3.9,True,True,0.93,0.91,True,654
+CO-US,2025-01,worse,Tariff threat over deportation flights,2.1,2.2,6.3,True,True,0.76,0.83,True,1100
+DK-US,2025-01,worse,US president claims Greenland,2.3,6.2,8.0,True,True,0.88,0.9,True,1797
+CA-US,2025-02,worse,US tariffs on Canada announced,1.8,3.6,4.3,False,True,0.9,0.97,True,13272
+MX-US,2025-02,worse,US tariffs on Mexico announced,1.3,3.2,3.1,False,True,0.78,0.9,True,7655
+UA-US,2025-02,worse,Oval Office clash and aid pause,2.8,4.2,3.0,True,True,0.93,0.93,True,16762
+CN-US,2025-04,worse,Tariffs above 100 percent both ways,1.0,1.2,2.9,False,False,0.83,0.66,True,14339
+CN-US,2025-05,better,Geneva tariff truce,0.3,0.7,1.3,False,False,0.41,0.59,True,10644
+IN-PK,2025-05,worse,Four days of strikes,5.2,9.2,10.2,True,True,0.97,0.97,True,4832
+IL-IR,2025-06,worse,Twelve-day war,0.4,0.8,1.3,False,False,0.41,0.57,False,4586
+IR-US,2025-06,worse,US strikes on Iranian nuclear sites,0.5,0.4,1.1,False,False,0.41,0.33,False,3535
+BR-US,2025-07,worse,50 percent tariff on Brazil,2.0,2.1,3.8,False,True,0.9,0.86,True,1669
+KH-TH,2025-07,worse,Border war,6.9,8.7,9.6,True,True,0.97,0.97,True,3405
+IN-US,2025-08,worse,50 percent tariff on India,1.3,1.1,2.0,False,False,0.72,0.66,True,2298
+IL-QA,2025-09,worse,Israeli strike in Doha,2.7,1.7,2.9,True,False,0.9,0.71,True,3876
+AF-PK,2025-10,worse,Border fighting,3.2,3.7,3.9,True,True,0.93,0.93,True,4274
+CN-JP,2025-11,worse,Dispute over Taiwan remarks,2.5,3.8,4.1,True,True,0.93,0.97,True,2718
+KH-TH,2025-12,worse,Border fighting resumes,3.8,4.8,5.7,True,True,0.88,0.91,True,2206
+US-VE,2026-01,worse,US operation in Venezuela,1.9,3.3,5.2,False,True,0.84,0.97,True,11913
+DK-US,2026-01,worse,Second Greenland crisis,3.1,6.4,11.9,True,True,0.97,0.93,True,6885
+IR-US,2026-02,worse,US and Israeli strikes on Iran,3.1,3.2,5.4,True,True,0.97,0.93,True,32067
+IL-IR,2026-02,worse,US and Israeli strikes on Iran,2.1,3.8,5.2,True,True,0.9,0.9,True,24933
+AE-IR,2026-03,worse,Iranian attacks on the Gulf and Hormuz closure,4.9,4.6,7.1,True,True,0.97,0.97,True,2869
+IR-SA,2026-03,worse,Iranian attacks on the Gulf and Hormuz closure,3.9,4.6,5.2,True,True,0.97,0.97,True,2513

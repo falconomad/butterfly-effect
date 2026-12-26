@@ -1,0 +1,53 @@
+{
+ "id": "china-exposure-stock-reaction",
+ "question": "Do companies with more China sales fall more when the US tightens trade or technology rules on China?",
+ "claim": "In the two days after a broad tightening, the abnormal return is lower for companies with a larger China share of sales.",
+ "about": "stock price",
+ "companies": "43 to 73 S&P 500 companies a year that state a China share of sales",
+ "variables": {
+  "exposure": "China share of sales in the newest 10-K at the time",
+  "outcome": "Abnormal return in sessions 0 to 1"
+ },
+ "examples": [
+  "38 episodes of broad tightening, 2016 to 2024"
+ ],
+ "controls": [
+  "Market",
+  "Technology sector",
+  "Quiet days",
+  "Shuffled exposures"
+ ],
+ "would_reject": "Not shown unless p is below 0.05 with the market model and below 0.10 with the technology model (study/PLAN.md).",
+ "sources": [
+  {
+   "url": "https://www.federalregister.gov/",
+   "publisher": "Federal Register",
+   "title": "US actions on China, 2016 to 2024",
+   "published_at": null,
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  }
+ ],
+ "known_status": "inconclusive",
+ "verdict": "Not shown. The slope was -0.13% per 10 points of China sales with p = 0.051, and -0.06% with p = 0.117 after removing the technology sector. The rule needed below 0.05 and below 0.10.",
+ "known_result": {
+  "effect": -0.13,
+  "unit": "percent of return per 10 points of China share",
+  "p": 0.051,
+  "p_technology_model": 0.117,
+  "sample": "38 episodes, 43 to 73 companies",
+  "placebo": [
+   {
+    "period": "shuffled exposures",
+    "effect": 0.0
+   }
+  ],
+  "run_at": "2026-12-26",
+  "file": "study/RESULTS.md"
+ },
+ "caveats": [
+  "A real effect of about this size is easily missed with 38 episodes.",
+  "Stock returns from 2025 on are kept unread for one final look."
+ ]
+}

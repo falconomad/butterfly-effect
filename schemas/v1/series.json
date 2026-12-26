@@ -1,0 +1,95 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Prices, rates and ship traffic",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "series"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "series": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "series_id",
+     "name",
+     "group",
+     "unit",
+     "frequency",
+     "evidence_class",
+     "latest_date",
+     "latest",
+     "change_unit",
+     "changes",
+     "stale",
+     "points",
+     "sources"
+    ],
+    "properties": {
+     "series_id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "group": {
+      "type": "string"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "frequency": {
+      "type": "string"
+     },
+     "evidence_class": {
+      "$ref": "common.json#/$defs/evidence_class"
+     },
+     "latest_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "latest": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "change_unit": {
+      "type": "string"
+     },
+     "changes": {
+      "type": "object",
+      "additionalProperties": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "stale": {
+      "type": "boolean"
+     },
+     "points": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/source"
+      },
+      "minItems": 1
+     }
+    }
+   }
+  }
+ }
+}

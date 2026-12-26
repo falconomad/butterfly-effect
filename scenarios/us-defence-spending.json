@@ -1,0 +1,137 @@
+{
+ "id": "us-defence-spending",
+ "title": "US defence spending in 2027",
+ "impact_id": null,
+ "as_of": "2026-12-26",
+ "summary": "The President asked for far more defence money for 2027. By early December 2026 Congress had set targets, but we found no full-year spending law.",
+ "sources": [
+  {
+   "url": "https://www.everycrsreport.com/reports/IN12703.html",
+   "what it shows": "Defence authorised for 2027: about $1,140 billion in both chambers' bills, against $890.6 billion enacted for 2026."
+  },
+  {
+   "url": "https://www.airandspaceforces.com/congress-cr-pentagon-december-1-5t-budget-request/",
+   "what it shows": "1 September 2026: under stopgap funding the Pentagon works with $838.5 billion. House appropriators' bill had $1.07 trillion."
+  },
+  {
+   "url": "https://breakingdefense.com/2026/12/in-1-1t-defense-policy-bill-no-defense-department-renaming-or-iran-restrictions/",
+   "what it shows": "8 December 2026: the defence policy bill sets $1.14 trillion, but only the spending committees can provide the money."
+  },
+  {
+   "url": "https://www.csis.org/analysis/tracking-fy-2027-defense-appropriations-reconciliation-and-supplemental-request",
+   "what it shows": "The extra $350 billion was requested apart. Budget plans hold only $60 billion for it."
+  },
+  {
+   "url": "https://fortune.com/company-assets/1759/quartr/annual-report-10-k-8177c-2026-01-30-06-17-16.pdf",
+   "what it shows": "General Dynamics: 68% of 2025 revenue came from the US government."
+  },
+  {
+   "url": "https://investor.northropgrumman.com/static-files/ab8309ed-4317-46de-977c-613bdc4aa00b",
+   "what it shows": "Northrop Grumman: 84% of 2025 sales went to the US government."
+  },
+  {
+   "url": "https://s205.q4cdn.com/565046976/files/doc_financials/2025/ar/L3Harris_2025_Annual_Report.pdf",
+   "what it shows": "L3Harris: 75% of 2025 revenue came from the US government."
+  },
+  {
+   "url": "https://www.nber.org/papers/W17391",
+   "what it shows": "Military orders raise output by about 1.5 times their value in the regions that get them."
+  }
+ ],
+ "assumptions": [
+  "The new money rises evenly over everything that defence buys. In fact weapons rise more than pay.",
+  "Only half of the rise reaches companies as sales within a year (30 to 70%), our estimate, because weapons take years to build.",
+  "General Dynamics, Northrop Grumman and L3Harris use their own share of sales to the US government. That includes some civil agencies.",
+  "All other companies use the average of their industry in 2017. That understates pure defence firms such as Lockheed Martin and Huntington Ingalls, and overstates makers of civil aircraft.",
+  "Extra profit is counted at the usual margin (half to twice)."
+ ],
+ "alternative_explanations": [
+  "Defence firms also grow through foreign orders.",
+  "Work can be limited by workers and parts, not by money."
+ ],
+ "cases": [
+  {
+   "id": "resolves",
+   "title": "If stopgap funding lasts all year",
+   "horizon": "12 months",
+   "needs": [
+    "Congress passes no full-year defence law."
+   ],
+   "evidence_for": [
+    "Stopgap funding was in force from October 2026."
+   ],
+   "invalidated_by": [
+    "A full-year law is signed."
+   ],
+   "assumptions": [
+    "Spending stays at the 2026 level, so nothing changes."
+   ],
+   "channels": []
+  },
+  {
+   "id": "continues",
+   "title": "If Congress funds about $1.07 trillion",
+   "horizon": "6 to 24 months",
+   "needs": [
+    "The House level becomes law in early 2027."
+   ],
+   "evidence_for": [
+    "The House committee passed this level in June 2026.",
+    "Both chambers' policy bills set about $1.14 trillion."
+   ],
+   "invalidated_by": [
+    "Another full stopgap year."
+   ],
+   "assumptions": [
+    "$1,072 billion is 28% above $838.5 billion. Half of the rise, 14%, reaches sales in a year (8 to 20%)."
+   ],
+   "channels": [
+    {
+     "type": "demand",
+     "buyer": "defence",
+     "change_low": 0.08,
+     "change": 0.14,
+     "change_high": 0.2,
+     "stated_share": {
+      "GD": 0.68,
+      "NOC": 0.84,
+      "LHX": 0.75
+     }
+    }
+   ]
+  },
+  {
+   "id": "escalates",
+   "title": "If Congress adds a second package on top",
+   "horizon": "12 to 36 months",
+   "needs": [
+    "The full-year law passes.",
+    "A separate package of $60 to 350 billion passes as well."
+   ],
+   "evidence_for": [
+    "Budget plans hold $60 billion for defence.",
+    "The White House asked for $350 billion."
+   ],
+   "invalidated_by": [
+    "The separate package fails."
+   ],
+   "assumptions": [
+    "$60 billion more is 35% above the stopgap level, and $350 billion more is 70% above it. Half reaches sales in a year: 17.5% (10 to 35%)."
+   ],
+   "channels": [
+    {
+     "type": "demand",
+     "buyer": "defence",
+     "change_low": 0.1,
+     "change": 0.175,
+     "change_high": 0.35,
+     "stated_share": {
+      "GD": 0.68,
+      "NOC": 0.84,
+      "LHX": 0.75
+     }
+    }
+   ]
+  }
+ ]
+}

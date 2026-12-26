@@ -1,0 +1,19 @@
+{
+ "as_of": "2026-12-26",
+ "documents_since_2025_01_20": 1461,
+ "drafted_documents": 128,
+ "watched_documents": 77,
+ "drafts": {"total": 113, "with_numbers": 26, "full_text_not_readable": 48},
+ "against_hand_files": {
+  "hand_files_with_duties": 8,
+  "documents_behind_them": 20,
+  "documents_found": 20,
+  "documents_with_numbers": 13,
+  "country_rates_compared": 265,
+  "country_rates_equal": 204,
+  "country_rates_different": {"hand file takes off the normal duty": 58, "hand file allows for USMCA goods": 2, "hand file adds a second order (Brazil)": 1}
+ },
+ "random_sample": {"documents": 60, "drafted": 3, "drafted_and_real": 3, "real_but_missed": 1, "drafts_published": 0},
+ "gate_as_if_on_the_day_without_hand_files": {"drafts_with_numbers": 26, "passed": 2, "passed_and_right": 2},
+ "caution": "The rules were written while reading many of these orders, so this is not a test on unseen orders. The three country tables compared are the April 2025, July 2025 and July 2026 orders."
+}

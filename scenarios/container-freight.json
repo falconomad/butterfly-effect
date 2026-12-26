@@ -1,0 +1,113 @@
+{
+ "id": "container-freight",
+ "title": "Sea freight: container prices from Asia",
+ "impact_id": "container-freight-2026",
+ "as_of": "2026-12-26",
+ "summary": "Container prices from Asia to the US are about three times their level before the Iran war.",
+ "sources": [
+  {
+   "url": "https://seatrade-maritime.com/containers/futures-signal-february-container-freight-rate-collapse",
+   "what it shows": "14 December 2026: Asia to the US West Coast cost $6,995 per 40-foot container, and $9,525 to the East Coast. A fall is expected after the Chinese New Year."
+  },
+  {
+   "url": "https://www.ajot.com/news/xeneta-summit-analysts-forecast-ocean-freight-spot-rates-to-fall-30-in-2027-as-red-sea-return-sees-capacity-flooding-back",
+   "what it shows": "5 November 2026: Xeneta expects spot rates to fall 30% in 2027 and long contracts to fall 5%, if ships return to the Red Sea."
+  },
+  {
+   "url": "https://www.freightwaves.com/news/ocean-rates-still-double-last-year-as-congestion-idles-3-6-million-teus",
+   "what it shows": "26 November 2026: port jams hold up more than a tenth of the fleet, and may last into summer 2027."
+  },
+  {
+   "url": "https://www.imf.org/en/blogs/articles/2022/03/28/how-soaring-shipping-costs-raise-prices-around-the-world",
+   "what it shows": "When freight prices double, inflation rises by about 0.7 points."
+  }
+ ],
+ "assumptions": [
+  "Extra freight is compared with $2,190 per container before the war, on goods worth $109,000. Both come from the event file.",
+  "A contract price rise of about $1,000 is 0.9% of the value of the goods."
+ ],
+ "alternative_explanations": [
+  "Port jams and typhoons, not only the war, hold prices up.",
+  "Early orders before new duties raise demand for ships."
+ ],
+ "cases": [
+  {
+   "id": "resolves",
+   "title": "If ships return to the Red Sea and container prices fall",
+   "horizon": "2 to 9 months",
+   "needs": [
+    "Carriers go back to the Suez route for good.",
+    "Port jams clear."
+   ],
+   "evidence_for": [
+    "Carriers had half of their old Red Sea capacity back in October 2026.",
+    "The fleet is expected to grow by 7 to 9% in 2027."
+   ],
+   "invalidated_by": [
+    "New attacks in the Red Sea.",
+    "Prices still above $6,000 in March 2027."
+   ],
+   "assumptions": [
+    "Central 0.9%: only the contract rise stays. Low: prices are back at the old level. High 2.5%: every container pays today's one-off price less 30%."
+   ],
+   "channels": [
+    {
+     "use": "container-freight-2026",
+     "set": {
+      "rate_low": 0.0,
+      "rate": 0.009,
+      "rate_high": 0.025
+     }
+    }
+   ]
+  },
+  {
+   "id": "continues",
+   "title": "If container prices stay near today's level",
+   "horizon": "3 to 9 months",
+   "needs": [
+    "Port jams last.",
+    "New contracts are signed between the old and the one-off price."
+   ],
+   "evidence_for": [
+    "One logistics firm expects the jams to last into early summer 2027."
+   ],
+   "invalidated_by": [
+    "One-off prices fall for two months in a row."
+   ],
+   "channels": [
+    {
+     "use": "container-freight-2026"
+    }
+   ]
+  },
+  {
+   "id": "escalates",
+   "title": "If contracts reset at today's one-off prices or higher",
+   "horizon": "6 to 15 months",
+   "needs": [
+    "The Red Sea closes again.",
+    "Yearly contracts are signed at the one-off price."
+   ],
+   "evidence_for": [
+    "Analysts call the return to the Red Sea fragile."
+   ],
+   "invalidated_by": [
+    "Contracts signed in spring 2027 below $4,000."
+   ],
+   "assumptions": [
+    "Central 4.4%: every container pays $6,995. High 7.2%: every container pays about $10,000, close to the East Coast price. Low 3.8%: the high case of the event file."
+   ],
+   "channels": [
+    {
+     "use": "container-freight-2026",
+     "set": {
+      "rate_low": 0.038,
+      "rate": 0.044,
+      "rate_high": 0.072
+     }
+    }
+   ]
+  }
+ ]
+}

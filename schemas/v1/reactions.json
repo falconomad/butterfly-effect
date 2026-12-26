@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "What prices did around an event. The list is called events",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "events"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "event_id",
+     "title",
+     "evidence_class",
+     "status",
+     "sources"
+    ],
+    "properties": {
+     "event_id": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "title": {
+      "type": "string"
+     },
+     "evidence_class": {
+      "$ref": "common.json#/$defs/evidence_class"
+     },
+     "status": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    }
+   }
+  },
+  "limits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

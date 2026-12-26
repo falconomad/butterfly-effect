@@ -1,0 +1,103 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Conditional cases per event. Not predictions, and never with a probability",
+ "type": "object",
+ "required": [
+  "built_at",
+  "note",
+  "unit",
+  "scenarios"
+ ],
+ "properties": {
+  "built_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "note": {
+   "type": "string"
+  },
+  "unit": {
+   "type": "string"
+  },
+  "scenarios": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "summary",
+     "impact_id",
+     "evidence_class",
+     "alternative_explanations",
+     "sources",
+     "cases"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "title": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "impact_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "evidence_class": {
+      "const": "scenario"
+     },
+     "alternative_explanations": {},
+     "sources": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/source"
+      }
+     },
+     "cases": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "title",
+        "evidence_class",
+        "horizon",
+        "needs",
+        "evidence_for",
+        "invalidated_by",
+        "file"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "evidence_class": {
+         "const": "scenario"
+        },
+        "horizon": {
+         "type": "string"
+        },
+        "needs": {},
+        "evidence_for": {},
+        "invalidated_by": {},
+        "file": {
+         "type": "string",
+         "pattern": "^scenarios/[A-Za-z0-9-]+\\.json$"
+        }
+       }
+      },
+      "minItems": 2
+     }
+    }
+   }
+  }
+ }
+}

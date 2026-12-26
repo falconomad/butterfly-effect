@@ -1,0 +1,75 @@
+{
+ "days": 1437,
+ "missing_days": 20,
+ "all": {
+  "n": 37,
+  "hits": 22,
+  "article_hits": 28,
+  "median_rank": 0.9,
+  "article_median_rank": 0.93
+ },
+ "worse": {
+  "n": 34,
+  "hits": 22,
+  "article_hits": 26,
+  "median_rank": 0.93,
+  "article_median_rank": 0.93
+ },
+ "better": {
+  "n": 3,
+  "hits": 0,
+  "article_hits": 2,
+  "median_rank": 0.5,
+  "article_median_rank": 0.9
+ },
+ "background_windows": 5788,
+ "background_flag_rate": {
+  "worse": 0.08,
+  "better": 0.04,
+  "either": 0.119,
+  "articles": 0.154
+ },
+ "worse_hits_at_equal_flag_rate": {
+  "0.02": {
+   "threshold": 3.43,
+   "hits": 9,
+   "article_threshold": 4.59,
+   "article_hits": 12,
+   "n": 34
+  },
+  "0.05": {
+   "threshold": 2.4,
+   "hits": 19,
+   "article_threshold": 3.52,
+   "article_hits": 19,
+   "n": 34
+  },
+  "0.1": {
+   "threshold": 1.81,
+   "hits": 24,
+   "article_threshold": 2.52,
+   "article_hits": 24,
+   "n": 34
+  }
+ },
+ "second_look_attention_with_positive_strain": {
+  "0.02": {
+   "threshold": 5.11,
+   "n": 34,
+   "hits": 17,
+   "hits_attention_alone": 14
+  },
+  "0.05": {
+   "threshold": 3.49,
+   "n": 34,
+   "hits": 23,
+   "hits_attention_alone": 23
+  },
+  "0.1": {
+   "threshold": 2.38,
+   "n": 34,
+   "hits": 28,
+   "hits_attention_alone": 28
+  }
+ }
+}

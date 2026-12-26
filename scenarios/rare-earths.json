@@ -1,0 +1,193 @@
+{
+ "id": "rare-earths",
+ "title": "China: rare earths and magnets",
+ "impact_id": null,
+ "as_of": "2026-12-26",
+ "summary": "China refines about nine tenths of the world's rare earths. Licences are still needed for seven of them. A wider ban is on hold until 10 July 2027.",
+ "sources": [
+  {
+   "url": "https://stockanalysis.com/news/us-china-extend-trade-truce-july-2027/",
+   "what it shows": "24 December 2026: the US and China moved the end of their trade truce from 10 January to 10 July 2027. China is reported to weigh a ban on rare earth exports if the chip bill becomes law."
+  },
+  {
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/110926-china-extends-rare-earth-export-suspension-to-january-2027",
+   "what it shows": "9 November 2026: limits on seven heavy rare earths stay in force. China has 91% of world refining. Dysprosium rose from $1,200 to $4,100 per kilogram between March and October 2026."
+  },
+  {
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+   "what it shows": "The US imported 67% of the rare earth compounds and metals it used in 2025. China supplied 71% of those imports in 2021 to 2024."
+  },
+  {
+   "url": "https://www.energypolicy.columbia.edu/chinese-customs-data-reveal-deeper-us-dependence-on-chinese-rare-earths/",
+   "what it shows": "China makes 94% of the world's strongest magnets."
+  },
+  {
+   "url": "https://fourweekmba.com/ai-rare-earth-curbs-in-2025-which-factories-stopped-how-long/",
+   "what it shows": "In 2025 Ford stopped one plant for a week and Suzuki stopped a car line for 18 days."
+  },
+  {
+   "url": "https://cepr.org/voxeu/columns/input-specificity-and-propagation-idiosyncratic-shocks-production-networks",
+   "what it shows": "Customers suffer from a supplier's stop when the part is hard to replace."
+  }
+ ],
+ "assumptions": [
+  "Industry statistics do not show magnets apart. We name the industries that need them: cars and their electrics, aircraft, motors, disk drives, speakers, guidance systems, chip tools, cooling units, compressors, power tools and surgical devices. This list is our judgement.",
+  "We assume that such a product cannot be sold without its magnets. Low case: half of it can.",
+  "80% of the magnets used in the US come from abroad (67 to 95%), and 80% of those from China (71 to 94%). The ends come from figures for rare earth compounds and for world magnet output.",
+  "Stocks last two months (one to three), our estimate.",
+  "Metal prices and gains for miners are not counted."
+ ],
+ "alternative_explanations": [
+  "Car plants also stop for lack of chips or weak sales.",
+  "Prices can rise because buyers stock up, not because supply stops."
+ ],
+ "cases": [
+  {
+   "id": "resolves",
+   "title": "If China eases its licences",
+   "horizon": "3 to 9 months",
+   "needs": [
+    "The truce becomes a lasting deal.",
+    "General licences cover most buyers."
+   ],
+   "evidence_for": [
+    "The truce was extended by six months on 23 December 2026."
+   ],
+   "invalidated_by": [
+    "US imports of Chinese magnets keep falling."
+   ],
+   "channels": []
+  },
+  {
+   "id": "continues",
+   "title": "If licences stay slow and supply stays tight",
+   "horizon": "6 to 12 months",
+   "needs": [
+    "The seven heavy rare earths stay under licence.",
+    "The wider ban stays on hold."
+   ],
+   "evidence_for": [
+    "US imports of Chinese magnets fell 22% in the year to April 2026."
+   ],
+   "invalidated_by": [
+    "Heavy rare earth prices fall back to their level of March 2026."
+   ],
+   "assumptions": [
+    "22% of supply is missing for a year. Users replace 85% of the gap (70 to 100%), because few plants stopped in 2025. That share is our estimate."
+   ],
+   "channels": [
+    {
+     "type": "supply_loss",
+     "countries": [
+      "CN"
+     ],
+     "hs": [
+      "850511",
+      "2846",
+      "280530"
+     ],
+     "import_share_low": 0.71,
+     "import_share": 0.8,
+     "import_share_high": 0.94,
+     "reliance_low": 0.67,
+     "reliance": 0.8,
+     "reliance_high": 0.95,
+     "cover_months_low": 3.0,
+     "cover_months": 2.0,
+     "cover_months_high": 1.0,
+     "users": [
+      "334112",
+      "334300",
+      "334511",
+      "335312",
+      "335314",
+      "3352",
+      "333242",
+      "333415",
+      "333912",
+      "333991",
+      "3361",
+      "336320",
+      "336350",
+      "3364",
+      "339112"
+     ],
+     "share": 0.22,
+     "months": 12,
+     "substitution_low": 1.0,
+     "substitution": 0.85,
+     "substitution_high": 0.7
+    }
+   ]
+  },
+  {
+   "id": "escalates",
+   "title": "If China stops rare earth and magnet exports to the US",
+   "horizon": "6 to 24 months",
+   "needs": [
+    "The chip bill becomes law or the truce breaks.",
+    "China enforces the stop through other countries as well."
+   ],
+   "evidence_for": [
+    "China is reported to weigh such a ban.",
+    "It announced a sweeping version in October 2025."
+   ],
+   "invalidated_by": [
+    "Magnets still arrive through other countries.",
+    "New US and Japanese plants fill the gap."
+   ],
+   "assumptions": [
+    "The stop lasts six months (four to nine). Users replace half of the gap (20 to 80%). Both are our estimates.",
+    "In spring 2025 China cut exports sharply and few car plants stopped for more than three weeks. So the real loss may be well below the central figure."
+   ],
+   "channels": [
+    {
+     "type": "supply_loss",
+     "countries": [
+      "CN"
+     ],
+     "hs": [
+      "850511",
+      "2846",
+      "280530"
+     ],
+     "import_share_low": 0.71,
+     "import_share": 0.8,
+     "import_share_high": 0.94,
+     "reliance_low": 0.67,
+     "reliance": 0.8,
+     "reliance_high": 0.95,
+     "cover_months_low": 3.0,
+     "cover_months": 2.0,
+     "cover_months_high": 1.0,
+     "users": [
+      "334112",
+      "334300",
+      "334511",
+      "335312",
+      "335314",
+      "3352",
+      "333242",
+      "333415",
+      "333912",
+      "333991",
+      "3361",
+      "336320",
+      "336350",
+      "3364",
+      "339112"
+     ],
+     "share_low": 0.8,
+     "share": 1.0,
+     "share_high": 1.0,
+     "months_low": 4,
+     "months": 6,
+     "months_high": 9,
+     "substitution_low": 0.8,
+     "substitution": 0.5,
+     "substitution_high": 0.2
+    }
+   ]
+  }
+ ]
+}

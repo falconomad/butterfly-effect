@@ -1,0 +1,357 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Answer of /v1/events/{event_id}/intelligence. It has no field for an order, a size or a price target",
+ "type": "object",
+ "required": [
+  "api_version",
+  "generated_at",
+  "model_version",
+  "freshness",
+  "data"
+ ],
+ "properties": {
+  "api_version": {
+   "const": "v1"
+  },
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "model_version": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "freshness": {
+   "type": "object",
+   "required": [
+    "state",
+    "as_of",
+    "fresh_until",
+    "max_age_hours",
+    "basis"
+   ],
+   "properties": {
+    "state": {
+     "enum": [
+      "fresh",
+      "stale"
+     ]
+    },
+    "as_of": {
+     "$ref": "common.json#/$defs/time"
+    },
+    "fresh_until": {
+     "$ref": "common.json#/$defs/time"
+    },
+    "max_age_hours": {
+     "type": "number"
+    },
+    "basis": {
+     "enum": [
+      "generated_at",
+      "file time",
+      "last collection"
+     ]
+    },
+    "warning": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "data": {
+   "type": "object",
+   "required": [
+    "event_id",
+    "event_category",
+    "event_status",
+    "title",
+    "summary",
+    "evidence_class",
+    "verification",
+    "first_public",
+    "latest_development",
+    "affected_regions",
+    "economic_transmission",
+    "affected_industries",
+    "affected_companies",
+    "market_reaction",
+    "scenarios",
+    "evidence",
+    "history",
+    "uncertainty",
+    "parts_generated_at",
+    "notice"
+   ],
+   "properties": {
+    "event_id": {
+     "$ref": "common.json#/$defs/id"
+    },
+    "event_category": {
+     "enum": [
+      "conflict",
+      "diplomacy",
+      "sanctions",
+      "tariff",
+      "export_control",
+      "politics",
+      "election",
+      "trade_agreement",
+      "resource_disruption",
+      "infrastructure_attack",
+      "shipping",
+      "regulation",
+      "central_bank",
+      "economic_policy",
+      "macro_data",
+      "disaster",
+      "corporate"
+     ]
+    },
+    "event_status": {
+     "enum": [
+      "new",
+      "developing",
+      "escalating",
+      "de-escalating",
+      "reversed",
+      "resolved",
+      "dormant"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "summary": {
+     "type": "string"
+    },
+    "evidence_class": {
+     "$ref": "common.json#/$defs/evidence_class"
+    },
+    "verification": {
+     "enum": [
+      "official",
+      "corroborated",
+      "single_source",
+      "disputed"
+     ]
+    },
+    "first_public": {
+     "$ref": "common.json#/$defs/maybe_time"
+    },
+    "latest_development": {
+     "$ref": "common.json#/$defs/maybe_time"
+    },
+    "affected_regions": {
+     "type": "array",
+     "items": {
+      "$ref": "common.json#/$defs/country"
+     }
+    },
+    "economic_transmission": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "affected_industries": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "industry",
+       "cost_usd_m",
+       "gain_usd_m",
+       "sales_at_risk_usd_m"
+      ],
+      "properties": {
+       "industry": {
+        "type": "string"
+       },
+       "cost_usd_m": {
+        "$ref": "common.json#/$defs/low_central_high"
+       },
+       "gain_usd_m": {
+        "$ref": "common.json#/$defs/low_central_high"
+       },
+       "sales_at_risk_usd_m": {
+        "$ref": "common.json#/$defs/low_central_high"
+       }
+      }
+     }
+    },
+    "affected_companies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "ticker",
+       "basis",
+       "evidence",
+       "profit_effect_usd_m",
+       "sales_at_risk_usd_m"
+      ],
+      "properties": {
+       "ticker": {
+        "$ref": "common.json#/$defs/ticker"
+       },
+       "basis": {
+        "enum": [
+         "named in the event",
+         "estimated from exposure"
+        ]
+       },
+       "evidence": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "profit_effect_usd_m": {
+        "anyOf": [
+         {
+          "type": "null"
+         },
+         {
+          "$ref": "common.json#/$defs/low_central_high"
+         }
+        ]
+       },
+       "sales_at_risk_usd_m": {
+        "anyOf": [
+         {
+          "type": "null"
+         },
+         {
+          "$ref": "common.json#/$defs/low_central_high"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "market_reaction": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "scenarios": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "$ref": "common.json#/$defs/source"
+     }
+    },
+    "history": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "at",
+       "kind",
+       "title",
+       "sources"
+      ],
+      "properties": {
+       "at": {
+        "$ref": "common.json#/$defs/maybe_time"
+       },
+       "kind": {
+        "enum": [
+         "new_event",
+         "new_development",
+         "repeat",
+         "new_evidence",
+         "material_change",
+         "official_confirmation",
+         "contradiction",
+         "reversal"
+        ]
+       },
+       "title": {
+        "type": "string"
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "$ref": "common.json#/$defs/source"
+        }
+       }
+      }
+     }
+    },
+    "uncertainty": {
+     "type": "object",
+     "required": [
+      "uncertainty",
+      "credibility",
+      "independent_sources",
+      "assumptions",
+      "missing_parts"
+     ],
+     "properties": {
+      "uncertainty": {
+       "$ref": "common.json#/$defs/score"
+      },
+      "credibility": {
+       "$ref": "common.json#/$defs/score"
+      },
+      "independent_sources": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "assumptions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "missing_parts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "part",
+         "reason",
+         "text"
+        ],
+        "properties": {
+         "part": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "parts_generated_at": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "common.json#/$defs/time"
+     }
+    },
+    "notice": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "additionalProperties": false
+}

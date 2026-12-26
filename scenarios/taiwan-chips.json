@@ -1,0 +1,358 @@
+{
+ "id": "taiwan-chips",
+ "title": "Taiwan: chips stop leaving the island",
+ "impact_id": null,
+ "as_of": "2026-12-26",
+ "summary": "Taiwan makes most of the world's most advanced chips. China holds drills around the island. No blockade is in place.",
+ "sources": [
+  {
+   "url": "https://www.ispionline.it/en/publication/could-china-blockade-taiwan-255751",
+   "what it shows": "21 December 2026: military escalation remains unlikely in the author's view. Coast guard patrols and fishing fleets add pressure."
+  },
+  {
+   "url": "https://news.usni.org/2025/12/29/china-launches-blockade-drills-around-taiwan-in-protest-of-u-s-arms-sales",
+   "what it shows": "29 December 2025: Chinese drills around Taiwan rehearsed a blockade of key ports."
+  },
+  {
+   "url": "https://www.usitc.gov/publications/332/executive_briefings/ebot_silicon_island_taiwan_semiconductor.pdf",
+   "what it shows": "Taiwan had about 21% of world chip capacity and 92% of the most advanced capacity in 2021."
+  },
+  {
+   "url": "https://itif.org/publications/2025/02/03/significant-disruption-taiwanese-semiconductor-increase-prices-us-logic-chips-59-percent/",
+   "what it shows": "A US International Trade Commission paper: 44.2% of US logic chip imports are made in Taiwan."
+  },
+  {
+   "url": "https://www.insurancejournal.com/news/international/2026/02/12/857770.htm",
+   "what it shows": "Bloomberg Economics, February 2026: a war would cut the supply of the most advanced logic chips by 62% and of simpler ones by 31%. In a blockade, output of advanced electronics falls 60% and of cars and home electronics 30%."
+  },
+  {
+   "url": "https://www.commerce.gov/news/blog/2022/01/results-semiconductor-supply-chain-request-information",
+   "what it shows": "The median stock of scarce chips at users was 40 days in 2019 and under 5 days in 2021."
+  },
+  {
+   "url": "https://wccftech.com/tsmcs-arizona-fab-crosses-4-of-group-sales-as-orders-reshape-us-chip-economics/?type=News",
+   "what it shows": "TSMC's Arizona plant made just over 4% of the group's sales in the second quarter of 2026."
+  },
+  {
+   "url": "https://fortune.com/company-assets/1936/quartr/annual-report-10-k-4ccfc-2026-02-25-09-13-43.pdf",
+   "what it shows": "NVIDIA's annual report: outside firms, TSMC and Samsung, make its wafers. Its supply chain is mainly in Asia."
+  }
+ ],
+ "assumptions": [
+  "No chip supply is lost today. Every figure is conditional.",
+  "US chip imports made in Taiwan: 44%, the trade commission's figure for logic chips. Low case 24.5%, the share in 2024 trade data, which shows the last stop and not the maker.",
+  "Goods put together abroad, such as phones and computers, lose 45% of their chips (31 to 62%). The two ends are Bloomberg's figures for simple and for advanced chips. The middle is ours.",
+  "NVIDIA, AMD, Broadcom, Qualcomm, Marvell and Apple: 85% of their hardware sales need chips from Taiwan (60 to 95%). This is our estimate from public facts on who makes their chips. It is not a filing figure.",
+  "Other chip companies are set at the import share. Those with plants in Taiwan, such as Micron, may lose more.",
+  "Stocks last 40 days (5 to 60). The first two figures are US survey medians.",
+  "Machines, electronics, cars, aircraft and medical devices need chips to be sold. For other industries nothing is counted.",
+  "Cloud and internet companies would get fewer servers. That slows their growth, and we do not count it.",
+  "Lost sales to Taiwan and China, higher chip prices and gains for makers elsewhere are not counted."
+ ],
+ "alternative_explanations": [
+  "Chips are also short when demand for AI servers outruns supply, without any event in Taiwan.",
+  "An earthquake, drought or power cut in Taiwan would look the same in the data."
+ ],
+ "cases": [
+  {
+   "id": "resolves",
+   "title": "If ships and planes are stopped for about two months",
+   "horizon": "2 to 6 months",
+   "needs": [
+    "China announces inspections or a closed zone around Taiwan.",
+    "It lifts them within weeks, after talks."
+   ],
+   "evidence_for": [
+    "Analysts describe coast guard patrols and fishing fleets as the more likely form of pressure (ISPI, 21 December 2026)."
+   ],
+   "invalidated_by": [
+    "Chip exports from Taiwan continue without a break.",
+    "The stop lasts longer than three months."
+   ],
+   "channels": [
+    {
+     "type": "supply_loss",
+     "countries": [
+      "TW"
+     ],
+     "hs": [
+      "8541",
+      "8542"
+     ],
+     "exclude_hs": [
+      "854142",
+      "854143"
+     ],
+     "bea": [
+      "334413"
+     ],
+     "import_share_low": 0.245,
+     "import_share": 0.442,
+     "import_share_high": 0.442,
+     "world_share_low": 0.31,
+     "world_share": 0.45,
+     "world_share_high": 0.62,
+     "cover_months_low": 2.0,
+     "cover_months": 1.3,
+     "cover_months_high": 0.17,
+     "users": [
+      "333",
+      "334",
+      "3352",
+      "3353",
+      "3359",
+      "3361",
+      "3362",
+      "3363",
+      "3364",
+      "3365",
+      "3369",
+      "339112"
+     ],
+     "made_there": {
+      "NVDA": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AMD": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AVGO": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "QCOM": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "MRVL": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AAPL": [
+       0.6,
+       0.85,
+       0.95
+      ]
+     },
+     "share_low": 0.5,
+     "share": 0.8,
+     "share_high": 1.0,
+     "months_low": 1,
+     "months": 2,
+     "months_high": 3,
+     "substitution_low": 0.3,
+     "substitution": 0.1,
+     "substitution_high": 0.0
+    }
+   ]
+  },
+  {
+   "id": "continues",
+   "title": "If a blockade holds for about six months",
+   "horizon": "6 to 18 months",
+   "needs": [
+    "China keeps most trade from Taiwan's ports and airports.",
+    "The US and its partners do not break the blockade."
+   ],
+   "evidence_for": [
+    "China has held drills around Taiwan that rehearse a blockade.",
+    "US stocks of missiles are low and carriers were moved to the Gulf (ISPI)."
+   ],
+   "invalidated_by": [
+    "Escorted or air shipments bring chips out.",
+    "Plants outside Taiwan make the same chips within months."
+   ],
+   "channels": [
+    {
+     "type": "supply_loss",
+     "countries": [
+      "TW"
+     ],
+     "hs": [
+      "8541",
+      "8542"
+     ],
+     "exclude_hs": [
+      "854142",
+      "854143"
+     ],
+     "bea": [
+      "334413"
+     ],
+     "import_share_low": 0.245,
+     "import_share": 0.442,
+     "import_share_high": 0.442,
+     "world_share_low": 0.31,
+     "world_share": 0.45,
+     "world_share_high": 0.62,
+     "cover_months_low": 2.0,
+     "cover_months": 1.3,
+     "cover_months_high": 0.17,
+     "users": [
+      "333",
+      "334",
+      "3352",
+      "3353",
+      "3359",
+      "3361",
+      "3362",
+      "3363",
+      "3364",
+      "3365",
+      "3369",
+      "339112"
+     ],
+     "made_there": {
+      "NVDA": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AMD": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AVGO": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "QCOM": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "MRVL": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AAPL": [
+       0.6,
+       0.85,
+       0.95
+      ]
+     },
+     "share_low": 0.5,
+     "share": 0.8,
+     "share_high": 1.0,
+     "months_low": 4,
+     "months": 6,
+     "months_high": 9,
+     "substitution_low": 0.3,
+     "substitution": 0.1,
+     "substitution_high": 0.0
+    }
+   ]
+  },
+  {
+   "id": "escalates",
+   "title": "If war stops chip exports from Taiwan and China for a year",
+   "horizon": "1 to 5 years",
+   "needs": [
+    "Fighting over Taiwan stops its chip plants.",
+    "China also stops its chip exports."
+   ],
+   "evidence_for": [
+    "Bloomberg Economics models such a war with Taiwan's output lost and Chinese chip exports stopped (February 2026)."
+   ],
+   "invalidated_by": [
+    "No fighting near the plants.",
+    "Power, gas and chemicals still reach Taiwan's plants."
+   ],
+   "channels": [
+    {
+     "type": "supply_loss",
+     "countries": [
+      "TW",
+      "CN"
+     ],
+     "hs": [
+      "8541",
+      "8542"
+     ],
+     "exclude_hs": [
+      "854142",
+      "854143"
+     ],
+     "bea": [
+      "334413"
+     ],
+     "import_share_low": 0.3,
+     "import_share": 0.5,
+     "import_share_high": 0.6,
+     "world_share_low": 0.31,
+     "world_share": 0.62,
+     "world_share_high": 0.75,
+     "cover_months_low": 2.0,
+     "cover_months": 1.3,
+     "cover_months_high": 0.17,
+     "users": [
+      "333",
+      "334",
+      "3352",
+      "3353",
+      "3359",
+      "3361",
+      "3362",
+      "3363",
+      "3364",
+      "3365",
+      "3369",
+      "339112"
+     ],
+     "made_there": {
+      "NVDA": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AMD": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AVGO": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "QCOM": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "MRVL": [
+       0.6,
+       0.85,
+       0.95
+      ],
+      "AAPL": [
+       0.6,
+       0.85,
+       0.95
+      ]
+     },
+     "share_low": 0.8,
+     "share": 1.0,
+     "share_high": 1.0,
+     "months": 12,
+     "substitution_low": 0.2,
+     "substitution": 0.0,
+     "substitution_high": 0.0
+    }
+   ],
+   "assumptions": [
+    "The war case adds China's chips: 5.6 points of US imports in trade data. World loss is 62% (31 to 75%). The upper ends are our judgement."
+   ]
+  }
+ ]
+}

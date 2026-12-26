@@ -1,0 +1,153 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Country pairs and actors, and how they changed",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "evidence_class",
+  "months",
+  "blocs",
+  "countries",
+  "pairs",
+  "actors"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "evidence_class": {
+   "$ref": "common.json#/$defs/evidence_class"
+  },
+  "months": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "blocs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "members",
+     "sources"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "members": {
+      "type": "object"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/source"
+      }
+     }
+    }
+   }
+  },
+  "countries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "iso2",
+     "name",
+     "evidence_class",
+     "sources"
+    ],
+    "properties": {
+     "iso2": {
+      "$ref": "common.json#/$defs/country"
+     },
+     "name": {
+      "type": "string"
+     },
+     "evidence_class": {
+      "$ref": "common.json#/$defs/evidence_class"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/source"
+      }
+     }
+    }
+   }
+  },
+  "pairs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "a",
+     "b",
+     "name",
+     "evidence_class",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "evidence_class": {
+      "$ref": "common.json#/$defs/evidence_class"
+     },
+     "status": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "actors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "kind",
+     "evidence_class",
+     "sources"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "evidence_class": {
+      "$ref": "common.json#/$defs/evidence_class"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/source"
+      }
+     }
+    }
+   }
+  }
+ }
+}

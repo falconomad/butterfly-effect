@@ -1,0 +1,94 @@
+{
+ "id": "section-301-excess-capacity",
+ "title": "Section 301: new duties on 14 economies",
+ "impact_id": "section-301-excess-capacity-2026",
+ "as_of": "2026-12-26",
+ "summary": "The US proposed further duties on 14 economies in November 2026. They are not in force.",
+ "sources": [
+  {
+   "url": "https://www.skadden.com/insights/publications/2026/12/ustr-announces-intent-to-impose-overcapacity-tariffs-on-fourteen-countries",
+   "what it shows": "Comments are due 5 January 2027 and the hearing is on 25 January 2027. Lower and higher rates for each economy, and the grounds on which courts could stop the duties."
+  },
+  {
+   "url": "https://stockanalysis.com/news/us-china-extend-trade-truce-july-2027/",
+   "what it shows": "24 December 2026: the US and China moved the end of their trade truce from 10 January to 10 July 2027. China is reported to weigh a ban on rare earth exports if the chip bill becomes law."
+  },
+  {
+   "url": "https://www.nber.org/papers/w25672",
+   "what it shows": "The 2018 duties passed completely into the US prices of imported goods."
+  },
+  {
+   "url": "https://www.nber.org/papers/w34496",
+   "what it shows": "About 20% of the 2025 tariffs reached shop prices."
+  }
+ ],
+ "assumptions": [
+  "Rates and exempt goods are those of the event file.",
+  "The figures are for one full year at 2024 trade."
+ ],
+ "alternative_explanations": [
+  "Import costs also move with the dollar, freight and the older duties.",
+  "Buyers who stock up before the duties can hide the effect for months."
+ ],
+ "cases": [
+  {
+   "id": "resolves",
+   "title": "If the proposed duties are dropped or blocked by a court",
+   "horizon": "1 to 6 months",
+   "needs": [
+    "Trade deals replace them, or a court stops them before they start."
+   ],
+   "evidence_for": [
+    "Similar duties are already being challenged in court.",
+    "The Supreme Court struck down the emergency duties before."
+   ],
+   "invalidated_by": [
+    "A final notice with a start date."
+   ],
+   "channels": []
+  },
+  {
+   "id": "continues",
+   "title": "If the duties start at the proposed rates",
+   "horizon": "3 to 12 months",
+   "needs": [
+    "The hearing in January 2027 changes little.",
+    "A final notice sets a start date."
+   ],
+   "evidence_for": [
+    "The trade office found all 14 economies at fault."
+   ],
+   "invalidated_by": [
+    "Lower rates for large partners such as the EU or Japan.",
+    "Long lists of exempt goods."
+   ],
+   "channels": [
+    {
+     "use": "section-301-excess-capacity-2026",
+     "level": "central"
+    }
+   ]
+  },
+  {
+   "id": "escalates",
+   "title": "If the US applies the higher rates it has threatened",
+   "horizon": "6 to 12 months",
+   "needs": [
+    "The US finds that partners do not keep their promises."
+   ],
+   "evidence_for": [
+    "The proposal names higher rates for most of the economies, up to 40% for China."
+   ],
+   "invalidated_by": [
+    "Partners sign new deals.",
+    "The US and China keep their truce."
+   ],
+   "channels": [
+    {
+     "use": "section-301-excess-capacity-2026",
+     "level": "high"
+    }
+   ]
+  }
+ ]
+}

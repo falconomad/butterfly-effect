@@ -1,0 +1,34 @@
+{
+ "id": "metal-duty-users",
+ "question": "Did the metal duties of 2018 raise the costs of metal users?",
+ "claim": "Material costs of companies that buy much steel and aluminium rise more in 2018 than those of others in the same sector.",
+ "about": "economic result",
+ "companies": "Producers in the S&P 500",
+ "variables": {
+  "exposure": "Our cost for the metal duties alone",
+  "outcome": "Change of cost of sales over revenue, fiscal 2017 to 2018"
+ },
+ "examples": [
+  "Metal duties of March 2018"
+ ],
+ "controls": [
+  "Sector",
+  "Metal use in 2013 to 2017"
+ ],
+ "would_reject": "The 90% interval lies above -0.25.",
+ "sources": [
+  {
+   "url": "https://www.federalregister.gov/documents/2018/03/15/2018-05478",
+   "publisher": "Federal Register",
+   "title": "Adjusting imports of steel",
+   "published_at": "2018-03-15",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  }
+ ],
+ "verdict": "Not tested yet.",
+ "caveats": [
+  "The China duties started in the same year."
+ ]
+}

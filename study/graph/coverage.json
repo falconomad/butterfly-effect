@@ -1,0 +1,51 @@
+{
+ "companies": 503,
+ "by_kind": {
+  "contract_manufacturer": {
+   "companies": 19,
+   "links": 46
+  },
+  "customer": {
+   "companies": 119,
+   "links": 285
+  },
+  "makes_commodity": {
+   "companies": 24,
+   "links": 38
+  },
+  "plant_in": {
+   "companies": 152,
+   "links": 756
+  },
+  "sells_in": {
+   "companies": 157,
+   "links": 381
+  },
+  "supplier": {
+   "companies": 79,
+   "links": 184
+  },
+  "uses_commodity": {
+   "companies": 208,
+   "links": 715
+  }
+ },
+ "any_link": 375,
+ "by_field": {
+  "segments": 258,
+  "us_share": 341,
+  "sales_in": 157,
+  "assets_in": 196,
+  "plants_in": 152,
+  "commodities_used": 208,
+  "us_government": 23,
+  "floating_rate_debt": 168,
+  "capital_spending": 425,
+  "stocks_of_goods": 298,
+  "energy": 503
+ },
+ "bytes": {
+  "links.json": 1580473,
+  "companies.json": 958990
+ }
+}

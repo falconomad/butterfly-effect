@@ -1,0 +1,2814 @@
+{
+ "checked_at": "2026-12-26",
+ "note": "Kept by hand. Each entry was read at its source, or in the source's own summary, on the checked date. retrieved_at is the age of the copy that was read, or null if the reader did not say.",
+ "blocs": [
+  {
+   "id": "NATO",
+   "name": "NATO",
+   "members": {
+    "BE": "1949",
+    "CA": "1949",
+    "DK": "1949",
+    "FR": "1949",
+    "IT": "1949",
+    "NL": "1949",
+    "NO": "1949",
+    "GB": "1949",
+    "US": "1949",
+    "GR": "1952-02-18",
+    "TR": "1952-02-18",
+    "DE": "1955-05-06",
+    "HU": "1999-03-12",
+    "PL": "1999-03-12",
+    "ES": "1982-05-30",
+    "RO": "2004-03-29",
+    "SE": "2024-03-07"
+   },
+   "former": [],
+   "note": "32 members in all; only the countries in this file are shown.",
+   "sources": [
+    {
+     "url": "https://www.nato.int/en/about-us/organization/nato-member-countries",
+     "publisher": "NATO",
+     "title": "NATO member countries",
+     "published_at": null,
+     "retrieved_at": "2026-12-26T03:47:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "EU",
+   "name": "European Union",
+   "members": {
+    "BE": "founding member",
+    "DE": "founding member",
+    "FR": "founding member",
+    "IT": "founding member",
+    "NL": "founding member",
+    "DK": "1973-01-01",
+    "IE": "1973-01-01",
+    "GR": "1981-01-01",
+    "ES": "1986-01-01",
+    "SE": "1995-01-01",
+    "HU": "2004-05-01",
+    "PL": "2004-05-01",
+    "RO": "2007-01-01"
+   },
+   "former": [
+    {
+     "country": "GB",
+     "from": "1973-01-01",
+     "to": "2020-02-01"
+    }
+   ],
+   "note": "27 members in all; only the countries in this file are shown.",
+   "sources": [
+    {
+     "url": "https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en",
+     "publisher": "European Commission",
+     "title": "From 6 to 27 members",
+     "published_at": null,
+     "retrieved_at": "2026-11-15T00:51:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "EURO",
+   "name": "Euro area",
+   "members": {
+    "BE": "1999",
+    "FR": "1999",
+    "DE": "1999",
+    "IE": "1999",
+    "IT": "1999",
+    "NL": "1999",
+    "ES": "1999",
+    "GR": "2001"
+   },
+   "former": [],
+   "note": "21 members in all since Bulgaria joined in 2026.",
+   "sources": [
+    {
+     "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro_en",
+     "publisher": "European Commission",
+     "title": "EU countries and the euro",
+     "published_at": null,
+     "retrieved_at": "2026-12-05T04:39:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "name": "G7",
+   "members": {
+    "FR": "1975",
+    "DE": "1975",
+    "GB": "1975",
+    "US": "1975",
+    "IT": "1975",
+    "JP": "1975",
+    "CA": "1976"
+   },
+   "former": [],
+   "note": "France chairs in 2026. Russia took part from 1998 to 2014.",
+   "sources": [
+    {
+     "url": "https://www.diplomatie.gouv.fr/en/the-ministry-in-action/contributing-to-sustainable-balanced-globalization/summits-and-global-issues/france-s-action-in-the-g7",
+     "publisher": "French Ministry for Europe and Foreign Affairs",
+     "title": "France's action in the G7",
+     "published_at": null,
+     "retrieved_at": "2026-12-26T07:15:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "BRICS",
+   "name": "BRICS",
+   "members": {
+    "BR": "founding member",
+    "RU": "founding member",
+    "IN": "founding member",
+    "CN": "founding member",
+    "ZA": "2011",
+    "EG": "2024-01-01",
+    "IR": "2024-01-01",
+    "SA": "2024-01-01",
+    "AE": "2024-01-01",
+    "ID": "2025-01-06"
+   },
+   "former": [],
+   "note": "The BRICS site lists Saudi Arabia as a member. We found no Saudi confirmation. Ethiopia is also a member.",
+   "sources": [
+    {
+     "url": "https://brics.br/en/about-the-brics/frequently-asked-questions-about-the-brics",
+     "publisher": "BRICS Brazil 2025 presidency",
+     "title": "Frequently asked questions about the BRICS",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "OPEC",
+   "name": "OPEC",
+   "members": {
+    "IR": "1960",
+    "IQ": "1960",
+    "KW": "1960",
+    "SA": "1960",
+    "VE": "1960",
+    "DZ": null,
+    "LY": null,
+    "NG": null
+   },
+   "former": [
+    {
+     "country": "AE",
+     "from": "1967",
+     "to": "2026-05-01"
+    }
+   ],
+   "note": "11 members after the UAE left. Joining dates of Algeria, Libya and Nigeria are blank because the OPEC site could not be opened.",
+   "sources": [
+    {
+     "url": "https://www.eia.gov/outlooks/steo/tables/pdf/3ctab.pdf",
+     "publisher": "US Energy Information Administration",
+     "title": "Short-Term Energy Outlook, table 3c",
+     "published_at": "2026-12-08",
+     "retrieved_at": "2026-12-26T12:00:00Z",
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://www.eia.gov/todayinenergy/detail.php?id=67804",
+     "publisher": "US Energy Information Administration",
+     "title": "UAE's exit from OPEC+ reduced the group's share of crude oil production and capacity",
+     "published_at": null,
+     "retrieved_at": "2026-10-26T08:49:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "FVEY",
+   "name": "Five Eyes",
+   "members": {
+    "AU": null,
+    "CA": null,
+    "NZ": null,
+    "GB": null,
+    "US": null
+   },
+   "former": [],
+   "note": "Intelligence partnership. The source names the five countries, not a founding date.",
+   "sources": [
+    {
+     "url": "https://igis.gov.au/about/cooperation/fiorc",
+     "publisher": "Inspector-General of Intelligence and Security, Australia",
+     "title": "Five Eyes Intelligence Oversight and Review Council",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "QUAD",
+   "name": "Quad",
+   "members": {
+    "AU": "2019-09",
+    "IN": "2019-09",
+    "JP": "2019-09",
+    "US": "2019-09"
+   },
+   "former": [],
+   "note": "The date is the first meeting of foreign ministers. They last met on 26 May 2026.",
+   "sources": [
+    {
+     "url": "https://www.mea.gov.in/Portal/ForeignRelation/Quad_2026.pdf",
+     "publisher": "Ministry of External Affairs, India",
+     "title": "Quad 2026",
+     "published_at": null,
+     "retrieved_at": "2026-12-25T18:09:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "AUKUS",
+   "name": "AUKUS",
+   "members": {
+    "AU": "2021-09-15",
+    "GB": "2021-09-15",
+    "US": "2021-09-15"
+   },
+   "former": [],
+   "note": "The date is the announcement.",
+   "sources": [
+    {
+     "url": "https://www.gov.uk/government/speeches/pm-statement-on-aukus-partnership-15-september-2021",
+     "publisher": "UK Government",
+     "title": "PM statement on AUKUS partnership: 15 September 2021",
+     "published_at": "2021-09-15",
+     "retrieved_at": "2026-10-21T14:47:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "USMCA",
+   "name": "USMCA",
+   "members": {
+    "US": "2020-07-01",
+    "CA": "2020-07-01",
+    "MX": "2020-07-01"
+   },
+   "former": [],
+   "note": "The US declined to renew the agreement in its current form on 1 July 2026. It stays in force.",
+   "sources": [
+    {
+     "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases/2020/april/usmca-enter-force-july-1-after-united-states-takes-final-procedural-steps-implementation",
+     "publisher": "US Trade Representative",
+     "title": "USMCA to enter into force July 1",
+     "published_at": "2020-04-24",
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review",
+     "publisher": "US Trade Representative",
+     "title": "Ambassador Greer issues statement on the USMCA joint review",
+     "published_at": "2026-07-01",
+     "retrieved_at": "2026-12-25T20:48:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "CPTPP",
+   "name": "CPTPP",
+   "members": {
+    "AU": "2018-12-30",
+    "CA": "2018-12-30",
+    "JP": "2018-12-30",
+    "MX": "2018-12-30",
+    "NZ": "2018-12-30",
+    "SG": "2018-12-30",
+    "VN": "2019-01-14",
+    "PE": "2021-09-19",
+    "MY": "2022-11-29",
+    "CL": "2023-02-21",
+    "GB": "2024-12-15"
+   },
+   "former": [],
+   "note": "Dates are entry into force. Between the UK and Mexico it applies from 22 June 2026, between the UK and Canada from 1 September 2026. Brunei is also a member.",
+   "sources": [
+    {
+     "url": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cptpp-ptpgp/view_timeline-consultez_chronologie.aspx?lang=eng",
+     "publisher": "Global Affairs Canada",
+     "title": "CPTPP timeline",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://rtais.wto.org/UI/PublicShowMemberRTAIDCard.aspx?rtaid=1218",
+     "publisher": "World Trade Organization",
+     "title": "Accession of the United Kingdom to the CPTPP",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "RCEP",
+   "name": "RCEP",
+   "members": {
+    "PH": "2023-06-02",
+    "AU": null,
+    "CN": null,
+    "JP": null,
+    "KR": null,
+    "NZ": null,
+    "ID": null,
+    "MY": null,
+    "SG": null,
+    "TH": null,
+    "VN": null,
+    "KH": null
+   },
+   "former": [],
+   "note": "In force since 1 January 2022. The source gives a separate date only for the Philippines.",
+   "sources": [
+    {
+     "url": "https://asean.org/rcep-agreement-enters-into-force-for-philippines",
+     "publisher": "ASEAN",
+     "title": "RCEP Agreement enters into force for the Philippines",
+     "published_at": "2023-06-02",
+     "retrieved_at": "2026-12-25T16:44:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "ASEAN",
+   "name": "ASEAN",
+   "members": {
+    "ID": "1967-08-08",
+    "MY": "1967-08-08",
+    "PH": "1967-08-08",
+    "SG": "1967-08-08",
+    "TH": "1967-08-08",
+    "VN": "1995-07-28",
+    "KH": "1999-04-30"
+   },
+   "former": [],
+   "note": "11 members in all.",
+   "sources": [
+    {
+     "url": "https://asean.org/forging-a-new-era-timor-leste-admitted-into-asean/",
+     "publisher": "ASEAN",
+     "title": "Forging a new era: Timor-Leste admitted into ASEAN",
+     "published_at": "2025-10-26",
+     "retrieved_at": "2026-12-25T18:10:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "GCC",
+   "name": "Gulf Cooperation Council",
+   "members": {
+    "AE": "1981-05-25",
+    "BH": "1981-05-25",
+    "SA": "1981-05-25",
+    "OM": "1981-05-25",
+    "QA": "1981-05-25",
+    "KW": "1981-05-25"
+   },
+   "former": [],
+   "note": null,
+   "sources": [
+    {
+     "url": "https://www.gcc-sg.org/en/AboutUs/Pages/FoundingDay.aspx",
+     "publisher": "Gulf Cooperation Council",
+     "title": "Founding day",
+     "published_at": null,
+     "retrieved_at": "2026-12-24T09:28:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "SCO",
+   "name": "Shanghai Cooperation Organisation",
+   "members": {
+    "KZ": "2001-06-15",
+    "CN": "2001-06-15",
+    "RU": "2001-06-15",
+    "IN": "2017",
+    "PK": "2017",
+    "IR": "2023"
+   },
+   "former": [],
+   "note": "Belarus joined in July 2024.",
+   "sources": [
+    {
+     "url": "https://eng.sectsco.org/20231127/1168690.html",
+     "publisher": "Shanghai Cooperation Organisation",
+     "title": "What is the SCO?",
+     "published_at": null,
+     "retrieved_at": "2026-12-26T08:53:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "MERCOSUR",
+   "name": "MERCOSUR",
+   "members": {
+    "AR": "founding member",
+    "BR": "founding member"
+   },
+   "former": [
+    {
+     "country": "VE",
+     "from": null,
+     "to": null
+    }
+   ],
+   "note": "Venezuela is suspended.",
+   "sources": [
+    {
+     "url": "https://www.mercosur.int/en/?p=3790",
+     "publisher": "MERCOSUR",
+     "title": "What is MERCOSUR?",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  }
+ ],
+ "leaders": {
+  "checked_at": "2026-12-26",
+  "people": {
+   "US": [
+    {
+     "role": "President",
+     "name": "Donald Trump"
+    }
+   ],
+   "CN": [
+    {
+     "role": "President and party leader",
+     "name": "Xi Jinping"
+    },
+    {
+     "role": "Premier",
+     "name": "Li Qiang"
+    }
+   ],
+   "CA": [
+    {
+     "role": "Prime Minister",
+     "name": "Mark Carney"
+    }
+   ],
+   "MX": [
+    {
+     "role": "President",
+     "name": "Claudia Sheinbaum"
+    }
+   ],
+   "JP": [
+    {
+     "role": "Prime Minister",
+     "name": "Sanae Takaichi"
+    }
+   ],
+   "DE": [
+    {
+     "role": "Chancellor",
+     "name": "Friedrich Merz"
+    }
+   ],
+   "KR": [
+    {
+     "role": "President",
+     "name": "Lee Jae Myung"
+    }
+   ],
+   "TW": [
+    {
+     "role": "President",
+     "name": "Lai Ching-te"
+    },
+    {
+     "role": "Premier",
+     "name": "Cho Jung-tai"
+    }
+   ],
+   "VN": [
+    {
+     "role": "Party leader and President",
+     "name": "Tô Lâm"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Lê Minh Hưng"
+    }
+   ],
+   "IN": [
+    {
+     "role": "Prime Minister",
+     "name": "Narendra Modi"
+    }
+   ],
+   "IE": [
+    {
+     "role": "Taoiseach",
+     "name": "Micheál Martin"
+    }
+   ],
+   "GB": [
+    {
+     "role": "Prime Minister",
+     "name": "Andy Burnham"
+    }
+   ],
+   "FR": [
+    {
+     "role": "President",
+     "name": "Emmanuel Macron"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Sébastien Lecornu"
+    }
+   ],
+   "IT": [
+    {
+     "role": "Prime Minister",
+     "name": "Giorgia Meloni"
+    }
+   ],
+   "CH": [
+    {
+     "role": "President of the Federal Council (one year)",
+     "name": "Guy Parmelin"
+    }
+   ],
+   "NL": [
+    {
+     "role": "Prime Minister",
+     "name": "Rob Jetten"
+    }
+   ],
+   "ES": [
+    {
+     "role": "Prime Minister",
+     "name": "Pedro Sánchez"
+    }
+   ],
+   "BE": [
+    {
+     "role": "Prime Minister",
+     "name": "Bart De Wever"
+    }
+   ],
+   "SE": [
+    {
+     "role": "Prime Minister",
+     "name": "Ulf Kristersson"
+    }
+   ],
+   "NO": [
+    {
+     "role": "Prime Minister",
+     "name": "Jonas Gahr Støre"
+    }
+   ],
+   "DK": [
+    {
+     "role": "Prime Minister",
+     "name": "Mette Frederiksen"
+    }
+   ],
+   "PL": [
+    {
+     "role": "President",
+     "name": "Karol Nawrocki"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Donald Tusk"
+    }
+   ],
+   "HU": [
+    {
+     "role": "Prime Minister",
+     "name": "Péter Magyar"
+    }
+   ],
+   "RO": [
+    {
+     "role": "President",
+     "name": "Nicușor Dan"
+    },
+    {
+     "role": "Caretaker Prime Minister",
+     "name": "Ilie Bolojan"
+    }
+   ],
+   "GR": [
+    {
+     "role": "Prime Minister",
+     "name": "Kyriakos Mitsotakis"
+    }
+   ],
+   "TR": [
+    {
+     "role": "President",
+     "name": "Recep Tayyip Erdoğan"
+    }
+   ],
+   "RU": [
+    {
+     "role": "President",
+     "name": "Vladimir Putin"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Mikhail Mishustin"
+    }
+   ],
+   "UA": [
+    {
+     "role": "President",
+     "name": "Volodymyr Zelenskyy"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Serhii Koretskyi"
+    }
+   ],
+   "KZ": [
+    {
+     "role": "President",
+     "name": "Kassym-Jomart Tokayev"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Oljas Bektenov"
+    }
+   ],
+   "AZ": [
+    {
+     "role": "President",
+     "name": "Ilham Aliyev"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Ali Asadov"
+    }
+   ],
+   "AM": [
+    {
+     "role": "Prime Minister",
+     "name": "Nikol Pashinyan"
+    }
+   ],
+   "IL": [
+    {
+     "role": "Prime Minister",
+     "name": "Benjamin Netanyahu"
+    }
+   ],
+   "IR": [
+    {
+     "role": "Supreme Leader",
+     "name": "Mojtaba Khamenei"
+    },
+    {
+     "role": "President",
+     "name": "Masoud Pezeshkian"
+    }
+   ],
+   "IQ": [
+    {
+     "role": "President",
+     "name": "Nizar Amidi"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Ali al-Zaidi"
+    }
+   ],
+   "SA": [
+    {
+     "role": "King",
+     "name": "Salman"
+    },
+    {
+     "role": "Crown Prince and Prime Minister",
+     "name": "Mohammed bin Salman"
+    }
+   ],
+   "AE": [
+    {
+     "role": "President",
+     "name": "Mohamed bin Zayed Al Nahyan"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Mohammed bin Rashid Al Maktoum"
+    }
+   ],
+   "QA": [
+    {
+     "role": "Emir",
+     "name": "Tamim bin Hamad Al Thani"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Mohammed bin Abdulrahman bin Jassim Al Thani"
+    }
+   ],
+   "KW": [
+    {
+     "role": "Emir",
+     "name": "Mishal Al-Ahmad Al-Jaber Al-Sabah"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Ahmad Al-Abdullah Al-Sabah"
+    }
+   ],
+   "OM": [
+    {
+     "role": "Sultan and Prime Minister",
+     "name": "Haitham bin Tariq"
+    }
+   ],
+   "BH": [
+    {
+     "role": "King",
+     "name": "Hamad bin Isa Al Khalifa"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Salman bin Hamad Al Khalifa"
+    }
+   ],
+   "LB": [
+    {
+     "role": "President",
+     "name": "Joseph Aoun"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Nawaf Salam"
+    }
+   ],
+   "SY": [
+    {
+     "role": "President",
+     "name": "Ahmed al-Sharaa"
+    }
+   ],
+   "YE": [
+    {
+     "role": "President of the Presidential Leadership Council",
+     "name": "Rashad al-Alimi"
+    },
+    {
+     "role": "Leader of the Houthis (rival government)",
+     "name": "Abdul-Malik al-Houthi"
+    }
+   ],
+   "PS": [
+    {
+     "role": "President (Palestinian Authority)",
+     "name": "Mahmoud Abbas"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Mohammad Mustafa"
+    }
+   ],
+   "EG": [
+    {
+     "role": "President",
+     "name": "Abdel Fattah el-Sisi"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Mostafa Madbouly"
+    }
+   ],
+   "MA": [
+    {
+     "role": "King",
+     "name": "Mohammed VI"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Aziz Akhannouch"
+    }
+   ],
+   "ZA": [
+    {
+     "role": "President",
+     "name": "Cyril Ramaphosa"
+    }
+   ],
+   "NG": [
+    {
+     "role": "President",
+     "name": "Bola Tinubu"
+    }
+   ],
+   "DZ": [
+    {
+     "role": "President",
+     "name": "Abdelmadjid Tebboune"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Sifi Ghrieb"
+    }
+   ],
+   "LY": [
+    {
+     "role": "Chairman of the Presidential Council",
+     "name": "Mohamed al-Menfi"
+    },
+    {
+     "role": "Prime Minister (Tripoli government)",
+     "name": "Abdul Hamid Dbeibeh"
+    }
+   ],
+   "CD": [
+    {
+     "role": "President",
+     "name": "Félix Tshisekedi"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Judith Suminwa"
+    }
+   ],
+   "AU": [
+    {
+     "role": "Prime Minister",
+     "name": "Anthony Albanese"
+    }
+   ],
+   "NZ": [
+    {
+     "role": "Prime Minister",
+     "name": "Christopher Luxon"
+    }
+   ],
+   "ID": [
+    {
+     "role": "President",
+     "name": "Prabowo Subianto"
+    }
+   ],
+   "MY": [
+    {
+     "role": "Prime Minister",
+     "name": "Anwar Ibrahim"
+    }
+   ],
+   "TH": [
+    {
+     "role": "Prime Minister",
+     "name": "Anutin Charnvirakul"
+    }
+   ],
+   "SG": [
+    {
+     "role": "Prime Minister",
+     "name": "Lawrence Wong"
+    }
+   ],
+   "PH": [
+    {
+     "role": "President",
+     "name": "Ferdinand Marcos Jr."
+    }
+   ],
+   "KH": [
+    {
+     "role": "Prime Minister",
+     "name": "Hun Manet"
+    }
+   ],
+   "BD": [
+    {
+     "role": "President",
+     "name": "Mirza Fakhrul Islam Alamgir"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Tarique Rahman"
+    }
+   ],
+   "PK": [
+    {
+     "role": "President",
+     "name": "Asif Ali Zardari"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Shehbaz Sharif"
+    }
+   ],
+   "AF": [
+    {
+     "role": "Supreme Leader",
+     "name": "Hibatullah Akhundzada"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Hasan Akhund"
+    }
+   ],
+   "KP": [
+    {
+     "role": "Party leader and President of State Affairs",
+     "name": "Kim Jong Un"
+    },
+    {
+     "role": "Premier",
+     "name": "Pak Thae-song"
+    }
+   ],
+   "BR": [
+    {
+     "role": "President",
+     "name": "Luiz Inácio Lula da Silva"
+    }
+   ],
+   "AR": [
+    {
+     "role": "President",
+     "name": "Javier Milei"
+    }
+   ],
+   "CL": [
+    {
+     "role": "President",
+     "name": "José Antonio Kast"
+    }
+   ],
+   "PE": [
+    {
+     "role": "President",
+     "name": "Keiko Fujimori"
+    }
+   ],
+   "CO": [
+    {
+     "role": "President",
+     "name": "Abelardo de la Espriella"
+    }
+   ],
+   "VE": [
+    {
+     "role": "Acting President",
+     "name": "Delcy Rodríguez"
+    }
+   ],
+   "CU": [
+    {
+     "role": "President and party leader",
+     "name": "Miguel Díaz-Canel"
+    },
+    {
+     "role": "Prime Minister",
+     "name": "Manuel Marrero Cruz"
+    }
+   ],
+   "PA": [
+    {
+     "role": "President",
+     "name": "José Raúl Mulino"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+    "publisher": "Wikipedia",
+    "title": "List of current heads of state and government",
+    "published_at": null,
+    "retrieved_at": "2026-12-21T09:16:00Z",
+    "official": false,
+    "language": "en"
+   }
+  ]
+ },
+ "notes": [
+  {
+   "pair": "AU-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "BH-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CL-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CO-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IL-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "KR-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "MA-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "OM-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "PA-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "PE-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "SG-US",
+   "kind": "trade_agreement",
+   "since": null,
+   "text": "A US free trade agreement is in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/trade-agreements/free-trade-agreements",
+     "publisher": "US Trade Representative",
+     "title": "Free trade agreements",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "JP-US",
+   "kind": "defence_treaty",
+   "since": "1951-09-08",
+   "text": "The first US-Japan security treaty was signed in 1951.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://avalon.law.yale.edu/subject_menus/mutdef.asp",
+     "publisher": "Avalon Project, Yale Law School",
+     "title": "US defence treaties, 1949 to 1954",
+     "published_at": null,
+     "retrieved_at": "2026-12-17T12:14:00Z",
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "KR-US",
+   "kind": "defence_treaty",
+   "since": "1953-10-01",
+   "text": "US-Korea mutual defence treaty signed.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://avalon.law.yale.edu/subject_menus/mutdef.asp",
+     "publisher": "Avalon Project, Yale Law School",
+     "title": "US defence treaties, 1949 to 1954",
+     "published_at": null,
+     "retrieved_at": "2026-12-17T12:14:00Z",
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "PH-US",
+   "kind": "defence_treaty",
+   "since": "1951-08-30",
+   "text": "US-Philippines mutual defence treaty signed.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://avalon.law.yale.edu/subject_menus/mutdef.asp",
+     "publisher": "Avalon Project, Yale Law School",
+     "title": "US defence treaties, 1949 to 1954",
+     "published_at": null,
+     "retrieved_at": "2026-12-17T12:14:00Z",
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "AU-US",
+   "kind": "defence_treaty",
+   "since": "1951-09-01",
+   "text": "ANZUS security treaty signed.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://avalon.law.yale.edu/subject_menus/mutdef.asp",
+     "publisher": "Avalon Project, Yale Law School",
+     "title": "US defence treaties, 1949 to 1954",
+     "published_at": null,
+     "retrieved_at": "2026-12-17T12:14:00Z",
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "NZ-US",
+   "kind": "defence_treaty",
+   "since": "1951-09-01",
+   "text": "ANZUS security treaty signed. The US suspended its duties to New Zealand in September 1986.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://history.state.gov/milestones/1945-1952/anzus",
+     "publisher": "US Department of State, Office of the Historian",
+     "title": "The ANZUS Treaty",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "DK-US",
+   "kind": "defence_treaty",
+   "since": "1951-04-27",
+   "text": "Agreement on the defence of Greenland signed.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://avalon.law.yale.edu/subject_menus/mutdef.asp",
+     "publisher": "Avalon Project, Yale Law School",
+     "title": "US defence treaties, 1949 to 1954",
+     "published_at": null,
+     "retrieved_at": "2026-12-17T12:14:00Z",
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CN-US",
+   "kind": "trade_truce",
+   "since": "2025-11-07",
+   "text": "US duties on China were lowered under a trade arrangement from November 2025.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2025/11/07/2025-19826/modifying-reciprocal-tariff-rates-consistent-with-the-economic-and-trade-arrangement-between-the",
+     "publisher": "Federal Register",
+     "title": "Modifying reciprocal tariff rates consistent with the economic and trade arrangement between the US and China",
+     "published_at": "2025-11-07",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CN-US",
+   "kind": "trade_truce",
+   "since": "2026-12-23",
+   "text": "US officials said the truce now runs to 10 July 2027. China's foreign ministry gave no details.",
+   "evidence_class": "reported",
+   "sources": [
+    {
+     "url": "https://www.axios.com/2026/12/23/china-trade-truce-chips",
+     "publisher": "Axios",
+     "title": "China trade truce and chips",
+     "published_at": "2026-12-23",
+     "retrieved_at": "2026-12-25T22:13:00Z",
+     "official": false,
+     "language": "en"
+    },
+    {
+     "url": "https://www.mfa.gov.cn/eng/xw/fyrbt/202612/t20261224_12085881.html",
+     "publisher": "Ministry of Foreign Affairs, China",
+     "title": "Regular press conference on December 24, 2026",
+     "published_at": "2026-12-24",
+     "retrieved_at": "2026-12-26T05:39:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IN-US",
+   "kind": "trade_agreement",
+   "since": "2026-12-14",
+   "text": "Talks on an interim trade agreement were substantially concluded. It is not signed.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/JS%20on%20Interim%20BTA%2012.14.2026.pdf",
+     "publisher": "US Trade Representative",
+     "title": "Joint statement on an interim bilateral trade agreement",
+     "published_at": "2026-12-14",
+     "retrieved_at": "2026-12-26T06:13:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IN-US",
+   "kind": "trade_dispute",
+   "since": "2026-12-03",
+   "text": "The US proposed action against India over excess factory capacity (Section 301).",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24550/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+     "publisher": "Federal Register",
+     "title": "Section 301 investigation of India: excess capacity",
+     "published_at": "2026-12-03",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "KR-US",
+   "kind": "trade_dispute",
+   "since": "2026-12-03",
+   "text": "The US proposed action against South Korea over excess factory capacity (Section 301).",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24555/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+     "publisher": "Federal Register",
+     "title": "Section 301 investigation of Korea: excess capacity",
+     "published_at": "2026-12-03",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CH-US",
+   "kind": "trade_dispute",
+   "since": "2026-12-03",
+   "text": "The US proposed action against Switzerland over excess factory capacity (Section 301).",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24547/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+     "publisher": "Federal Register",
+     "title": "Section 301 investigation of Switzerland: excess capacity",
+     "published_at": "2026-12-03",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "EU-US",
+   "kind": "trade_dispute",
+   "since": "2026-12-03",
+   "text": "The US proposed action against the EU over excess factory capacity (Section 301).",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24543/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+     "publisher": "Federal Register",
+     "title": "Section 301 investigation of the EU: excess capacity",
+     "published_at": "2026-12-03",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "EU-US",
+   "kind": "trade_agreement",
+   "since": "2025-09-25",
+   "text": "The US put into effect the tariff parts of a US-EU framework.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2025/09/25/2025-18660/implementing-certain-tariff-related-elements-of-the-us-eu-framework-on-an-agreement-on-reciprocal",
+     "publisher": "Federal Register",
+     "title": "Implementing certain tariff-related elements of the US-EU framework",
+     "published_at": "2025-09-25",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "JP-US",
+   "kind": "trade_agreement",
+   "since": "2025-09-09",
+   "text": "The US put into effect a trade agreement with Japan.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2025/09/09/2025-17389/implementing-the-united-states-japan-agreement",
+     "publisher": "Federal Register",
+     "title": "Implementing the United States-Japan Agreement",
+     "published_at": "2025-09-09",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "KR-US",
+   "kind": "trade_agreement",
+   "since": "2025-12-04",
+   "text": "The US put into effect tariff parts of a trade and investment deal.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2025/12/04/2025-21940/implementing-certain-tariff-related-elements-of-the-us-korea-strategic-trade-and-investment-deal",
+     "publisher": "Federal Register",
+     "title": "Implementing certain tariff-related elements of the US-Korea deal",
+     "published_at": "2025-12-04",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CH-US",
+   "kind": "trade_agreement",
+   "since": "2025-12-18",
+   "text": "The US put into effect tariff parts of a framework with Switzerland and Liechtenstein.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2025/12/18/2025-23316/implementing-certain-tariff-related-elements-of-the-framework-for-a-united",
+     "publisher": "Federal Register",
+     "title": "Framework for a US-Switzerland-Liechtenstein agreement",
+     "published_at": "2025-12-18",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "BR-US",
+   "kind": "trade_dispute",
+   "since": "2026-07-20",
+   "text": "The US put a 25 percent tariff on most imports from Brazil under Section 301. A change was proposed in November 2026.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/07/20/2026-14542/notice-of-action-brazils-acts-policies-and-practices-related-to-digital-trade-and-electronic-payment",
+     "publisher": "Federal Register",
+     "title": "Notice of action: Brazil",
+     "published_at": "2026-07-20",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://www.federalregister.gov/documents/2026/11/30/2026-24231/request-for-comments-concerning-proposed-modification-of-section-301-action-on-brazils-acts-policies",
+     "publisher": "Federal Register",
+     "title": "Proposed modification of Section 301 action on Brazil",
+     "published_at": "2026-11-30",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CA-US",
+   "kind": "trade_dispute",
+   "since": "2026-07-01",
+   "text": "The US did not agree to renew the USMCA in its current form. It stays in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review",
+     "publisher": "US Trade Representative",
+     "title": "Ambassador Greer issues statement on the USMCA joint review",
+     "published_at": "2026-07-01",
+     "retrieved_at": "2026-12-25T20:48:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "MX-US",
+   "kind": "trade_dispute",
+   "since": "2026-07-01",
+   "text": "The US did not agree to renew the USMCA in its current form. It stays in force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review",
+     "publisher": "US Trade Representative",
+     "title": "Ambassador Greer issues statement on the USMCA joint review",
+     "published_at": "2026-07-01",
+     "retrieved_at": "2026-12-25T20:48:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IR-US",
+   "kind": "sanctions",
+   "since": "2026-02-06",
+   "text": "US order on threats from the government of Iran.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/02/addressing-threats-to-the-united-states-by-the-government-of-iran/",
+     "publisher": "White House",
+     "title": "Addressing threats to the United States by the government of Iran",
+     "published_at": "2026-02-06",
+     "retrieved_at": "2026-12-26T03:39:51Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IR-US",
+   "kind": "sanctions",
+   "since": "2026-10-21",
+   "text": "The US put into effect a new law on sanctions against Russia and Iran.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/10/21/2026-21599/implementing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026",
+     "publisher": "Federal Register",
+     "title": "Implementing the Sanctioning Russia and Iran Act of 2026",
+     "published_at": "2026-10-21",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "RU-US",
+   "kind": "sanctions",
+   "since": "2026-10-21",
+   "text": "The US put into effect a new law on sanctions against Russia and Iran.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/10/21/2026-21599/implementing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026",
+     "publisher": "Federal Register",
+     "title": "Implementing the Sanctioning Russia and Iran Act of 2026",
+     "published_at": "2026-10-21",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CU-US",
+   "kind": "sanctions",
+   "since": "2026-01-29",
+   "text": "US order on threats from the government of Cuba.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/01/addressing-threats-to-the-united-states-by-the-government-of-cuba/",
+     "publisher": "White House",
+     "title": "Addressing threats to the United States by the government of Cuba",
+     "published_at": "2026-01-29",
+     "retrieved_at": "2026-12-26T03:39:51Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "US-VE",
+   "kind": "sanctions",
+   "since": "2026-02-20",
+   "text": "The US national emergency on Venezuela was continued, while licences for oil trade were widened in 2026.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/02/20/2026-03502/continuation-of-the-national-emergency-with-respect-to-venezuela",
+     "publisher": "Federal Register",
+     "title": "Continuation of the national emergency with respect to Venezuela",
+     "published_at": "2026-02-20",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://www.federalregister.gov/documents/2026/09/30/2026-20012/publication-of-venezuela-sanctions-regulations-web-general-license-5w",
+     "publisher": "Federal Register",
+     "title": "Venezuela general license 5W",
+     "published_at": "2026-09-30",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "SY-US",
+   "kind": "sanctions_relief",
+   "since": "2026-12-10",
+   "text": "The US eased export rules for Syria.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25027/revisions-to-syrias-country-group-status-under-the-export-administration-regulations",
+     "publisher": "Federal Register",
+     "title": "Revisions to Syria's country group status",
+     "published_at": "2026-12-10",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "KP-US",
+   "kind": "sanctions",
+   "since": "2026-06-24",
+   "text": "The US national emergency on North Korea was continued.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.federalregister.gov/documents/2026/06/24/2026-12836/continuation-of-the-national-emergency-with-respect-to-north-korea",
+     "publisher": "Federal Register",
+     "title": "Continuation of the national emergency with respect to North Korea",
+     "published_at": "2026-06-24",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "AM-US",
+   "kind": "declaration",
+   "since": "2026-12-15",
+   "text": "Signed a declaration on a transport route through the South Caucasus.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+     "publisher": "White House",
+     "title": "The Trump Route for International Peace and Prosperity Accords Declaration",
+     "published_at": "2026-12-15",
+     "retrieved_at": "2026-12-26T03:39:51Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "AZ-US",
+   "kind": "declaration",
+   "since": "2026-12-15",
+   "text": "Signed a declaration on a transport route through the South Caucasus.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+     "publisher": "White House",
+     "title": "The Trump Route for International Peace and Prosperity Accords Declaration",
+     "published_at": "2026-12-15",
+     "retrieved_at": "2026-12-26T03:39:51Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "KZ-US",
+   "kind": "declaration",
+   "since": "2026-12-15",
+   "text": "Signed a declaration on a transport route through the South Caucasus.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+     "publisher": "White House",
+     "title": "The Trump Route for International Peace and Prosperity Accords Declaration",
+     "published_at": "2026-12-15",
+     "retrieved_at": "2026-12-26T03:39:51Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "TR-US",
+   "kind": "declaration",
+   "since": "2026-12-15",
+   "text": "Signed a declaration on a transport route through the South Caucasus.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+     "publisher": "White House",
+     "title": "The Trump Route for International Peace and Prosperity Accords Declaration",
+     "published_at": "2026-12-15",
+     "retrieved_at": "2026-12-26T03:39:51Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "AM-AZ",
+   "kind": "declaration",
+   "since": "2026-12-15",
+   "text": "Both signed a declaration to respect each other's borders and open a transport route.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+     "publisher": "White House",
+     "title": "The Trump Route for International Peace and Prosperity Accords Declaration",
+     "published_at": "2026-12-15",
+     "retrieved_at": "2026-12-26T03:39:51Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IR-RU",
+   "kind": "treaty",
+   "since": "2025-10-02",
+   "text": "Treaty on a comprehensive strategic partnership came into force.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.iranwatch.org/library/governments/russia/ministry-foreign-affairs/foreign-ministry-statement-connection-entry-force-treaty-comprehensive-strategic-partnership",
+     "publisher": "Russian Foreign Ministry, copy kept by Iran Watch",
+     "title": "Statement on the entry into force of the treaty",
+     "published_at": "2025-10-02",
+     "retrieved_at": null,
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "KP-RU",
+   "kind": "defence_treaty",
+   "since": "2024-12-04",
+   "text": "Partnership treaty with mutual defence came into force. Sources name 4 or 5 December.",
+   "evidence_class": "reported",
+   "sources": [
+    {
+     "url": "https://tass.com/world/1882445/amp",
+     "publisher": "TASS (Russian state agency)",
+     "title": "Russia-DPRK strategic partnership treaty enters force: KCNA",
+     "published_at": "2024-12-05",
+     "retrieved_at": null,
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "PK-SA",
+   "kind": "defence_treaty",
+   "since": "2025-09-17",
+   "text": "Mutual defence agreement: aggression against one counts as aggression against both.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://mofa.gov.pk/press-releases/joint-statement-on-the-state-visit-of-prime-minister-of-the-islamic-republic-of-pakistan-muhammad-shehbaz-sharif-to-the-kingdom-of-saudi-arabia",
+     "publisher": "Ministry of Foreign Affairs, Pakistan",
+     "title": "Joint statement on the state visit",
+     "published_at": "2025-09-17",
+     "retrieved_at": "2026-12-25T22:52:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IN-PK",
+   "kind": "dispute",
+   "since": "2026-07-03",
+   "text": "India says the Indus Waters Treaty remains suspended.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://newsonair.gov.in/mea-spokesperson-randhir-jaiswal-says-indus-waters-treaty-remains-in-abeyance/",
+     "publisher": "News On AIR (Indian public broadcaster)",
+     "title": "MEA spokesperson says Indus Waters Treaty remains in abeyance",
+     "published_at": "2026-07-03",
+     "retrieved_at": "2026-12-09T18:21:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CN-JP",
+   "kind": "export_control",
+   "since": "2026-02-24",
+   "text": "China barred exports of goods with military use to 20 Japanese bodies and put 20 more on a watch list.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_da787bd648714a1fa5dd12133ddeb9f0.html",
+     "publisher": "Ministry of Commerce, China",
+     "title": "Remarks on export control measures targeting Japan",
+     "published_at": "2026-02-24",
+     "retrieved_at": "2026-12-26T01:38:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "KH-TH",
+   "kind": "ceasefire",
+   "since": "2025-12-27",
+   "text": "Ceasefire signed, in effect from noon on 27 December 2025.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.mfa.go.th/en/content/statement-th-cam-border-situ-271225-en",
+     "publisher": "Ministry of Foreign Affairs, Thailand",
+     "title": "Outcome of the 3rd special meeting of the General Border Committee",
+     "published_at": "2025-12-27",
+     "retrieved_at": "2026-12-24T10:03:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IR-SA",
+   "kind": "agreement",
+   "since": "2023-03-10",
+   "text": "Agreed in Beijing to restore diplomatic relations.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.mfa.gov.cn/eng/zy/gb/202405/t20240531_11367487.html",
+     "publisher": "Ministry of Foreign Affairs, China",
+     "title": "Joint trilateral statement",
+     "published_at": "2023-03-10",
+     "retrieved_at": "2026-12-25T17:26:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "AE-IR",
+   "kind": "dispute",
+   "since": "2026",
+   "text": "UN Security Council resolution 2817 (2026) condemned Iran's attacks on Gulf states.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://press.un.org/en/2026/sc16405.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council 10189th meeting",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IR-SA",
+   "kind": "dispute",
+   "since": "2026",
+   "text": "UN Security Council resolution 2817 (2026) condemned Iran's attacks on Gulf states.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://press.un.org/en/2026/sc16405.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council 10189th meeting",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IR-QA",
+   "kind": "dispute",
+   "since": "2026",
+   "text": "UN Security Council resolution 2817 (2026) condemned Iran's attacks on Gulf states.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://press.un.org/en/2026/sc16405.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council 10189th meeting",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IR-KW",
+   "kind": "dispute",
+   "since": "2026",
+   "text": "UN Security Council resolution 2817 (2026) condemned Iran's attacks on Gulf states.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://press.un.org/en/2026/sc16405.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council 10189th meeting",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "BH-IR",
+   "kind": "dispute",
+   "since": "2026",
+   "text": "UN Security Council resolution 2817 (2026) condemned Iran's attacks on Gulf states.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://press.un.org/en/2026/sc16405.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council 10189th meeting",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IR-OM",
+   "kind": "dispute",
+   "since": "2026",
+   "text": "UN Security Council resolution 2817 (2026) condemned Iran's attacks on Gulf states.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://press.un.org/en/2026/sc16405.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council 10189th meeting",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "CN-PH",
+   "kind": "dispute",
+   "since": "2016-07-12",
+   "text": "An arbitration award was issued on the South China Sea. China did not take part.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://pca-cpa.org/en/cases/7/",
+     "publisher": "Permanent Court of Arbitration",
+     "title": "The South China Sea Arbitration",
+     "published_at": "2016-07-12",
+     "retrieved_at": "2026-12-25T12:01:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "IL-LB",
+   "kind": "agreement",
+   "since": "2026-06-26",
+   "text": "Signed a framework agreement in Washington as a first step towards peace. Hezbollah is not part of it.",
+   "evidence_class": "reported",
+   "sources": [
+    {
+     "url": "https://www.opb.org/article/2026/06/26/israel-and-lebanon-sign-framework-agreement-with-us-in-first-step-toward-peace-rubio-says/",
+     "publisher": "OPB",
+     "title": "Israel and Lebanon sign framework agreement with US",
+     "published_at": "2026-06-26",
+     "retrieved_at": null,
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "BR-EU",
+   "kind": "trade_agreement",
+   "since": "2026-05-01",
+   "text": "The EU-Mercosur interim trade agreement applies provisionally.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://policy.trade.ec.europa.eu/news/eu-mercosur-interim-trade-agreement-starts-provisionally-apply-2026-04-30_en",
+     "publisher": "European Commission",
+     "title": "EU-Mercosur interim trade agreement starts to provisionally apply",
+     "published_at": "2026-04-30",
+     "retrieved_at": "2026-10-03T02:22:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "AR-EU",
+   "kind": "trade_agreement",
+   "since": "2026-05-01",
+   "text": "The EU-Mercosur interim trade agreement applies provisionally.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://policy.trade.ec.europa.eu/news/eu-mercosur-interim-trade-agreement-starts-provisionally-apply-2026-04-30_en",
+     "publisher": "European Commission",
+     "title": "EU-Mercosur interim trade agreement starts to provisionally apply",
+     "published_at": "2026-04-30",
+     "retrieved_at": "2026-10-03T02:22:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "pair": "EU-IN",
+   "kind": "trade_agreement",
+   "since": "2026-12-09",
+   "text": "The EU Council approved signing a free trade agreement, set for 16 December 2026. Press reports say it has since been signed. It still needs the European Parliament.",
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+     "publisher": "Council of the EU",
+     "title": "EU-India: Council greenlights signature of free trade agreement",
+     "published_at": "2026-12-09",
+     "retrieved_at": "2026-12-21T03:09:00Z",
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://www.brusselstimes.com/2455238/landmark-eu-india-trade-deal-reshapes-ties-for-a-quarter-of-global-economy",
+     "publisher": "The Brussels Times",
+     "title": "Landmark EU-India trade deal reshapes ties",
+     "published_at": null,
+     "retrieved_at": "2026-12-25T12:47:00Z",
+     "official": false,
+     "language": "en"
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "id": "white-house",
+   "name": "White House",
+   "kind": "government_body",
+   "country": "US",
+   "role": "Issues orders on tariffs, sanctions and national emergencies.",
+   "links": [
+    {
+     "to": "country:IR",
+     "kind": "sanctions"
+    },
+    {
+     "to": "country:RU",
+     "kind": "sanctions"
+    },
+    {
+     "to": "country:CU",
+     "kind": "sanctions"
+    },
+    {
+     "to": "country:VE",
+     "kind": "sanctions"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/02/addressing-threats-to-the-united-states-by-the-government-of-iran/",
+     "publisher": "White House",
+     "title": "Addressing threats to the United States by the government of Iran",
+     "published_at": "2026-02-06",
+     "retrieved_at": "2026-12-26T03:39:51Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "ustr",
+   "name": "US Trade Representative",
+   "kind": "government_body",
+   "country": "US",
+   "role": "Negotiates trade agreements and runs Section 301 cases.",
+   "links": [
+    {
+     "to": "country:IN",
+     "kind": "negotiates"
+    },
+    {
+     "to": "country:BR",
+     "kind": "trade case"
+    },
+    {
+     "to": "bloc:EU",
+     "kind": "trade case"
+    },
+    {
+     "to": "country:CH",
+     "kind": "trade case"
+    },
+    {
+     "to": "country:KR",
+     "kind": "trade case"
+    },
+    {
+     "to": "bloc:USMCA",
+     "kind": "negotiates"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review",
+     "publisher": "US Trade Representative",
+     "title": "Ambassador Greer issues statement on the USMCA joint review",
+     "published_at": "2026-07-01",
+     "retrieved_at": "2026-12-25T20:48:00Z",
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://www.federalregister.gov/documents/2026/12/03/2026-24550/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+     "publisher": "Federal Register",
+     "title": "Section 301 investigation of India: excess capacity",
+     "published_at": "2026-12-03",
+     "retrieved_at": "2026-12-26T04:02:59Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "ofac",
+   "name": "OFAC, US Treasury",
+   "kind": "government_body",
+   "country": "US",
+   "role": "Keeps the US lists of sanctioned people, companies and ships.",
+   "links": [
+    {
+     "to": "country:RU",
+     "kind": "lists names"
+    },
+    {
+     "to": "country:IR",
+     "kind": "lists names"
+    },
+    {
+     "to": "country:CN",
+     "kind": "lists names"
+    },
+    {
+     "to": "country:MX",
+     "kind": "lists names"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+     "publisher": "US Treasury, OFAC",
+     "title": "Specially Designated Nationals list",
+     "published_at": null,
+     "retrieved_at": "2026-12-26T03:40:09Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "mofcom",
+   "name": "Ministry of Commerce, China",
+   "kind": "government_body",
+   "country": "CN",
+   "role": "Runs Chinese export controls and trade talks.",
+   "links": [
+    {
+     "to": "country:JP",
+     "kind": "export controls"
+    },
+    {
+     "to": "country:US",
+     "kind": "negotiates"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_da787bd648714a1fa5dd12133ddeb9f0.html",
+     "publisher": "Ministry of Commerce, China",
+     "title": "Remarks on export control measures targeting Japan",
+     "published_at": "2026-02-24",
+     "retrieved_at": "2026-12-26T01:38:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "mfa-cn",
+   "name": "Ministry of Foreign Affairs, China",
+   "kind": "government_body",
+   "country": "CN",
+   "role": "Speaks for China abroad. Hosted the Iran-Saudi deal of 2023.",
+   "links": [
+    {
+     "to": "country:IR",
+     "kind": "mediator"
+    },
+    {
+     "to": "country:SA",
+     "kind": "mediator"
+    },
+    {
+     "to": "country:JP",
+     "kind": "protests to"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.mfa.gov.cn/eng/zy/gb/202405/t20240531_11367487.html",
+     "publisher": "Ministry of Foreign Affairs, China",
+     "title": "Joint trilateral statement",
+     "published_at": "2023-03-10",
+     "retrieved_at": "2026-12-25T17:26:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "ec",
+   "name": "European Commission",
+   "kind": "government_body",
+   "country": "EU",
+   "role": "Negotiates and applies EU trade agreements.",
+   "links": [
+    {
+     "to": "bloc:MERCOSUR",
+     "kind": "trade agreement"
+    },
+    {
+     "to": "country:IN",
+     "kind": "trade agreement"
+    },
+    {
+     "to": "country:US",
+     "kind": "negotiates"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://policy.trade.ec.europa.eu/news/eu-mercosur-interim-trade-agreement-starts-provisionally-apply-2026-04-30_en",
+     "publisher": "European Commission",
+     "title": "EU-Mercosur interim trade agreement starts to provisionally apply",
+     "published_at": "2026-04-30",
+     "retrieved_at": "2026-10-03T02:22:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "eu-council",
+   "name": "Council of the EU",
+   "kind": "government_body",
+   "country": "EU",
+   "role": "Member governments approve EU trade agreements here.",
+   "links": [
+    {
+     "to": "country:IN",
+     "kind": "trade agreement"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+     "publisher": "Council of the EU",
+     "title": "EU-India: Council greenlights signature of free trade agreement",
+     "published_at": "2026-12-09",
+     "retrieved_at": "2026-12-21T03:09:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "unsc",
+   "name": "UN Security Council",
+   "kind": "international_body",
+   "country": null,
+   "role": "Adopts binding resolutions. China, France, Russia, the UK and the US can veto.",
+   "links": [
+    {
+     "to": "country:IR",
+     "kind": "condemned attacks"
+    },
+    {
+     "to": "actor:houthis",
+     "kind": "monitors attacks"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://press.un.org/en/2026/sc16405.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council 10189th meeting",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://press.un.org/en/2026/sc16412.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council resolution 2826 (2026)",
+     "published_at": "2026-07-14",
+     "retrieved_at": "2026-11-30T00:16:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "nato",
+   "name": "NATO",
+   "kind": "alliance",
+   "country": null,
+   "role": "Defence alliance of 32 countries.",
+   "links": [
+    {
+     "to": "bloc:NATO",
+     "kind": "is"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.nato.int/en/about-us/organization/nato-member-countries",
+     "publisher": "NATO",
+     "title": "NATO member countries",
+     "published_at": null,
+     "retrieved_at": "2026-12-26T03:47:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "opec",
+   "name": "OPEC",
+   "kind": "international_body",
+   "country": null,
+   "role": "Oil producers that agree on output. The UAE left on 1 May 2026.",
+   "links": [
+    {
+     "to": "bloc:OPEC",
+     "kind": "is"
+    },
+    {
+     "to": "commodity:oil",
+     "kind": "sets output"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.eia.gov/todayinenergy/detail.php?id=67804",
+     "publisher": "US Energy Information Administration",
+     "title": "UAE's exit from OPEC+ reduced the group's share of crude oil production and capacity",
+     "published_at": null,
+     "retrieved_at": "2026-10-26T08:49:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "wto",
+   "name": "World Trade Organization",
+   "kind": "international_body",
+   "country": null,
+   "role": "Keeps the register of trade agreements.",
+   "links": [
+    {
+     "to": "bloc:CPTPP",
+     "kind": "registers"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://rtais.wto.org/UI/PublicShowMemberRTAIDCard.aspx?rtaid=1218",
+     "publisher": "World Trade Organization",
+     "title": "Accession of the United Kingdom to the CPTPP",
+     "published_at": null,
+     "retrieved_at": null,
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "pca",
+   "name": "Permanent Court of Arbitration",
+   "kind": "international_body",
+   "country": null,
+   "role": "Hears disputes between states.",
+   "links": [
+    {
+     "to": "country:CN",
+     "kind": "ruled on"
+    },
+    {
+     "to": "country:PH",
+     "kind": "ruled on"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://pca-cpa.org/en/cases/7/",
+     "publisher": "Permanent Court of Arbitration",
+     "title": "The South China Sea Arbitration",
+     "published_at": "2016-07-12",
+     "retrieved_at": "2026-12-25T12:01:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "gcc",
+   "name": "Gulf Cooperation Council",
+   "kind": "international_body",
+   "country": null,
+   "role": "Six Gulf monarchies.",
+   "links": [
+    {
+     "to": "bloc:GCC",
+     "kind": "is"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://www.gcc-sg.org/en/AboutUs/Pages/FoundingDay.aspx",
+     "publisher": "Gulf Cooperation Council",
+     "title": "Founding day",
+     "published_at": null,
+     "retrieved_at": "2026-12-24T09:28:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "asean",
+   "name": "ASEAN",
+   "kind": "international_body",
+   "country": null,
+   "role": "Eleven countries of South-East Asia. Observed the Thai-Cambodian ceasefire.",
+   "links": [
+    {
+     "to": "bloc:ASEAN",
+     "kind": "is"
+    },
+    {
+     "to": "country:TH",
+     "kind": "observer"
+    },
+    {
+     "to": "country:KH",
+     "kind": "observer"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://asean.org/forging-a-new-era-timor-leste-admitted-into-asean/",
+     "publisher": "ASEAN",
+     "title": "Forging a new era: Timor-Leste admitted into ASEAN",
+     "published_at": "2025-10-26",
+     "retrieved_at": "2026-12-25T18:10:00Z",
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://www.mfa.go.th/en/content/statement-th-cam-border-situ-271225-en",
+     "publisher": "Ministry of Foreign Affairs, Thailand",
+     "title": "Outcome of the 3rd special meeting of the General Border Committee",
+     "published_at": "2025-12-27",
+     "retrieved_at": "2026-12-24T10:03:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "sco",
+   "name": "Shanghai Cooperation Organisation",
+   "kind": "international_body",
+   "country": null,
+   "role": "Security and economic group led by China and Russia.",
+   "links": [
+    {
+     "to": "bloc:SCO",
+     "kind": "is"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://eng.sectsco.org/20231127/1168690.html",
+     "publisher": "Shanghai Cooperation Organisation",
+     "title": "What is the SCO?",
+     "published_at": null,
+     "retrieved_at": "2026-12-26T08:53:00Z",
+     "official": true,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "houthis",
+   "name": "Houthis",
+   "kind": "armed_group",
+   "country": "YE",
+   "role": "Control part of Yemen. The UN tracks their attacks on ships in the Red Sea.",
+   "links": [
+    {
+     "to": "commodity:shipping",
+     "kind": "attacks"
+    },
+    {
+     "to": "country:YE",
+     "kind": "rival government"
+    }
+   ],
+   "evidence_class": "fact",
+   "sources": [
+    {
+     "url": "https://press.un.org/en/2026/sc16412.doc.htm",
+     "publisher": "United Nations",
+     "title": "Security Council resolution 2826 (2026)",
+     "published_at": "2026-07-14",
+     "retrieved_at": "2026-11-30T00:16:00Z",
+     "official": true,
+     "language": "en"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "publisher": "Wikipedia",
+     "title": "List of current heads of state and government",
+     "published_at": null,
+     "retrieved_at": "2026-12-21T09:16:00Z",
+     "official": false,
+     "language": "en"
+    }
+   ]
+  },
+  {
+   "id": "hezbollah",
+   "name": "Hezbollah",
+   "kind": "armed_group",
+   "country": "LB",
+   "role": "Armed group in Lebanon. Left out of the Israel-Lebanon framework of June 2026.",
+   "links": [
+    {
+     "to": "country:LB",
+     "kind": "based in"
+    },
+    {
+     "to": "country:IL",
+     "kind": "fights"
+    }
+   ],
+   "evidence_class": "reported",
+   "sources": [
+    {
+     "url": "https://www.opb.org/article/2026/06/26/israel-and-lebanon-sign-framework-agreement-with-us-in-first-step-toward-peace-rubio-says/",
+     "publisher": "OPB",
+     "title": "Israel and Lebanon sign framework agreement with US",
+     "published_at": "2026-06-26",
+     "retrieved_at": null,
+     "official": false,
+     "language": "en"
+    }
+   ]
+  }
+ ],
+ "lng_exports_2025": {
+  "unit": "billion cubic feet a day",
+  "world": 56.3,
+  "countries": {
+   "US": {
+    "value": 15.1,
+    "share": 0.26
+   },
+   "QA": {
+    "value": 10.6,
+    "share": 0.19
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=67864",
+    "publisher": "US Energy Information Administration",
+    "title": "Global LNG trade volumes reached record high in 2025",
+    "published_at": null,
+    "retrieved_at": "2026-10-26T22:55:00Z",
+    "official": true,
+    "language": "en"
+   }
+  ]
+ },
+ "readings": {
+  "read_at": "2026-12-26",
+  "days_valid": 45,
+  "note": "A reader opened the busiest day behind each status on 26 December 2026 and looked at the addresses of the stories. One or two days per pair.",
+  "pairs": {
+   "SG-US": {
+    "fits": true,
+    "text": "Mostly the case of Megaspeed, a Singapore firm accused of passing on Nvidia chips. A real trade control issue."
+   },
+   "CN-SG": {
+    "fits": true,
+    "text": "Partly the same chip case, partly unrelated stories."
+   },
+   "SA-US": {
+    "fits": false,
+    "text": "Houthi attacks on Riyadh airport, not a dispute between Saudi Arabia and the US."
+   },
+   "PK-SA": {
+    "fits": false,
+    "text": "Pakistanis hurt in attacks on Saudi Arabia, and Pakistani troops sent to help. The two act together."
+   },
+   "IR-SA": {
+    "fits": true,
+    "text": "Attacks on Saudi airports by the Houthis, whom Iran backs."
+   },
+   "NL-US": {
+    "fits": false,
+    "text": "Unrelated crime and film stories, with a few on US sanctions against the court in The Hague."
+   },
+   "TW-US": {
+    "fits": false,
+    "text": "An arrest in California for spying on Taiwan's leaders for China. Not a dispute between Taiwan and the US."
+   },
+   "BE-US": {
+    "fits": false,
+    "text": "Celebrity news from Brussels."
+   },
+   "JP-US": {
+    "fits": false,
+    "text": "Pearl Harbor anniversary stories. Not a present dispute."
+   },
+   "CN-RU": {
+    "fits": true,
+    "text": "The meeting of the US, Chinese and Russian presidents in Shenzhen in November."
+   },
+   "CN-PH": {
+    "fits": false,
+    "text": "Reports on the Asian summits in November that name both countries. Little about the two together."
+   },
+   "ES-GB": {
+    "fits": false,
+    "text": "Travel, celebrity and crime stories."
+   },
+   "CN-US": {
+    "fits": true,
+    "text": "The November summit in Shenzhen and the dispute over chips, at the same time. The two pull in opposite directions."
+   }
+  }
+ }
+}

@@ -1,0 +1,139 @@
+from,to,kind,named_again
+ADSK,AMZN,supplier,2026-03-03
+AKAM,Telefonica,customer,2026-02-20
+AMD,GlobalFoundries,contract_manufacturer,2026-02-04
+AMD,OpenAI,customer,2026-02-04
+AMT,T,customer,2026-02-24
+AMT,TMUS,customer,2026-02-24
+AMT,Telefónica,customer,2026-02-24
+AMT,VZ,customer,2026-02-24
+AOS,LOW,customer,2026-02-10
+APTV,GM,customer,2026-02-06
+ATO,EnLink Gas Marketing,supplier,2026-11-16
+ATO,Symmetry Energy Solutions,supplier,2026-11-16
+BBY,AAPL,supplier,2026-03-18
+BBY,HPQ,supplier,2026-03-18
+BBY,Samsung,supplier,2026-03-18
+BBY,Sony,supplier,2026-03-18
+BR,Kyndryl,supplier,2026-08-04
+CARR,Watsco,customer,2026-02-05
+CCI,T,customer,2026-02-23
+CCI,TMUS,customer,2026-02-23
+CCI,VZ,customer,2026-02-23
+CHD,WMT,customer,2026-02-12
+CI,CNC,customer,2026-02-26
+CLX,WMT,customer,2026-08-07
+CMI,Anhui Jianghuai Automobile Group,customer,2026-02-10
+CMI,China National Heavy Duty Truck Group,customer,2026-02-10
+CMI,Daimler Truck,customer,2026-02-10
+CMI,PCAR,customer,2026-02-10
+CMI,Stellantis,customer,2026-02-10
+CMI,Traton,customer,2026-02-10
+CMI,Volkswagen,customer,2026-02-10
+CNP,Sunrise Coal,supplier,2026-02-19
+COR,Walgreens,customer,2026-11-24
+DAL,AXP,customer,2026-02-11
+DAL,Airbus,supplier,2026-02-11
+DAL,SkyWest Airlines,supplier,2026-02-11
+DPZ,KO,supplier,2026-02-23
+ECHO,SpaceX,supplier,2026-03-02
+ECHO,T,supplier,2026-03-02
+ECHO,TMUS,supplier,2026-03-02
+EOG,Heritage Petroleum,customer,2026-02-24
+EOG,National Gas Company of Trinidad and Tobago,customer,2026-02-24
+EQT,Blue Racer Midstream,supplier,2026-02-18
+ES,Algonquin Gas Transmission,supplier,2026-02-17
+ES,Tennessee Gas Pipeline,supplier,2026-02-17
+FFIV,FLEX,contract_manufacturer,2026-11-17
+FICO,EFX,customer,2026-11-06
+FICO,Experian,customer,2026-11-06
+FICO,TransUnion,customer,2026-11-06
+FTNT,AMD,supplier,2026-02-25
+FTNT,AVGO,supplier,2026-02-25
+FTNT,INTC,supplier,2026-02-25
+FTNT,MRVL,supplier,2026-02-25
+FTNT,MSFT,supplier,2026-02-25
+GEN,AVGO,supplier,2026-05-21
+GILD,CAH,customer,2026-02-24
+GILD,COR,customer,2026-02-24
+GILD,MCK,customer,2026-02-24
+GM,LG Energy Solution,supplier,2026-01-27
+HRL,WMT,customer,2025-12-05
+HWM,GE,customer,2026-02-12
+HWM,RTX,customer,2026-02-12
+INTC,ASML,supplier,2026-01-23
+KHC,WMT,customer,2026-02-12
+KMB,WMT,customer,2026-02-12
+LDOS,US government,customer,2026-02-17
+LLY,CAH,customer,2026-02-12
+LLY,COR,customer,2026-02-12
+LLY,MCK,customer,2026-02-12
+LRCX,MU,customer,2026-08-07
+LRCX,Samsung,customer,2026-08-07
+MAS,FERG,customer,2026-02-10
+MAS,LOW,customer,2026-02-10
+MKC,PEP,customer,2026-01-22
+MKC,WMT,customer,2026-01-22
+NVDA,Fabrinet,contract_manufacturer,2026-02-25
+NVDA,MU,supplier,2026-02-25
+NVDA,SK hynix,supplier,2026-02-25
+NVDA,Samsung,supplier,2026-02-25
+NVDA,Wistron,contract_manufacturer,2026-02-25
+O,7-Eleven,customer,2026-02-25
+O,DG,customer,2026-02-25
+O,FDX,customer,2026-02-25
+O,WMT,customer,2026-02-25
+O,WYNN,customer,2026-02-25
+O,Walgreens,customer,2026-02-25
+PCAR,CMI,supplier,2026-02-18
+PCAR,Magna International,supplier,2026-02-18
+PCAR,ZF Friedrichshafen,supplier,2026-02-18
+PEP,WMT,customer,2026-02-03
+PG,WMT,customer,2026-08-04
+PLD,AMZN,customer,2026-02-13
+PLD,FDX,customer,2026-02-13
+PLD,HD,customer,2026-02-13
+PLD,PEP,customer,2026-02-13
+PLD,UPS,customer,2026-02-13
+QCOM,AAPL,customer,2026-11-04
+QCOM,Amkor,contract_manufacturer,2026-11-04
+QCOM,GlobalFoundries,contract_manufacturer,2026-11-04
+QCOM,STATSChipPAC,contract_manufacturer,2026-11-04
+QCOM,Samsung,customer,2026-11-04
+REG,Albertsons,customer,2026-02-13
+REG,TJX,customer,2026-02-13
+REGN,Catalent,contract_manufacturer,2026-02-04
+SBAC,T,customer,2026-02-27
+SBAC,TMUS,customer,2026-02-27
+SBAC,VZ,customer,2026-02-27
+SNDK,Kioxia,supplier,2026-08-17
+SRE,PEMEX,supplier,2026-02-26
+SRE,Tangguh PSC,supplier,2026-02-26
+SWK,LOW,customer,2026-02-24
+SWKS,AAPL,customer,2026-11-10
+SYF,FISV,supplier,2026-02-06
+TDG,Airbus,customer,2026-11-10
+TDG,BA,customer,2026-11-10
+TGT,AAPL,supplier,2026-03-11
+TGT,DIS,supplier,2026-03-11
+TGT,Levi's,supplier,2026-03-11
+TRMB,Benchmark,contract_manufacturer,2026-02-25
+TRMB,JBL,contract_manufacturer,2026-02-25
+TSLA,Panasonic,supplier,2026-01-29
+TSN,WMT,customer,2026-11-16
+TTWO,AAPL,customer,2026-05-22
+TTWO,GOOGL,customer,2026-05-22
+TTWO,MSFT,customer,2026-05-22
+TTWO,Sony,customer,2026-05-22
+TXT,US government,customer,2026-02-11
+UAL,Airbus,supplier,2026-02-12
+VEEV,AMZN,supplier,2026-03-20
+VEEV,CRM,supplier,2026-03-20
+VTRS,CAH,customer,2026-02-26
+VTRS,COR,customer,2026-02-26
+VTRS,MCK,customer,2026-02-26
+WDAY,AMZN,supplier,2026-03-06
+WDAY,GOOGL,supplier,2026-03-06
+WDAY,MSFT,supplier,2026-03-06
+WELL,Integra Healthcare,customer,2026-02-12
+WELL,Sunrise Senior Living,customer,2026-02-12

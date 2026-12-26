@@ -1,0 +1,127 @@
+{
+ "id": "section-232-anthracite-coal-2026",
+ "title": "Section 232 duties on anthracite coal",
+ "summary": "From 11 January 2027 the US charges an extra 100% on imported anthracite coal. The United Kingdom pays an extra 10%. The EU, Japan, South Korea, Taiwan, Switzerland and Liechtenstein pay 15% in total. US imports were about $29 million in 2024, so the effect is very small.",
+ "status": "signed, not in force yet",
+ "first_public": "2026-12-21",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/",
+   "what it shows": "The proclamation: rates by country and start date."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Anthracite-Coal-Annex-12.18-Staff-Sec.pdf",
+   "what it shows": "The product code 2701.11.00 and the three tariff headings."
+  }
+ ],
+ "assumptions": [
+  "Rates are compared with no extra duty, which is also the day before the start.",
+  "For the EU, Japan, South Korea, Taiwan, Switzerland and Liechtenstein, 15% is the total including the normal duty. The order does not state the normal duty, so we count the full 15%. These countries sold almost none of this coal to the US in 2024.",
+  "Trade is from 2024. A 100% duty may stop most of these imports. That is not counted.",
+  "Other uses of coal, such as making steel, use other product codes and are not covered."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "JP",
+    "KR",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "TW"
+   ],
+   "hs": [
+    "270111"
+   ],
+   "exclude_hs": [],
+   "rate": 1.0
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "JP",
+    "LI",
+    "KR",
+    "CH",
+    "TW"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "270111"
+   ],
+   "exclude_hs": [],
+   "rate": 0.15
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "GB"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "270111"
+   ],
+   "exclude_hs": [],
+   "rate": 0.1
+  }
+ ]
+}

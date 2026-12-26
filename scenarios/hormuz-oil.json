@@ -1,0 +1,186 @@
+{
+ "id": "hormuz-oil",
+ "title": "Strait of Hormuz: the oil price from here",
+ "impact_id": "hormuz-oil-shock-2026",
+ "as_of": "2026-12-26",
+ "summary": "Oil tankers still pass the Strait of Hormuz only in part. The cases show a full year at three oil prices, compared with $72 before the closure.",
+ "sources": [
+  {
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68485",
+   "what it shows": "19 November 2026: Brent averaged $124 in October. By 18 November it was more than $30 lower. Forecast: $99 in December 2026 and $86 for 2027."
+  },
+  {
+   "url": "https://www.roic.ai/news/iran-says-messages-exchanged-with-us-but-no-serious-negotiations-as-tanker-attacks-lift-oil-12-17-2026",
+   "what it shows": "17 December 2026: Brent near $88.69. Iran says no serious talks are under way. Tankers were attacked."
+  },
+  {
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67865",
+   "what it shows": "Brent peaked at $118 on 29 April and fell to $72 on 26 June 2026."
+  },
+  {
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html",
+   "what it shows": "Refined product prices rose roughly 90% since January 2026, far more than crude."
+  }
+ ],
+ "assumptions": [
+  "All prices are compared with $72, the Brent price before the closure in February 2026.",
+  "Fuel rises just enough for an average refinery to cover its dearer crude. In 2026 fuel rose more than that, so users of diesel and jet fuel may pay more than shown.",
+  "Oil is 60% of an oil and gas producer's sales (50 to 80%), our estimate. EQT and Expand Energy sell almost only gas and get no gain.",
+  "The figures are for a full year at that price."
+ ],
+ "alternative_explanations": [
+  "Oil also moves with OPEC output, world demand and stock releases.",
+  "Part of the fall since October may come from weaker demand and not from freer passage."
+ ],
+ "cases": [
+  {
+   "id": "resolves",
+   "title": "If the strait reopens and oil falls to about $79",
+   "horizon": "3 to 12 months",
+   "needs": [
+    "The US and Iran agree on terms for passage.",
+    "Insurers and tanker owners return."
+   ],
+   "evidence_for": [
+    "Iran says it would reopen the strait within two days if the US meets its demands (17 December 2026).",
+    "Brent fell to $72 in June 2026, when talks moved forward."
+   ],
+   "invalidated_by": [
+    "New attacks on tankers.",
+    "Brent stays above $90 for a month."
+   ],
+   "assumptions": [
+    "Low $72 is the June 2026 price. High $86 is the US forecast for 2027. $79 is halfway."
+   ],
+   "channels": [
+    {
+     "type": "input_price",
+     "bea": [
+      "211000"
+     ],
+     "users": [
+      "324110"
+     ],
+     "change_low": 0.0,
+     "change": 0.0972,
+     "change_high": 0.1944,
+     "makers_share_low": 0.5,
+     "makers_share": 0.6,
+     "makers_share_high": 0.8,
+     "not_makers": [
+      "EQT",
+      "EXE"
+     ]
+    },
+    {
+     "type": "input_price",
+     "bea": [
+      "324110"
+     ],
+     "change_low": 0.0,
+     "change": 0.0625,
+     "change_high": 0.1249
+    }
+   ]
+  },
+  {
+   "id": "continues",
+   "title": "If passage stays limited and oil stays near $89",
+   "horizon": "6 to 12 months",
+   "needs": [
+    "Talks go on without a deal.",
+    "Some tankers keep passing."
+   ],
+   "evidence_for": [
+    "Brent was near $89 on 17 December 2026, while no serious talks were under way."
+   ],
+   "invalidated_by": [
+    "A signed deal on passage.",
+    "A full stop of tanker traffic."
+   ],
+   "assumptions": [
+    "Low $86 is the US forecast for 2027. High $99 is its forecast for December 2026."
+   ],
+   "channels": [
+    {
+     "type": "input_price",
+     "bea": [
+      "211000"
+     ],
+     "users": [
+      "324110"
+     ],
+     "change_low": 0.1944,
+     "change": 0.2361,
+     "change_high": 0.375,
+     "makers_share_low": 0.5,
+     "makers_share": 0.6,
+     "makers_share_high": 0.8,
+     "not_makers": [
+      "EQT",
+      "EXE"
+     ]
+    },
+    {
+     "type": "input_price",
+     "bea": [
+      "324110"
+     ],
+     "change_low": 0.1249,
+     "change": 0.1517,
+     "change_high": 0.241
+    }
+   ]
+  },
+  {
+   "id": "escalates",
+   "title": "If fighting closes the strait again and oil returns to $124",
+   "horizon": "3 to 12 months",
+   "needs": [
+    "Attacks stop most tankers.",
+    "Pipelines around the strait are hit or full."
+   ],
+   "evidence_for": [
+    "Brent averaged $124 in October 2026.",
+    "Tankers were attacked in December 2026."
+   ],
+   "invalidated_by": [
+    "Tanker traffic holds despite attacks.",
+    "Large releases from oil stocks keep the price down."
+   ],
+   "assumptions": [
+    "Low $118 is the April 2026 peak. High $150 is our judgement. No source gives it."
+   ],
+   "channels": [
+    {
+     "type": "input_price",
+     "bea": [
+      "211000"
+     ],
+     "users": [
+      "324110"
+     ],
+     "change_low": 0.6389,
+     "change": 0.7222,
+     "change_high": 1.0833,
+     "makers_share_low": 0.5,
+     "makers_share": 0.6,
+     "makers_share_high": 0.8,
+     "not_makers": [
+      "EQT",
+      "EXE"
+     ]
+    },
+    {
+     "type": "input_price",
+     "bea": [
+      "324110"
+     ],
+     "change_low": 0.4106,
+     "change": 0.4641,
+     "change_high": 0.6962
+    }
+   ]
+  }
+ ]
+}

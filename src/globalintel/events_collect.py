@@ -1,0 +1,93 @@
+"""Collect news and official documents into DATA/engine.db. See docs/news.md."""
+
+from __future__ import annotations
+
+import sqlite3
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+from .http import Client
+from .sources import feeds, gdelt
+from .store import Store, utcnow
+
+INDEX = """
+CREATE TABLE IF NOT EXISTS slot (           -- GDELT files that we have read or given up on
+    name TEXT PRIMARY KEY, read_at TEXT NOT NULL, state TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS member (         -- which event a document was put in; never changed
+    source TEXT NOT NULL, source_key TEXT NOT NULL, event_id TEXT NOT NULL, added_at TEXT NOT NULL,
+    PRIMARY KEY (source, source_key));
+CREATE TABLE IF NOT EXISTS merged (         -- events later found to be one: old id, the id that stays
+    old_id TEXT PRIMARY KEY, event_id TEXT NOT NULL, merged_at TEXT NOT NULL);
+"""
+
+
+def index(data: Path) -> sqlite3.Connection:
+    """Our own small file beside the document store: slots read, and the event of each document."""
+    db = sqlite3.connect(Path(data) / "events_index.db", timeout=30)
+    db.executescript(INDEX)
+    return db
+
+
+def _new_only(store: Store, docs):
+    """GDELT lists some pages again later. The first sighting is the one we keep."""
+    for doc in docs:
+        known = store.db.execute(
+            "SELECT 1 FROM document WHERE source=? AND source_key=?", (doc.source, doc.source_key))
+        if not known.fetchone():
+            yield doc
+
+
+def collect_gdelt(store: Store, db: sqlite3.Connection, client: Client, start: datetime,
+                  end: datetime, step: timedelta, *, backfilled: bool) -> dict:
+    skip = {name for (name,) in db.execute("SELECT name FROM slot")}
+    report: dict = {}
+    _, added = store.run(
+        "gdelt_backfill" if backfilled else "gdelt",
+        _new_only(store, gdelt.fetch(client, start, end, step=step, skip=skip, report=report)),
+        backfilled=backfilled)
+    now = datetime.now(UTC)
+    done = [(name, utcnow(), "read") for name in report["read"]]
+    for line in report["missing"]:  # retry a missing file for a day, then stop asking for it
+        name = line.split(":")[0]
+        if datetime.strptime(name[:14], "%Y%m%d%H%M%S").replace(tzinfo=UTC) < now - timedelta(days=1):
+            done.append((name, utcnow(), "missing"))
+    with db:
+        db.executemany("INSERT OR IGNORE INTO slot VALUES (?,?,?)", done)
+    return {"files_read": len(report["read"]), "files_missing": report["missing"],
+            "pages_kept": report["pages"], "pages_new": added}
+
+
+def hours_missed(db: sqlite3.Connection, now: datetime) -> int:
+    """30 hours, or more if the last run is longer ago, but never more than a week."""
+    last = db.execute("SELECT max(name) FROM slot WHERE name LIKE '%/english' AND state='read'"
+                      ).fetchone()[0]
+    if not last:
+        return 30
+    gap = now - datetime.strptime(last[:14], "%Y%m%d%H%M%S").replace(tzinfo=UTC)
+    return min(168, max(30, int(gap / timedelta(hours=1)) + 4))
+
+
+def collect(data: Path, *, hours: int | None = None, days: int = 0, every: int = 60,
+            client: Client | None = None) -> dict:
+    """Feeds, then every GDELT file of the last hours, then older days in steps of every minutes."""
+    data = Path(data)
+    data.mkdir(parents=True, exist_ok=True)
+    store, db, client = Store(data / "engine.db"), index(data), client or Client(spacing=0.1)
+    store.db.execute("PRAGMA busy_timeout=30000")
+    now = datetime.now(UTC)
+    if hours is None:
+        hours = hours_missed(db, now)
+    report: dict = {"started_at": utcnow(), "feeds": feeds.fetch_all(client, store)}
+    jobs = {"gdelt": (now - timedelta(hours=hours), now, gdelt.SLOT, False)}
+    if days:
+        first = (now - timedelta(days=days)).replace(hour=0, minute=0)
+        jobs["gdelt_backfill"] = (first, now - timedelta(hours=hours), timedelta(minutes=every), True)
+    for name, (start, end, step, old) in jobs.items():
+        try:
+            report[name] = collect_gdelt(store, db, client, start, end, step, backfilled=old)
+        except Exception as exc:  # noqa: BLE001 - one failed part must not stop the others
+            report[name] = {"error": f"{type(exc).__name__}: {exc}"}
+    report["finished_at"] = utcnow()
+    return report
+
+

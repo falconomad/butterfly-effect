@@ -1,0 +1,163 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Numbers per stock for one event. Dollars are in millions, always low, central, high",
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "status",
+  "order",
+  "meaning",
+  "first",
+  "date",
+  "checked",
+  "summary",
+  "own",
+  "totals",
+  "sectors",
+  "no_dollars",
+  "evidence",
+  "notes",
+  "assumptions",
+  "sources",
+  "words",
+  "rows"
+ ],
+ "properties": {
+  "id": {
+   "$ref": "common.json#/$defs/id"
+  },
+  "title": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string"
+  },
+  "order": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "meaning": {
+   "type": "string"
+  },
+  "first": {
+   "type": "string"
+  },
+  "date": {
+   "type": "string"
+  },
+  "checked": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "own": {
+   "type": "string"
+  },
+  "totals": {
+   "type": "object",
+   "required": [
+    "cost",
+    "gain",
+    "sales"
+   ],
+   "properties": {
+    "cost": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "gain": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "sales": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "minItems": 3,
+     "maxItems": 3
+    }
+   }
+  },
+  "sectors": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 4,
+    "maxItems": 4
+   }
+  },
+  "no_dollars": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "assumptions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "array"
+   }
+  },
+  "words": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 5,
+    "maxItems": 5
+   },
+   "minItems": 1
+  }
+ }
+}

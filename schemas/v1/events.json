@@ -1,0 +1,234 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "World and policy events with their history",
+ "type": "object",
+ "required": [
+  "generated_at",
+  "events"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "event_id",
+     "title",
+     "category",
+     "summary",
+     "evidence_class",
+     "countries",
+     "actors",
+     "organisations",
+     "companies",
+     "location",
+     "first_seen",
+     "first_public",
+     "latest_development",
+     "verification",
+     "status",
+     "dimensions",
+     "history",
+     "independent_sources",
+     "languages",
+     "related",
+     "impact_id",
+     "sources"
+    ],
+    "properties": {
+     "event_id": {
+      "$ref": "common.json#/$defs/id"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "category": {
+      "enum": [
+       "conflict",
+       "diplomacy",
+       "sanctions",
+       "tariff",
+       "export_control",
+       "politics",
+       "election",
+       "trade_agreement",
+       "resource_disruption",
+       "infrastructure_attack",
+       "shipping",
+       "regulation",
+       "central_bank",
+       "economic_policy",
+       "macro_data",
+       "disaster",
+       "corporate"
+      ]
+     },
+     "summary": {
+      "type": "string"
+     },
+     "evidence_class": {
+      "$ref": "common.json#/$defs/evidence_class"
+     },
+     "countries": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/country"
+      }
+     },
+     "actors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "organisations": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "companies": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/ticker"
+      }
+     },
+     "location": {},
+     "first_seen": {
+      "$ref": "common.json#/$defs/maybe_time"
+     },
+     "first_public": {
+      "$ref": "common.json#/$defs/maybe_time"
+     },
+     "latest_development": {
+      "$ref": "common.json#/$defs/maybe_time"
+     },
+     "verification": {
+      "enum": [
+       "official",
+       "corroborated",
+       "single_source",
+       "disputed"
+      ]
+     },
+     "status": {
+      "enum": [
+       "new",
+       "developing",
+       "escalating",
+       "de-escalating",
+       "reversed",
+       "resolved",
+       "dormant"
+      ]
+     },
+     "dimensions": {
+      "type": "object",
+      "required": [
+       "severity",
+       "novelty",
+       "escalation",
+       "credibility",
+       "uncertainty",
+       "economic_significance"
+      ],
+      "properties": {
+       "severity": {
+        "$ref": "common.json#/$defs/score"
+       },
+       "novelty": {
+        "$ref": "common.json#/$defs/score"
+       },
+       "escalation": {
+        "$ref": "common.json#/$defs/score"
+       },
+       "credibility": {
+        "$ref": "common.json#/$defs/score"
+       },
+       "uncertainty": {
+        "$ref": "common.json#/$defs/score"
+       },
+       "economic_significance": {
+        "$ref": "common.json#/$defs/score"
+       }
+      },
+      "additionalProperties": false
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "at",
+        "kind",
+        "title",
+        "sources"
+       ],
+       "properties": {
+        "at": {
+         "$ref": "common.json#/$defs/maybe_time"
+        },
+        "kind": {
+         "enum": [
+          "new_event",
+          "new_development",
+          "repeat",
+          "new_evidence",
+          "material_change",
+          "official_confirmation",
+          "contradiction",
+          "reversal"
+         ]
+        },
+        "title": {
+         "type": "string"
+        },
+        "sources": {
+         "type": "array",
+         "items": {
+          "$ref": "common.json#/$defs/source"
+         }
+        }
+       }
+      }
+     },
+     "independent_sources": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "languages": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "related": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "impact_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/source"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -32,7 +32,7 @@
   }
  ],
  "assumptions": [
-  "Extra freight is written as a percentage of the value of the goods. The engine handles it like a duty, but no duty is charged and no government receives the money.",
+  "Extra freight is written as a percentage of the value of the goods. No duty is charged and no government receives the money.",
   "The rate before the war was about $2,190 from Shanghai to Los Angeles. This is worked out from $2,930 being 34% higher.",
   "High case, 3.8%: every container pays the one-off price. The rise is $6,316 minus $2,190, about $4,130, on goods worth $109,000.",
   "Low case, 0.9%: every container pays a yearly contract that rose by $1,000.",
@@ -45,7 +45,7 @@
  ],
  "channels": [
   {
-   "type": "import_duty",
+   "type": "freight",
    "countries": [
     "CN",
     "HK",

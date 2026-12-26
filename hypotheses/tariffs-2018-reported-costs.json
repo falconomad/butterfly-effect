@@ -1,0 +1,99 @@
+{
+ "id": "tariffs-2018-reported-costs",
+ "question": "Is our cost close to what companies said the 2018 and 2019 tariffs cost them?",
+ "claim": "Our central figure is between half and double the figure that the company stated.",
+ "about": "economic result",
+ "companies": "Ford, General Motors, 3M, Caterpillar, Cummins and Lennox: every S&P 500 company of today with a full-year figure in data/reported_costs.csv. General Electric is left out: the figure is for the old, whole company. Caterpillar's half-year figure is not used, because it has a full-year one.",
+ "variables": {
+  "exposure": "Our low, central and high cost in dollars, with accounts known in June 2018",
+  "outcome": "Cost that the company stated"
+ },
+ "examples": [
+  "the US tariffs of 2018 and 2019"
+ ],
+ "controls": [
+  "None. There are too few companies for a statistical test."
+ ],
+ "would_reject": "Rejected: fewer than a third within double. Supported needs at least 10 companies and 60% within double. With 6 companies the best possible outcome is inconclusive.",
+ "sources": [
+  {
+   "url": "https://www.federalregister.gov/documents/2018/06/20/2018-13248",
+   "publisher": "Federal Register",
+   "title": "Section 301 action, list 1",
+   "published_at": "2018-06-20",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2018/09/21/2018-20610",
+   "publisher": "Federal Register",
+   "title": "Section 301 action, list 3",
+   "published_at": "2018-09-21",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  },
+  {
+   "url": "https://finance.yahoo.com/news/ford-13-companies-lost-over-100000529.html",
+   "publisher": "Yahoo Finance",
+   "title": "Companies that lost money to tariffs",
+   "published_at": "2019-08-30",
+   "retrieved_at": "2026-12-26",
+   "official": false,
+   "language": "en"
+  }
+ ],
+ "caveats": [
+  "The product lists of 2018 are our approximation by heading. The official annexes could not be read.",
+  "Most stated figures do not say whether they are before counter-measures.",
+  "The figure of General Motors is a lower bound.",
+  "The company's industries, US sales and import shares are today's. They were not known at the time.",
+  "Input shares are from the 2017 table."
+ ],
+ "test": {
+  "kind": "reported_costs",
+  "minimum_companies": 10,
+  "outcome": {
+   "variable": "reported_cost"
+  },
+  "pairs": [
+   {
+    "ticker": "F",
+    "said_on": "2018-09-26",
+    "period": "2018",
+    "file": "backtest/results2018/backtest-late-2018.csv"
+   },
+   {
+    "ticker": "GM",
+    "said_on": "2019-08-30",
+    "period": "2018",
+    "file": "backtest/results2018/backtest-late-2018.csv"
+   },
+   {
+    "ticker": "MMM",
+    "said_on": "2018-07-24",
+    "period": "annualised",
+    "file": "backtest/results2018/backtest-july-2018.csv"
+   },
+   {
+    "ticker": "CAT",
+    "said_on": "2019-08-30",
+    "period": "2019",
+    "file": "backtest/results2018/backtest-2019.csv"
+   },
+   {
+    "ticker": "CMI",
+    "said_on": "2019-08-30",
+    "period": "2019",
+    "file": "backtest/results2018/backtest-2019.csv"
+   },
+   {
+    "ticker": "LII",
+    "said_on": "2019-08-30",
+    "period": "2019",
+    "file": "backtest/results2018/backtest-2019.csv"
+   }
+  ]
+ }
+}

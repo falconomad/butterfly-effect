@@ -1,0 +1,114 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Parts that every contract uses",
+ "$defs": {
+  "time": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "maybe_time": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "string",
+     "format": "date-time"
+    }
+   ]
+  },
+  "score": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0,
+   "maximum": 1
+  },
+  "ticker": {
+   "type": "string",
+   "pattern": "^[A-Z][A-Z0-9.\\-]{0,9}$"
+  },
+  "country": {
+   "type": "string",
+   "pattern": "^[A-Z]{2}$"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,119}$"
+  },
+  "evidence_class": {
+   "enum": [
+    "fact",
+    "reported",
+    "inference",
+    "hypothesis",
+    "scenario"
+   ]
+  },
+  "link_class": {
+   "enum": [
+    "confirmed_direct",
+    "confirmed_indirect",
+    "industry_level",
+    "inferred",
+    "unverified"
+   ]
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "url",
+    "publisher",
+    "official"
+   ],
+   "properties": {
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^https?://"
+    },
+    "publisher": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "published_at": {
+     "$ref": "common.json#/$defs/maybe_time"
+    },
+    "retrieved_at": {
+     "$ref": "common.json#/$defs/maybe_time"
+    },
+    "official": {
+     "type": "boolean"
+    },
+    "language": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "low_central_high": {
+   "type": "array",
+   "items": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "minItems": 3,
+   "maxItems": 3
+  }
+ }
+}

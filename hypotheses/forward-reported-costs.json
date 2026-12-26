@@ -1,0 +1,31 @@
+{
+ "id": "forward-reported-costs",
+ "question": "Do the costs that companies report from now on fall inside our range?",
+ "claim": "At least two thirds of new company figures touch our low to high range.",
+ "about": "economic result",
+ "companies": "Every S&P 500 company that states a tariff or input cost after 26 December 2026",
+ "variables": {
+  "exposure": "Our range in the ledger, written down before the statement",
+  "outcome": "Cost that the company stated"
+ },
+ "examples": [
+  "Duties in force in December 2026"
+ ],
+ "controls": [
+  "Company size alone"
+ ],
+ "would_reject": "Fewer than half inside the range after 20 statements.",
+ "sources": [
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/",
+   "publisher": "US Securities and Exchange Commission",
+   "title": "Company accounts in XBRL",
+   "published_at": null,
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  }
+ ],
+ "verdict": "Not tested yet.",
+ "caveats": []
+}

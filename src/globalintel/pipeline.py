@@ -94,21 +94,26 @@ def _plain(*words: str) -> Callable[[Context], list]:
     return lambda c: [*words, "--data", c.data]
 
 
+def _shocks(c: Context) -> list:
+    """The event files written by hand together with the published automatic ones."""
+    return ["--shocks", c.data / "shocks"]
+
+
 def _impact_args(c: Context) -> list:
-    return ["run", "--tables", c.impact, "--accounts", c.impact / "accounts.csv",
+    return ["run", "--prune", *_shocks(c), "--tables", c.impact, "--accounts", c.impact / "accounts.csv",
             "--exposures", c.data.parent / "exposures" / "exposures.parquet",
             "--debt", c.data / "debt.csv", "--out", c.impact / "results"]
 
 
 def _table_args(c: Context) -> list:
     """The two steps that trace figures through the same tables as the numbers per stock."""
-    return ["--tables", c.impact, "--accounts", c.impact / "accounts.csv",
+    return [*_shocks(c), "--tables", c.impact, "--accounts", c.impact / "accounts.csv",
             "--exposures", c.data.parent / "exposures" / "exposures.parquet",
             "--debt", c.data / "debt.csv", "--out", c.site]
 
 
 def _page_args(c: Context) -> list:
-    return ["--results", c.impact / "results", "--out", c.data / "impact_page",
+    return [*_shocks(c), "--results", c.impact / "results", "--out", c.data / "impact_page",
             "--members", c.impact / "members.csv", "--accounts", c.impact / "accounts.csv"]
 
 
@@ -123,6 +128,9 @@ STEPS = [
     Step("drafts find", "drafts", lambda c: ["find", "--db", c.db, "--data", c.data], 10),
     Step("drafts check", "drafts",
          lambda c: ["check", "--data", c.data, "--home", c.data.parent], 10),
+    Step("gather events", "pipeline", _plain("gather"), 2),
+    Step("debt", "debt", lambda c: ["--accounts", c.impact / "accounts.csv", "--cache",
+         c.data / "debt_frames", "--out", c.data / "debt.csv"], 10, "collect", days=30),
     Step("impact run", "impact", _impact_args, 10, needs=lambda c: [
         c.impact / "tables.npz", c.impact / "trade.parquet", c.impact / "accounts.csv"]),
     Step("impact page", "impact_page", _page_args, 5,
@@ -131,21 +139,49 @@ STEPS = [
     Step("transmission", "transmission", _table_args, 10, makes=("channels.json",)),
     Step("scenarios", "scenarios",
          lambda c: [*_table_args(c), "--members", c.impact / "members.csv"], 10, makes=("scenarios.json",)),
+    Step("whatif", "whatif", _table_args, 10, makes=("whatif.json",)),
     Step("graph build", "graph", _plain("build"), 15, makes=("companies.json", "links.json")),
-    Step("reactions", "reactions", _plain("site"), 15, makes=("reactions.json",)),
+    Step("reactions", "reactions", lambda c: ["site", "--data", c.data, *_shocks(c)], 15, makes=("reactions.json",)),
     Step("hypotheses page", "hypotheses", _plain("page"), 5, makes=("hypotheses.json",)),
     # The ledger itself compares with what it wrote before: only new or changed numbers are added.
-    Step("ledger freeze", "ledger", _plain("freeze"), 10),
+    Step("ledger freeze", "ledger", lambda c: ["freeze", "--data", c.data, *_shocks(c)], 10),
     # Asks the SEC for new accounts. A failure costs nothing: it is tried again the next day.
     Step("ledger due", "ledger", _plain("due"), 15, "collect", days=7),
     Step("ledger score", "ledger", _plain("score"), 5, makes=("forecasts.json",)),
     Step("health", "health", lambda c: ["--data", c.data, "--db", c.db], 5,
          makes=("health.json",)),
+    # Last, so that the app also shows the state of this run.
+    Step("app", "app_build", lambda c: ["--data", c.data, "--results", c.impact / "results",
+                                        "--out", c.data / "out" / "app"], 10),
 ]
 
 
 def installed(module: str) -> bool:
     return importlib.util.find_spec(f"globalintel.{module}") is not None
+
+
+def gather(data: Path) -> list[str]:
+    """Put the event files of the repository and the published drafts into DATA/shocks."""
+    target = data / "shocks"
+    target.mkdir(parents=True, exist_ok=True)
+    names = []
+    for path in sorted((ROOT / "shocks").glob("*.json")):
+        copy_file(path, target / path.name)
+        names.append(path.name)
+    for path in sorted((data / "drafts" / "published").glob("*.json")):
+        if path.name in names:  # an event written by hand always wins
+            continue
+        event = json.loads(path.read_text(encoding="utf-8"))
+        seen = event.get("review")
+        words = (f"Found by the program and accepted by {seen['by']} on {seen['at'][:10]}." if seen
+                 else "Found and worked out by the program. No person has checked it yet.")
+        event["assumptions"] = [words, *event.get("assumptions", [])]
+        save(target / path.name, event)
+        names.append(path.name)
+    for old in target.glob("*.json"):  # this folder is ours alone
+        if old.name not in names:
+            old.unlink()
+    return names
 
 
 def publish_impacts(c: Context) -> None:
@@ -607,7 +643,7 @@ def site(data: Path, out: Path) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("daily", "pack", "unpack", "site", "steps"):
+    for name in ("daily", "gather", "pack", "unpack", "site", "steps"):
         sub = commands.add_parser(name)
         if name != "steps":
             sub.add_argument("--data", type=Path, default=DATA)
@@ -630,6 +666,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "daily":
             return daily(Context(data, data / DB), fresh=args.fresh, only=args.only,
                          stop_after=args.stop_after)
+        if args.command == "gather":
+            print(f"{len(gather(data))} events with a description")
+            return 0
         if args.command == "steps":
             for step in STEPS:
                 print(f"{step.name:18} {step.module:13} {step.minutes:3g} min  "

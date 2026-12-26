@@ -312,6 +312,9 @@ def oil(path: Path) -> dict[str, dict]:
 
 # ---------------------------------------------------------------- trade and sanctions
 
+BACI_DAY = "2026-01-20T00:00:00Z"  # edition 202601, when the raw file is not on this machine
+
+
 def baci(base: Path, cache: Path) -> pd.DataFrame:
     """Goods trade 2024 between all countries, million dollars. The big file is read once."""
     if not cache.exists():
@@ -624,7 +627,8 @@ def build(data: Path, base: Path, repo: Path) -> dict:
                        retrieved, official=False)
     src_baci = source("https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37", "CEPII",
                       "BACI, HS22, 2024, version 202601", "2026-01-20",
-                      iso_time(base / "io" / "BACI_HS22_Y2024_V202601.csv"), official=False)
+                      iso_time(raw) if (raw := base / "io" / "BACI_HS22_Y2024_V202601.csv").exists()
+                      else BACI_DAY, official=False)
     notes = defaultdict(list)
     for n in ref["notes"]:
         notes[n["pair"]].append({k: v for k, v in n.items() if k != "pair"})
@@ -662,7 +666,8 @@ def build(data: Path, base: Path, repo: Path) -> dict:
             "sources": [src_gdelt, src_baci]})
     out_pairs.sort(key=lambda p: -abs(p["strain_3m"] or 0))
 
-    us, listed = us_trade(base / "impact"), sanctions(base / "events.db")
+    us, listed = us_trade(base / "impact"), sanctions(next(
+        p for p in (data / "engine.db", base / "events.db") if p.exists()))
     mined, liquids = minerals(folder / "usgs_minerals.csv"), oil(folder / "eia_steo.xlsx")
     leaders, lng = ref["leaders"], ref["lng_exports_2025"]
     src_usgs = source("https://www.sciencebase.gov/catalog/item/69837e43b66b01367d7ec7c7",

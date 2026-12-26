@@ -54,7 +54,9 @@ Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`, a
 | pass_through (drug distributors, freight agents) | None: suppliers or customers carry it |
 
 - All companies together cannot import more of a good than the US does. Above that, each is scaled down.
-- A maker of a protected good pays nothing for imports of that same good. Its possible gain is noted, not counted.
+- A maker of a protected good pays nothing for imports of that same good. Its possible gain is noted, not counted, except for steel and aluminium.
+- Steel and aluminium: US-made metal gets dearer by 0.1 point per point of average duty (0 to 0.3). Its makers gain that, its US buyers pay it. The central figure follows the US International Trade Commission: [+2.4% for steel under the 25% duty of 2018, +1.6% for aluminium under 10%](https://usitc.gov/press_room/news_release/2023/er0315_63679.htm). The 0.3 is our assumption.
+- Fuel: 12 airlines, cruise lines, railways and carriers use the fuel bill from their own annual report (`data/fuel_costs.csv`) in place of the 2017 industry average. Hedges are not counted.
 - Solar panels and LEDs are kept apart from chips.
 - A world price change hits the whole business, not only the US part. Resellers sell at the new price, so they show no direct effect.
 
@@ -152,7 +154,7 @@ One row per ticker. Profit effects (gain minus cost) and sales at risk are separ
 - Input shares are from 2017, and an industry average hides large differences between companies.
 - BEA assumes that all users of a good import the same share of it.
 - Duties on imported machinery and buildings (investment, not running cost) are left out.
-- US producers who gain from less foreign competition get no gain in `import_duty`.
+- US producers who gain from less foreign competition get no gain in `import_duty`, except steel and aluminium.
 - Costs of factories abroad, retaliation unless added as a shock, and currency moves are left out.
 - A company's China sales share is the newest figure in filings of about three years up to 2024, and only for China. `note` gives the filing year.
 - Factories: duty on a producer follows its US sales, because we have no figure for US production. Exporters such as Caterpillar are understated.

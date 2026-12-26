@@ -31,6 +31,8 @@ STATUS = {  # file wording: (order in the list, words, what it means for the num
                            "It has no effect yet. The figures show a full year if it takes effect."),
     "proposed": (2, "Proposed",
                  "It has no effect yet. The figures show a full year if it takes effect."),
+    "signed, not in force yet": (1, "Signed, not in force yet",
+                                 "It has no effect yet. The figures show a full year once it applies."),
     "suspended": (3, "On hold",
                   "It is not applied now. The figures show a full year if it took effect."),
     "withdrawn": (4, "Withdrawn",
@@ -43,22 +45,27 @@ EVIDENCE = {
     "industry estimate": ["Industry estimate",
                           ("An average for its industry, scaled to the company. "
                            "The company itself may differ a lot.")],
-    "company filing; industry estimate": ["Company filing and industry estimate",
+    "company filing and industry estimate": ["Company filing and industry estimate",
                                           ("Part comes from the company's own filing, "
                                            "part from industry averages.")],
+    "company link": ["From a company filing",
+                     "The company's report names the place, supplier or customer that is hit."],
+    "company link and industry estimate": ["Company filing and industry estimate",
+                                           ("The link is in the company's report. "
+                                            "Its size is an industry average.")],
     "no link found": ["No link found",
                       "Our data shows no link. This does not mean that the company is safe."],
 }
 NOTES = [  # pattern in the CSV, plain words, kinds of event it matters for (empty: all)
     (r"US share of the business not known.*",
      ("We do not know how much of its business is in the US. We assume 75%, "
-      "with a range from 50% to 100%."), {"import_duty"}),
+      "with a range from 50% to 100%."), {"import_duty", "freight", "demand", "currency"}),
     (r"US share of the business only roughly known.*",
      ("We only roughly know how much of its business is in the US, "
-      "so the range is wider."), {"import_duty"}),
+      "so the range is wider."), {"import_duty", "freight", "demand", "currency"}),
     (r"import share of its goods as the company or the press stated it",
      "The share of its goods that is imported comes from the company's own words or the press.",
-     {"import_duty"}),
+     {"import_duty", "freight"}),
     (r"passes goods or transport on at cost.*",
      ("Part of its business passes goods or transport on at cost. Suppliers or customers "
       "normally carry that part, so it is not counted here."), set()),
@@ -69,7 +76,23 @@ NOTES = [  # pattern in the CSV, plain words, kinds of event it matters for (emp
      ("It makes goods that compete with the taxed imports. It may gain from that. "
       "This possible gain is not counted."), set()),
     (r"cost of sales missing: (\d+)% of revenue assumed",
-     r"Its cost of sales is missing in our data. We assume \1% of revenue.", {"import_duty"}),
+     r"Its cost of sales is missing in our data. We assume \1% of revenue.",
+     {"import_duty", "freight", "input_price"}),
+    (r"US metal prices rise with the duty.*",
+     ("It makes metal in the US. Dearer imports let it charge more. The size of this gain follows a US "
+      "government study of the 2018 metal duties, so it is a rough estimate."), set()),
+    (r"fuel cost as the company reported it",
+     "Its fuel bill comes from its own annual report. Fuel price insurance (hedges) is not counted.",
+     set()),
+    (r"debt not known.*", "We do not know its debt, so extra interest is not estimated.", set()),
+    (r"bank or lender.*",
+     "It is a bank or lender. What higher or lower rates do to its lending income is not estimated.",
+     set()),
+    (r"debt due within a year not reported.*",
+     "It does not report how much debt is due within a year. We assume 7%, with a range from 0 to 14%.",
+     set()),
+    (r"no operating profit known.*",
+     "We do not know its operating profit, so we only estimate the change in its sales.", set()),
     (r"accounts missing.*",
      "We have no accounts for this company, so we can only show percentages.", set()),
     (r"no industry assigned", "We have not assigned it to an industry.", set()),

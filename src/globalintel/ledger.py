@@ -33,7 +33,7 @@ BASE = Path("/home/user/kgi-data")
 DATA = Path(os.environ.get("DATA", BASE / "live"))
 START = "0" * 64
 LEVELS = ("low", "central", "high")
-LIVE = ("in force", "passed, not signed", "proposed", "suspended")
+LIVE = ("in force", "signed, not in force yet", "passed, not signed", "proposed", "suspended")
 INPUTS = ("mapping.csv", "us_sales.csv", "import_shares.csv", "country_sales.csv",
           "accounts_added.csv")
 FRAMES = "https://data.sec.gov/api/xbrl/frames/us-gaap/{tag}/USD/{period}.json"

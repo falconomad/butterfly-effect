@@ -141,7 +141,8 @@ def impacts(results: Path, data: Path, out: Out, companies: dict[str, list]) -> 
         if not SAFE_ID.fullmatch(path.stem):
             log(f"{path.name} was left out: only letters, digits and hyphens are allowed")
             continue
-        about = next((p for p in (ROOT / "shocks" / f"{path.stem}.json",
+        about = next((p for p in (data / "shocks" / f"{path.stem}.json",
+                                  ROOT / "shocks" / f"{path.stem}.json",
                                   data / "drafts" / "published" / f"{path.stem}.json")
                       if p.exists()), None)
         try:

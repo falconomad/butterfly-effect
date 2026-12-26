@@ -23,6 +23,14 @@ UNKNOWN_US_SHARE = (0.5, 0.75, 1.0)  # share of the business in the US when no f
 UNDISCLOSED = (0.0, 1.0, 2.0)  # country sales against the industry average when not disclosed
 PASSES_ON = "passes goods or transport on at cost: that part is not counted as its own"
 SHELTERED = "makes goods that compete with the taxed imports: a possible gain is not counted"
+METALS = ("3311", "3312", "3313")  # steel, steel products and aluminium in the BEA codes
+# How far the price of US-made metal rises per point of duty. Central: the US International Trade
+# Commission found +2.4% for steel under the 25% duty of 2018 and +1.6% for aluminium under 10%
+# (publication 5405, March 2023). It is not measured for other goods, so they get no gain.
+HOME_RISE = (0.0, 0.1, 0.3)
+METAL_GAIN = "US metal prices rise with the duty: gain of the makers after an official study of 2018"
+FUEL = "324110"
+STATED_FUEL = "fuel cost as the company reported it"
 KINDS = ("import_duty", "export_limit", "foreign_sales_limit", "input_price", "freight",
          "supply_loss", "interest_rate", "currency", "demand")
 # pass_through: distributors and agents whose suppliers or customers carry the cost by contract.
@@ -371,6 +379,7 @@ class Company:
     imported: tuple | None = None  # share of its US goods that is imported, as the company said
     made_in: dict[str, tuple] = field(default_factory=dict)  # ISO2 -> share of its goods made there
     debt: dict = field(default_factory=dict)  # total, due_1y in dollars; bank: True or False
+    fuel: float | None = None  # fuel bill as a share of revenue, from its annual report
 
 
 def bundle(t: Tables, code: str) -> np.ndarray:
@@ -425,10 +434,16 @@ def duty_costs(t: Tables, channels: list[dict]) -> dict:
             added += levels(channel, "rate")[:, None] * covers(t.trade, channel)
     paid = by_commodity(t, added * t.trade["imports"].to_numpy())
     rate = divide(paid, by_commodity(t, t.trade["imports"].to_numpy()))
-    direct = rate @ t.b_imp
+    # Buyers of US-made metal pay the rise that its makers gain. Metal works sell to each other,
+    # so they are left out as buyers.
+    metals = np.array([k.startswith(METALS) for k in t.c])
+    makers = np.array([k.startswith(METALS) for k in t.j])
+    rise = np.zeros_like(rate) if channels and channels[0]["type"] == "freight" else (
+        rate * metals * np.array(HOME_RISE)[:, None])
+    direct = rate @ t.b_imp + rise @ t.b_dom * ~makers
     full = np.array([t.price(row) for row in direct])
     return {"rate": rate, "direct": direct, "indirect": full - direct, "duty": paid.sum(axis=1),
-            "domestic": full @ t.market, "gain": np.zeros((3, len(t.j))),
+            "domestic": full @ t.market, "gain": rise @ t.mix.T,
             "set": np.zeros(len(t.c), dtype=bool), "not_makers": set()}
 
 
@@ -521,6 +536,10 @@ def segment_costs(t: Tables, s: dict, company: Company, segment: tuple, world: b
             own = s["rate"][:, t.ci[code]]
             if own[1] >= SHELTER:  # buys less abroad of the very good that the duty protects
                 direct = direct - own * t.b_imp[t.ci[code], n]
+        if world and company.fuel is not None and FUEL in t.ci:
+            # The company's own fuel bill takes the place of the average of its industry.
+            c = t.ci[FUEL]
+            direct = direct + s["rate"][:, c] * (company.fuel - t.b_all[c, n])
         share = plants if role == "producer" else us
         out["direct"] += weight * share * direct
         out["suppliers"] += weight * share * s["indirect"][:, n] * passed
@@ -540,6 +559,7 @@ def shelter(t: Tables, shock: dict, company: Company) -> bool:
     """Whether a good part of what the company makes competes with imports that pay the duty."""
     made = sum((w * t.mix[t.ji[c]] for role, c, w in company.segments
                 if role == "producer" and c in t.ji), np.zeros(len(t.c)))
+    made = made * np.array([not k.startswith(METALS) for k in t.c])  # metal makers do get a gain
     return float(made @ shock["rate"][1]) >= SHELTER
 
 
@@ -772,8 +792,12 @@ def evaluate(t: Tables, event: dict, companies: list[Company]) -> tuple[pd.DataF
         parts = {k: np.zeros(3) for k in ("direct", "suppliers", "gain", "sales_at_risk")}
         evidence = set()
         sales_change, seen, earns = np.zeros(3), bool(orders or moves), margin(company)
+        fuel_used = metal_gain = False
         for shock, world in costs:
             found = company_costs(t, shock, company, world, cap)
+            metal_gain |= not world and bool(found["gain"].any())
+            fuel_used |= (world and company.fuel is not None and FUEL in t.ci
+                          and bool(shock["rate"][:, t.ci[FUEL]].any()))
             for key, value in found.items():
                 parts[key] += value
             if any(v.any() for v in found.values()):
@@ -790,6 +814,11 @@ def evaluate(t: Tables, event: dict, companies: list[Company]) -> tuple[pd.DataF
                 if (first + second).any():
                     evidence.add(source)
         notes = [company.note] if company.note else []
+        if fuel_used:
+            notes.append(STATED_FUEL)
+            evidence.add("company filing")
+        if metal_gain:
+            notes.append(METAL_GAIN)
         for channel in kinds["interest_rate"]:
             extra = interest_cost(company, channel)
             if company.debt.get("bank"):
@@ -884,7 +913,7 @@ def read_links(path: Path) -> dict[str, dict[str, tuple]]:
         return found
     for r in pd.read_csv(path, dtype=str, keep_default_na=False).to_dict("records"):
         place = r.get("to", "")
-        if (r.get("kind") in ("made_in", "contract_manufacturer") and place.startswith("country:")
+        if (r.get("status") != "not named again" and r.get("kind") in ("made_in", "contract_manufacturer") and place.startswith("country:")
                 and r.get("confidence") != "low"
                 and r.get("link") in ("confirmed_direct", "confirmed_indirect", "")):
             share = r.get("share", "")
@@ -935,12 +964,17 @@ def read_companies(accounts: Path, mapping: Path, us_sales: Path | None, exposur
     if (folder / "country_sales.csv").exists():
         for r in pd.read_csv(folder / "country_sales.csv", keep_default_na=False).to_dict("records"):
             sales.setdefault(r["ticker"], {})[r["country"]] = float(r["share"])
-            china[r["ticker"]] = (float(r["share"]), r["fiscal_year"])
+            if r["country"] == "CN":
+                china[r["ticker"]] = (float(r["share"]), r["fiscal_year"])
     imported = {}
     if (folder / "import_shares.csv").exists():
         for r in pd.read_csv(folder / "import_shares.csv").to_dict("records"):
             if r.get("used") == "yes":
                 imported[r["ticker"]] = (r["use_low"], r["use_central"], r["use_high"])
+    fuel = {}
+    if (folder / "fuel_costs.csv").exists():
+        for r in pd.read_csv(folder / "fuel_costs.csv").dropna(subset=["fuel_cost_usd"]).to_dict("records"):
+            fuel[r["ticker"]] = r["fuel_cost_usd"] / r["revenue_usd"]
     made_in, owed = read_links(folder / "links.csv"), read_debt(debt)
     companies = []
     for ticker in sorted(set(held.index) | set(segments)):
@@ -960,7 +994,8 @@ def read_companies(accounts: Path, mapping: Path, us_sales: Path | None, exposur
             float(first(row, "operating_income")),
             [(r, c, w / total) for r, c, w in parts], None if found is None or pd.isna(found) else float(found),
             sales.get(ticker, {}), "; ".join(notes),
-            rough.get(ticker), imported.get(ticker), made_in.get(ticker, {}), owed.get(ticker, {})))
+            rough.get(ticker), imported.get(ticker), made_in.get(ticker, {}), owed.get(ticker, {}),
+            fuel.get(ticker)))
     return companies
 
 
@@ -968,7 +1003,12 @@ def run(args: argparse.Namespace) -> None:
     t = load(args.tables)
     companies = read_companies(args.accounts, args.mapping, args.us_sales, args.exposures, args.debt)
     args.out.mkdir(parents=True, exist_ok=True)
-    for path in sorted(args.shocks.glob("*.json")):
+    files = sorted(args.shocks.glob("*.json"))
+    if args.prune and files:
+        for old in args.out.glob("*.csv"):
+            if old.stem not in {p.stem for p in files}:
+                old.unlink()
+    for path in files:
         event = json.loads(path.read_text())
         frame, totals = evaluate(t, event, companies)
         frame.to_csv(args.out / f"{event['id']}.csv", index=False, float_format="%.6g")
@@ -994,6 +1034,8 @@ def main() -> None:
     parser.add_argument("--us-sales", type=Path, default=Path("data/us_sales.csv"))
     parser.add_argument("--shocks", type=Path, default=Path("shocks"))
     parser.add_argument("--out", type=Path, default=data / "impact/results")
+    parser.add_argument("--prune", action="store_true",
+                        help="remove results of events that no longer have a file")
     args = parser.parse_args()
     if args.command == "tables":
         for side, v in build(args.io, args.tables).items():

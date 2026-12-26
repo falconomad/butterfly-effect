@@ -307,3 +307,28 @@ def test_small_goods_that_the_tables_do_not_show(t):
     # The good itself is counted at its real weight in the commodity (here all of it).
     row, _ = one(t, shock, company("importer", "331000"))
     assert row["sales_at_risk_central_pct_revenue"] == pytest.approx(100 * 0.8 * 6 / 12)
+
+
+def test_steel_makers_gain_what_buyers_of_home_steel_pay(t):
+    t.c = t.j = ["331110", "336000"]
+    t.trade["commodity"] = t.trade["commodity"].replace("331000", "331110")
+    t.__post_init__()
+    # 10% average duty x 0.1 = 1% higher home price. The mill earns 1% of its sales.
+    mill, _ = one(t, DUTY, company(code="331110"))
+    assert mill["gain_central_pct_revenue"] == pytest.approx(1.0)
+    assert im.METAL_GAIN in mill["note"]
+    # Cars: 1% on imported metal, and 300 - 100 = 200 of home metal per 1000 x 1% = 0.2%.
+    cars, _ = one(t, DUTY, company())
+    assert cars["direct_cost_central_pct_revenue"] == pytest.approx(1.2)
+
+
+def test_own_fuel_bill_replaces_the_average(t):
+    t.c = t.j = ["324110", "336000"]
+    t.trade["commodity"] = t.trade["commodity"].replace("331000", "324110")
+    t.__post_init__()
+    shock = {"type": "input_price", "bea": ["324110"], "change": 0.2}
+    average, _ = one(t, shock, company())
+    own, _ = one(t, shock, company(fuel=0.5))
+    assert average["direct_cost_central_pct_revenue"] == pytest.approx(6.0)
+    assert own["direct_cost_central_pct_revenue"] == pytest.approx(10.0)
+    assert im.STATED_FUEL in own["note"] and "company filing" in own["evidence"]

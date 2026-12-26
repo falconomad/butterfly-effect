@@ -524,3 +524,17 @@ def test_over_http(data):
         assert no.value.code == 405
         no.value.close()
         server.shutdown()
+
+
+def test_gather_joins_hand_files_and_published_drafts(tmp_path):
+    published = tmp_path / "drafts" / "published"
+    published.mkdir(parents=True)
+    (published / "new-duty.json").write_text(json.dumps({"id": "new-duty", "assumptions": ["a"]}))
+    (published / "hormuz-oil-shock-2026.json").write_text('{"id": "x"}')
+    (tmp_path / "shocks").mkdir()
+    (tmp_path / "shocks" / "gone.json").write_text("{}")
+    names = pipeline.gather(tmp_path)
+    made = json.loads((tmp_path / "shocks" / "new-duty.json").read_text())
+    assert "No person has checked it" in made["assumptions"][0] and made["assumptions"][1] == "a"
+    assert json.loads((tmp_path / "shocks/hormuz-oil-shock-2026.json").read_text())["id"] != "x"
+    assert not (tmp_path / "shocks" / "gone.json").exists() and "new-duty.json" in names

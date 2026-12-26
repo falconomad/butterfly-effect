@@ -81,7 +81,7 @@ One row per ticker. Profit effects (gain minus cost) and sales at risk are separ
 | Rank correlation in dollars | 0.71 (company size alone: 0.67) |
 | Rank correlation in percent of revenue | 0.67 |
 
-- Many reported figures cover part of a year, or do not say whether they are before counter-measures. That favours no particular direction with certainty.
+- Many reported figures cover part of a year, or do not say whether they are before counter-measures.
 - Method and inputs were corrected after a separate review, before the final comparison but after a first look at it. So this is not a blind test.
 - The April 2025 plan compares badly: our median is 0.34 of the reported figure. Companies then counted duties on China of up to 145%, which that event file does not contain.
 - The model's duty for August 2025 is $456bn a year on 2024 trade. Actual collections were about $30bn a month in September 2025, including older duties. Buyers switched, claimed exemptions or bought less. Real costs are therefore lower than these gross figures.

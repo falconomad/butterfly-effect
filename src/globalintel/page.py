@@ -45,8 +45,11 @@ SOURCES = {
 CSS = """
 :root{color-scheme:light dark;--bg:#f6f0e4;--card:#fffaf0;--ink:#231d15;--soft:#5b5041;
 --line:#8a7c67;--link:#7a3a00;--warn:#8c1d10}
-@media(prefers-color-scheme:dark){:root{--bg:#0e0d0c;--card:#191714;--ink:#ece6db;--soft:#b5ab9b;
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0d0c;--card:#191714;--ink:#ece6db;--soft:#b5ab9b;
 --line:#7d7365;--link:#f2b272;--warn:#ff9e8c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0d0c;--card:#191714;--ink:#ece6db;--soft:#b5ab9b;
+--line:#7d7365;--link:#f2b272;--warn:#ff9e8c}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0 auto;padding:16px;max-width:860px;background:var(--bg);color:var(--ink);
 font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -297,7 +300,10 @@ def render(store: Store, now: datetime | None = None) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; \
 style-src 'unsafe-inline'; script-src 'sha256-{digest}'; base-uri 'none'; form-action 'none'">
-<title>US trade and technology controls</title><style>{CSS}</style></head><body>
+<title>US trade and technology controls</title>
+<meta name="claude:search" content="Timeline of official US tariffs, export controls and sanctions. \
+Open an event to see its stages, dates and official sources. Filter by kind or search by word.">
+<style>{CSS}</style></head><body>
 <header><h1>US trade and technology controls</h1>
 <p>What US authorities published, when it was first public, and when we received it.</p>
 <p class="m">Page built: {when(now.isoformat())}. Newest document: {day(newest)}.</p>

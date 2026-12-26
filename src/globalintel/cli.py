@@ -6,6 +6,7 @@ import argparse
 from datetime import date, timedelta
 
 from .http import Client
+from .page import write_page
 from .sources import federal_register as fr
 from .sources import ofac, screening_list, white_house
 from .store import Store
@@ -21,11 +22,15 @@ FEDERAL_REGISTER = {
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["backfill", "daily"])
+    parser.add_argument("command", choices=["backfill", "daily", "page"])
     parser.add_argument("--db", required=True)
     parser.add_argument("--start", type=date.fromisoformat, default=date(2016, 1, 1))
     parser.add_argument("--only", nargs="*", help="run only these jobs")
+    parser.add_argument("--out", help="page: the HTML file to write")
     args = parser.parse_args()
+    if args.command == "page":
+        print(write_page(args.db, args.out))
+        return
     backfill = args.command == "backfill"
     today = date.today()
     start = args.start if backfill else today - timedelta(days=7)

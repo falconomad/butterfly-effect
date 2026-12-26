@@ -19,6 +19,9 @@ OTHER_TOPICS = re.compile(
 TRADE = re.compile(
     r"Section 301|301 |Tariff|Import|Export|Trade|Technology|Investment|Investor|Military"
     r"|Applications|TikTok|WeChat|Normalization|Semiconductor|Acquisition", re.IGNORECASE)
+FOREIGN_ADVERSARY = re.compile(  # measures aimed at China whose titles do not name it
+    r"Information and Communications Technology and Services|TikTok|WeChat|ByteDance"
+    r"|Countries of Concern", re.IGNORECASE)
 AGENCIES = {
     "industry-and-security-bureau": "export_control",
     "trade-representative-office-of-united-states": "tariff",
@@ -43,14 +46,15 @@ def family(row: dict) -> str | None:
         return None
     if row["type"] == "Presidential Document":
         continuing = title.startswith("Continuation of the National Emergency")
-        named = CHINA.search(title) or re.search(
-            r"Information and Communications Technology and Services|TikTok|WeChat", title)
-        return "presidential" if named and TRADE.search(title) and not continuing else None
+        named = (CHINA.search(title) and TRADE.search(title)) or FOREIGN_ADVERSARY.search(title)
+        return "presidential" if named and not continuing else None
     slugs = {agency.get("slug") for agency in row["agencies"]}
     for slug, name in AGENCIES.items():
         if slug in slugs:
             if name == "export_control":
-                found = row["type"] in ("Rule", "Proposed Rule") and CHINA.search(text)
+                found = row["type"] in ("Rule", "Proposed Rule") and (
+                    CHINA.search(text) or re.search("Connected Vehicles", title)
+                )
             else:
                 found = CHINA.search(title)
             return name if found else None

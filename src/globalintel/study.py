@@ -33,7 +33,10 @@ class Panel:
         self.members = members
         shares = pd.read_parquet(data / "exposures/exposures.parquet")
         shares["accepted_at"] = shares["accepted_at"].dt.tz_convert("America/New_York")
-        self.filings = shares.sort_values("accepted_at")
+        # The old DuPont and old Dow kept filing as subsidiaries after the 2017 merger.
+        merged = shares["cik"].isin([30554, 29915]) & (shares["accepted_at"] >= "2017-09-01")
+        self.filings = shares[~merged].sort_values("accepted_at")
+        self.names = members.groupby("ticker")["listed_as"].agg(set).to_dict()
         self._cache: dict = {}
 
     def shares(self, i: int) -> pd.Series:
@@ -41,12 +44,21 @@ class Panel:
         before = self.days[i - 1]
         close = before.tz_localize("America/New_York") + pd.Timedelta(hours=16)
         known = self.filings[self.filings["accepted_at"] < close]
-        newest = known.drop_duplicates("ticker", keep="last")
-        fresh = newest[newest["accepted_at"] >= close - pd.Timedelta(days=MAX_AGE_DAYS)]
+        fresh = known[known["accepted_at"] >= close - pd.Timedelta(days=MAX_AGE_DAYS)]
+        newest = fresh.drop_duplicates("ticker", keep="last").set_index("ticker")
         m = self.members
-        inside = set(m.loc[(m["start"] <= before) & (m["end"] > before), "ticker"])
-        fresh = fresh[(fresh["class"] == "measured") & fresh["ticker"].isin(inside)]
-        return fresh.set_index("ticker")["china_share"]
+        now = m[(m["start"] <= before) & (m["end"] > before)]
+        listed = set(now["listed_as"])
+        out = {}
+        for key, name in zip(now["ticker"], now["listed_as"], strict=True):
+            # The filing table may use today's name, the price key or another name of the company.
+            others = [n for n in (key, *sorted(self.names[key])) if n not in listed]
+            for alias in (name, *others):
+                if alias in newest.index:
+                    if newest.at[alias, "class"] == "measured":
+                        out[key] = newest.at[alias, "china_share"]
+                    break
+        return pd.Series(out, dtype=float)
 
     def abnormal(self, i: int, model: str) -> pd.DataFrame:
         """Abnormal returns (rows: day offset 0..20) for members with a share, around day i."""
@@ -192,7 +204,7 @@ def main() -> None:
         want = {"ease"} if name.startswith("ease") else {"tighten"}
         found = episodes(panel.days, chosen)
         found = found[found["directions"].map(lambda d, w=want: d == w)]
-        for model in FACTORS:
+        for model in FACTORS if len(found) else ():
             for window in WINDOWS:
                 results.append({"set": name, **test(panel, found, busy, window, model)})
     args.out.write_text(json.dumps(results, indent=1) + "\n")

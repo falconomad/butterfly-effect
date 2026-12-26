@@ -1,0 +1,154 @@
+document,direction,breadth,first_public,first_public_source,confidence,reason
+2016-05104,tighten,broad,2016-03-07T13:46:43+00:00,public inspection,high,Adds ZTE and affiliates to the Entity List.
+2016-06406,neither,,2016-03-18T12:46:46+00:00,public inspection,medium,Only 11 of 49 added entries are in China or Hong Kong; the rest are mainly UAE and others.
+2016-14515,neither,,2016-06-20T12:46:38+00:00,public inspection,medium,Only 8 of 31 added entries are in China or Hong Kong.
+2016-14902,neither,,2016-06-22T12:48:19+00:00,public inspection,medium,"Updates AMD validated end-user facilities and items; removal of one site, housekeeping."
+2016-21333,neither,,2016-09-02T17:10:23+00:00,public inspection,high,Address change for an existing validated end-user.
+2016-21431,neither,,2016-09-06T12:45:53+00:00,public inspection,high,Russia sanctions; China not the target.
+2016-21543,tighten,narrow,2016-09-19T12:45:22+00:00,public inspection,low,"Extends licence requirement for twelve listed Chinese entities to all items, though it offsets another rule change."
+2016-29057,neither,,2016-12-02T17:01:23+00:00,public inspection,medium,"SMIC removed as validated end-user at its own request, not a policy restriction."
+2017-00446,tighten,broad,2017-01-18T13:45:30+00:00,public inspection,medium,New Hong Kong licence-document requirement for all controlled items shipped to or via Hong Kong.
+2017-06227,ease,broad,2017-03-28T12:46:02+00:00,public inspection,medium,Removes two ZTE companies from the Entity List after settlement (also adds one person).
+2017-06228,neither,,2017-03-28T12:46:02+00:00,public inspection,high,Removals mostly outside China; one Hong Kong person only.
+2017-06857,tighten,narrow,2017-04-05T12:46:04+00:00,public inspection,low,Three of six persons added to the Unverified List are in China.
+2017-10804,neither,,2017-05-25T12:45:51+00:00,public inspection,high,"Additions are in Pakistan, Turkey and UAE."
+2017-17528,neither,,2017-08-14,https://www.federalregister.gov/documents/2017/08/17/2017-17528/,medium,Directs USTR to consider an investigation; no restriction yet.
+2017-17931,neither,,2017-08-23T12:46:11+00:00,public inspection,medium,Starts an investigation with hearing and comments; no restriction yet.
+2017-20005,tighten,narrow,2017-09-13T20:26:00+00:00,https://home.treasury.gov/news/press-releases/sm0157,high,"Blocks one Chinese-backed acquisition; Reuters story stamped 16:26 New York time, so time is approximate."
+2017-20406,neither,,2017-09-22T12:46:06+00:00,public inspection,medium,"Three removals, only one in China."
+2017-22649,ease,narrow,2017-10-20T12:45:23+00:00,public inspection,low,"Adds six Lam sites in China to the validated end-user authorization, with some technical limits."
+2018-01332,neither,,2018-01-25T13:45:37+00:00,public inspection,high,Only 1 of 23 added entries is in China.
+2018-06304,tighten,broad,2018-03-22T16:45:00+00:00,https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-signing-presidential-memorandum-targeting-chinas-economic-aggression,high,"President orders Section 301 tariffs, investment limits and WTO case; signing remarks 12:45 New York time."
+2018-07119,tighten,broad,2018-04-03T22:00:00+00:00,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/april/under-section-301-action-ustr,medium,"Proposed 25% tariff list on about $50 billion; list released 3 April evening (approximate time), after the general 22 March announcement."
+2018-13248,tighten,broad,2018-06-15,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/june/ustr-issues-tariffs-chinese-products,high,Imposes 25% tariff on $34 billion and proposes $16 billion more; announced Friday morning 15 June.
+2018-15090,tighten,broad,2018-07-10T22:30:00+00:00,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/july/statement-us-trade-representative,medium,Proposed 10% tariff list on $200 billion; released evening of 10 July (approximate time); a 18 June presidential statement had foreshadowed it.
+2018-16474,tighten,narrow,2018-07-31T12:45:31+00:00,public inspection,high,Adds 44 Chinese entities to the Entity List.
+2018-16919,tighten,broad,2018-08-01T21:30:00+00:00,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/august/statement-us-trade-representative,medium,"Comment extension that carries the possible rise of the proposed tariff from 10% to 25%, announced 1 August late afternoon (approximate time)."
+2018-17709,tighten,broad,2018-08-07T21:30:00+00:00,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/august/ustr-finalizes-second-tranche,high,"Final 25% tariff on $16 billion; announced late 7 August (PBS story 17:54 New York time, time approximate)."
+2018-18766,neither,,2018-08-31T12:45:17+00:00,public inspection,low,7 of 17 added entries are in China or Hong Kong; most are elsewhere.
+2018-20610,tighten,broad,2018-09-17T22:15:00+00:00,https://trumpwhitehouse.archives.gov/briefings-statements/statement-from-the-president-4,high,10% tariff on $200 billion rising to 25%; president statement early evening 17 September (approximate time).
+2018-20954,neither,,2018-09-25T12:45:34+00:00,public inspection,high,"Additions are in Belarus, Iran, Russia and Singapore."
+2018-21303,neither,,2018-09-27T12:45:40+00:00,public inspection,high,Conforming amendment to tariff schedule.
+2018-23693,tighten,narrow,2018-10-29T12:45:29+00:00,public inspection,high,Adds one Chinese chipmaker (Fujian Jinhua) to the Entity List.
+2018-27458,ease,broad,2018-12-01,https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-regarding-presidents-working-dinner-china,high,Postpones the rise to 25% until March 2019; announced after the Trump-Xi dinner on Saturday.
+2019-03935,ease,broad,2019-02-24,https://www.axios.com/2019/02/24/trump-tweets-china-tariff-hike-delay,high,Postpones the rise to 25% until further notice; announced by presidential post on Sunday 24 February.
+2019-09681,tighten,broad,2019-05-05,https://www.axios.com/2019/05/05/trump-china-tariffs-25-percent,high,Raises tariff on $200 billion from 10% to 25%; announced by presidential post on Sunday 5 May.
+2019-09945,tighten,narrow,2019-05-13T12:45:24+00:00,public inspection,medium,10 of 16 added entries are in China or Hong Kong.
+2019-09990,neither,,2019-05-14T12:45:22+00:00,public inspection,medium,Implementing detail for goods already in transit under the May increase.
+2019-10191,tighten,broad,2019-05-13T21:00:00+00:00,https://www.cnbc.com/2019/05/13/us-trade-set-to-impose-tariffs-on-another-300b-of-chinese-imports.html,medium,"Proposed tariff list of up to 25% on $300 billion; list released late 13 May (time approximate, not confirmed); the 5 May post had foreshadowed it."
+2019-10538,tighten,broad,2019-05-15T21:00:00+00:00,https://amp.cnn.com/cnn/2019/05/15/tech/trump-executive-order-telecom-security,medium,Lets Commerce bar foreign-adversary telecom technology; does not name China; issued late afternoon 15 May (approximate time).
+2019-10616,tighten,broad,2019-05-15T21:15:00+00:00,https://2017-2021.commerce.gov/news/press-releases/2019/05/department-commerce-announces-addition-huawei-technologies-co-ltd.html,high,Adds Huawei and affiliates to the Entity List; Commerce release about 17:15 New York time (approximate).
+2019-12104,neither,,2019-06-07T12:45:19+00:00,public inspection,medium,Two-week extension of the in-transit arrangement.
+2019-13245,tighten,narrow,2019-06-21T12:45:21+00:00,public inspection,high,Adds five Chinese supercomputing entities to the Entity List.
+2019-13376,neither,,2019-06-21T12:45:28+00:00,public inspection,high,Procedures for exclusion requests.
+2019-17409,neither,,2019-08-13T12:45:20+00:00,public inspection,low,"Only 5 of 19 added entries are in China or Hong Kong, although they include Chinese nuclear companies."
+2019-17865,tighten,broad,2019-08-01T17:26:00+00:00,https://finance.yahoo.com/news/trump-says-u-hit-300-173338887.html,high,10% tariff on the remaining $300 billion; announced by presidential post about 13:26 New York time (approximate).
+2019-17920,neither,,2019-08-19T12:45:27+00:00,public inspection,high,Extends the existing Huawei temporary licence.
+2019-17921,tighten,broad,2019-08-19T12:45:27+00:00,public inspection,high,Adds 46 more Huawei affiliates to the Entity List.
+2019-18838,tighten,broad,2019-08-23T21:00:00+00:00,https://www.ustr.gov/about-us/policy-offices/press-office/press-releases/2019/august/ustr-statement-section-301-tariff,high,Raises the $300 billion tariff from 10% to 15%; announced by presidential post about 17:00 New York time on 23 August (approximate).
+2019-18946,tighten,broad,2019-08-23T21:00:00+00:00,https://www.ustr.gov/about-us/policy-offices/press-office/press-releases/2019/august/ustr-statement-section-301-tariff,high,Proposes raising the $250 billion tariff from 25% to 30%; announced by presidential post about 17:00 New York time on 23 August (approximate).
+2019-22210,tighten,broad,2019-10-07T20:15:22+00:00,public inspection,high,Adds 28 Chinese entities including Hikvision to the Entity List.
+2019-23181,neither,,2019-10-23T12:45:20+00:00,public inspection,high,Procedures for exclusion requests.
+2019-25189,neither,,2019-11-18T16:15:18+00:00,public inspection,high,Extends the existing Huawei temporary licence.
+2019-27306,ease,broad,2019-12-13,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2019/december/united-states-and-china-reach,high,Suspends the 15 December tariffs under the phase one deal.
+2020-00904,ease,broad,2019-12-13,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2019/december/united-states-and-china-reach,high,"Cuts tariff from 15% to 7.5%, first announced with the phase one deal."
+2020-03144,neither,,2020-02-13T21:15:21+00:00,public inspection,high,Extends the existing Huawei temporary licence.
+2020-05190,neither,,2020-03-11T17:15:29+00:00,public inspection,high,Extends the existing Huawei temporary licence.
+2020-03157,neither,,2020-03-13T12:45:28+00:00,public inspection,medium,Only 2 of 24 added entities are in China.
+2020-06285,neither,,2020-03-23T12:45:53+00:00,public inspection,medium,Request for comments on possible medical-product relief; no relief granted.
+2020-07241,tighten,broad,2020-04-27T12:45:29+00:00,public inspection,high,Expands licence requirements for military end users and uses in China.
+2020-10614,neither,,2020-05-15T12:45:53+00:00,public inspection,high,Extends the existing Huawei temporary licence.
+2020-10856,tighten,broad,2020-05-15,https://2017-2021.commerce.gov/node/2922.html,high,Foreign direct product rule aimed at Huawei; Commerce release earlier the same day.
+2020-09717,neither,,2020-06-02T12:45:14+00:00,public inspection,high,Formatting correction.
+2020-10868,tighten,narrow,2020-05-22,https://www.cmtradelaw.com/2020/05/bis-adds-33-chinese-companies-to-the-entity-list/,high,"Adds nine Chinese entities over Xinjiang; announced by Commerce on 22 May 2020, bulletin on the companion list sent 15:15 New York time."
+2020-10869,tighten,narrow,2020-05-22T19:15:00+00:00,https://content.govdelivery.com/accounts/USDOC/bulletins/28cf7c5,high,"Adds 24 mostly Chinese entities; announced by Commerce on 22 May 2020, bulletin on the companion list sent 15:15 New York time."
+2020-12585,neither,,2020-06-04,https://trumpwhitehouse.archives.gov/presidential-actions/memorandum-protecting-united-states-investors-significant-risks-chinese-companies,low,Orders a study and recommendations on Chinese listings; no measure yet.
+2020-13093,ease,broad,2020-06-15,https://2017-2021.commerce.gov/node/3002.html,medium,"Lets firms share technology with Huawei in standards bodies without a licence; Commerce announced it 15 June, hour not confirmed."
+2020-15646,tighten,broad,2020-07-14T21:30:00+00:00,https://www.presidency.ucsb.edu/documents/statement-signing-the-hong-kong-autonomy-act,high,Ends preferential treatment of Hong Kong; announced at late-afternoon Rose Garden remarks (approximate time).
+2020-15827,tighten,narrow,2020-07-20T15:15:13+00:00,public inspection,high,Adds 11 Chinese entities over Xinjiang.
+2020-16278,tighten,broad,2020-06-29T21:30:00+00:00,https://2017-2021.commerce.gov/node/3048.html,high,"Suspends Hong Kong licence exceptions; Commerce statement 29 June, first dated report 17:56 New York time (approximate time)."
+2020-17699,tighten,broad,2020-08-07T02:30:00+00:00,https://techcrunch.com/2020/08/06/trump-signs-executive-orders-banning-transactions-with-tiktok-and-wechat,high,Bars transactions with ByteDance; order issued late evening 6 August (approximate time).
+2020-17700,tighten,broad,2020-08-07T02:30:00+00:00,https://techcrunch.com/2020/08/06/trump-signs-executive-orders-banning-transactions-with-tiktok-and-wechat,high,Bars WeChat transactions with Tencent; order issued late evening 6 August (approximate time).
+2020-18213,tighten,broad,2020-08-17T14:06:00+00:00,https://content.govdelivery.com/accounts/USDOC/bulletins/29a91e6,high,Widens the Huawei foreign product rule and adds affiliates; Commerce bulletin 10:06 New York time.
+2020-18909,tighten,narrow,2020-08-26T12:45:33+00:00,public inspection,medium,"31 of 61 added entries are in China or Hong Kong, including South China Sea builders."
+2020-18515,neither,,2020-09-21T12:45:14+00:00,public inspection,medium,Only 8 of 51 added entries are in China or Hong Kong; mostly Iran and UAE.
+2020-21816,neither,,2020-10-05T12:45:20+00:00,public inspection,medium,"Worldwide control on water cannon, not specific to China."
+2020-23962,tighten,broad,2020-10-28T12:45:35+00:00,public inspection,high,Stricter licence review policy for national-security items to China.
+2020-25459,tighten,broad,2020-11-12,https://www.axios.com/2020/11/12/china-military-trump-investments-ban,high,Bans US investment in Chinese military companies; reported by 15:48 New York time.
+2020-28031,tighten,broad,2020-12-18,https://www.globalsecurity.org/wmd/library/news/china/2020/china-201218-commerce02.htm,high,"Adds SMIC, DJI and others to the Entity List; Commerce release the same day."
+2020-28052,tighten,narrow,2020-12-21,https://www.bis.gov/press-release/commerce-department-will-publish-first-military-end-user-list-naming-more-100-chinese-russian-companies,medium,"First Military End User list names many Chinese firms; breadth is debatable, as it is a list of named firms."
+2020-28101,tighten,broad,2020-12-22T13:45:20+00:00,public inspection,medium,"Removes Hong Kong as a separate destination, implementing the July 2020 order."
+2021-00305,tighten,broad,2021-01-05T22:43:00+00:00,https://uk.investing.com/news/economy/exclusive-trump-signs-order-banning-transactions-with-8-chinese-apps-including-alipay-2275847?ampMode=1,high,"Bars transactions with eight Chinese apps including Tencent services; first report stamped 22:43, UK site (approximate time)."
+2021-00926,neither,,2021-01-14T13:46:07+00:00,public inspection,high,Regulations implementing an earlier order.
+2021-00995,tighten,narrow,2021-01-14T13:46:10+00:00,public inspection,high,Adds CNOOC to the Entity List and Skyrizon to the military list.
+2021-01228,tighten,broad,2021-01-14T00:30:00+00:00,https://trumpwhitehouse.archives.gov/presidential-actions/executive-order-amending-executive-order-13959-addressing-threat-securities-investments-finance-communist-chinese-military-companies,medium,Tightens the investment ban by requiring divestment; issued evening 13 January (approximate time).
+2021-04505,neither,,2021-03-02T21:15:29+00:00,public inspection,high,"Additions are in Germany, Russia and Switzerland."
+2021-07400,tighten,narrow,2021-04-08T12:45:40+00:00,public inspection,high,Adds seven Chinese supercomputing entities.
+2021-11304,neither,,2021-05-28T12:45:21+00:00,public inspection,high,Additions are in Pakistan and UAE.
+2021-12019,tighten,broad,2021-06-03,https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/06/03/fact-sheet-executive-order-addressing-the-threat-from-securities-investments-that-finance-certain-companies-of-the-peoples-republic-of-china/,high,"Replaces and widens the investment ban to 59 Chinese firms, including surveillance technology."
+2021-13395,tighten,narrow,2021-06-23T12:46:03+00:00,public inspection,high,Adds five Chinese entities over Xinjiang.
+2021-14656,tighten,narrow,2021-07-09T12:45:19+00:00,public inspection,medium,23 of 43 added entries are in China.
+2021-25808,tighten,narrow,2021-11-24T13:45:39+00:00,public inspection,medium,12 of 27 added entities are in China (quantum and chip firms); 13 are in Pakistan.
+2021-26633,neither,,2021-12-08T13:45:27+00:00,public inspection,high,"Controls on Cambodia, not China."
+2021-27406,tighten,narrow,2021-12-16T13:45:42+00:00,public inspection,high,Adds 37 mostly Chinese entities.
+2022-03029,neither,,2022-02-11T13:45:19+00:00,public inspection,high,Only one of seven added entries is in China; Huawei entry merely consolidated.
+2022-03378,neither,,2022-02-15T13:45:43+00:00,public inspection,high,Regulations implementing earlier orders.
+2022-03701,neither,,2022-02-18T13:45:42+00:00,public inspection,high,Technical correction to tariff schedule.
+2022-07643,neither,,2022-04-08T12:45:25+00:00,public inspection,high,Correction of an earlier rule.
+2022-09688,neither,,2022-05-04T12:46:00+00:00,public inspection,high,Starts the statutory review; tariffs unchanged.
+2022-14069,tighten,narrow,2022-06-28T19:06:11+00:00,public inspection,medium,"Adds 36 entities, many Chinese, over support to Russia; exact country split not checked."
+2022-18268,tighten,narrow,2022-08-23T12:45:32+00:00,public inspection,high,Adds seven Chinese space and aerospace entities.
+2022-19365,neither,,2022-09-07T12:45:24+00:00,public inspection,high,Existing tariffs continue.
+2022-19910,neither,,2022-09-15T12:45:42+00:00,public inspection,high,Russia and Belarus sanctions.
+2022-21658,tighten,broad,2022-10-07T15:15:16+00:00,public inspection,high,Broad controls on advanced chips and chipmaking items to China; released the same day.
+2022-21714,tighten,broad,2022-10-07T12:45:15+00:00,public inspection,medium,Adds 31 Chinese persons including YMTC to the Unverified List with a new escalation policy; also removes nine.
+2022-22354,neither,,2022-10-13T12:45:28+00:00,public inspection,high,Conforming amendments.
+2022-22469,neither,,2022-10-14T12:45:25+00:00,public inspection,high,Request for comments in the review.
+2022-27149,ease,narrow,2022-12-15T13:45:24+00:00,public inspection,medium,Removes 26 Chinese persons from the Unverified List; additions are Russian.
+2022-27151,tighten,broad,2022-12-15T13:45:25+00:00,public inspection,high,Adds YMTC and other mostly Chinese entities to the Entity List.
+2023-00888,tighten,broad,2023-01-17T13:45:43+00:00,public inspection,medium,Extends the October 2022 chip controls to Macau.
+2023-02835,neither,,2023-02-09T13:45:33+00:00,public inspection,high,Conforming and technical amendments.
+2023-03193,tighten,narrow,2023-02-10T21:15:16+00:00,public inspection,high,Adds six Chinese aerospace entities after the balloon incident.
+2023-03929,neither,,2023-02-24T13:45:26+00:00,public inspection,low,5 of 13 added entries are in China; action aimed at support to Russia.
+2023-04558,tighten,narrow,2023-03-02T21:15:23+00:00,public inspection,high,28 of 38 added entries are in China.
+2023-06171,tighten,narrow,2023-03-23T12:45:40+00:00,public inspection,low,"14 of 32 persons added to the Unverified List are in China, the largest group."
+2023-06663,tighten,narrow,2023-03-28T20:15:28+00:00,public inspection,low,5 of 11 additions are Chinese surveillance firms in Xinjiang; the notice does not name a large parent company.
+2023-07840,neither,,2023-04-12T15:15:16+00:00,public inspection,low,12 of 32 added entries are in China; action aimed mainly at supply to Russia.
+2023-12726,tighten,narrow,2023-06-12T15:15:16+00:00,public inspection,medium,31 of 50 added entries are in China.
+2023-17243,tighten,broad,2023-08-11T12:45:21+00:00,public inspection,high,New nuclear nonproliferation licence requirements for China and Macau.
+2023-18047,neither,,2023-08-17T20:15:15+00:00,public inspection,high,Correction.
+2023-18125,ease,narrow,2023-08-21T12:45:36+00:00,public inspection,medium,Removes 27 Chinese persons from the Unverified List.
+C1-2023-18047,neither,,2023-08-28T12:45:16+00:00,public inspection,high,Correction.
+2023-19133,neither,,2023-09-05T12:45:45+00:00,public inspection,high,Publishes general licences issued earlier.
+2023-21080,tighten,narrow,2023-09-25T12:49:40+00:00,public inspection,low,"11 of 28 added entries are in China, the largest group but not a majority."
+2023-22536,tighten,narrow,2023-10-06T15:17:02+00:00,public inspection,high,42 of 52 added entries are in China.
+2023-22873,ease,narrow,2023-10-13T12:47:18+00:00,public inspection,medium,Widens the validated end-user authorization for Samsung and SK Hynix plants in China.
+2023-23048,tighten,narrow,2023-10-17T12:47:30+00:00,public inspection,high,Adds 13 Chinese chip design entities.
+2023-23055,tighten,broad,2023-10-17,https://www.bis.gov/press-release/commerce-strengthens-restrictions-advanced-computing-semiconductors-semiconductor-manufacturing-equipment,high,Expands the advanced chip controls; Commerce release 17 October.
+2023-23312,neither,,2023-11-07T13:45:17+00:00,public inspection,high,Correction.
+2023-25557,ease,narrow,2023-11-16T13:48:37+00:00,public inspection,high,Removes one Chinese entity from the Entity List.
+2023-26935,neither,,2023-12-05T16:15:14+00:00,public inspection,high,Mainly Russian entities; one in China.
+2023-27932,ease,narrow,2023-12-15T16:15:16+00:00,public inspection,high,Removes four Chinese persons from the Unverified List.
+2023-27928,tighten,narrow,2023-12-19T13:45:33+00:00,public inspection,high,Adds 13 Chinese persons to the Unverified List.
+2024-01253,neither,,2024-01-19T13:45:29+00:00,public inspection,medium,"Three removals, only one in China."
+2024-03674,neither,,2024-02-26T13:45:13+00:00,public inspection,medium,One of seven added entries is in China.
+2024-03969,neither,,2024-02-23T13:45:31+00:00,public inspection,high,Mainly Russian entities; 8 of 95 in China.
+2024-07760,tighten,narrow,2024-04-10T12:45:35+00:00,public inspection,medium,6 of 11 added entries are in China.
+2024-08515,neither,,2024-04-19T12:45:30+00:00,public inspection,medium,Starts an investigation; no restriction yet.
+2024-10485,tighten,narrow,2024-05-09T15:15:14+00:00,public inspection,high,Adds 37 Chinese entities.
+2024-11193,tighten,broad,2024-05-14,https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/05/14/fact-sheet-president-biden-takes-action-to-protect-american-workers-and-businesses-from-chinas-unfair-trade-practices,high,"President directs higher tariffs on Chinese electric vehicles, chips, solar cells and others; announced 14 May."
+2024-13148,neither,,2024-06-12T14:30:14+00:00,public inspection,high,Russia and Belarus sanctions.
+2024-14635,neither,,2024-07-02T12:45:26+00:00,public inspection,medium,Only 2 of 6 added entries are in China.
+2024-14642,neither,,2024-07-02T12:45:27+00:00,public inspection,low,"Adds eight Chinese persons and removes six, roughly offsetting."
+2024-19130,neither,,2024-08-23T12:45:34+00:00,public inspection,low,42 of 131 added entries are in China; mainly Russia-related.
+2024-21217,tighten,broad,2024-09-13,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2024/september/ustr-finalizes-action-china-tariffs-following-statutory-four-year-review,medium,"Final decision on tariff rises first directed 14 May 2024, plus newly proposed rises; announced 13 September."
+2024-21773,tighten,broad,2024-09-13,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2024/september/ustr-finalizes-action-china-tariffs-following-statutory-four-year-review,low,"Opens comments on proposed rises for tungsten, wafers and polysilicon already named on 13 September; could be read as procedural."
+2024-23639,neither,,2024-10-11T12:45:34+00:00,public inspection,low,Asks for comments on possible wildlife-related import bans; nothing specific proposed.
+2024-23638,neither,,2024-10-15T12:45:17+00:00,public inspection,medium,"Only 3 of 8 additions are in China, with one Chinese removal."
+2024-23880,neither,,2024-10-16T12:45:15+00:00,public inspection,high,Procedures for exclusion requests.
+2024-24562,neither,,2024-10-21T15:15:18+00:00,public inspection,medium,6 of 26 added entries are in China; mainly Pakistan.
+2024-25411,neither,,2024-10-30T12:46:02+00:00,public inspection,medium,11 of 42 added entries are in China; mainly Russia and Turkey.
+2024-28267,tighten,broad,2024-12-02T13:45:25+00:00,public inspection,high,Adds 140 mostly Chinese chip-industry entities as part of the broad chip-control package of 2 December.
+2024-29136,neither,,2024-12-10T13:45:40+00:00,public inspection,medium,Only 2 of 8 added entities are in China.
+2024-29462,tighten,broad,2024-12-11,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2024/december/ustr-increases-tariffs-under-section-301-tungsten-products-wafers-and-polysilicon-concluding,medium,"Final tariff rises on tungsten, wafers and polysilicon; announced 11 December."
+2024-31306,neither,,2024-12-23,https://ustr.gov/about-us/policy-offices/press-office/press-releases/2024/december/ustr-initiates-section-301-investigation-chinas-acts-policies-and-practices-related-targeting,medium,Starts an investigation into legacy chips; no restriction yet.

@@ -34,7 +34,7 @@ freeze commit are listed at the end with a reason, and every run is reported.
 
 S&P 500 members at the close before day 0 with a China share of sales in the newest 10-K accepted
 before that close, no more than 460 days old. Companies that give no figure are left out. They are
-never counted as zero. That leaves 39 companies in 2016 and about 73 in 2024, so the result speaks
+never counted as zero. That leaves 43 companies in 2016 and about 73 in 2024, so the result speaks
 only about companies that report China sales.
 
 ## Measure
@@ -84,3 +84,18 @@ Fewer than 15 primary episodes: report "too few events" and make no claim.
 - A second implementation, written from this file alone, must give the same per-episode slopes to
   within 0.02 and the same reading.
 - Data from 2025-01-01 is not used in this study. It is kept for one final look.
+
+## Freeze, 26 December 2026
+
+Fixed before any return around a labelled event was computed:
+
+- Companies that changed ticker were lost in the first version (39 instead of 43 in 2016). The
+  second implementation found this. The normal-day table above was made before the fix.
+- The candidate rule missed measures whose titles do not name China. It was widened, which added five
+  documents. They have one reading, not two.
+- The two readers agreed on direction for 145 of 153 documents (kappa 0.91), on breadth for 145 and
+  on the first public day for 144. Both are AI readers of the same kind, so they can share mistakes,
+  and they may know from training how some events ended. How each difference was settled is in the
+  `settled` column of `events.csv`.
+- 38 episodes in the primary set. 40 random quiet days gave the same slopes in both implementations,
+  to within 0.012.

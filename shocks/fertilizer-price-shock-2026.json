@@ -1,0 +1,48 @@
+{
+ "id": "fertilizer-price-shock-2026",
+ "title": "Fertiliser price rise after the Strait of Hormuz closed, 2026",
+ "summary": "The closure of the Strait of Hormuz cut fertiliser supply from the Gulf. Farmers paid more and US fertiliser makers earned more. Prices peaked in spring and fell in the third quarter.",
+ "status": "in force",
+ "first_public": "2026-02-28",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.seatrade-maritime.com/regulations/geopolitics-shipping-and-trade-2026-in-review",
+   "what it shows": "The war on Iran began on 28 February 2026. Iran declared the Strait of Hormuz closed on 2 March."
+  },
+  {
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-May-2026.pdf",
+   "what it shows": "World Bank fertiliser price index: 138.7 on average in 2025, 145.0 in February 2026, 208.7 in April 2026."
+  },
+  {
+   "url": "https://www.worldbank.org/en/news/press-release/2026/10/28/commodity-markets-outlook-october-2026",
+   "what it shows": "The World Bank expects fertiliser prices to rise 14% in 2026 and return to 2025 levels in 2027."
+  },
+  {
+   "url": "https://blogs.worldbank.org/en/developmenttalk/the-commodity-markets-outlook-in-eight-charts4",
+   "what it shows": "The index fell 22% in the third quarter of 2026. Reasons for the swings include Middle East shipping disruption, input costs and trade limits."
+  }
+ ],
+ "assumptions": [
+  "All changes are measured from the 2025 average.",
+  "Central case, +14%: the World Bank's October 2026 estimate for the full year 2026. It is not a final figure.",
+  "High case, +50%: April 2026 (208.7) against the 2025 average (138.7), as if that month lasted a year.",
+  "Low case, 0%: the World Bank's expectation for 2027, a return to 2025 levels.",
+  "The index mixes nitrogen, phosphate and potash at world prices. Nitrogen rose most, so CF Industries, which makes only nitrogen, may gain more than shown.",
+  "The whole rise is counted, although trade limits and input costs also played a part.",
+  "US makers are assumed to sell all their fertiliser at the new price. Sales fixed in advance would lower the gain.",
+  "Food companies and stores show a cost only if farmers pass theirs on. Farmers often cannot, so read those figures as an upper range.",
+  "The oil price rise from the same closure is in its own file. The two can be added."
+ ],
+ "channels": [
+  {
+   "type": "input_price",
+   "bea": [
+    "325310"
+   ],
+   "change_low": 0.0,
+   "change": 0.14,
+   "change_high": 0.505
+  }
+ ]
+}

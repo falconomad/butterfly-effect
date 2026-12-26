@@ -1,0 +1,59 @@
+{
+ "id": "match-act-2026",
+ "title": "MATCH Act: chipmaking equipment for China",
+ "summary": "Congress passed a bill that would stop the sale and servicing of key chipmaking equipment to Chinese chip plants. It would affect US toolmakers and, if their governments do not follow, Dutch and Japanese ones.",
+ "status": "passed, not signed",
+ "first_public": "2026-04-02",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.steptoe.com/en/news-publications/international-compliance-blog/congress-passes-sweeping-export-controls-package-with-key-details-to-follow-in-bis-rulemaking.html",
+   "what it shows": "The MATCH Act is section 3 of S. 6088. Senate passed it on 20 December 2026, the House on 21 December. Covered tools, servicing ban, 90 and 150 day deadlines, and the exemption for existing foreign-owned plants."
+  },
+  {
+   "url": "https://baumgartner.house.gov/2026/04/02/baumgartner-introduces-bipartisan-bill-to-tighten-controls-on-sensitive-chipmaking-equipment",
+   "what it shows": "House sponsor's announcement of the bill, dated 2 April 2026 (date and title only were read)."
+  },
+  {
+   "url": "https://legis1.com/news/chip-export-bill-trump-weighs-after-congress",
+   "what it shows": "House vote 331-0; sent to the President on 21 December with a deadline of 1 January 2027; not signed when written."
+  },
+  {
+   "url": "https://www.semiconductors.org/sia-statement-on-congressional-passage-of-semiconductor-export-control-legislation",
+   "what it shows": "The industry association confirms that Congress passed it."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8170ih/html/BILLS-119hr8170ih.htm",
+   "what it shows": "Text of the House bill as introduced: covered tools, components and servicing. The final text may differ."
+  },
+  {
+   "url": "https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/selling-the-forges-of-the-future.pdf",
+   "what it shows": "69% of the five largest toolmakers' 2024 China revenue came from state-owned companies."
+  }
+ ],
+ "assumptions": [
+  "Nothing is blocked yet. The figures describe the position after the President signs and the 150-day deadline passes.",
+  "No source gives the share of China sales that would stop. The Commerce Department still has to name the tools and plants.",
+  "High case, 69%: every sale to Chinese state-owned companies stops. This is the state-owned share of 2024 China revenue at five toolmakers, three of them American.",
+  "Low case, 0%: the government names only tools that already need a licence, so nothing further is lost.",
+  "Central case, 35%: the midpoint of the two, rounded up. This is our judgement, not a sourced estimate.",
+  "One foreign sales channel is used because the bill also covers servicing and tools shipped from other countries. A separate export channel would count the same sales twice.",
+  "Private Chinese chipmakers can also be covered, so the high case is not a strict upper limit.",
+  "S. 6088 also restricts AI chips. That part is not included."
+ ],
+ "channels": [
+  {
+   "type": "foreign_sales_limit",
+   "countries": [
+    "CN"
+   ],
+   "bea": [
+    "333242"
+   ],
+   "share_low": 0.0,
+   "share": 0.35,
+   "share_high": 0.69,
+   "servicing": true
+  }
+ ]
+}

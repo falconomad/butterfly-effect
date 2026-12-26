@@ -1,0 +1,654 @@
+"""What an event costs or puts at risk for each S&P 500 company. Method: docs/impact.md.
+
+This is accounting, not a price forecast. Every figure is gross: before companies raise prices,
+change suppliers or get refunds.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+LEVELS = ("low", "central", "high")
+SUPPLIER_PASS = (0.0, 0.5, 1.0)  # share of suppliers' extra cost that they pass on
+CUSTOMS_SHARE = (0.5, 0.75, 1.0)  # customs value of goods / cost of sales of importers and shops
+UNKNOWN_US_SHARE = (0.5, 0.75, 1.0)  # share of the business in the US when no filing figure exists
+UNDISCLOSED = (0.0, 1.0, 2.0)  # country sales against the industry average when not disclosed
+PASSES_ON = "passes goods or transport on at cost: that part is not counted as its own"
+SHELTERED = "makes goods that compete with the taxed imports: a possible gain is not counted"
+KINDS = ("import_duty", "export_limit", "foreign_sales_limit", "input_price")
+# pass_through: distributors and agents whose suppliers or customers carry the cost by contract.
+ROLES = ("producer", "service", "importer", "reseller", "pass_through")
+SOLAR = "33441S"  # solar panels and LEDs: in BEA's chip industry, but not chips
+# Product codes that the official list or our balancing puts in the wrong industry.
+PRODUCTS = {"854142": SOLAR, "854143": SOLAR, "847330": "334118", "852351": "334112"}
+SHELTER = 0.10  # average duty on its own product that counts as protection
+MIN_MARGIN = 0.02  # below this, a percent of operating income says nothing
+# Census trade codes that combine several NAICS industries.
+TRADE_CODES = {
+    "11211X": "1121A0", "1123XX": "112300", "31131X": "311300", "31135X": "311300",
+    "31181X": "311810", "33641X": "336411", "910000": "S00401", "930000": "S00402",
+    "331314": "331313",
+}
+# What a store or wholesaler sells, as BEA commodity prefixes. Others: all consumer goods.
+SHELVES = {
+    "441": ("3361", "3362", "3363", "326210"), "4231": ("3361", "3362", "3363", "326210"),
+    "445": ("11", "311", "312"), "4244": ("11", "311", "312"),
+    "446": ("3254", "3256"), "4242": ("3254",), "447": ("324",), "4247": ("324",),
+    "448": ("315", "316", "314", "339910"),
+    "444": ("321", "327", "332", "337", "3255", "3331", "3352", "3351", "3261"),
+    "4234": ("334", "3391", "3333"), "4236": ("334", "335"), "4238": ("333", "332", "3363"),
+}
+
+
+def text(value) -> str:
+    return str(value).strip()
+
+
+@dataclass
+class Tables:
+    """Aligned arrays. c: commodities, j: industries, k: countries."""
+
+    c: list[str]
+    j: list[str]
+    use: np.ndarray  # c x j, all inputs, $m
+    imported: np.ndarray  # c x j, imported inputs, $m
+    make: np.ndarray  # j x c, $m
+    output: np.ndarray  # j, $m
+    consumer: np.ndarray  # c, consumer purchases
+    consumer_imported: np.ndarray  # c
+    imports_total: np.ndarray  # c, 2017 imports in the BEA tables
+    exports_total: np.ndarray  # c, 2017 exports in the BEA tables
+    trade: pd.DataFrame  # hs6, country, commodity, imports, exports in $m, 2024
+    names: dict[str, str] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        self.ci = {x: n for n, x in enumerate(self.c)}
+        self.ji = {x: n for n, x in enumerate(self.j)}
+        x = np.where(self.output > 0, self.output, np.inf)
+        self.b_all = self.use / x
+        self.b_imp = np.clip(self.imported, 0, None) / x
+        self.b_dom = np.clip(self.b_all - self.b_imp, 0, None)
+        made = self.make.sum(axis=0)
+        self.market = np.divide(self.make, made, out=np.zeros_like(self.make), where=made > 0)
+        self.mix = self.make / x[:, None]  # share of each commodity in an industry's output
+        with np.errstate(divide="ignore", invalid="ignore"):
+            share = self.consumer_imported / self.consumer
+            everyone = self.imports_total / (made + self.imports_total)
+        # Goods that households hardly buy themselves, such as taps: the share of all US supply.
+        rare = self.consumer < 0.01 * (made + self.imports_total)
+        self.consumer_import_share = np.clip(np.nan_to_num(np.where(rare, everyone, share)), 0, 1)
+
+    def price(self, direct: np.ndarray, fixed: np.ndarray | None = None) -> np.ndarray:
+        """Leontief price model: cost per dollar of output, per industry, if all is passed on.
+
+        direct is the first-round cost. `fixed` marks commodities whose own price is set by the
+        event, so that they are not raised a second time through their producers.
+        """
+        market = self.market if fixed is None else self.market * ~fixed
+        inputs = self.b_dom.T @ market.T
+        return np.linalg.solve(np.eye(len(self.j)) - inputs, direct)
+
+
+# ------------------------------------------------------------------ building the tables
+
+
+def sheet(path: Path, name: str = "2017") -> list[tuple]:
+    import openpyxl
+
+    book = openpyxl.load_workbook(path, read_only=True)
+    return list(book[name].iter_rows(values_only=True))
+
+
+def matrix(rows: list[tuple]) -> pd.DataFrame:
+    head = next(n for n, r in enumerate(rows) if text(r[0]) == "Code")
+    columns = [text(v) for v in rows[head]]
+    body = [r for r in rows[head + 1 :] if r[0] is not None]
+    frame = pd.DataFrame(
+        [[pd.to_numeric(v, errors="coerce") for v in r[2:]] for r in body],
+        index=[text(r[0]) for r in body], columns=columns[2:], dtype=float,
+    )
+    return frame.loc[:, ~frame.columns.isin(["None"])].fillna(0.0)
+
+
+def expand(ranges: str) -> list[str]:
+    """'32192-9, 3211' -> 32192 ... 32199, 3211."""
+    out = []
+    for part in re.split(r"[,\s]+", ranges.replace("*", "")):
+        if match := re.fullmatch(r"(\d+)(\d)-(\d)", part):
+            stem, first, last = match.groups()
+            out += [f"{stem}{n}" for n in range(int(first), int(last) + 1)]
+        elif part.isdigit():
+            out.append(part)
+    return out
+
+
+def naics_to_bea(rows: list[tuple]) -> dict[str, str]:
+    out = dict(TRADE_CODES)
+    for row in rows:
+        if row[3] and row[4] and row[6] and not text(row[3]).startswith("23"):
+            for code in expand(text(row[6])):
+                out.setdefault(code, text(row[3]))
+    return out
+
+
+def lookup(naics: str, table: dict[str, str]) -> str | None:
+    for size in range(len(naics), 2, -1):
+        if naics[:size] in table:
+            return table[naics[:size]]
+    return None
+
+
+def hs_weights(rows: list[tuple], table: dict[str, str]) -> dict[str, dict[str, float]]:
+    """HS6 and HS4 -> BEA commodity shares. Ten-digit codes under one heading count equally."""
+    head = [text(v).lower() for v in rows[0]]
+    hs, naics = head.index("commodity"), head.index("naics")
+    found: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    for row in rows[1:]:
+        if row[hs] and (code := lookup(text(row[naics]), table)):
+            for size in (6, 4):
+                found[text(row[hs]).zfill(10)[:size]][code] += 1
+    return {k: {c: n / sum(v.values()) for c, n in v.items()} for k, v in found.items()}
+
+
+def settle(joined: pd.DataFrame, target: pd.Series, rounds: int = 12) -> pd.Series:
+    """Split each HS6 among its commodities so that commodity totals move towards `target`.
+
+    Only HS6 codes that span several commodities change. Country and HS6 totals stay as traded.
+    """
+    weight = joined["weight"].copy()
+    value, commodity = joined["value"], joined["commodity"]
+    flow = [joined["hs6"], joined["country"]]
+    want = target.reindex(commodity.unique()).fillna(0.0)
+    want *= value.mul(weight).sum() / want.sum()
+    for _ in range(rounds):
+        have = value.mul(weight).groupby(commodity).sum()
+        step = np.sqrt((want + 1) / (have + 1)).clip(0.2, 5)
+        weight *= commodity.map(step)
+        weight /= weight.groupby(flow).transform("sum")
+    return weight
+
+
+def us_trade(io: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """US imports and exports by HS6 and country, $m, from BACI."""
+    # NA is Namibia. BACI lists Taiwan as "Other Asia, nes", without a two-letter code.
+    codes = pd.read_csv(io / "country_codes_V202601.csv", keep_default_na=False)
+    codes = codes.set_index("country_code")["country_iso2"]
+    codes[490] = "TW"
+    parts = {"i": [], "j": []}
+    source = io / "BACI_HS22_Y2024_V202601.csv"
+    for chunk in pd.read_csv(source, dtype={"k": str}, usecols=list("ijkv"), chunksize=2_000_000):
+        for side, found in parts.items():
+            found.append(chunk[chunk[side] == 842])
+    exports, imports = pd.concat(parts["i"]), pd.concat(parts["j"])
+
+    def tidy(frame: pd.DataFrame, partner: str) -> pd.DataFrame:
+        return pd.DataFrame({"hs6": frame["k"].str.zfill(6), "country": frame[partner].map(codes),
+                             "value": frame["v"] / 1000})
+
+    return tidy(imports, "i"), tidy(exports, "j")
+
+
+def build(io: Path, out: Path) -> dict:
+    use = matrix(sheet(io / "IOUse_Before_Redefinitions_PRO_2017_Detail.xlsx"))
+    imp = matrix(sheet(io / "ImpDet.xlsx"))
+    make = matrix(sheet(io / "IOMake_Before_Redefinitions_2017_Detail.xlsx"))
+    use.loc[SOLAR] = imp.loc[SOLAR] = 0.0
+    c = [x for x in imp.index if x in use.index]
+    j = [x for x in make.index if x in use.columns]
+    rows = sheet(io / "IOUse_Before_Redefinitions_PRO_2017_Detail.xlsx")
+    names = {text(r[0]): text(r[1]) for r in rows[6:] if r[0]}
+    names |= {text(a): text(b) for a, b in zip(rows[5][2:], rows[4][2:], strict=True) if a}
+    table = naics_to_bea(sheet(io / "ImpDet.xlsx", "NAICS Codes"))
+    imports, exports = us_trade(io)
+    frames, lost = [], {}
+    final = [x for x in imp.columns if x.startswith("F") and x not in ("F04000", "F05000")]
+    bought = imp.loc[c, j].sum(axis=1) + imp.loc[c, final].sum(axis=1)
+    for side, frame, book, target in (("imports", imports, "impconcord22", bought),
+                                      ("exports", exports, "expconcord22", use.loc[c, "F04000"])):
+        weights = hs_weights(sheet(io / f"{book}.xlsx", book), table)
+        weights["2716"] = {"221100": 1.0}  # electricity
+        weights |= {k: {v: 1.0} for k, v in PRODUCTS.items()}
+        # BACI has a few six-digit codes that US lists do not use, such as 271000: use the heading.
+        flat = pd.DataFrame([(h, k, w) for h in frame["hs6"].unique()
+                             for k, w in weights.get(h, weights.get(h[:4], {})).items()],
+                            columns=["hs6", "commodity", "weight"])
+        joined = frame.merge(flat, on="hs6", how="left")
+        lost[side] = {"total": frame["value"].sum(),
+                      "unmapped": joined.loc[joined["commodity"].isna(), "value"].sum()}
+        joined = joined.dropna(subset=["commodity", "country"])
+        joined[side] = joined["value"] * settle(joined, target.clip(lower=0))
+        frames.append(joined.set_index(
+            ["hs6", "country", "commodity"])[side])
+    trade = pd.concat(frames, axis=1).fillna(0.0).reset_index()
+    out.mkdir(parents=True, exist_ok=True)
+    trade.to_parquet(out / "trade.parquet")
+    np.savez_compressed(
+        out / "tables.npz", c=np.array(c), j=np.array(j), use=use.loc[c, j], imported=imp.loc[c, j],
+        make=make.loc[j].reindex(columns=c, fill_value=0.0), output=make.loc[j, "T008"],
+        consumer=use.loc[c, "F01000"], consumer_imported=imp.loc[c, "F01000"].clip(lower=0),
+        imports_total=bought, exports_total=use.loc[c, "F04000"].clip(lower=0),
+    )
+    (out / "names.json").write_text(json.dumps(names, indent=0))
+    return lost
+
+
+def load(folder: Path) -> Tables:
+    z = np.load(folder / "tables.npz")
+    arrays = {k: z[k].astype(float) for k in z.files if k not in ("c", "j")}
+    names = json.loads((folder / "names.json").read_text())
+    return Tables([str(x) for x in z["c"]], [str(x) for x in z["j"]], **arrays,
+                  trade=pd.read_parquet(folder / "trade.parquet"), names=names)
+
+
+# ------------------------------------------------------------------ shocks
+
+
+def levels(channel: dict, key: str) -> np.ndarray:
+    """Low, central and high of a channel's number. One number alone stands for all three."""
+    middle = float(channel[key])
+    return np.array([float(channel.get(f"{key}_low", middle)), middle,
+                     float(channel.get(f"{key}_high", middle))])
+
+
+def starts(column: pd.Series, prefixes: list) -> np.ndarray:
+    if "*" in prefixes:
+        return np.ones(len(column), dtype=bool)
+    return column.str.startswith(tuple(map(str, prefixes))).to_numpy() if prefixes else (
+        np.zeros(len(column), dtype=bool))
+
+
+def covers(trade: pd.DataFrame, channel: dict) -> np.ndarray:
+    """Rows of the trade table that a channel hits."""
+    wanted = channel["countries"]
+    mask = np.ones(len(trade), dtype=bool) if "*" in wanted else (
+        trade["country"].isin(wanted).to_numpy())
+    mask = mask & ~trade["country"].isin(channel.get("exclude_countries", [])).to_numpy()
+    mask &= starts(trade["hs6"], channel.get("hs", ["*"]))
+    mask &= ~starts(trade["hs6"], channel.get("exclude_hs", []))
+    return mask & starts(trade["commodity"], channel.get("bea", ["*"]))
+
+
+def by_commodity(t: Tables, values: np.ndarray) -> np.ndarray:
+    """Sum trade rows to commodities. values: levels x rows."""
+    where = t.trade["commodity"].map(t.ci).to_numpy()
+    return np.array([np.bincount(where, row, minlength=len(t.c)) for row in np.atleast_2d(values)])
+
+
+def divide(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    return np.divide(a, b, out=np.zeros(np.broadcast(a, b).shape), where=b > 0)
+
+
+# ------------------------------------------------------------------ companies
+
+
+@dataclass
+class Company:
+    ticker: str
+    name: str
+    revenue: float  # dollars, nan if missing
+    cost: float
+    income: float
+    segments: list[tuple[str, str, float]]  # role, BEA code, weight
+    us_share: float | None
+    country_sales: dict[str, float]  # ISO2 -> share of revenue
+    note: str = ""
+    us_range: tuple | None = None  # low, central, high when the US share is only roughly known
+    imported: tuple | None = None  # share of its US goods that is imported, as the company said
+
+
+def bundle(t: Tables, code: str) -> np.ndarray:
+    """Weights of the goods a trader sells: consumer purchases of the goods on its shelves."""
+    goods = np.array([x[0] in "123" and not x.startswith(("23", "22", "21311", "2132"))
+                      for x in t.c])
+    if code in t.ci and goods[t.ci[code]]:
+        goods = np.array([x == code for x in t.c])
+    else:
+        prefix = next((p for n in (4, 3) if (p := SHELVES.get(code[:n]))), None)
+        shelf = goods & np.array([bool(prefix) and x.startswith(prefix or ()) for x in t.c])
+        goods = shelf if shelf.any() else goods
+    weight = np.where(goods, t.consumer, 0.0)
+    if weight.sum() == 0:
+        weight = goods.astype(float)
+    return weight / weight.sum()
+
+
+def three(value: float | None, unknown: tuple) -> np.ndarray:
+    return np.array(unknown if value is None or not np.isfinite(value) else (value,) * 3)
+
+
+def duty_costs(t: Tables, channels: list[dict]) -> dict:
+    """Extra cost per dollar, levels x commodities or industries, of all duties of an event."""
+    added = np.zeros((3, len(t.trade)))
+    for channel in channels:
+        added += levels(channel, "rate")[:, None] * covers(t.trade, channel)
+    paid = by_commodity(t, added * t.trade["imports"].to_numpy())
+    rate = divide(paid, by_commodity(t, t.trade["imports"].to_numpy()))
+    direct = rate @ t.b_imp
+    full = np.array([t.price(row) for row in direct])
+    return {"rate": rate, "direct": direct, "indirect": full - direct, "duty": paid.sum(axis=1),
+            "domestic": full @ t.market, "gain": np.zeros((3, len(t.j))),
+            "set": np.zeros(len(t.c), dtype=bool), "not_makers": set()}
+
+
+def price_costs(t: Tables, channels: list[dict]) -> dict:
+    """The same for world price changes. Makers of the good gain, users pay."""
+    rate, sold = np.zeros((3, len(t.c))), np.zeros((3, len(t.c)))
+    direct, not_makers = np.zeros((3, len(t.j))), set()
+    for channel in channels:
+        hit = starts(pd.Series(t.c), channel["bea"])
+        change = levels(channel, "change")[:, None] * hit
+        users = starts(pd.Series(t.j), channel.get("users", ["*"]))
+        direct += change @ t.b_all * users
+        rate += change
+        share = levels(channel, "makers_share") if "makers_share" in channel else np.ones(3)
+        sold += change * share[:, None]
+        not_makers |= set(channel.get("not_makers", []))
+    fixed = (rate != 0).any(axis=0)
+    full = np.array([t.price(row, fixed) for row in direct])
+    return {"rate": rate, "direct": direct, "indirect": full - direct, "duty": np.zeros(3),
+            "domestic": np.where(fixed, 0.0, full @ t.market), "gain": sold @ t.mix.T,
+            "set": fixed, "not_makers": not_makers}
+
+
+def us_part(company: Company) -> np.ndarray:
+    return three(company.us_share, company.us_range or UNKNOWN_US_SHARE)
+
+
+def cost_ratio(company: Company) -> float:
+    ratio = company.cost / company.revenue if company.revenue > 0 else np.nan
+    return ratio if np.isfinite(ratio) and 0 < ratio <= 1.5 else 0.7
+
+
+def imported_goods(t: Tables, company: Company, role: str, code: str, weight: float) -> np.ndarray:
+    """Imported goods an importer or shop buys, levels x commodities, per dollar of cost of sales."""
+    goods = bundle(t, code)
+    if role == "importer":
+        return weight * np.tile(goods, (3, 1))
+    abroad = goods * t.consumer_import_share
+    if company.imported and abroad.sum() > 0:
+        everything = sum(w for r, c, w in company.segments if r == "reseller")
+        average = sum(w * float(bundle(t, c) @ t.consumer_import_share)
+                      for r, c, w in company.segments if r == "reseller") / everything
+        scale = np.array(company.imported)[:, None] / average
+        return weight * np.minimum(abroad * scale, goods)
+    return weight * np.tile(abroad, (3, 1))
+
+
+def import_cap(t: Tables, companies: list[Company]) -> np.ndarray:
+    """Factor per commodity that keeps all companies together within actual US imports."""
+    bought = np.zeros(len(t.c))
+    for company in companies:
+        if not company.revenue > 0:
+            continue
+        scale = us_part(company)[1] * CUSTOMS_SHARE[1] * cost_ratio(company) * company.revenue
+        for role, code, weight in company.segments:
+            if role in ("importer", "reseller"):
+                bought += scale * imported_goods(t, company, role, code, weight)[1]
+    actual = 1e6 * by_commodity(t, t.trade["imports"].to_numpy())[0]
+    return np.where(bought > actual, divide(actual, bought), 1.0)
+
+
+def company_costs(t: Tables, s: dict, company: Company, world: bool, cap: np.ndarray | float = 1.0
+                  ) -> dict[str, np.ndarray]:
+    """Low, central, high as shares of revenue: direct cost, suppliers' cost, gain.
+
+    world: the change hits the whole business (a world price), not only its US part (a duty).
+    """
+    out = {k: np.zeros(3) for k in ("direct", "suppliers", "gain")}
+    ratio, us = cost_ratio(company), np.ones(3) if world else us_part(company)
+    # A factory's duty follows what it makes in the US, which can exceed what it sells there.
+    plants = np.array([us[0], us[1], (1 + us[2]) / 2])
+    passed = np.array(SUPPLIER_PASS)
+    rate = s["rate"] * ~s["set"] * cap  # a trader sells a good at its new world price
+    for role, code, weight in company.segments:
+        if role in ("producer", "service"):
+            n = t.ji.get(code)
+            if n is None:
+                raise KeyError(f"{company.ticker}: {code} is not a BEA industry")
+            direct = s["direct"][:, n]
+            if not world and role == "producer" and code in t.ci:
+                own = s["rate"][:, t.ci[code]]
+                if own[1] >= SHELTER:  # buys less abroad of the very good that the duty protects
+                    direct = direct - own * t.b_imp[t.ci[code], n]
+            share = plants if role == "producer" else us
+            out["direct"] += weight * share * direct
+            out["suppliers"] += weight * share * s["indirect"][:, n] * passed
+            if company.ticker not in s["not_makers"]:
+                out["gain"] += weight * share * s["gain"][:, n]
+        elif role in ("importer", "reseller"):
+            goods = imported_goods(t, company, role, code, weight)
+            out["direct"] += us * np.array(CUSTOMS_SHARE) * ratio * (goods * rate).sum(axis=1)
+            if role == "reseller":
+                home = weight * bundle(t, code) - goods
+                out["suppliers"] += us * ratio * (home * s["domestic"]).sum(axis=1) * passed
+    return out
+
+
+def shelter(t: Tables, shock: dict, company: Company) -> bool:
+    """Whether a good part of what the company makes competes with imports that pay the duty."""
+    made = sum((w * t.mix[t.ji[c]] for role, c, w in company.segments
+                if role == "producer" and c in t.ji), np.zeros(len(t.c)))
+    return float(made @ shock["rate"][1]) >= SHELTER
+
+
+def sales_limit(t: Tables, channel: dict) -> dict:
+    """Per commodity: share of US exports to the countries that is covered, and its value."""
+    hit = covers(t.trade, channel)
+    there = covers(t.trade, {k: channel[k] for k in ("countries", "exclude_countries")
+                             if k in channel})
+    exports = t.trade["exports"].to_numpy()
+    covered = by_commodity(t, exports * hit)[0]
+    share = divide(covered, by_commodity(t, exports * there)[0])
+    if channel["type"] == "foreign_sales_limit" and channel.get("bea"):
+        share = starts(pd.Series(t.c), channel["bea"]).astype(float)
+    # Share of 2024 exports that is covered, times exports per dollar of US output (both 2017).
+    part = divide(covered, by_commodity(t, exports)[0])
+    per_dollar = np.minimum(part * divide(t.exports_total, t.make.sum(axis=0)), 1.0)
+    servicing = bool(channel.get("servicing"))
+    return {"per_dollar": per_dollar, "servicing": servicing, "not_makers": set(channel.get("not_makers", [])),
+            "share": share, "covered": covered, "severity": levels(channel, "share"),
+            "limited": channel["type"] == "export_limit" or bool(channel.get("bea")),
+            "countries": channel["countries"]}
+
+
+def company_sales(t: Tables, limit: dict, company: Company) -> tuple[np.ndarray, str]:
+    """Sales at risk as shares of revenue, and where the figure comes from."""
+    own = [company.country_sales[k] for k in limit["countries"] if k in company.country_sales]
+    touched = average = 0.0
+    if company.ticker in limit["not_makers"]:
+        return np.zeros(3), "none"
+    for role, code, weight in company.segments:
+        if role in ("service", "reseller", "pass_through"):
+            touched += 0.0 if limit["limited"] else weight
+            continue
+        made = t.mix[t.ji[code]] if code in t.ji else np.zeros(len(t.c))
+        if code in t.ci and (role == "importer" or code not in t.ji):
+            made = np.eye(len(t.c))[t.ci[code]]
+        touched += weight * (float(made @ limit["share"]) if limit["limited"] else 1.0)
+        average += weight * float(made @ limit["per_dollar"])
+    if limit["servicing"] and touched >= 0.25:  # the maker's service work is blocked as well
+        touched += sum(w for role, _, w in company.segments if role == "service")
+    if own:
+        return min(sum(own), 1.0) * min(touched, 1.0) * limit["severity"], "company filing"
+    return np.minimum(average * np.array(UNDISCLOSED), 1.0) * limit["severity"], "industry estimate"
+
+
+def evaluate(t: Tables, event: dict, companies: list[Company]) -> tuple[pd.DataFrame, dict]:
+    kinds = defaultdict(list)
+    for channel in event["channels"]:
+        if channel["type"] not in KINDS:
+            raise ValueError(f"unknown type {channel['type']!r}")
+        kinds[channel["type"]].append(channel)
+    costs = []
+    if kinds["import_duty"]:
+        costs.append((duty_costs(t, kinds["import_duty"]), False))
+    if kinds["input_price"]:
+        costs.append((price_costs(t, kinds["input_price"]), True))
+    limits = [sales_limit(t, c) for c in kinds["export_limit"] + kinds["foreign_sales_limit"]]
+    rows, cap = [], import_cap(t, companies)
+    for company in companies:
+        parts = {k: np.zeros(3) for k in ("direct", "suppliers", "gain", "sales_at_risk")}
+        evidence = set()
+        for shock, world in costs:
+            found = company_costs(t, shock, company, world, cap)
+            for key, value in found.items():
+                parts[key] += value
+            if any(v.any() for v in found.values()):
+                evidence.add("industry estimate")
+        for limit in limits:
+            value, source = company_sales(t, limit, company)
+            parts["sales_at_risk"] += value
+            if value.any():
+                evidence.add(source)
+        parts["sales_at_risk"] = np.minimum(parts["sales_at_risk"], 1.0)
+        profit = parts["gain"] - parts["direct"] - parts["suppliers"]
+        notes = [company.note] if company.note else []
+        if company.us_share is None and kinds["import_duty"]:
+            notes.append("US share of the business only roughly known: range used"
+                         if company.us_range else "US share of the business not known: range used")
+        if not company.cost > 0 and any(r in ("importer", "reseller")
+                                        for r, *_ in company.segments):
+            notes.append("cost of sales missing: 70% of revenue assumed")
+        if any(r == "pass_through" for r, *_ in company.segments) and costs:
+            notes.append(PASSES_ON)
+        if company.imported and kinds["import_duty"]:
+            notes.append("import share of its goods as the company or the press stated it")
+        if any(shelter(t, shock, company) for shock, world in costs if not world):
+            notes.append(SHELTERED)
+        row = {"event": event["id"], "ticker": company.ticker, "company": company.name}
+        for n, level in enumerate(LEVELS):
+            row[f"profit_effect_{level}_pct_revenue"] = 100 * profit[n]
+            row[f"profit_effect_{level}_usd"] = profit[n] * company.revenue
+            row[f"profit_effect_{level}_pct_operating_income"] = (
+                100 * profit[n] * company.revenue / company.income if company.income > MIN_MARGIN * company.revenue
+                else np.nan)
+            row[f"sales_at_risk_{level}_pct_revenue"] = 100 * parts["sales_at_risk"][n]
+            row[f"sales_at_risk_{level}_usd"] = parts["sales_at_risk"][n] * company.revenue
+        for key, name in (("direct", "direct_cost"), ("suppliers", "supplier_cost"),
+                          ("gain", "gain")):
+            row[f"{name}_central_usd"] = parts[key][1] * company.revenue
+            row[f"{name}_central_pct_revenue"] = 100 * parts[key][1]
+        row["evidence"] = " and ".join(sorted(evidence)) or "no link found"
+        row["note"] = "; ".join(notes)
+        rows.append(row)
+    duty = sum((s["duty"] for s, _ in costs), np.zeros(3))
+    return pd.DataFrame(rows), {"duty_usd": 1e6 * float(duty[1])}
+
+
+# ------------------------------------------------------------------ input files
+
+
+def first(row, *names, default=np.nan):
+    for name in names:
+        if name in row and pd.notna(row[name]) and row[name] != "":
+            return row[name]
+    return default
+
+
+def read_companies(accounts: Path, mapping: Path, us_sales: Path | None, exposures: Path | None,
+                   ) -> list[Company]:
+    held = pd.read_csv(accounts, dtype={"ticker": str}).set_index("ticker")
+    added = mapping.parent / "accounts_added.csv"  # revenue read by hand from company releases
+    if added.exists():
+        for r in pd.read_csv(added).to_dict("records"):
+            if r["ticker"] in held.index and pd.isna(held.at[r["ticker"], "revenue"]):
+                held.at[r["ticker"], "revenue"] = r["revenue"]
+    segments = defaultdict(list)
+    for row in pd.read_csv(mapping, dtype=str).to_dict("records"):
+        role = row["role"].strip()
+        if role not in ROLES:
+            raise ValueError(f"{row['ticker']}: unknown role {role!r}")
+        weight = float(first(row, "weight", "share", default=1))
+        segments[row["ticker"]].append((role, first(row, "bea_code", "bea", "code"), weight))
+    share, rough = {}, {}
+    if us_sales and us_sales.exists():
+        frame = pd.read_csv(us_sales)
+        for r in frame.to_dict("records"):
+            share[r["ticker"]] = first(r, "us_share")
+            if pd.notna(r.get("us_low")):
+                rough[r["ticker"]] = (r["us_low"], (r["us_low"] + r["us_high"]) / 2, r["us_high"])
+    china = {}
+    if exposures and exposures.exists():
+        frame = pd.read_parquet(exposures).sort_values("accepted_at")
+        # The newest figure stands for later filings that give none, if it is not too old.
+        recent = frame["accepted_at"] >= frame["accepted_at"].max() - pd.Timedelta(days=1100)
+        newest = frame[recent & (frame["class"] == "measured")].drop_duplicates("ticker", keep="last")
+        china = {r.ticker: (r.china_share, r.accepted_at.year) for r in newest.itertuples()}
+    sales = {k: {"CN": v[0]} for k, v in china.items()}
+    folder = mapping.parent
+    if (folder / "country_sales.csv").exists():
+        for r in pd.read_csv(folder / "country_sales.csv", keep_default_na=False).to_dict("records"):
+            sales.setdefault(r["ticker"], {})[r["country"]] = float(r["share"])
+            china[r["ticker"]] = (float(r["share"]), r["fiscal_year"])
+    imported = {}
+    if (folder / "import_shares.csv").exists():
+        for r in pd.read_csv(folder / "import_shares.csv").to_dict("records"):
+            if r.get("used") == "yes":
+                imported[r["ticker"]] = (r["use_low"], r["use_central"], r["use_high"])
+    companies = []
+    for ticker in sorted(set(held.index) | set(segments)):
+        row = held.loc[ticker].to_dict() if ticker in held.index else {}
+        parts, notes = segments.get(ticker, []), []
+        total = sum(w for *_, w in parts)
+        if not parts:
+            notes.append("no industry assigned")
+        if not np.isfinite(float(first(row, "revenue"))):
+            notes.append("accounts missing: percent of revenue only")
+        if ticker in china:
+            notes.append(f"China share of sales from {china[ticker][1]}")
+        found = share.get(ticker)
+        companies.append(Company(
+            ticker, str(first(row, "company", "name", default=ticker)),
+            float(first(row, "revenue")), float(first(row, "cost_of_sales", "cost_of_revenue")),
+            float(first(row, "operating_income")),
+            [(r, c, w / total) for r, c, w in parts], None if found is None or pd.isna(found) else float(found),
+            sales.get(ticker, {}), "; ".join(notes),
+            rough.get(ticker), imported.get(ticker)))
+    return companies
+
+
+def run(args: argparse.Namespace) -> None:
+    t = load(args.tables)
+    companies = read_companies(args.accounts, args.mapping, args.us_sales, args.exposures)
+    args.out.mkdir(parents=True, exist_ok=True)
+    for path in sorted(args.shocks.glob("*.json")):
+        event = json.loads(path.read_text())
+        frame, totals = evaluate(t, event, companies)
+        frame.to_csv(args.out / f"{event['id']}.csv", index=False, float_format="%.6g")
+        net = frame["profit_effect_central_usd"].sum() / 1e9
+        risk = frame["sales_at_risk_central_usd"].sum() / 1e9
+        print(f"{event['id']}: {len(frame)} companies, duty on 2024 trade "
+              f"${totals['duty_usd'] / 1e9:.1f}bn, profit effect ${net:.1f}bn, "
+              f"sales at risk ${risk:.1f}bn")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["tables", "run"])
+    data = Path("/home/user/kgi-data")
+    parser.add_argument("--io", type=Path, default=data / "io")
+    parser.add_argument("--tables", type=Path, default=data / "impact")
+    parser.add_argument("--accounts", type=Path, default=data / "impact/accounts.csv")
+    parser.add_argument("--exposures", type=Path, default=data / "exposures/exposures.parquet")
+    parser.add_argument("--mapping", type=Path, default=Path("data/mapping.csv"))
+    parser.add_argument("--us-sales", type=Path, default=Path("data/us_sales.csv"))
+    parser.add_argument("--shocks", type=Path, default=Path("shocks"))
+    parser.add_argument("--out", type=Path, default=data / "impact/results")
+    args = parser.parse_args()
+    if args.command == "tables":
+        for side, v in build(args.io, args.tables).items():
+            print(f"{side}: ${v['total'] / 1000:.0f}bn, not mapped {v['unmapped'] / v['total']:.2%}")
+    else:
+        run(args)
+
+
+if __name__ == "__main__":
+    main()

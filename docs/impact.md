@@ -1,0 +1,108 @@
+# Impact numbers: what an event costs each S&P 500 company
+
+The engine turns an event into dollars per company with government statistics and company filings. It does not forecast prices. All figures are gross: before companies raise prices, change suppliers, or get refunds.
+
+## Commands
+
+```
+python -m globalintel.impact tables                # once: builds the tables from the raw files
+python -m globalintel.impact run --out results     # one CSV per file in shocks/
+```
+
+## Data
+
+| Source | Used for |
+| --- | --- |
+| BEA input-output tables 2017, about 400 industries, before redefinitions, producers' prices | What each industry buys, and how much of it is imported |
+| CEPII BACI 2024 (Etalab Open Licence 2.0: name BACI and CEPII) | US trade by product and country |
+| Census concordance 2022 | Product codes to industries |
+| Company accounts and China sales shares from SEC filings | Dollars per company |
+
+Product codes that span several industries are split so that industry totals move towards the BEA import table. BACI holds oil products only as `271000`.
+
+## Input files
+
+| File | Content |
+| --- | --- |
+| `accounts.csv` | Yearly accounts from SEC filings, built by `globalintel.accounts` (kept outside the repository) |
+| `data/accounts_added.csv` | Revenue read by hand where the filings data has none |
+| `data/mapping.csv` | Industries of each company: `ticker, bea_code, weight, role`. Weights are scaled to 1 |
+| `data/us_sales.csv` | `us_share`, or `us_low` and `us_high` when only roughly known. `basis` says whether it is a filing, an older filing or our estimate |
+| `data/import_shares.csv` | Imported share of goods in the words of the company or the press. Only rows with `used` = yes count; the `use_` columns are our reading of it |
+| `data/country_sales.csv` | Newer sales shares by country, over the filing data |
+| `shocks/*.json` | The events. Format: `docs/shocks.md` |
+
+Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`. Countries are ISO2 codes. `input_price` also accepts `users` (who pays), `makers_share` (part of the makers' sales that is this product) and `not_makers`. Sales limits accept `servicing` and `not_makers`.
+
+## Method
+
+1. The duty rate of a commodity is the added duty divided by all US imports of it, from every country. Channels of one event add up.
+2. Direct cost of an industry: its imported inputs per dollar of output, times those rates.
+3. Suppliers' cost: the same cost passed down the US supply chain (Leontief price model).
+
+| Role | Direct cost |
+| --- | --- |
+| producer, service | Industry rate times US revenue |
+| importer (designs here, makes abroad) | Rate of its good times customs value |
+| reseller | Rate times the imported share of the goods it sells, times customs value. A stated import share replaces the average |
+| pass_through (drug distributors, freight agents) | None: suppliers or customers carry it |
+
+- All companies together cannot import more of a good than the US does. Above that, each is scaled down.
+- A maker of a protected good pays nothing for imports of that same good. Its possible gain is noted, not counted.
+- Solar panels and LEDs are kept apart from chips.
+- A world price change hits the whole business, not only the US part. Resellers sell at the new price, so they show no direct effect.
+
+## Low, central, high
+
+These are stated assumptions, not measured error margins.
+
+| Unknown | Low | Central | High |
+| --- | --- | --- | --- |
+| Suppliers pass on their cost | 0% | 50% | 100% |
+| US share of the business, when not known at all | 50% | 75% | 100% |
+| US factories of a producer | as its US sales | as its US sales | halfway to 100% |
+| Customs value over cost of sales | 50% | 75% | 100% |
+| Sales in the country, when not disclosed, against the industry average | 0 | 1 | 2 times |
+
+## Output
+
+One row per ticker. Profit effects (gain minus cost) and sales at risk are separate and must not be added: lost sales are not lost profit. A negative profit effect is a loss. Each comes in dollars and in percent of revenue. Profit effects also come in percent of operating income, left empty for companies with an operating loss, a margin under 2% or no figure. `evidence` is `company filing`, `industry estimate`, both, or `no link found`. `no link found` does not mean that the company is safe. `note` names missing data.
+
+## Compared with what companies reported
+
+`python -m globalintel.impact_check RESULTS` compares the August 2025 event with the tariff costs that companies stated for a full year (`data/reported_costs.csv`), before their own counter-measures where they said so.
+
+| 30 companies | |
+| --- | --- |
+| Median of our figure over theirs | 1.01 |
+| Between half and double | 22 |
+| Between a third and three times | 26 |
+| Reported figure inside our range | 19 |
+| Rank correlation in dollars | 0.71 (company size alone: 0.67) |
+| Rank correlation in percent of revenue | 0.67 |
+
+- Many reported figures cover part of a year, or do not say whether they are before counter-measures. That favours no particular direction with certainty.
+- Method and inputs were corrected after a separate review, before the final comparison but after a first look at it. So this is not a blind test.
+- The April 2025 plan compares badly: our median is 0.34 of the reported figure. Companies then counted duties on China of up to 145%, which that event file does not contain.
+- The model's duty for August 2025 is $456bn a year on 2024 trade. Actual collections were about $30bn a month in September 2025, including older duties. Buyers switched, claimed exemptions or bought less. Real costs are therefore lower than these gross figures.
+
+## Checks
+
+- Duty over all users equals the duty on imports: exact by construction on 2024 trade. A 10% duty on all goods from China gives $45.5bn on $455bn of imports. On the 2017 volumes of the BEA table it is $31.6bn, because imports grew.
+- Input shares match BEA's published direct requirements table to 0.0001 on average. The largest single difference is 0.17, for a few industries that BEA treats differently.
+- BEA's total requirements table could not be downloaded, so the supply-chain step was not compared with it. An accounting identity was checked instead: value added plus imports, traced through the chain, equals 1.000 for every industry.
+- Import values by industry, 2017 against 2024: correlation 0.96 of logs.
+- A small case is worked out by hand in `tests/test_impact.py`.
+
+## Known limits
+
+- Input shares are from 2017, and an industry average hides large differences between companies.
+- BEA assumes that all users of a good import the same share of it.
+- Duties on imported machinery and buildings (investment, not running cost) are left out.
+- US producers who gain from less foreign competition get no gain in `import_duty`.
+- Costs of factories abroad, retaliation unless added as a shock, and currency moves are left out.
+- A company's China sales share is the newest figure in filings of about three years up to 2024, and only for China. `note` gives the filing year.
+- Factories: duty on a producer follows its US sales, because we have no figure for US production. Exporters such as Caterpillar are understated.
+- The same product can count twice, at its importer and at the shop. Do not read the sum as a national cost.
+- An oil price shock should list crude (`211000`) and fuels (`324110`) together. With crude alone, refiners and integrated oil companies show a cost without the higher price of their products.
+- Some detailed codes are uncertain, such as recorded media, diagnostics and semiconductor machinery.

@@ -1,0 +1,1139 @@
+ticker,bea_code,weight,role,basis,reason
+A,334516,0.70,producer,filing segment,Laboratory instruments and consumables; CrossLab services
+A,811200,0.30,service,filing segment,Laboratory instruments and consumables; CrossLab services
+AAPL,334220,0.50,importer,filing segment,"iPhone 50%, Mac/iPad 15%, wearables 10%, services 22-26%"
+AAPL,334111,0.15,importer,filing segment,"iPhone 50%, Mac/iPad 15%, wearables 10%, services 22-26%"
+AAPL,334300,0.10,importer,filing segment,"iPhone 50%, Mac/iPad 15%, wearables 10%, services 22-26%"
+AAPL,511200,0.25,service,filing segment,"iPhone 50%, Mac/iPad 15%, wearables 10%, services 22-26%"
+ABBV,325412,1.00,producer,company description,Prescription medicines including Botox
+ABNB,561500,1.00,service,company description,Online lodging booking platform
+ABT,339112,0.45,producer,filing segment,"Medical Devices, Diagnostics, Nutrition, Established Pharmaceuticals"
+ABT,325413,0.20,producer,filing segment,"Medical Devices, Diagnostics, Nutrition, Established Pharmaceuticals"
+ABT,311514,0.20,producer,filing segment,"Medical Devices, Diagnostics, Nutrition, Established Pharmaceuticals"
+ABT,325412,0.15,producer,filing segment,"Medical Devices, Diagnostics, Nutrition, Established Pharmaceuticals"
+ACGL,5241XX,1.00,service,filing segment,"Insurance, reinsurance, mortgage insurance"
+ACN,541512,0.50,service,filing segment,Managed services and consulting about half each
+ACN,541610,0.50,service,filing segment,Managed services and consulting about half each
+ADBE,511200,1.00,service,filing segment,Digital Media and Digital Experience software
+ADI,334413,0.50,producer,company description,Analog chips from own fabs and outside foundries
+ADI,334413,0.50,importer,company description,Analog chips from own fabs and outside foundries
+ADM,1111B0,0.30,reseller,filing segment,"Ag Services & Oilseeds 78%, Carbohydrate Solutions 14%, Nutrition 8%; split inside first segment estimated"
+ADM,1111A0,0.25,reseller,filing segment,"Ag Services & Oilseeds 78%, Carbohydrate Solutions 14%, Nutrition 8%; split inside first segment estimated"
+ADM,311224,0.25,producer,filing segment,"Ag Services & Oilseeds 78%, Carbohydrate Solutions 14%, Nutrition 8%; split inside first segment estimated"
+ADM,311221,0.10,producer,filing segment,"Ag Services & Oilseeds 78%, Carbohydrate Solutions 14%, Nutrition 8%; split inside first segment estimated"
+ADM,311119,0.10,producer,filing segment,"Ag Services & Oilseeds 78%, Carbohydrate Solutions 14%, Nutrition 8%; split inside first segment estimated"
+ADP,541200,0.70,service,filing segment,Payroll services and PEO
+ADP,561300,0.30,service,filing segment,Payroll services and PEO
+ADSK,511200,1.00,service,filing segment,Design software subscriptions
+AEE,221100,0.85,service,filing segment,Electric and gas utility
+AEE,221200,0.15,service,filing segment,Electric and gas utility
+AEP,221100,1.00,service,filing segment,Electric utility
+AFL,5241XX,0.80,service,company description,"Supplemental health (cancer, accident, medical) and life insurance, Japan and US"
+AFL,524113,0.20,service,company description,"Supplemental health (cancer, accident, medical) and life insurance, Japan and US"
+AIG,5241XX,1.00,service,filing segment,General Insurance; life business separated
+AIZ,5241XX,1.00,service,filing segment,Device protection and housing insurance
+AJG,524200,1.00,service,filing segment,Brokerage and claims risk management
+AKAM,518200,1.00,service,company description,"Content delivery, security and cloud hosting"
+ALB,325180,0.75,producer,filing segment,"Lithium (Energy Storage), Specialties and Ketjen catalysts"
+ALB,3259A0,0.25,producer,filing segment,"Lithium (Energy Storage), Specialties and Ketjen catalysts"
+ALGN,339114,0.85,importer,filing segment,Clear aligners made mainly in Mexico; intraoral scanners
+ALGN,334510,0.15,importer,filing segment,Clear aligners made mainly in Mexico; intraoral scanners
+ALL,5241XX,1.00,service,filing segment,Auto and home insurance
+ALLE,332500,0.75,producer,filing segment,Mechanical and electronic locks and door hardware
+ALLE,334290,0.25,producer,filing segment,Mechanical and electronic locks and door hardware
+AMAT,333242,0.75,producer,filing segment,Semiconductor Systems and Applied Global Services
+AMAT,811200,0.25,service,filing segment,Semiconductor Systems and Applied Global Services
+AMCR,326110,0.70,producer,filing segment,Flexibles and Rigid Packaging
+AMCR,326160,0.30,producer,filing segment,Flexibles and Rigid Packaging
+AMD,334413,1.00,importer,filing segment,Fabless processors and graphics chips
+AME,334513,0.30,producer,filing segment,"Electronic Instruments 70%, Electromechanical 30%"
+AME,334516,0.40,producer,filing segment,"Electronic Instruments 70%, Electromechanical 30%"
+AME,335314,0.20,producer,filing segment,"Electronic Instruments 70%, Electromechanical 30%"
+AME,331490,0.10,producer,filing segment,"Electronic Instruments 70%, Electromechanical 30%"
+AMGN,325412,1.00,producer,company description,Biologic medicines
+AMP,523900,0.80,service,filing segment,"Advice, asset management, annuities and insurance"
+AMP,524113,0.20,service,filing segment,"Advice, asset management, annuities and insurance"
+AMT,531ORE,1.00,service,filing segment,Tower and data center leasing
+AMZN,454000,0.35,service,filing segment,"Own online stores about 40%; third-party seller, ads and Prime services 35-40%; AWS 16-20%. Goods split is an estimate"
+AMZN,518200,0.20,service,filing segment,"Own online stores about 40%; third-party seller, ads and Prime services 35-40%; AWS 16-20%. Goods split is an estimate"
+AMZN,315000,0.08,reseller,company description,Goods split estimated by us from the product groups the company reports
+AMZN,334300,0.05,reseller,company description,Goods split estimated by us from the product groups the company reports
+AMZN,334111,0.04,reseller,company description,Goods split estimated by us from the product groups the company reports
+AMZN,339930,0.04,reseller,company description,Goods split estimated by us from the product groups the company reports
+AMZN,335220,0.03,reseller,company description,Goods split estimated by us from the product groups the company reports
+AMZN,314120,0.04,reseller,company description,Goods split estimated by us from the product groups the company reports
+AMZN,325620,0.05,reseller,company description,Goods split estimated by us from the product groups the company reports
+AMZN,445000,0.07,reseller,company description,Goods split estimated by us from the product groups the company reports
+AMZN,339990,0.05,reseller,company description,Goods split estimated by us from the product groups the company reports
+ANET,334210,0.85,importer,filing segment,"Network switches by contract makers, plus support services"
+ANET,54151A,0.15,service,filing segment,"Network switches by contract makers, plus support services"
+AON,524200,0.70,service,filing segment,Risk/reinsurance broking and health/wealth advice
+AON,541610,0.30,service,filing segment,Risk/reinsurance broking and health/wealth advice
+AOS,335220,0.70,producer,filing segment,"Water heaters and boilers; North America made mostly in US and Mexico, rest of world mainly China"
+AOS,335220,0.30,importer,filing segment,"Water heaters and boilers; North America made mostly in US and Mexico, rest of world mainly China"
+APA,211000,1.00,producer,company description,"Oil and gas production, US, Egypt, North Sea"
+APD,325120,1.00,producer,filing segment,Industrial gases
+APH,33441A,0.70,importer,filing segment,"Connectors, sensors, cable; mostly made outside the US"
+APH,335920,0.30,importer,filing segment,"Connectors, sensors, cable; mostly made outside the US"
+APO,523900,0.30,service,filing segment,Asset management and Athene annuities
+APO,524113,0.70,service,filing segment,Asset management and Athene annuities
+APP,541800,1.00,service,company description,Advertising software
+APTV,336320,0.60,importer,company description,"Vehicle electronics, connectors, software; wiring business spun off 2026, many plants in Mexico"
+APTV,336320,0.40,producer,company description,"Vehicle electronics, connectors, software; wiring business spun off 2026, many plants in Mexico"
+ARES,523900,1.00,service,sub-industry default,Asset manager
+ATO,221200,0.90,service,filing segment,Gas distribution and pipeline
+ATO,486000,0.10,service,filing segment,Gas distribution and pipeline
+AVGO,334413,0.60,importer,company description,"Chips by outside foundries, VMware and other software (share as of FY2024-25)"
+AVGO,511200,0.40,service,company description,"Chips by outside foundries, VMware and other software (share as of FY2024-25)"
+AVY,322220,0.70,producer,filing segment,"Label materials 69%; Solutions (RFID, tags) 31%"
+AVY,334118,0.30,importer,filing segment,"Label materials 69%; Solutions (RFID, tags) 31%"
+AWK,221300,1.00,service,filing segment,Water utility
+AXON,33299A,0.35,producer,filing segment,"TASER, body cameras, cloud software"
+AXON,334300,0.20,importer,filing segment,"TASER, body cameras, cloud software"
+AXON,511200,0.45,service,filing segment,"TASER, body cameras, cloud software"
+AXP,52A000,0.40,service,company description,"Card lending, discount revenue and fees"
+AXP,522A00,0.60,service,company description,"Card lending, discount revenue and fees"
+AZO,336390,0.50,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+AZO,335911,0.10,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+AZO,324190,0.10,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+AZO,3363A0,0.20,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+AZO,336320,0.10,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+BA,336411,0.55,producer,filing segment,"Commercial aircraft, defence and space, Global Services"
+BA,336414,0.15,producer,filing segment,"Commercial aircraft, defence and space, Global Services"
+BA,811300,0.30,service,filing segment,"Commercial aircraft, defence and space, Global Services"
+BAC,52A000,1.00,service,sub-industry default,Bank
+BALL,332430,1.00,producer,filing segment,Beverage cans; aerospace sold in 2024
+BAX,325412,0.40,producer,filing segment,"IV and injectables, infusion pumps, hospital beds; kidney care sold"
+BAX,339112,0.40,producer,filing segment,"IV and injectables, infusion pumps, hospital beds; kidney care sold"
+BAX,337127,0.20,producer,filing segment,"IV and injectables, infusion pumps, hospital beds; kidney care sold"
+BBY,334111,0.45,reseller,filing segment,"Computing/mobile, consumer electronics, appliances, services, gaming software"
+BBY,334300,0.30,reseller,filing segment,"Computing/mobile, consumer electronics, appliances, services, gaming software"
+BBY,335220,0.15,reseller,filing segment,"Computing/mobile, consumer electronics, appliances, services, gaming software"
+BBY,811200,0.05,service,filing segment,"Computing/mobile, consumer electronics, appliances, services, gaming software"
+BBY,511200,0.05,reseller,filing segment,"Computing/mobile, consumer electronics, appliances, services, gaming software"
+BDX,339112,1.00,producer,company description,Medical devices and supplies; biosciences and diagnostics moved to Waters 2026
+BE,335999,0.85,producer,company description,Fuel cell power systems and service
+BE,811300,0.15,service,company description,Fuel cell power systems and service
+BEN,523900,1.00,service,filing segment,Asset manager
+BF.B,312140,0.95,producer,filing segment,"Whiskey, tequila, ready-to-drink"
+BF.B,312130,0.05,producer,filing segment,"Whiskey, tequila, ready-to-drink"
+BG,311224,0.45,producer,filing segment,"Agribusiness crush and merchandising, refined oils; split estimated"
+BG,1111A0,0.30,reseller,filing segment,"Agribusiness crush and merchandising, refined oils; split estimated"
+BG,1111B0,0.15,reseller,filing segment,"Agribusiness crush and merchandising, refined oils; split estimated"
+BG,311225,0.10,producer,filing segment,"Agribusiness crush and merchandising, refined oils; split estimated"
+BIIB,325412,1.00,producer,company description,Medicines
+BKNG,561500,1.00,service,filing segment,Online travel booking
+BKR,333130,0.40,producer,filing segment,"Oilfield services & equipment 55-60%, turbines and compressors in Industrial & Energy Technology"
+BKR,213111,0.30,service,filing segment,"Oilfield services & equipment 55-60%, turbines and compressors in Industrial & Energy Technology"
+BKR,333611,0.15,producer,filing segment,"Oilfield services & equipment 55-60%, turbines and compressors in Industrial & Energy Technology"
+BKR,333912,0.15,producer,filing segment,"Oilfield services & equipment 55-60%, turbines and compressors in Industrial & Energy Technology"
+BLK,523900,1.00,service,sub-industry default,Asset manager
+BMY,325412,1.00,producer,company description,Medicines
+BNY,523900,1.00,service,company description,Custody and asset servicing
+BR,518200,0.70,service,filing segment,Investor communications processing and mail distribution
+BR,561400,0.30,service,filing segment,Investor communications processing and mail distribution
+BRK.B,5241XX,0.25,service,filing segment,"Insurance, BNSF, energy, McLane distribution, Pilot fuel; about 30 percent manufacturing, service and retail grouped to one code"
+BRK.B,482000,0.05,service,filing segment,"Insurance, BNSF, energy, McLane distribution, Pilot fuel; about 30 percent manufacturing, service and retail grouped to one code"
+BRK.B,221100,0.05,service,filing segment,"Insurance, BNSF, energy, McLane distribution, Pilot fuel; about 30 percent manufacturing, service and retail grouped to one code"
+BRK.B,445000,0.20,reseller,filing segment,"Insurance, BNSF, energy, McLane distribution, Pilot fuel; about 30 percent manufacturing, service and retail grouped to one code"
+BRK.B,324110,0.15,reseller,filing segment,"Insurance, BNSF, energy, McLane distribution, Pilot fuel; about 30 percent manufacturing, service and retail grouped to one code"
+BRK.B,332720,0.10,producer,filing segment,"Insurance, BNSF, energy, McLane distribution, Pilot fuel; about 30 percent manufacturing, service and retail grouped to one code"
+BRK.B,321100,0.08,producer,company description,"Manufacturing spread over building products, clothing, chemicals and metal parts; estimated by us"
+BRK.B,315000,0.05,producer,company description,"Manufacturing spread over building products, clothing, chemicals and metal parts; estimated by us"
+BRK.B,325190,0.07,producer,company description,"Manufacturing spread over building products, clothing, chemicals and metal parts; estimated by us"
+BRO,524200,1.00,service,filing segment,Insurance broker
+BSX,339112,0.65,producer,filing segment,"Interventional and MedSurg devices; rhythm, EP and neuromodulation devices"
+BSX,334510,0.35,producer,filing segment,"Interventional and MedSurg devices; rhythm, EP and neuromodulation devices"
+BX,523900,1.00,service,filing segment,Asset manager
+BXP,531ORE,1.00,service,sub-industry default,Office REIT
+C,52A000,1.00,service,filing segment,Bank
+CAH,325412,0.95,pass_through,filing segment,Drug distribution and medical products
+CAH,339113,0.05,reseller,filing segment,Drug distribution and medical products
+CARR,333415,0.80,producer,filing segment,HVAC and refrigeration; fire and security sold
+CARR,811300,0.10,service,filing segment,HVAC and refrigeration; fire and security sold
+CARR,333415,0.10,importer,filing segment,HVAC and refrigeration; fire and security sold
+CASY,324110,0.65,reseller,company description,"Fuel is about two-thirds of sales; grocery, prepared food"
+CASY,311990,0.15,reseller,company description,"Fuel is about two-thirds of sales; grocery, prepared food"
+CASY,312200,0.10,reseller,company description,"Fuel is about two-thirds of sales; grocery, prepared food"
+CASY,312110,0.10,reseller,company description,"Fuel is about two-thirds of sales; grocery, prepared food"
+CAT,333120,0.40,producer,filing segment,"Construction, Resource, Energy & Transportation, Financial Products"
+CAT,333130,0.20,producer,filing segment,"Construction, Resource, Energy & Transportation, Financial Products"
+CAT,333618,0.20,producer,filing segment,"Construction, Resource, Energy & Transportation, Financial Products"
+CAT,333611,0.15,producer,filing segment,"Construction, Resource, Energy & Transportation, Financial Products"
+CAT,522A00,0.05,service,filing segment,"Construction, Resource, Energy & Transportation, Financial Products"
+CB,5241XX,0.90,service,company description,P&C and some life insurance
+CB,524113,0.10,service,company description,P&C and some life insurance
+CBOE,523A00,1.00,service,filing segment,Exchange
+CBRE,531ORE,0.30,service,filing segment,Advisory/leasing and facilities and project management
+CBRE,561200,0.70,service,filing segment,Advisory/leasing and facilities and project management
+CCI,531ORE,1.00,service,filing segment,Tower leasing
+CCL,483000,0.90,service,company description,Cruises
+CCL,721000,0.10,service,company description,Cruises
+CDNS,511200,0.90,service,filing segment,Chip design software
+CDNS,54151A,0.10,service,filing segment,Chip design software
+CDW,334111,0.35,reseller,filing segment,"IT hardware, software, services reseller"
+CDW,334210,0.15,reseller,filing segment,"IT hardware, software, services reseller"
+CDW,334118,0.20,reseller,filing segment,"IT hardware, software, services reseller"
+CDW,511200,0.20,reseller,filing segment,"IT hardware, software, services reseller"
+CDW,541512,0.10,service,filing segment,"IT hardware, software, services reseller"
+CEG,221100,1.00,service,filing segment,Power generation and sales
+CF,325310,1.00,producer,filing segment,Nitrogen fertilizer
+CFG,52A000,1.00,service,sub-industry default,Bank
+CHD,325610,0.45,producer,filing segment,"Household 42% and personal care 36% of sales, international, specialty; imported personal care appliances estimated"
+CHD,325620,0.30,producer,filing segment,"Household 42% and personal care 36% of sales, international, specialty; imported personal care appliances estimated"
+CHD,325180,0.05,producer,filing segment,"Household 42% and personal care 36% of sales, international, specialty; imported personal care appliances estimated"
+CHD,335210,0.20,importer,filing segment,"Household 42% and personal care 36% of sales, international, specialty; imported personal care appliances estimated"
+CHRW,484000,1.00,pass_through,filing segment,Freight brokerage and forwarding
+CHTR,515200,0.30,service,filing segment,"Video, internet/voice, mobile"
+CHTR,517110,0.60,service,filing segment,"Video, internet/voice, mobile"
+CHTR,517210,0.10,service,filing segment,"Video, internet/voice, mobile"
+CI,325412,0.70,pass_through,filing segment,Evernorth pharmacy and Cigna Healthcare insurance
+CI,5241XX,0.30,service,filing segment,Evernorth pharmacy and Cigna Healthcare insurance
+CIEN,334210,0.80,importer,company description,"Optical network gear by contract makers, services"
+CIEN,54151A,0.20,service,company description,"Optical network gear by contract makers, services"
+CINF,5241XX,1.00,service,filing segment,Property casualty insurance
+CL,325620,0.55,producer,filing segment,"Oral, personal, home care 78%; Hill's pet food 22%"
+CL,325610,0.25,producer,filing segment,"Oral, personal, home care 78%; Hill's pet food 22%"
+CL,311111,0.20,producer,filing segment,"Oral, personal, home care 78%; Hill's pet food 22%"
+CLX,325610,0.55,producer,company description,"Cleaning, bags, dressings, cat litter, personal care; split estimated"
+CLX,326110,0.10,producer,company description,"Cleaning, bags, dressings, cat litter, personal care; split estimated"
+CLX,311940,0.10,producer,company description,"Cleaning, bags, dressings, cat litter, personal care; split estimated"
+CLX,2123A0,0.10,producer,company description,"Cleaning, bags, dressings, cat litter, personal care; split estimated"
+CLX,325620,0.15,producer,company description,"Cleaning, bags, dressings, cat litter, personal care; split estimated"
+CMCSA,517110,0.45,service,company description,"Connectivity, video, NBCUniversal media, studios, theme parks"
+CMCSA,515200,0.25,service,company description,"Connectivity, video, NBCUniversal media, studios, theme parks"
+CMCSA,515100,0.10,service,company description,"Connectivity, video, NBCUniversal media, studios, theme parks"
+CMCSA,512100,0.10,service,company description,"Connectivity, video, NBCUniversal media, studios, theme parks"
+CMCSA,713100,0.10,service,company description,"Connectivity, video, NBCUniversal media, studios, theme parks"
+CME,523A00,1.00,service,filing segment,Exchange
+CMG,722211,1.00,service,filing segment,Restaurants
+CMI,333618,0.55,producer,filing segment,"Engines, components, distribution, power systems; code split estimated"
+CMI,336310,0.10,producer,filing segment,"Engines, components, distribution, power systems; code split estimated"
+CMI,336350,0.15,producer,filing segment,"Engines, components, distribution, power systems; code split estimated"
+CMI,333611,0.10,producer,filing segment,"Engines, components, distribution, power systems; code split estimated"
+CMI,336390,0.10,producer,filing segment,"Engines, components, distribution, power systems; code split estimated"
+CMS,221100,0.65,service,filing segment,Electric and gas utility
+CMS,221200,0.35,service,filing segment,Electric and gas utility
+CNC,5241XX,1.00,service,filing segment,"Medicaid, Medicare, marketplace health insurance"
+CNP,221100,0.50,service,filing segment,Electric and gas utility
+CNP,221200,0.50,service,filing segment,Electric and gas utility
+COF,52A000,1.00,service,filing segment,Card and bank lending
+COHR,33441A,0.40,importer,company description,"Lasers, optics, transceivers; many plants in Asia, split estimated"
+COHR,333314,0.40,producer,company description,"Lasers, optics, transceivers; many plants in Asia, split estimated"
+COHR,334413,0.20,importer,company description,"Lasers, optics, transceivers; many plants in Asia, split estimated"
+COIN,523A00,1.00,service,company description,Crypto trading platform
+COO,339115,0.65,producer,filing segment,Contact lenses and women's health
+COO,339112,0.35,producer,filing segment,Contact lenses and women's health
+COP,211000,1.00,producer,filing segment,Oil and gas production
+COR,325412,1.00,pass_through,filing segment,Drug distribution
+COST,445000,0.54,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,324110,0.12,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,325610,0.06,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,334300,0.05,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,335220,0.04,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,315000,0.05,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,337900,0.04,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,326210,0.02,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,325412,0.03,pass_through,company description,Goods split estimated by us from the product groups the company reports
+COST,339930,0.02,reseller,company description,Goods split estimated by us from the product groups the company reports
+COST,811200,0.03,service,company description,Goods split estimated by us from the product groups the company reports
+CPAY,522A00,1.00,service,filing segment,Payment services
+CPRT,423100,0.85,service,filing segment,Vehicle auction services and vehicle sales
+CPRT,423100,0.15,service,filing segment,Vehicle auction services and vehicle sales
+CPT,531HST,1.00,service,sub-industry default,Apartment REIT
+CRH,212310,0.40,producer,company description,"Aggregates, asphalt, concrete, building products"
+CRH,324121,0.20,producer,company description,"Aggregates, asphalt, concrete, building products"
+CRH,327320,0.15,producer,company description,"Aggregates, asphalt, concrete, building products"
+CRH,327390,0.25,producer,company description,"Aggregates, asphalt, concrete, building products"
+CRL,541700,0.80,service,filing segment,Preclinical research services and research models
+CRL,112A00,0.20,producer,filing segment,Preclinical research services and research models
+CRM,511200,0.95,service,filing segment,CRM software
+CRM,541512,0.05,service,filing segment,CRM software
+CRWD,511200,1.00,service,filing segment,Security software
+CSCO,334210,0.60,importer,filing segment,"Networking and security products by contract makers, services"
+CSCO,511200,0.15,service,filing segment,"Networking and security products by contract makers, services"
+CSCO,54151A,0.25,service,filing segment,"Networking and security products by contract makers, services"
+CSGP,519130,1.00,service,filing segment,Real estate data and listings
+CSX,482000,0.95,service,filing segment,Rail and trucking
+CSX,484000,0.05,service,filing segment,Rail and trucking
+CTAS,812300,0.80,service,filing segment,"Uniform rental, first aid, fire protection"
+CTAS,315000,0.05,reseller,filing segment,"Uniform rental, first aid, fire protection"
+CTAS,561600,0.05,service,filing segment,"Uniform rental, first aid, fire protection"
+CTAS,339113,0.10,reseller,filing segment,"Uniform rental, first aid, fire protection"
+CTSH,541511,0.60,service,filing segment,IT services and outsourcing
+CTSH,541512,0.40,service,filing segment,IT services and outsourcing
+CVNA,441000,0.50,service,company description,Used cars online plus loan sales; vehicle type split estimated; used cars pay no import duty
+CVNA,441000,0.40,service,company description,Used cars online plus loan sales; vehicle type split estimated; used cars pay no import duty
+CVNA,522A00,0.10,service,company description,Used cars online plus loan sales; vehicle type split estimated
+CVS,5241XX,0.30,service,filing segment,"Aetna, pharmacy benefit and pharmacies, front store"
+CVS,325412,0.65,pass_through,filing segment,"Aetna, pharmacy benefit and pharmacies, front store"
+CVS,325620,0.05,reseller,filing segment,"Aetna, pharmacy benefit and pharmacies, front store"
+CVX,211000,0.40,producer,company description,Upstream and downstream; split by sales estimated
+CVX,324110,0.55,producer,company description,Upstream and downstream; split by sales estimated
+CVX,325190,0.05,producer,company description,Upstream and downstream; split by sales estimated
+D,221100,0.95,service,filing segment,Electric utility and some gas in South Carolina
+D,221200,0.05,service,filing segment,Electric utility and some gas in South Carolina
+DAL,481000,0.95,service,filing segment,Airline and refinery sales
+DAL,324110,0.05,producer,filing segment,Airline and refinery sales
+DASH,492000,1.00,pass_through,company description,Delivery platform
+DD,326130,0.35,producer,company description,"Healthcare, water and industrial materials after Qnity spin-off; split estimated"
+DD,339113,0.30,producer,company description,"Healthcare, water and industrial materials after Qnity spin-off; split estimated"
+DD,333318,0.35,producer,company description,"Healthcare, water and industrial materials after Qnity spin-off; split estimated"
+DDOG,511200,1.00,service,company description,Cloud monitoring software
+DE,333111,0.60,producer,filing segment,"Farm, turf, construction and financial services"
+DE,333112,0.05,producer,filing segment,"Farm, turf, construction and financial services"
+DE,333120,0.25,producer,filing segment,"Farm, turf, construction and financial services"
+DE,522A00,0.10,service,filing segment,"Farm, turf, construction and financial services"
+DECK,316000,1.00,importer,company description,UGG and HOKA footwear made in Asia
+DELL,334111,0.85,importer,filing segment,"PCs, servers, storage; services included in products"
+DELL,334112,0.15,importer,filing segment,"PCs, servers, storage; services included in products"
+DG,311990,0.50,reseller,filing segment,"Consumables 81%, seasonal 11%, home 6%, apparel 3%; detail estimated"
+DG,325610,0.20,reseller,filing segment,"Consumables 81%, seasonal 11%, home 6%, apparel 3%; detail estimated"
+DG,312200,0.05,reseller,filing segment,"Consumables 81%, seasonal 11%, home 6%, apparel 3%; detail estimated"
+DG,339990,0.15,reseller,filing segment,"Consumables 81%, seasonal 11%, home 6%, apparel 3%; detail estimated"
+DG,314120,0.05,reseller,filing segment,"Consumables 81%, seasonal 11%, home 6%, apparel 3%; detail estimated"
+DG,315000,0.05,reseller,filing segment,"Consumables 81%, seasonal 11%, home 6%, apparel 3%; detail estimated"
+DGX,621500,1.00,service,filing segment,Diagnostic labs
+DHI,233411,0.95,producer,filing segment,Homebuilding and rentals
+DHI,531HST,0.05,service,filing segment,Homebuilding and rentals
+DHR,325413,0.40,producer,filing segment,"Diagnostics 40, Life Sciences 30, Biotechnology 30"
+DHR,334516,0.45,producer,filing segment,"Diagnostics 40, Life Sciences 30, Biotechnology 30"
+DHR,325414,0.15,producer,filing segment,"Diagnostics 40, Life Sciences 30, Biotechnology 30"
+DIS,512100,0.30,service,filing segment,"Entertainment 46, Sports 19, Experiences 37"
+DIS,515200,0.30,service,filing segment,"Entertainment 46, Sports 19, Experiences 37"
+DIS,713100,0.30,service,filing segment,"Entertainment 46, Sports 19, Experiences 37"
+DIS,515100,0.05,service,filing segment,"Entertainment 46, Sports 19, Experiences 37"
+DIS,339930,0.05,importer,filing segment,"Entertainment 46, Sports 19, Experiences 37"
+DLR,531ORE,1.00,service,filing segment,Data center leasing
+DLTR,311990,0.35,reseller,company description,"Consumables about half, seasonal and discretionary half; detail estimated"
+DLTR,325610,0.15,reseller,company description,"Consumables about half, seasonal and discretionary half; detail estimated"
+DLTR,339930,0.10,reseller,company description,"Consumables about half, seasonal and discretionary half; detail estimated"
+DLTR,339990,0.30,reseller,company description,"Consumables about half, seasonal and discretionary half; detail estimated"
+DLTR,322299,0.10,reseller,company description,"Consumables about half, seasonal and discretionary half; detail estimated"
+DOC,531ORE,1.00,service,filing segment,Health care real estate
+DOV,333914,0.40,producer,filing segment,"Pumps, fuelling, engineered, refrigeration, marking"
+DOV,33399A,0.30,producer,filing segment,"Pumps, fuelling, engineered, refrigeration, marking"
+DOV,333415,0.20,producer,filing segment,"Pumps, fuelling, engineered, refrigeration, marking"
+DOV,333993,0.10,producer,filing segment,"Pumps, fuelling, engineered, refrigeration, marking"
+DOW,325211,0.70,producer,filing segment,"Packaging plastics, intermediates, coatings materials"
+DOW,325190,0.20,producer,filing segment,"Packaging plastics, intermediates, coatings materials"
+DOW,325510,0.10,producer,filing segment,"Packaging plastics, intermediates, coatings materials"
+DPZ,311990,0.60,reseller,filing segment,"Supply chain food sales to stores 60%, franchise fees, own stores"
+DPZ,533000,0.30,service,filing segment,"Supply chain food sales to stores 60%, franchise fees, own stores"
+DPZ,722211,0.10,service,filing segment,"Supply chain food sales to stores 60%, franchise fees, own stores"
+DRI,722110,1.00,service,filing segment,Full-service restaurants
+DTE,221100,0.50,service,filing segment,"Electric utility, gas utility and energy trading"
+DTE,221200,0.50,service,filing segment,"Electric utility, gas utility and energy trading"
+DUK,221100,0.90,service,filing segment,Electric and gas utility
+DUK,221200,0.10,service,filing segment,Electric and gas utility
+DVA,621400,1.00,service,filing segment,Dialysis clinics
+DVN,211000,1.00,producer,filing segment,Oil and gas production
+DXCM,334510,1.00,producer,company description,"Glucose monitors, made in Arizona, Malaysia"
+EBAY,454000,1.00,service,company description,Online marketplace
+ECHO,515200,0.65,service,company description,"Pay TV, wireless, satellite; split estimated"
+ECHO,517210,0.25,service,company description,"Pay TV, wireless, satellite; split estimated"
+ECHO,517A00,0.10,service,company description,"Pay TV, wireless, satellite; split estimated"
+ECL,325610,0.50,producer,filing segment,"Cleaning and water treatment chemicals, services"
+ECL,3259A0,0.30,producer,filing segment,"Cleaning and water treatment chemicals, services"
+ECL,561700,0.20,service,filing segment,"Cleaning and water treatment chemicals, services"
+ED,221100,0.75,service,filing segment,"Electric, gas and steam utility (steam sits in 221300)"
+ED,221200,0.20,service,filing segment,"Electric, gas and steam utility (steam sits in 221300)"
+ED,221300,0.05,service,filing segment,"Electric, gas and steam utility (steam sits in 221300)"
+EFX,561400,1.00,service,filing segment,Credit reporting
+EG,5241XX,1.00,service,filing segment,Reinsurance and insurance
+EIX,221100,1.00,service,company description,Electric utility
+EL,325620,1.00,producer,filing segment,"Skin care, makeup, fragrance"
+ELV,5241XX,0.80,service,filing segment,Health plans and Carelon pharmacy
+ELV,325412,0.20,reseller,filing segment,Health plans and Carelon pharmacy
+EME,2332A0,0.35,service,company description,Electrical and mechanical contracting; split estimated
+EME,233230,0.30,service,company description,Electrical and mechanical contracting; split estimated
+EME,230301,0.35,service,company description,Electrical and mechanical contracting; split estimated
+EMR,334513,0.60,producer,filing segment,"Intelligent devices 76%, software and control 24%"
+EMR,33291A,0.20,producer,filing segment,"Intelligent devices 76%, software and control 24%"
+EMR,511200,0.20,service,filing segment,"Intelligent devices 76%, software and control 24%"
+EOG,211000,1.00,producer,filing segment,Oil and gas production
+EQIX,518200,0.70,service,filing segment,Colocation and interconnection; split between codes estimated
+EQIX,531ORE,0.30,service,filing segment,Colocation and interconnection; split between codes estimated
+EQT,211000,1.00,producer,filing segment,Natural gas production
+ERIE,524200,1.00,service,filing segment,Manages an insurance exchange for a fee
+ES,221100,0.80,service,filing segment,Electric and gas utility
+ES,221200,0.20,service,filing segment,Electric and gas utility
+ESS,531HST,1.00,service,sub-industry default,Apartment REIT
+ETN,335313,0.40,producer,filing segment,"Electrical Americas/Global, Aerospace, Vehicle/eMobility"
+ETN,335311,0.15,producer,filing segment,"Electrical Americas/Global, Aerospace, Vehicle/eMobility"
+ETN,335999,0.15,producer,filing segment,"Electrical Americas/Global, Aerospace, Vehicle/eMobility"
+ETN,336413,0.15,producer,filing segment,"Electrical Americas/Global, Aerospace, Vehicle/eMobility"
+ETN,336350,0.15,producer,filing segment,"Electrical Americas/Global, Aerospace, Vehicle/eMobility"
+ETR,221100,1.00,service,filing segment,Electric utility
+EVRG,221100,1.00,service,company description,Electric utility
+EW,339113,1.00,producer,company description,Heart valves; critical care sold in 2024
+EXC,221100,0.90,service,filing segment,Electric and gas utility
+EXC,221200,0.10,service,filing segment,Electric and gas utility
+EXE,211000,1.00,producer,filing segment,Natural gas production
+EXPD,48A000,0.25,pass_through,filing segment,Freight forwarding and customs brokerage; mapped to the modes it buys and to transport support (48A000)
+EXPD,481000,0.35,pass_through,filing segment,Freight forwarding and customs brokerage; mapped to the modes it buys and to transport support (48A000)
+EXPD,483000,0.40,pass_through,filing segment,Freight forwarding and customs brokerage; mapped to the modes it buys and to transport support (48A000)
+EXPE,561500,1.00,service,filing segment,Online travel booking
+EXR,531ORE,1.00,service,filing segment,Self storage
+F,336112,0.75,producer,filing segment,"Vehicles and parts 94%, Ford Credit 6%; vehicle type and import split estimated"
+F,336111,0.05,producer,filing segment,"Vehicles and parts 94%, Ford Credit 6%; vehicle type and import split estimated"
+F,336112,0.10,importer,filing segment,"Vehicles and parts 94%, Ford Credit 6%; vehicle type and import split estimated"
+F,336390,0.05,producer,filing segment,"Vehicles and parts 94%, Ford Credit 6%; vehicle type and import split estimated"
+F,522A00,0.05,service,filing segment,"Vehicles and parts 94%, Ford Credit 6%; vehicle type and import split estimated"
+FANG,211000,1.00,producer,filing segment,Oil and gas production
+FAST,332720,0.35,reseller,company description,"Fasteners about a third, safety about a fifth, other supplies"
+FAST,332200,0.15,reseller,company description,"Fasteners about a third, safety about a fifth, other supplies"
+FAST,339113,0.20,reseller,company description,"Fasteners about a third, safety about a fifth, other supplies"
+FAST,33399A,0.30,reseller,company description,"Fasteners about a third, safety about a fifth, other supplies"
+FCX,212230,0.75,producer,filing segment,Copper; gold and molybdenum
+FCX,2122A0,0.25,producer,filing segment,Copper; gold and molybdenum
+FDS,519130,1.00,service,company description,Financial data
+FDX,492000,0.90,service,company description,Parcel and express; freight spun off 2026
+FDX,481000,0.10,service,company description,Parcel and express; freight spun off 2026
+FDXF,484000,1.00,service,company description,Less-than-truckload carrier
+FE,221100,1.00,service,filing segment,Electric utility
+FERG,332913,0.30,reseller,company description,"Plumbing, HVAC, waterworks distributor; split estimated"
+FERG,326120,0.15,reseller,company description,"Plumbing, HVAC, waterworks distributor; split estimated"
+FERG,33291A,0.15,reseller,company description,"Plumbing, HVAC, waterworks distributor; split estimated"
+FERG,333415,0.20,reseller,company description,"Plumbing, HVAC, waterworks distributor; split estimated"
+FERG,335220,0.10,reseller,company description,"Plumbing, HVAC, waterworks distributor; split estimated"
+FERG,332996,0.10,reseller,company description,"Plumbing, HVAC, waterworks distributor; split estimated"
+FFIV,334210,0.30,importer,filing segment,"Traffic hardware, software, services"
+FFIV,511200,0.30,service,filing segment,"Traffic hardware, software, services"
+FFIV,54151A,0.40,service,filing segment,"Traffic hardware, software, services"
+FICO,511200,0.50,service,filing segment,Software and credit scores
+FICO,561400,0.50,service,filing segment,Software and credit scores
+FIS,518200,1.00,service,filing segment,Bank and markets processing
+FISV,522A00,0.55,service,filing segment,Merchant acceptance and bank processing
+FISV,518200,0.45,service,filing segment,Merchant acceptance and bank processing
+FITB,52A000,1.00,service,sub-industry default,Bank
+FIX,2332A0,0.50,service,company description,Mechanical and electrical contracting; split estimated
+FIX,233230,0.30,service,company description,Mechanical and electrical contracting; split estimated
+FIX,230301,0.20,service,company description,Mechanical and electrical contracting; split estimated
+FLEX,334418,1.00,importer,company description,"Contract electronics maker, plants mainly outside the US"
+FOX,515100,0.55,service,filing segment,Television and cable networks
+FOX,515200,0.45,service,filing segment,Television and cable networks
+FOXA,515100,0.55,service,filing segment,Television and cable networks
+FOXA,515200,0.45,service,filing segment,Television and cable networks
+FRT,531ORE,1.00,service,sub-industry default,Retail REIT
+FSLR,334413,0.50,producer,company description,"Solar modules made in the US, India, Malaysia, Vietnam"
+FSLR,33441S,0.50,importer,company description,"Solar modules made in the US, India, Malaysia, Vietnam"
+FTNT,334210,0.35,importer,filing segment,Firewall appliances and security subscriptions
+FTNT,54151A,0.65,service,filing segment,Firewall appliances and security subscriptions
+FTV,334515,0.40,producer,company description,"Fluke and other instruments, workplace software; split estimated"
+FTV,334513,0.20,producer,company description,"Fluke and other instruments, workplace software; split estimated"
+FTV,511200,0.40,service,company description,"Fluke and other instruments, workplace software; split estimated"
+GD,336411,0.20,producer,filing segment,"Aerospace, Marine, Combat, Technologies"
+GD,336611,0.30,producer,filing segment,"Aerospace, Marine, Combat, Technologies"
+GD,336992,0.15,producer,filing segment,"Aerospace, Marine, Combat, Technologies"
+GD,33299A,0.05,producer,filing segment,"Aerospace, Marine, Combat, Technologies"
+GD,541512,0.30,service,filing segment,"Aerospace, Marine, Combat, Technologies"
+GDDY,518200,1.00,service,filing segment,Domains and web hosting
+GE,336412,0.45,producer,company description,Aircraft engines and engine services; power and renewables spun off
+GE,811300,0.55,service,company description,Aircraft engines and engine services; power and renewables spun off
+GEHC,334517,0.40,producer,filing segment,"Imaging, ultrasound, monitoring, contrast agents, service"
+GEHC,334510,0.35,producer,filing segment,"Imaging, ultrasound, monitoring, contrast agents, service"
+GEHC,811200,0.15,service,filing segment,"Imaging, ultrasound, monitoring, contrast agents, service"
+GEHC,325412,0.10,producer,filing segment,"Imaging, ultrasound, monitoring, contrast agents, service"
+GEN,511200,1.00,service,filing segment,Consumer security software
+GEV,333611,0.65,producer,company description,"Turbines, wind, electrification, service; split estimated"
+GEV,335311,0.20,producer,company description,"Turbines, wind, electrification, service; split estimated"
+GEV,811300,0.15,service,company description,"Turbines, wind, electrification, service; split estimated"
+GILD,325412,1.00,producer,filing segment,Antiviral and oncology medicines
+GIS,311230,0.15,producer,filing segment,"Cereal 16, snacks 22, pet 12, meals, baking and other"
+GIS,311910,0.20,producer,filing segment,"Cereal 16, snacks 22, pet 12, meals, baking and other"
+GIS,311111,0.15,producer,filing segment,"Cereal 16, snacks 22, pet 12, meals, baking and other"
+GIS,311410,0.20,producer,filing segment,"Cereal 16, snacks 22, pet 12, meals, baking and other"
+GIS,311990,0.30,producer,filing segment,"Cereal 16, snacks 22, pet 12, meals, baking and other"
+GL,524113,0.65,service,filing segment,Life and health insurance
+GL,5241XX,0.35,service,filing segment,Life and health insurance
+GLW,335920,0.35,producer,filing segment,"Optical cable, display glass (made in Asia), specialty, environmental, polysilicon"
+GLW,327200,0.40,importer,filing segment,"Optical cable, display glass (made in Asia), specialty, environmental, polysilicon"
+GLW,325211,0.05,producer,filing segment,"Optical cable, display glass (made in Asia), specialty, environmental, polysilicon"
+GLW,327200,0.20,producer,filing segment,"Optical cable, display glass (made in Asia), specialty, environmental, polysilicon"
+GM,336112,0.65,producer,filing segment,"Vehicles and parts 88-90%, GM Financial 8-9%; imports from Mexico, Korea, Canada estimated"
+GM,336112,0.15,importer,filing segment,"Vehicles and parts 88-90%, GM Financial 8-9%; imports from Mexico, Korea, Canada estimated"
+GM,336111,0.05,importer,filing segment,"Vehicles and parts 88-90%, GM Financial 8-9%; imports from Mexico, Korea, Canada estimated"
+GM,336390,0.05,producer,filing segment,"Vehicles and parts 88-90%, GM Financial 8-9%; imports from Mexico, Korea, Canada estimated"
+GM,522A00,0.10,service,filing segment,"Vehicles and parts 88-90%, GM Financial 8-9%; imports from Mexico, Korea, Canada estimated"
+GNRC,335312,0.80,producer,filing segment,Generators; other products
+GNRC,335911,0.05,producer,filing segment,Generators; other products
+GNRC,333912,0.05,producer,filing segment,Generators; other products
+GNRC,335999,0.10,importer,filing segment,Generators; other products
+GOOG,519130,0.85,service,filing segment,Google Services advertising/subscriptions and Google Cloud
+GOOG,518200,0.15,service,filing segment,Google Services advertising/subscriptions and Google Cloud
+GOOGL,519130,0.85,service,filing segment,Google Services advertising/subscriptions and Google Cloud
+GOOGL,518200,0.15,service,filing segment,Google Services advertising/subscriptions and Google Cloud
+GPC,336390,0.40,reseller,filing segment,"Automotive parts 62%, industrial parts 38%"
+GPC,336320,0.20,reseller,filing segment,"Automotive parts 62%, industrial parts 38%"
+GPC,332991,0.10,reseller,filing segment,"Automotive parts 62%, industrial parts 38%"
+GPC,333613,0.10,reseller,filing segment,"Automotive parts 62%, industrial parts 38%"
+GPC,335314,0.10,reseller,filing segment,"Automotive parts 62%, industrial parts 38%"
+GPC,33399B,0.10,reseller,filing segment,"Automotive parts 62%, industrial parts 38%"
+GPN,522A00,1.00,service,filing segment,Merchant payments
+GRMN,334511,0.70,importer,filing segment,"Navigation, avionics, marine and fitness watches; mostly made in Taiwan"
+GRMN,33451A,0.30,importer,filing segment,"Navigation, avionics, marine and fitness watches; mostly made in Taiwan"
+GS,523A00,0.70,service,filing segment,Banking/markets and asset management
+GS,523900,0.30,service,filing segment,Banking/markets and asset management
+GWW,33399A,0.25,reseller,company description,Maintenance and safety supplies distributor; split estimated
+GWW,339113,0.20,reseller,company description,Maintenance and safety supplies distributor; split estimated
+GWW,332200,0.15,reseller,company description,Maintenance and safety supplies distributor; split estimated
+GWW,335999,0.15,reseller,company description,Maintenance and safety supplies distributor; split estimated
+GWW,325610,0.10,reseller,company description,Maintenance and safety supplies distributor; split estimated
+GWW,333914,0.15,reseller,company description,Maintenance and safety supplies distributor; split estimated
+HAL,213111,0.50,service,filing segment,Completion/production and drilling services; product sales 28%
+HAL,21311A,0.20,service,filing segment,Completion/production and drilling services; product sales 28%
+HAL,333130,0.30,producer,filing segment,Completion/production and drilling services; product sales 28%
+HAS,339930,0.70,importer,filing segment,Toys and games made mostly outside the US; digital gaming and licensing
+HAS,511200,0.30,service,filing segment,Toys and games made mostly outside the US; digital gaming and licensing
+HBAN,52A000,1.00,service,sub-industry default,Bank
+HCA,622000,1.00,service,filing segment,Hospitals
+HD,321100,0.20,reseller,filing segment,"Building materials 37, decor 33, hardlines 30; detail grouped from product lines"
+HD,335220,0.10,reseller,filing segment,"Building materials 37, decor 33, hardlines 30; detail grouped from product lines"
+HD,325510,0.15,reseller,filing segment,"Building materials 37, decor 33, hardlines 30; detail grouped from product lines"
+HD,332500,0.12,reseller,filing segment,"Building materials 37, decor 33, hardlines 30; detail grouped from product lines; hand tools and hardware instead of cookware"
+HD,332913,0.15,reseller,filing segment,"Building materials 37, decor 33, hardlines 30; detail grouped from product lines"
+HD,333112,0.20,reseller,filing segment,"Building materials 37, decor 33, hardlines 30; detail grouped from product lines"
+HD,333991,0.08,reseller,company description,Goods split estimated by us from the product groups the company reports
+HIG,5241XX,1.00,service,company description,Property casualty and group benefits
+HII,336611,0.75,producer,filing segment,Shipbuilding and Mission Technologies
+HII,541512,0.25,service,filing segment,Shipbuilding and Mission Technologies
+HLT,721000,1.00,service,filing segment,Hotels
+HON,334512,0.55,producer,company description,Building and industrial automation after spin-offs of aerospace and advanced materials; split estimated
+HON,334513,0.25,producer,company description,Building and industrial automation after spin-offs of aerospace and advanced materials; split estimated
+HON,811300,0.20,service,company description,Building and industrial automation after spin-offs of aerospace and advanced materials; split estimated
+HONA,336413,0.50,producer,company description,"Avionics, auxiliary power, engines, components; split estimated"
+HONA,336412,0.30,producer,company description,"Avionics, auxiliary power, engines, components; split estimated"
+HONA,334511,0.20,producer,company description,"Avionics, auxiliary power, engines, components; split estimated"
+HOOD,523A00,1.00,service,sub-industry default,Broker
+HPE,334111,0.50,importer,filing segment,"Compute/HPC, storage, networking, financial services"
+HPE,334112,0.10,importer,filing segment,"Compute/HPC, storage, networking, financial services"
+HPE,334210,0.20,importer,filing segment,"Compute/HPC, storage, networking, financial services"
+HPE,54151A,0.10,service,filing segment,"Compute/HPC, storage, networking, financial services"
+HPE,522A00,0.10,service,filing segment,"Compute/HPC, storage, networking, financial services"
+HPQ,334111,0.65,importer,filing segment,"Personal Systems 66%, Printing 34%; hardware/ink split estimated"
+HPQ,334118,0.20,importer,filing segment,"Personal Systems 66%, Printing 34%; hardware/ink split estimated"
+HPQ,325910,0.15,importer,filing segment,"Personal Systems 66%, Printing 34%; hardware/ink split estimated"
+HRL,31161A,0.60,producer,filing segment,"Pork, turkey, nuts, shelf stable; perishable 70%, shelf stable 30%"
+HRL,311615,0.20,producer,filing segment,"Pork, turkey, nuts, shelf stable; perishable 70%, shelf stable 30%"
+HRL,311910,0.10,producer,filing segment,"Pork, turkey, nuts, shelf stable; perishable 70%, shelf stable 30%"
+HRL,311990,0.10,producer,filing segment,"Pork, turkey, nuts, shelf stable; perishable 70%, shelf stable 30%"
+HSIC,339114,0.55,reseller,filing segment,"Dental and medical distribution 93%, technology 7%"
+HSIC,339113,0.15,reseller,filing segment,"Dental and medical distribution 93%, technology 7%"
+HSIC,325412,0.20,reseller,filing segment,"Dental and medical distribution 93%, technology 7%"
+HSIC,511200,0.10,service,filing segment,"Dental and medical distribution 93%, technology 7%"
+HST,721000,1.00,service,filing segment,Hotel owner
+HSY,311300,0.90,producer,filing segment,Confectionery and salty snacks
+HSY,311910,0.10,producer,filing segment,Confectionery and salty snacks
+HUBB,335313,0.35,producer,filing segment,"Utility Solutions 61%, Electrical 39%"
+HUBB,335999,0.25,producer,filing segment,"Utility Solutions 61%, Electrical 39%"
+HUBB,335930,0.40,producer,filing segment,"Utility Solutions 61%, Electrical 39%"
+HUM,5241XX,0.95,service,filing segment,Medicare insurance and CenterWell care
+HUM,621100,0.05,service,filing segment,Medicare insurance and CenterWell care
+HWM,336412,0.50,producer,filing segment,"Engine products, fasteners, structures, forged wheels"
+HWM,332720,0.20,producer,filing segment,"Engine products, fasteners, structures, forged wheels"
+HWM,336413,0.15,producer,filing segment,"Engine products, fasteners, structures, forged wheels"
+HWM,33211A,0.15,producer,filing segment,"Engine products, fasteners, structures, forged wheels"
+IBKR,523A00,1.00,service,sub-industry default,Broker
+IBM,511200,0.45,service,company description,"Software, consulting, infrastructure"
+IBM,541512,0.35,service,company description,"Software, consulting, infrastructure"
+IBM,334111,0.10,importer,company description,"Software, consulting, infrastructure"
+IBM,54151A,0.10,service,company description,"Software, consulting, infrastructure"
+ICE,523A00,0.65,service,filing segment,"Exchanges 64%, data and mortgage technology 36%"
+ICE,518200,0.35,service,filing segment,"Exchanges 64%, data and mortgage technology 36%"
+IDXX,325413,0.80,producer,filing segment,"Pet diagnostic tests, reference labs, instruments; split estimated"
+IDXX,621500,0.10,service,filing segment,"Pet diagnostic tests, reference labs, instruments; split estimated"
+IDXX,334516,0.10,producer,filing segment,"Pet diagnostic tests, reference labs, instruments; split estimated"
+IEX,333914,0.40,producer,filing segment,"Fluid metering, health/science, fire and safety"
+IEX,334516,0.40,producer,filing segment,"Fluid metering, health/science, fire and safety"
+IEX,336120,0.05,producer,filing segment,"Fluid metering, health/science, fire and safety"
+IEX,332999,0.15,producer,filing segment,"Fluid metering, health/science, fire and safety"
+IFF,3259A0,0.30,producer,filing segment,"Food ingredients, scent, enzymes and cultures; code split estimated"
+IFF,311940,0.30,producer,filing segment,"Food ingredients, scent, enzymes and cultures; code split estimated"
+IFF,311990,0.25,producer,filing segment,"Food ingredients, scent, enzymes and cultures; code split estimated"
+IFF,325414,0.15,producer,filing segment,"Food ingredients, scent, enzymes and cultures; code split estimated"
+ILMN,325413,0.70,producer,filing segment,"Sequencing consumables, instruments, services"
+ILMN,334516,0.15,producer,filing segment,"Sequencing consumables, instruments, services"
+ILMN,541700,0.15,service,filing segment,"Sequencing consumables, instruments, services"
+INCY,325412,1.00,producer,filing segment,Medicines and royalties
+INTC,334413,1.00,producer,filing segment,"Processors, own fabs mainly in the US, Ireland, Israel"
+INTU,511200,1.00,service,filing segment,Tax and accounting software
+INVH,531HST,1.00,service,sub-industry default,Single-family rentals
+IP,322210,0.85,producer,company description,Corrugated packaging in North America and Europe; cellulose fibers exit
+IP,322130,0.15,producer,company description,Corrugated packaging in North America and Europe; cellulose fibers exit
+IQV,541700,0.60,service,filing segment,Clinical research and data/analytics
+IQV,518200,0.40,service,filing segment,Clinical research and data/analytics
+IR,333912,0.60,producer,filing segment,"Compressors, pumps, aftermarket"
+IR,333914,0.25,producer,filing segment,"Compressors, pumps, aftermarket"
+IR,811300,0.15,service,filing segment,"Compressors, pumps, aftermarket"
+IRM,493000,0.80,service,filing segment,"Records storage and services, data centers"
+IRM,531ORE,0.10,service,filing segment,"Records storage and services, data centers"
+IRM,561900,0.10,service,filing segment,"Records storage and services, data centers"
+ISRG,339112,0.85,producer,filing segment,"Surgical robots, instruments, service"
+ISRG,811200,0.15,service,filing segment,"Surgical robots, instruments, service"
+IT,541610,0.90,service,filing segment,"Research, consulting, conferences"
+IT,561900,0.10,service,filing segment,"Research, consulting, conferences"
+ITW,336390,0.20,producer,filing segment,"Seven segments: automotive, food equipment, test, welding, polymers, construction, specialty"
+ITW,333318,0.15,producer,filing segment,"Seven segments: automotive, food equipment, test, welding, polymers, construction, specialty"
+ITW,334515,0.20,producer,filing segment,"Seven segments: automotive, food equipment, test, welding, polymers, construction, specialty"
+ITW,333993,0.10,producer,filing segment,"Seven segments: automotive, food equipment, test, welding, polymers, construction, specialty"
+ITW,325520,0.15,producer,filing segment,"Seven segments: automotive, food equipment, test, welding, polymers, construction, specialty"
+ITW,332720,0.20,producer,filing segment,"Seven segments: automotive, food equipment, test, welding, polymers, construction, specialty"
+IVZ,523900,1.00,service,filing segment,Asset manager
+J,541300,1.00,service,company description,Engineering services; government services unit spun off 2024
+JBHT,484000,1.00,service,filing segment,Intermodal and trucking
+JBL,334418,1.00,importer,filing segment,"Contract electronics maker, plants mainly outside the US"
+JCI,333415,0.35,producer,filing segment,"HVAC, building controls, fire and security; code split estimated"
+JCI,334512,0.35,producer,filing segment,"HVAC, building controls, fire and security; code split estimated"
+JCI,561600,0.30,service,filing segment,"HVAC, building controls, fire and security; code split estimated"
+JKHY,518200,1.00,service,filing segment,Bank processing and software
+JNJ,325412,0.65,producer,filing segment,"Innovative Medicine 64%, MedTech 36%"
+JNJ,339112,0.15,producer,filing segment,"Innovative Medicine 64%, MedTech 36%"
+JNJ,339113,0.20,producer,filing segment,"Innovative Medicine 64%, MedTech 36%"
+JPM,52A000,0.75,service,filing segment,Bank with investment bank
+JPM,523A00,0.25,service,filing segment,Bank with investment bank
+KDP,312110,0.70,producer,filing segment,"Soft drinks 67%, pods 25%, brewers 5%; before the JDE Peet's purchase"
+KDP,311920,0.25,producer,filing segment,"Soft drinks 67%, pods 25%, brewers 5%; before the JDE Peet's purchase"
+KDP,335210,0.05,importer,filing segment,"Soft drinks 67%, pods 25%, brewers 5%; before the JDE Peet's purchase"
+KEY,52A000,1.00,service,sub-industry default,Bank
+KEYS,334515,0.80,producer,filing segment,"Electronic test instruments, software and services"
+KEYS,811200,0.20,service,filing segment,"Electronic test instruments, software and services"
+KHC,311940,0.35,producer,filing segment,"Sauces 34, cheese 14, meats 9, frozen 11, other"
+KHC,311513,0.15,producer,filing segment,"Sauces 34, cheese 14, meats 9, frozen 11, other"
+KHC,311410,0.10,producer,filing segment,"Sauces 34, cheese 14, meats 9, frozen 11, other"
+KHC,31161A,0.10,producer,filing segment,"Sauces 34, cheese 14, meats 9, frozen 11, other"
+KHC,311990,0.30,producer,filing segment,"Sauces 34, cheese 14, meats 9, frozen 11, other"
+KIM,531ORE,1.00,service,sub-industry default,Retail REIT
+KKR,523900,0.40,service,filing segment,Asset management and Global Atlantic annuities
+KKR,524113,0.60,service,filing segment,Asset management and Global Atlantic annuities
+KLAC,333242,0.75,producer,filing segment,"Wafer inspection equipment 75%, service 25%"
+KLAC,811200,0.25,service,filing segment,"Wafer inspection equipment 75%, service 25%"
+KMB,322291,0.55,producer,company description,"Diapers, tissue; Kenvue over-the-counter medicine and beauty bought late 2026, split estimated from both companies' sales"
+KMB,325412,0.25,producer,company description,"Diapers, tissue; Kenvue over-the-counter medicine and beauty bought late 2026, split estimated from both companies' sales"
+KMB,325620,0.20,producer,company description,"Diapers, tissue; Kenvue over-the-counter medicine and beauty bought late 2026, split estimated from both companies' sales"
+KMI,486000,0.70,service,filing segment,"Pipelines, terminals, gas sales"
+KMI,493000,0.10,service,filing segment,"Pipelines, terminals, gas sales"
+KMI,211000,0.20,reseller,filing segment,"Pipelines, terminals, gas sales"
+KO,311930,0.60,producer,filing segment,Concentrate and finished beverages
+KO,312110,0.40,producer,filing segment,Concentrate and finished beverages
+KR,311990,0.40,reseller,filing segment,"Non-perishable 51, perishable 24, fuel 11, pharmacy 10; food detail estimated"
+KR,31161A,0.15,reseller,filing segment,"Non-perishable 51, perishable 24, fuel 11, pharmacy 10; food detail estimated"
+KR,31151A,0.10,reseller,filing segment,"Non-perishable 51, perishable 24, fuel 11, pharmacy 10; food detail estimated"
+KR,111200,0.10,reseller,filing segment,"Non-perishable 51, perishable 24, fuel 11, pharmacy 10; food detail estimated"
+KR,324110,0.10,reseller,filing segment,"Non-perishable 51, perishable 24, fuel 11, pharmacy 10; food detail estimated"
+KR,325412,0.15,reseller,filing segment,"Non-perishable 51, perishable 24, fuel 11, pharmacy 10; food detail estimated"
+L,5241XX,0.85,service,filing segment,"CNA insurance, Boardwalk pipelines, hotels"
+L,486000,0.10,service,filing segment,"CNA insurance, Boardwalk pipelines, hotels"
+L,721000,0.05,service,filing segment,"CNA insurance, Boardwalk pipelines, hotels"
+LDOS,541512,0.50,service,company description,"Government IT, engineering, research; split estimated"
+LDOS,541300,0.30,service,company description,"Government IT, engineering, research; split estimated"
+LDOS,541700,0.20,service,company description,"Government IT, engineering, research; split estimated"
+LEN,233411,0.95,producer,filing segment,Homebuilding and mortgages
+LEN,522A00,0.05,service,filing segment,Homebuilding and mortgages
+LH,621500,0.80,service,filing segment,Diagnostics labs and drug development labs
+LH,541700,0.20,service,filing segment,Diagnostics labs and drug development labs
+LHX,334511,0.55,producer,filing segment,"Space/airborne and mission systems, radios, Aerojet Rocketdyne"
+LHX,334220,0.30,producer,filing segment,"Space/airborne and mission systems, radios, Aerojet Rocketdyne"
+LHX,33641A,0.15,producer,filing segment,"Space/airborne and mission systems, radios, Aerojet Rocketdyne"
+LII,333415,0.90,producer,filing segment,Home and commercial HVAC
+LII,333415,0.10,reseller,filing segment,Home and commercial HVAC
+LIN,325120,0.95,producer,filing segment,Industrial gases and engineering
+LIN,541300,0.05,service,filing segment,Industrial gases and engineering
+LITE,334413,0.70,importer,company description,"Lasers and optical chips; assembly mostly in Asia, split estimated"
+LITE,334413,0.30,producer,company description,"Lasers and optical chips; assembly mostly in Asia, split estimated"
+LLY,325412,1.00,producer,filing segment,Medicines
+LMT,336411,0.40,producer,filing segment,"Aeronautics 41, Missiles 17, Rotary/Mission 24, Space 19"
+LMT,336414,0.35,producer,filing segment,"Aeronautics 41, Missiles 17, Rotary/Mission 24, Space 19"
+LMT,334511,0.25,producer,filing segment,"Aeronautics 41, Missiles 17, Rotary/Mission 24, Space 19"
+LNG,221200,1.00,producer,company description,"Liquefied natural gas; no exact BEA code, natural gas distribution/marketing used"
+LNT,221100,0.85,service,filing segment,Electric and gas utility
+LNT,221200,0.15,service,filing segment,Electric and gas utility
+LOW,321100,0.20,reseller,filing segment,"Home decor 37, building products 31, hardlines 28; detail grouped from product lines"
+LOW,335220,0.15,reseller,filing segment,"Home decor 37, building products 31, hardlines 28; detail grouped from product lines"
+LOW,325510,0.15,reseller,filing segment,"Home decor 37, building products 31, hardlines 28; detail grouped from product lines"
+LOW,332500,0.12,reseller,filing segment,"Home decor 37, building products 31, hardlines 28; detail grouped from product lines; hand tools and hardware instead of cookware"
+LOW,332913,0.15,reseller,filing segment,"Home decor 37, building products 31, hardlines 28; detail grouped from product lines"
+LOW,333112,0.15,reseller,filing segment,"Home decor 37, building products 31, hardlines 28; detail grouped from product lines"
+LOW,333991,0.08,reseller,company description,Goods split estimated by us from the product groups the company reports
+LRCX,333242,0.60,producer,filing segment,"Etch and deposition systems 60%, customer support 40%"
+LRCX,811200,0.40,service,filing segment,"Etch and deposition systems 60%, customer support 40%"
+LULU,315000,0.90,importer,filing segment,Athletic clothing made in Asia; accessories
+LULU,339990,0.10,importer,filing segment,Athletic clothing made in Asia; accessories
+LUV,481000,1.00,service,filing segment,Airline
+LVS,721000,1.00,service,filing segment,Casino hotels in Macao and Singapore (BEA puts casino hotels in accommodation)
+LYB,325211,0.45,producer,filing segment,"Polymers, olefins, intermediates, refining (refinery closed 2025)"
+LYB,325110,0.20,producer,filing segment,"Polymers, olefins, intermediates, refining (refinery closed 2025)"
+LYB,325190,0.15,producer,filing segment,"Polymers, olefins, intermediates, refining (refinery closed 2025)"
+LYB,324110,0.20,producer,filing segment,"Polymers, olefins, intermediates, refining (refinery closed 2025)"
+LYV,711A00,0.95,service,filing segment,"Concerts, ticketing, sponsorship"
+LYV,541800,0.05,service,filing segment,"Concerts, ticketing, sponsorship"
+MA,522A00,1.00,service,filing segment,Payment network
+MAA,531HST,1.00,service,sub-industry default,Apartment REIT
+MAR,721000,1.00,service,filing segment,Hotels
+MAS,332913,0.40,producer,filing segment,"Plumbing 61% (partly imported), paint and hardware 39%"
+MAS,332913,0.20,importer,filing segment,"Plumbing 61% (partly imported), paint and hardware 39%"
+MAS,325510,0.35,producer,filing segment,"Plumbing 61% (partly imported), paint and hardware 39%"
+MAS,332500,0.05,producer,filing segment,"Plumbing 61% (partly imported), paint and hardware 39%"
+MCD,533000,0.60,service,company description,"Franchise rents and royalties about 60%, own restaurants about 40%"
+MCD,722211,0.40,service,company description,"Franchise rents and royalties about 60%, own restaurants about 40%"
+MCHP,334413,0.40,producer,company description,About 64% of sales from products made at outside wafer foundries
+MCHP,334413,0.60,importer,company description,About 64% of sales from products made at outside wafer foundries
+MCK,325412,0.95,pass_through,filing segment,Drug and medical supply distribution
+MCK,339113,0.05,reseller,filing segment,Drug and medical supply distribution
+MCO,561400,0.50,service,filing segment,Credit ratings and analytics
+MCO,511200,0.50,service,filing segment,Credit ratings and analytics
+MDLZ,3118A0,0.50,producer,filing segment,"Biscuits 49, chocolate 28, gum/candy 12, other"
+MDLZ,311300,0.40,producer,filing segment,"Biscuits 49, chocolate 28, gum/candy 12, other"
+MDLZ,311990,0.10,producer,filing segment,"Biscuits 49, chocolate 28, gum/candy 12, other"
+MDT,334510,0.55,producer,filing segment,"Cardiovascular, neuroscience, surgical, diabetes; code split estimated"
+MDT,339112,0.25,producer,filing segment,"Cardiovascular, neuroscience, surgical, diabetes; code split estimated"
+MDT,339113,0.20,producer,filing segment,"Cardiovascular, neuroscience, surgical, diabetes; code split estimated"
+MET,524113,0.60,service,filing segment,"Life, annuities, group health and disability"
+MET,5241XX,0.40,service,filing segment,"Life, annuities, group health and disability"
+META,519130,1.00,service,filing segment,Online advertising
+MGM,721000,1.00,service,filing segment,Casino hotels (BEA puts casino hotels in accommodation)
+MKC,311940,1.00,producer,filing segment,Spices and flavourings
+MLM,212310,0.75,producer,filing segment,"Aggregates, concrete, asphalt, magnesia"
+MLM,327320,0.10,producer,filing segment,"Aggregates, concrete, asphalt, magnesia"
+MLM,324121,0.10,producer,filing segment,"Aggregates, concrete, asphalt, magnesia"
+MLM,327400,0.05,producer,filing segment,"Aggregates, concrete, asphalt, magnesia"
+MMM,327910,0.15,producer,filing segment,"Safety & Industrial, Transportation & Electronics, Consumer; health care spun off as Solventum"
+MMM,325520,0.20,producer,filing segment,"Safety & Industrial, Transportation & Electronics, Consumer; health care spun off as Solventum"
+MMM,339113,0.20,producer,filing segment,"Safety & Industrial, Transportation & Electronics, Consumer; health care spun off as Solventum"
+MMM,3259A0,0.15,producer,filing segment,"Safety & Industrial, Transportation & Electronics, Consumer; health care spun off as Solventum"
+MMM,335999,0.15,producer,filing segment,"Safety & Industrial, Transportation & Electronics, Consumer; health care spun off as Solventum"
+MMM,339940,0.15,producer,filing segment,"Safety & Industrial, Transportation & Electronics, Consumer; health care spun off as Solventum"
+MNST,312110,1.00,producer,filing segment,Energy drinks via US co-packers
+MO,312200,1.00,producer,filing segment,Cigarettes and oral tobacco
+MPC,324110,0.95,producer,filing segment,Refining and midstream
+MPC,486000,0.05,service,filing segment,Refining and midstream
+MPWR,334413,1.00,importer,filing segment,Fabless power chips
+MRK,325412,0.80,producer,filing segment,"Medicines 89% incl. vaccines, animal health 9-10%"
+MRK,325414,0.20,producer,filing segment,"Medicines 89% incl. vaccines, animal health 9-10%"
+MRNA,325414,1.00,producer,company description,mRNA vaccines
+MRSH,524200,0.60,service,filing segment,Insurance broking and consulting
+MRSH,541610,0.40,service,filing segment,Insurance broking and consulting
+MRVL,334413,1.00,importer,company description,Fabless data centre chips
+MS,523A00,0.55,service,filing segment,Investment bank and wealth/asset management
+MS,523900,0.45,service,filing segment,Investment bank and wealth/asset management
+MSCI,519130,1.00,service,company description,Index and analytics data
+MSFT,511200,0.50,service,filing segment,"Office/Windows software, cloud, LinkedIn/search, devices and Xbox"
+MSFT,518200,0.30,service,filing segment,"Office/Windows software, cloud, LinkedIn/search, devices and Xbox"
+MSFT,519130,0.10,service,filing segment,"Office/Windows software, cloud, LinkedIn/search, devices and Xbox"
+MSFT,334111,0.10,importer,filing segment,"Office/Windows software, cloud, LinkedIn/search, devices and Xbox"
+MSI,334220,0.45,producer,filing segment,"Radios, video, software and services; make/import split estimated"
+MSI,334220,0.15,importer,filing segment,"Radios, video, software and services; make/import split estimated"
+MSI,511200,0.10,service,filing segment,"Radios, video, software and services; make/import split estimated"
+MSI,811200,0.30,service,filing segment,"Radios, video, software and services; make/import split estimated"
+MTB,52A000,1.00,service,sub-industry default,Bank
+MTD,333318,0.40,producer,filing segment,"Lab and industrial scales and instruments, service"
+MTD,334516,0.40,producer,filing segment,"Lab and industrial scales and instruments, service"
+MTD,811200,0.20,service,filing segment,"Lab and industrial scales and instruments, service"
+MU,334413,1.00,importer,company description,"Memory chips made mainly in Taiwan, Singapore and Japan"
+NCLH,483000,1.00,service,filing segment,Cruises
+NDAQ,523A00,0.60,service,filing segment,"Markets, listings and financial technology"
+NDAQ,511200,0.40,service,filing segment,"Markets, listings and financial technology"
+NDSN,333914,0.50,producer,filing segment,"Dispensing, medical components, electronics processing"
+NDSN,339112,0.25,producer,filing segment,"Dispensing, medical components, electronics processing"
+NDSN,33329A,0.25,producer,filing segment,"Dispensing, medical components, electronics processing"
+NEE,221100,1.00,service,filing segment,Electric utility and renewable generation
+NEM,2122A0,0.90,producer,filing segment,Gold with copper by-products
+NEM,212230,0.10,producer,filing segment,Gold with copper by-products
+NFLX,512100,1.00,service,company description,Streaming video
+NI,221200,0.70,service,filing segment,Gas and electric utility
+NI,221100,0.30,service,filing segment,Gas and electric utility
+NKE,316000,0.70,importer,filing segment,"Footwear 69, apparel 27, equipment 4; made by contractors in Asia"
+NKE,315000,0.25,importer,filing segment,"Footwear 69, apparel 27, equipment 4; made by contractors in Asia"
+NKE,339920,0.05,importer,filing segment,"Footwear 69, apparel 27, equipment 4; made by contractors in Asia"
+NOC,336411,0.25,producer,filing segment,"Aeronautics, Mission Systems, Defense and Space"
+NOC,334511,0.35,producer,filing segment,"Aeronautics, Mission Systems, Defense and Space"
+NOC,336414,0.40,producer,filing segment,"Aeronautics, Mission Systems, Defense and Space"
+NOW,511200,1.00,service,filing segment,Workflow software
+NRG,221100,0.90,service,filing segment,"Retail power and gas, Vivint smart home"
+NRG,561600,0.10,service,filing segment,"Retail power and gas, Vivint smart home"
+NSC,482000,1.00,service,filing segment,Railroad
+NTAP,334112,0.45,importer,filing segment,"Storage arrays by contract makers, support, public cloud"
+NTAP,54151A,0.45,service,filing segment,"Storage arrays by contract makers, support, public cloud"
+NTAP,518200,0.10,service,filing segment,"Storage arrays by contract makers, support, public cloud"
+NTRS,523900,1.00,service,filing segment,Custody and asset management
+NUE,331110,0.65,producer,filing segment,"Steel mills 57-62%, steel products 33-37%, raw materials"
+NUE,331200,0.20,producer,filing segment,"Steel mills 57-62%, steel products 33-37%, raw materials"
+NUE,332310,0.15,producer,filing segment,"Steel mills 57-62%, steel products 33-37%, raw materials"
+NVDA,334413,1.00,importer,filing segment,Fabless graphics and AI chips and systems
+NVR,233411,1.00,producer,filing segment,Homebuilding
+NWS,511110,0.25,service,filing segment,"Newspapers, books, Dow Jones and property portals; Foxtel pay TV sold 2025 and left out"
+NWS,511130,0.25,service,filing segment,"Newspapers, books, Dow Jones and property portals; Foxtel pay TV sold 2025 and left out"
+NWS,519130,0.50,service,filing segment,"Newspapers, books, Dow Jones and property portals; Foxtel pay TV sold 2025 and left out"
+NWSA,511110,0.25,service,filing segment,"Newspapers, books, Dow Jones and property portals; Foxtel pay TV sold 2025 and left out"
+NWSA,511130,0.25,service,filing segment,"Newspapers, books, Dow Jones and property portals; Foxtel pay TV sold 2025 and left out"
+NWSA,519130,0.50,service,filing segment,"Newspapers, books, Dow Jones and property portals; Foxtel pay TV sold 2025 and left out"
+NXPI,334413,1.00,importer,company description,Chips mostly made and packaged outside the US
+O,531ORE,1.00,service,filing segment,Net lease REIT
+ODFL,484000,1.00,service,filing segment,Less-than-truckload carrier
+OKE,486000,0.15,service,filing segment,"NGL, gas and product sales 88%, transport fees 12%; product split estimated"
+OKE,211000,0.70,reseller,filing segment,"NGL, gas and product sales 88%, transport fees 12%; product split estimated"
+OKE,324110,0.15,reseller,filing segment,"NGL, gas and product sales 88%, transport fees 12%; product split estimated"
+OKTA,511200,1.00,service,company description,Identity software
+OMC,541800,1.00,service,filing segment,Advertising agencies
+ON,334413,0.50,producer,company description,"Power and sensing chips; fabs in US, Korea, Czech Republic, assembly in Asia"
+ON,334413,0.50,importer,company description,"Power and sensing chips; fabs in US, Korea, Czech Republic, assembly in Asia"
+ORCL,511200,0.50,service,filing segment,"Cloud, licences/support, hardware, services"
+ORCL,518200,0.35,service,filing segment,"Cloud, licences/support, hardware, services"
+ORCL,334111,0.05,importer,filing segment,"Cloud, licences/support, hardware, services"
+ORCL,541512,0.10,service,filing segment,"Cloud, licences/support, hardware, services"
+ORLY,336390,0.50,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+ORLY,335911,0.10,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+ORLY,324190,0.10,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+ORLY,3363A0,0.20,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+ORLY,336320,0.10,reseller,company description,"Auto parts, batteries, fluids; product split estimated"
+OTIS,333920,0.20,importer,filing segment,"New elevators 40%, service 60%"
+OTIS,333920,0.20,producer,filing segment,"New elevators 40%, service 60%"
+OTIS,811300,0.60,service,filing segment,"New elevators 40%, service 60%"
+OXY,211000,0.85,producer,company description,"Oil and gas, midstream; chemicals sold early 2026"
+OXY,486000,0.15,service,company description,"Oil and gas, midstream; chemicals sold early 2026"
+P,334112,0.55,importer,company description,Flash storage arrays by contract makers; subscriptions
+P,54151A,0.45,service,company description,Flash storage arrays by contract makers; subscriptions
+PANW,334210,0.20,importer,filing segment,"Firewall products 20%, subscriptions, support"
+PANW,511200,0.55,service,filing segment,"Firewall products 20%, subscriptions, support"
+PANW,54151A,0.25,service,filing segment,"Firewall products 20%, subscriptions, support"
+PAYX,541200,0.75,service,filing segment,Payroll and PEO
+PAYX,561300,0.25,service,filing segment,Payroll and PEO
+PCAR,336120,0.75,producer,filing segment,"Trucks, parts, financial services"
+PCAR,336390,0.20,producer,filing segment,"Trucks, parts, financial services"
+PCAR,522A00,0.05,service,filing segment,"Trucks, parts, financial services"
+PCG,221100,0.70,service,filing segment,Electric and gas utility
+PCG,221200,0.30,service,filing segment,Electric and gas utility
+PEG,221100,0.75,service,filing segment,"Electric and gas utility, nuclear power"
+PEG,221200,0.25,service,filing segment,"Electric and gas utility, nuclear power"
+PEP,311910,0.45,producer,company description,"Snacks and convenient foods over half, beverages under half"
+PEP,312110,0.45,producer,company description,"Snacks and convenient foods over half, beverages under half"
+PEP,311230,0.10,producer,company description,"Snacks and convenient foods over half, beverages under half"
+PFE,325412,0.75,producer,company description,Medicines and vaccines; split estimated
+PFE,325414,0.25,producer,company description,Medicines and vaccines; split estimated
+PFG,524113,0.75,service,filing segment,"Retirement, insurance and asset management"
+PFG,523900,0.25,service,filing segment,"Retirement, insurance and asset management"
+PG,325610,0.40,producer,filing segment,"Fabric/home 35, baby/feminine/family 24, beauty 18, health care 14, grooming 8"
+PG,325620,0.25,producer,filing segment,"Fabric/home 35, baby/feminine/family 24, beauty 18, health care 14, grooming 8"
+PG,322291,0.25,producer,filing segment,"Fabric/home 35, baby/feminine/family 24, beauty 18, health care 14, grooming 8"
+PG,325412,0.05,producer,filing segment,"Fabric/home 35, baby/feminine/family 24, beauty 18, health care 14, grooming 8"
+PG,335210,0.05,producer,filing segment,"Fabric/home 35, baby/feminine/family 24, beauty 18, health care 14, grooming 8"
+PGR,5241XX,1.00,service,company description,Auto insurance
+PH,33399B,0.50,producer,filing segment,"Motion/control and filtration 70%, aerospace 30%"
+PH,33291A,0.20,producer,filing segment,"Motion/control and filtration 70%, aerospace 30%"
+PH,336413,0.30,producer,filing segment,"Motion/control and filtration 70%, aerospace 30%"
+PHM,233411,1.00,producer,company description,Homebuilding
+PKG,322210,0.90,producer,filing segment,Corrugated packaging and paper
+PKG,322120,0.10,producer,filing segment,Corrugated packaging and paper
+PLD,531ORE,1.00,service,filing segment,Warehouse REIT
+PLTR,511200,1.00,service,filing segment,Data software
+PM,312200,0.40,importer,filing segment,Cigarettes and heated tobacco made abroad for foreign markets; Swedish Match pouches made in Kentucky. Role split doubtful
+PM,312200,0.60,producer,filing segment,Cigarettes and heated tobacco made abroad for foreign markets; Swedish Match pouches made in Kentucky. Role split doubtful
+PNC,52A000,1.00,service,sub-industry default,Bank
+PNR,333914,0.70,producer,filing segment,"Pumps, filtration, pool equipment"
+PNR,333318,0.30,producer,filing segment,"Pumps, filtration, pool equipment"
+PNW,221100,1.00,service,filing segment,Electric utility
+PODD,339112,0.60,importer,filing segment,"Omnipod insulin pumps; made in China, Malaysia and Massachusetts, split estimated"
+PODD,339112,0.40,producer,filing segment,"Omnipod insulin pumps; made in China, Malaysia and Massachusetts, split estimated"
+PPG,325510,1.00,producer,filing segment,Paints and coatings
+PPL,221100,0.85,service,filing segment,Electric and gas utility
+PPL,221200,0.15,service,filing segment,Electric and gas utility
+PRU,524113,0.85,service,company description,"Life, annuities, asset management"
+PRU,523900,0.15,service,company description,"Life, annuities, asset management"
+PSA,531ORE,1.00,service,filing segment,Self storage
+PSX,324110,0.75,producer,filing segment,"Refined products, NGL and crude resale, midstream"
+PSX,211000,0.20,reseller,filing segment,"Refined products, NGL and crude resale, midstream"
+PSX,486000,0.05,service,filing segment,"Refined products, NGL and crude resale, midstream"
+PTC,511200,1.00,service,filing segment,Engineering software
+PWR,233240,0.90,service,filing segment,"Electric, renewable and pipeline contracting"
+PWR,2332D0,0.10,service,filing segment,"Electric, renewable and pipeline contracting"
+PYPL,522A00,1.00,service,filing segment,Payments
+Q,325180,0.30,producer,company description,"Chip-making chemicals, pads, laminates; code split estimated"
+Q,3259A0,0.50,producer,company description,"Chip-making chemicals, pads, laminates; code split estimated"
+Q,326130,0.20,producer,company description,"Chip-making chemicals, pads, laminates; code split estimated"
+QCOM,334413,0.85,importer,filing segment,"Fabless chips (QCT) 85%, patent licensing 15%"
+QCOM,533000,0.15,service,filing segment,"Fabless chips (QCT) 85%, patent licensing 15%"
+RCL,483000,1.00,service,filing segment,Cruises
+RDDT,519130,1.00,service,company description,Online advertising
+REG,531ORE,1.00,service,sub-industry default,Retail REIT
+REGN,325412,1.00,producer,company description,Medicines and collaboration revenue
+RF,52A000,1.00,service,sub-industry default,Bank
+RJF,523A00,0.60,service,filing segment,"Brokerage, asset management, bank"
+RJF,523900,0.25,service,filing segment,"Brokerage, asset management, bank"
+RJF,52A000,0.15,service,filing segment,"Brokerage, asset management, bank"
+RKT,522A00,1.00,service,company description,Mortgage lender
+RL,315000,0.85,importer,company description,"Clothing, accessories, home made by contractors abroad"
+RL,316000,0.10,importer,company description,"Clothing, accessories, home made by contractors abroad"
+RL,314120,0.05,importer,company description,"Clothing, accessories, home made by contractors abroad"
+RMD,334510,0.50,importer,filing segment,"Sleep devices 88% made mainly in Singapore and Australia, software 12%"
+RMD,339113,0.40,importer,filing segment,"Sleep devices 88% made mainly in Singapore and Australia, software 12%"
+RMD,511200,0.10,service,filing segment,"Sleep devices 88% made mainly in Singapore and Australia, software 12%"
+ROIV,541700,1.00,service,company description,Drug developer with little product revenue
+ROK,335314,0.60,producer,filing segment,"Intelligent devices, software/control, services"
+ROK,511200,0.20,service,filing segment,"Intelligent devices, software/control, services"
+ROK,541512,0.20,service,filing segment,"Intelligent devices, software/control, services"
+ROL,561700,1.00,service,filing segment,Pest control
+ROP,511200,0.75,service,filing segment,"Software 75%, meters and medical products 25%"
+ROP,334514,0.15,producer,filing segment,"Software 75%, meters and medical products 25%"
+ROP,334510,0.10,producer,filing segment,"Software 75%, meters and medical products 25%"
+ROST,315000,0.55,reseller,company description,"Off-price clothing, shoes, home; split estimated from company merchandise shares"
+ROST,316000,0.15,reseller,company description,"Off-price clothing, shoes, home; split estimated from company merchandise shares"
+ROST,314120,0.25,reseller,company description,"Off-price clothing, shoes, home; split estimated from company merchandise shares"
+ROST,325620,0.05,reseller,company description,"Off-price clothing, shoes, home; split estimated from company merchandise shares"
+RSG,562000,1.00,service,filing segment,Waste collection
+RTX,336412,0.30,producer,filing segment,"Collins, Pratt & Whitney, Raytheon"
+RTX,336413,0.30,producer,filing segment,"Collins, Pratt & Whitney, Raytheon"
+RTX,336414,0.25,producer,filing segment,"Collins, Pratt & Whitney, Raytheon"
+RTX,811300,0.15,service,filing segment,"Collins, Pratt & Whitney, Raytheon"
+RVTY,325413,0.55,producer,filing segment,Diagnostics and life science tools
+RVTY,334516,0.35,producer,filing segment,Diagnostics and life science tools
+RVTY,511200,0.10,service,filing segment,Diagnostics and life science tools
+SBAC,531ORE,0.95,service,filing segment,Tower leasing and site building
+SBAC,233240,0.05,service,filing segment,Tower leasing and site building
+SBUX,722211,0.95,service,filing segment,Coffee shops 95% and packaged coffee
+SBUX,311920,0.05,producer,filing segment,Coffee shops 95% and packaged coffee
+SCHW,523A00,0.60,service,filing segment,Brokerage and advice
+SCHW,523900,0.40,service,filing segment,Brokerage and advice
+SHW,325510,1.00,producer,filing segment,"Paint and coatings, sold mostly through own stores"
+SJM,311920,0.35,producer,filing segment,"Coffee, spreads/frozen handheld, pet, sweet baked"
+SJM,311990,0.25,producer,filing segment,"Coffee, spreads/frozen handheld, pet, sweet baked"
+SJM,311111,0.25,producer,filing segment,"Coffee, spreads/frozen handheld, pet, sweet baked"
+SJM,311810,0.15,producer,filing segment,"Coffee, spreads/frozen handheld, pet, sweet baked"
+SKYD,512100,0.35,service,company description,"Studios, streaming, cable and broadcast after Warner Bros. Discovery deal; split estimated"
+SKYD,515200,0.45,service,company description,"Studios, streaming, cable and broadcast after Warner Bros. Discovery deal; split estimated"
+SKYD,515100,0.20,service,company description,"Studios, streaming, cable and broadcast after Warner Bros. Discovery deal; split estimated"
+SLB,213111,0.40,service,filing segment,Well services and production equipment
+SLB,21311A,0.30,service,filing segment,Well services and production equipment
+SLB,333130,0.30,producer,filing segment,Well services and production equipment
+SMCI,334111,0.70,producer,filing segment,"Servers assembled in California, Taiwan, Netherlands; split estimated"
+SMCI,334111,0.30,importer,filing segment,"Servers assembled in California, Taiwan, Netherlands; split estimated"
+SN,335210,0.85,importer,company description,Small household appliances made in China and Southeast Asia
+SN,335220,0.15,importer,company description,Small household appliances made in China and Southeast Asia
+SNA,332200,0.50,producer,filing segment,"Tools, diagnostics, shop equipment, financing"
+SNA,334515,0.20,producer,filing segment,"Tools, diagnostics, shop equipment, financing"
+SNA,333517,0.05,producer,filing segment,"Tools, diagnostics, shop equipment, financing"
+SNA,33399A,0.15,producer,filing segment,"Tools, diagnostics, shop equipment, financing"
+SNA,522A00,0.10,service,filing segment,"Tools, diagnostics, shop equipment, financing"
+SNDK,334112,1.00,importer,company description,Flash storage made in Japan and assembled in Asia
+SNPS,511200,0.70,service,filing segment,"Chip design software, design IP, services"
+SNPS,533000,0.15,service,filing segment,"Chip design software, design IP, services"
+SNPS,541512,0.15,service,filing segment,"Chip design software, design IP, services"
+SO,221100,0.80,service,filing segment,Electric and gas utility
+SO,221200,0.20,service,filing segment,Electric and gas utility
+SOLV,339113,0.65,producer,company description,"Wound and surgical supplies, dental, health software; filtration sold 2025"
+SOLV,339114,0.15,producer,company description,"Wound and surgical supplies, dental, health software; filtration sold 2025"
+SOLV,511200,0.20,service,company description,"Wound and surgical supplies, dental, health software; filtration sold 2025"
+SPG,531ORE,1.00,service,sub-industry default,Mall REIT
+SPGI,519130,0.70,service,filing segment,"Data, indices, credit ratings"
+SPGI,561400,0.30,service,filing segment,"Data, indices, credit ratings"
+SRE,221200,0.65,service,filing segment,"Gas and electric utility, infrastructure"
+SRE,221100,0.35,service,filing segment,"Gas and electric utility, infrastructure"
+STE,339113,0.30,producer,filing segment,"Sterilisation products 54%, services 46%"
+STE,339112,0.20,producer,filing segment,"Sterilisation products 54%, services 46%"
+STE,561900,0.50,service,filing segment,"Sterilisation products 54%, services 46%"
+STLD,331110,0.70,producer,filing segment,"Steel 70%, metals recycling, fabrication, new aluminum mill"
+STLD,331110,0.15,reseller,filing segment,"Steel 70%, metals recycling, fabrication, new aluminum mill"
+STLD,332310,0.10,producer,filing segment,"Steel 70%, metals recycling, fabrication, new aluminum mill"
+STLD,331313,0.05,producer,filing segment,"Steel 70%, metals recycling, fabrication, new aluminum mill"
+STT,523900,1.00,service,filing segment,Custody and asset management
+STX,334112,1.00,importer,company description,Hard drives made in Asia
+STZ,312120,0.85,importer,filing segment,Mexican-brewed beer imported; wine and spirits
+STZ,312130,0.15,producer,filing segment,Mexican-brewed beer imported; wine and spirits
+SW,322210,0.80,producer,company description,Corrugated and consumer packaging
+SW,322130,0.20,producer,company description,Corrugated and consumer packaging
+SWK,333991,0.30,producer,filing segment,"Tools & Outdoor 85%, fastening 15%; make/import split estimated"
+SWK,333991,0.30,importer,filing segment,"Tools & Outdoor 85%, fastening 15%; make/import split estimated"
+SWK,332200,0.15,importer,filing segment,"Tools & Outdoor 85%, fastening 15%; make/import split estimated"
+SWK,332200,0.10,producer,filing segment,"Tools & Outdoor 85%, fastening 15%; make/import split estimated"
+SWK,332720,0.15,producer,filing segment,"Tools & Outdoor 85%, fastening 15%; make/import split estimated"
+SWKS,334413,0.40,producer,company description,"Radio chips; own fabs in US and Japan, assembly in Mexico and Asia, split estimated"
+SWKS,334413,0.60,importer,company description,"Radio chips; own fabs in US and Japan, assembly in Mexico and Asia, split estimated"
+SYF,52A000,1.00,service,sub-industry default,Store card lender
+SYK,339113,0.45,producer,filing segment,"MedSurg/Neuro 57-60%, orthopaedics 40%"
+SYK,339112,0.35,producer,filing segment,"MedSurg/Neuro 57-60%, orthopaedics 40%"
+SYK,337127,0.05,producer,filing segment,"MedSurg/Neuro 57-60%, orthopaedics 40%"
+SYK,334510,0.15,producer,filing segment,"MedSurg/Neuro 57-60%, orthopaedics 40%"
+SYY,311990,0.40,reseller,filing segment,"Canned/dry 19, meat 18, frozen 15, dairy 10, poultry 10, produce 9, disposables 7"
+SYY,31161A,0.20,reseller,filing segment,"Canned/dry 19, meat 18, frozen 15, dairy 10, poultry 10, produce 9, disposables 7"
+SYY,311615,0.10,reseller,filing segment,"Canned/dry 19, meat 18, frozen 15, dairy 10, poultry 10, produce 9, disposables 7"
+SYY,31151A,0.10,reseller,filing segment,"Canned/dry 19, meat 18, frozen 15, dairy 10, poultry 10, produce 9, disposables 7"
+SYY,111200,0.10,reseller,filing segment,"Canned/dry 19, meat 18, frozen 15, dairy 10, poultry 10, produce 9, disposables 7"
+SYY,322299,0.10,reseller,filing segment,"Canned/dry 19, meat 18, frozen 15, dairy 10, poultry 10, produce 9, disposables 7"
+T,517210,0.55,service,filing segment,"Wireless service, fibre/business wireline, handset sales"
+T,517110,0.30,service,filing segment,"Wireless service, fibre/business wireline, handset sales"
+T,334220,0.15,reseller,filing segment,"Wireless service, fibre/business wireline, handset sales"
+TDG,336413,0.90,producer,filing segment,Aircraft components
+TDG,336412,0.10,producer,filing segment,Aircraft components
+TDY,333314,0.30,producer,filing segment,"Digital imaging, instruments, aerospace/defence electronics"
+TDY,334511,0.30,producer,filing segment,"Digital imaging, instruments, aerospace/defence electronics"
+TDY,334516,0.25,producer,filing segment,"Digital imaging, instruments, aerospace/defence electronics"
+TDY,336413,0.15,producer,filing segment,"Digital imaging, instruments, aerospace/defence electronics"
+TEL,33441A,0.40,importer,filing segment,Connectors and sensors; make/import split estimated
+TEL,335930,0.30,importer,filing segment,Connectors and sensors; make/import split estimated
+TEL,33441A,0.30,producer,filing segment,Connectors and sensors; make/import split estimated
+TER,334515,0.65,importer,filing segment,"Chip testers by contract makers in Asia, robots, service"
+TER,333920,0.15,producer,filing segment,"Chip testers by contract makers in Asia, robots, service"
+TER,811200,0.20,service,filing segment,"Chip testers by contract makers in Asia, robots, service"
+TFC,52A000,1.00,service,sub-industry default,Bank
+TGT,445000,0.25,reseller,filing segment,"Food 22, essentials/beauty 28-30, apparel 15, hardlines 15, home 17; home mapped to 337900"
+TGT,325610,0.15,reseller,filing segment,"Food 22, essentials/beauty 28-30, apparel 15, hardlines 15, home 17; home mapped to 337900"
+TGT,325620,0.15,reseller,filing segment,"Food 22, essentials/beauty 28-30, apparel 15, hardlines 15, home 17; home mapped to 337900"
+TGT,315000,0.15,reseller,filing segment,"Food 22, essentials/beauty 28-30, apparel 15, hardlines 15, home 17; home mapped to 337900"
+TGT,339930,0.15,reseller,filing segment,"Food 22, essentials/beauty 28-30, apparel 15, hardlines 15, home 17; home mapped to 337900"
+TGT,337900,0.15,reseller,filing segment,"Food 22, essentials/beauty 28-30, apparel 15, hardlines 15, home 17; home mapped to 337900"
+TJX,315000,0.45,reseller,company description,"Clothing incl. shoes about half, home about a third, jewellery/other"
+TJX,316000,0.10,reseller,company description,"Clothing incl. shoes about half, home about a third, jewellery/other"
+TJX,314120,0.15,reseller,company description,"Clothing incl. shoes about half, home about a third, jewellery/other"
+TJX,337900,0.15,reseller,company description,"Clothing incl. shoes about half, home about a third, jewellery/other"
+TJX,339910,0.05,reseller,company description,"Clothing incl. shoes about half, home about a third, jewellery/other"
+TJX,339990,0.10,reseller,company description,"Clothing incl. shoes about half, home about a third, jewellery/other"
+TKO,711A00,0.50,service,company description,UFC and WWE events and media rights
+TKO,711200,0.50,service,company description,UFC and WWE events and media rights
+TMO,334516,0.35,producer,filing segment,"Instruments, consumables, lab products distribution, pharma services"
+TMO,325413,0.20,producer,filing segment,"Instruments, consumables, lab products distribution, pharma services"
+TMO,339113,0.15,reseller,filing segment,"Instruments, consumables, lab products distribution, pharma services"
+TMO,541700,0.30,service,filing segment,"Instruments, consumables, lab products distribution, pharma services"
+TMUS,517210,0.80,service,filing segment,"Wireless service 81%, phones 18%"
+TMUS,334220,0.20,reseller,filing segment,"Wireless service 81%, phones 18%"
+TPL,211000,0.55,producer,company description,"Oil and gas royalties a little over half, water, land; estimated by us"
+TPL,533000,0.15,service,company description,"Oil and gas royalties a little over half, water, land; estimated by us"
+TPL,221300,0.30,service,company description,"Oil and gas royalties a little over half, water, land; estimated by us"
+TPR,316000,0.90,importer,filing segment,Coach and Kate Spade handbags made in Asia
+TPR,315000,0.10,importer,filing segment,Coach and Kate Spade handbags made in Asia
+TRGP,486000,0.20,service,filing segment,Gas gathering and NGL sales
+TRGP,211000,0.80,reseller,filing segment,Gas gathering and NGL sales
+TRMB,334511,0.30,importer,filing segment,Positioning hardware and software
+TRMB,511200,0.70,service,filing segment,Positioning hardware and software
+TROW,523900,1.00,service,filing segment,Asset manager
+TRV,5241XX,1.00,service,filing segment,Property casualty insurance
+TSCO,311119,0.35,reseller,company description,"Livestock/pet about half, seasonal, hardware, clothing; detail estimated"
+TSCO,311111,0.15,reseller,company description,"Livestock/pet about half, seasonal, hardware, clothing; detail estimated"
+TSCO,333112,0.15,reseller,company description,"Livestock/pet about half, seasonal, hardware, clothing; detail estimated"
+TSCO,332200,0.15,reseller,company description,"Livestock/pet about half, seasonal, hardware, clothing; detail estimated"
+TSCO,315000,0.10,reseller,company description,"Livestock/pet about half, seasonal, hardware, clothing; detail estimated"
+TSCO,339990,0.10,reseller,company description,"Livestock/pet about half, seasonal, hardware, clothing; detail estimated"
+TSLA,336111,0.45,producer,filing segment,"Cars 80%, energy storage 10%, services; body type split estimated"
+TSLA,336112,0.35,producer,filing segment,"Cars 80%, energy storage 10%, services; body type split estimated"
+TSLA,335911,0.10,producer,filing segment,"Cars 80%, energy storage 10%, services; body type split estimated"
+TSLA,811100,0.10,service,filing segment,"Cars 80%, energy storage 10%, services; body type split estimated"
+TSN,31161A,0.50,producer,company description,"Beef and pork about half, chicken about a third, prepared foods"
+TSN,311615,0.35,producer,company description,"Beef and pork about half, chicken about a third, prepared foods"
+TSN,311990,0.15,producer,company description,"Beef and pork about half, chicken about a third, prepared foods"
+TT,333415,0.70,producer,filing segment,HVAC equipment and services
+TT,811300,0.30,service,filing segment,HVAC equipment and services
+TTWO,511200,1.00,service,filing segment,Video games
+TWLO,518200,1.00,service,company description,Communications cloud
+TXN,334413,1.00,producer,company description,"Analog chips mostly from own US fabs, assembly in Asia"
+TXT,336411,0.65,producer,filing segment,"Aviation and Bell 62%, systems, industrial 28%"
+TXT,336390,0.15,producer,filing segment,"Aviation and Bell 62%, systems, industrial 28%"
+TXT,336999,0.10,producer,filing segment,"Aviation and Bell 62%, systems, industrial 28%"
+TXT,336992,0.10,producer,filing segment,"Aviation and Bell 62%, systems, industrial 28%"
+TYL,511200,0.80,service,filing segment,Public sector software
+TYL,541511,0.20,service,filing segment,Public sector software
+UAL,481000,1.00,service,filing segment,Airline
+UBER,485000,0.55,pass_through,filing segment,"Mobility 53, Delivery 33, Freight 14"
+UBER,492000,0.30,pass_through,filing segment,"Mobility 53, Delivery 33, Freight 14"
+UBER,484000,0.15,pass_through,filing segment,"Mobility 53, Delivery 33, Freight 14"
+UDR,531HST,1.00,service,sub-industry default,Apartment REIT
+UHS,622000,0.55,service,filing segment,Acute and behavioural hospitals
+UHS,623B00,0.45,service,filing segment,Acute and behavioural hospitals
+ULTA,325620,0.95,reseller,company description,"Cosmetics, skin and hair care; salon services"
+ULTA,812100,0.05,service,company description,"Cosmetics, skin and hair care; salon services"
+UNH,5241XX,0.70,service,filing segment,"UnitedHealthcare, Optum Rx, Optum Health (outside revenue)"
+UNH,325412,0.15,pass_through,filing segment,"UnitedHealthcare, Optum Rx, Optum Health (outside revenue)"
+UNH,621100,0.15,service,filing segment,"UnitedHealthcare, Optum Rx, Optum Health (outside revenue)"
+UNP,482000,1.00,service,filing segment,Railroad
+UPS,492000,0.90,service,filing segment,"Parcels 86%, supply chain 14%"
+UPS,484000,0.10,service,filing segment,"Parcels 86%, supply chain 14%"
+URI,532400,0.85,service,filing segment,Equipment rental and equipment sales
+URI,333120,0.15,reseller,filing segment,Equipment rental and equipment sales
+USB,52A000,1.00,service,sub-industry default,Bank
+V,522A00,1.00,service,filing segment,Payment network
+VEEV,511200,1.00,service,company description,Life science software
+VICI,531ORE,1.00,service,sub-industry default,Casino property REIT
+VLO,324110,0.90,producer,filing segment,"Refining, renewable diesel, ethanol"
+VLO,325190,0.10,producer,filing segment,"Refining, renewable diesel, ethanol"
+VLTO,334516,0.35,producer,filing segment,"Water quality 61%, marking and packaging tools 39%; code split estimated"
+VLTO,3259A0,0.25,producer,filing segment,"Water quality 61%, marking and packaging tools 39%; code split estimated"
+VLTO,333318,0.25,producer,filing segment,"Water quality 61%, marking and packaging tools 39%; code split estimated"
+VLTO,325910,0.15,producer,filing segment,"Water quality 61%, marking and packaging tools 39%; code split estimated"
+VMC,212310,0.70,producer,filing segment,"Aggregates, asphalt, concrete"
+VMC,324121,0.15,producer,filing segment,"Aggregates, asphalt, concrete"
+VMC,327320,0.15,producer,filing segment,"Aggregates, asphalt, concrete"
+VMRK,531HST,1.00,service,company description,Apartments; merger of AvalonBay and Equity Residential
+VRSK,519130,1.00,service,company description,Insurance data
+VRSN,518200,1.00,service,company description,Domain registry
+VRT,335999,0.35,producer,company description,"Data centre power, cooling, service; split estimated"
+VRT,335313,0.25,producer,company description,"Data centre power, cooling, service; split estimated"
+VRT,333415,0.25,producer,company description,"Data centre power, cooling, service; split estimated"
+VRT,811200,0.15,service,company description,"Data centre power, cooling, service; split estimated"
+VRTX,325412,1.00,producer,filing segment,Medicines
+VST,221100,1.00,service,filing segment,Power retail and generation
+VTR,623A00,0.65,service,filing segment,Senior housing operations and leased property
+VTR,531ORE,0.35,service,filing segment,Senior housing operations and leased property
+VTRS,325412,1.00,importer,company description,"Generic and older brand medicines, plants largely in India and Europe"
+VYLR,1111B0,0.65,producer,company description,"Corn and soybean seed, spun from Corteva 2026; crop farming codes used, no seed code; split estimated"
+VYLR,1111A0,0.35,producer,company description,"Corn and soybean seed, spun from Corteva 2026; crop farming codes used, no seed code; split estimated"
+VZ,517210,0.55,service,filing segment,"Wireless service, wireline, phones"
+VZ,517110,0.25,service,filing segment,"Wireless service, wireline, phones"
+VZ,334220,0.20,reseller,filing segment,"Wireless service, wireline, phones"
+WAB,336500,0.65,producer,filing segment,"Locomotives, transit parts, services"
+WAB,811300,0.35,service,filing segment,"Locomotives, transit parts, services"
+WAT,334516,0.45,producer,company description,"Lab instruments and service; Becton Dickinson biosciences/diagnostics added 2026, split estimated"
+WAT,811200,0.20,service,company description,"Lab instruments and service; Becton Dickinson biosciences/diagnostics added 2026, split estimated"
+WAT,325413,0.35,producer,company description,"Lab instruments and service; Becton Dickinson biosciences/diagnostics added 2026, split estimated"
+WDAY,511200,0.90,service,filing segment,HR and finance software
+WDAY,541512,0.10,service,filing segment,HR and finance software
+WDC,334112,1.00,importer,company description,Hard drives made in Asia; flash spun off as Sandisk
+WEC,221100,0.65,service,company description,Electric and gas utility
+WEC,221200,0.35,service,company description,Electric and gas utility
+WELL,623A00,0.75,service,filing segment,Senior housing operations and leased property
+WELL,531ORE,0.25,service,filing segment,Senior housing operations and leased property
+WFC,52A000,1.00,service,sub-industry default,Bank
+WM,562000,1.00,service,filing segment,Waste collection and disposal
+WMB,486000,0.75,service,filing segment,Gas pipelines and gas sales
+WMB,211000,0.25,reseller,filing segment,Gas pipelines and gas sales
+WMT,445000,0.55,reseller,company description,Goods split estimated by us from the product groups the company reports
+WMT,325412,0.12,pass_through,company description,Goods split estimated by us from the product groups the company reports
+WMT,315000,0.07,reseller,company description,Goods split estimated by us from the product groups the company reports
+WMT,334300,0.05,reseller,company description,Goods split estimated by us from the product groups the company reports
+WMT,339930,0.04,reseller,company description,Goods split estimated by us from the product groups the company reports
+WMT,335220,0.03,reseller,company description,Goods split estimated by us from the product groups the company reports
+WMT,314120,0.04,reseller,company description,Goods split estimated by us from the product groups the company reports
+WMT,325610,0.06,reseller,company description,Goods split estimated by us from the product groups the company reports
+WMT,325620,0.04,reseller,company description,Goods split estimated by us from the product groups the company reports
+WRB,5241XX,1.00,service,filing segment,Property casualty insurance
+WSM,337122,0.35,reseller,company description,Furniture and home goods; split estimated
+WSM,337121,0.20,reseller,company description,Furniture and home goods; split estimated
+WSM,335210,0.10,reseller,company description,Furniture and home goods; split estimated
+WSM,332200,0.10,reseller,company description,Furniture and home goods; split estimated
+WSM,314120,0.15,reseller,company description,Furniture and home goods; split estimated
+WSM,327200,0.10,reseller,company description,Furniture and home goods; split estimated
+WST,339112,0.60,producer,filing segment,Injection components and devices
+WST,326290,0.40,producer,filing segment,Injection components and devices
+WTW,524200,0.40,service,filing segment,"Broking 39%, consulting and benefits 59%"
+WTW,541610,0.60,service,filing segment,"Broking 39%, consulting and benefits 59%"
+WY,321200,0.30,producer,filing segment,"Wood products 74, timberlands 22, real estate 5"
+WY,321100,0.45,producer,filing segment,"Wood products 74, timberlands 22, real estate 5"
+WY,113000,0.20,producer,filing segment,"Wood products 74, timberlands 22, real estate 5"
+WY,531ORE,0.05,service,filing segment,"Wood products 74, timberlands 22, real estate 5"
+WYNN,721000,1.00,service,filing segment,Casino hotels
+XEL,221100,0.80,service,filing segment,Electric and gas utility
+XEL,221200,0.20,service,filing segment,Electric and gas utility
+XOM,211000,0.25,producer,company description,Refined products dominate sales; oil share raised to count crude used in its own refineries; estimated
+XOM,324110,0.65,producer,company description,Refined products dominate sales; oil share raised to count crude used in its own refineries; estimated
+XOM,325110,0.05,producer,company description,Refined product sales dominate revenue; split estimated
+XOM,325211,0.05,producer,company description,Refined product sales dominate revenue; split estimated
+XYL,333914,0.50,producer,filing segment,"Pumps, meters, treatment, services"
+XYL,334514,0.20,producer,filing segment,"Pumps, meters, treatment, services"
+XYL,333318,0.15,producer,filing segment,"Pumps, meters, treatment, services"
+XYL,811300,0.15,service,filing segment,"Pumps, meters, treatment, services"
+XYZ,522A00,1.00,service,company description,Merchant payments and Cash App
+YUM,533000,0.70,service,filing segment,"Franchise fees and ad funds 70%, own restaurants 30%"
+YUM,722211,0.30,service,filing segment,"Franchise fees and ad funds 70%, own restaurants 30%"
+ZBH,339113,0.90,producer,filing segment,Joint implants and surgical products
+ZBH,339112,0.10,producer,filing segment,Joint implants and surgical products
+ZBRA,334118,0.80,importer,filing segment,Scanners and printers by contract makers abroad; services/software
+ZBRA,811200,0.20,service,filing segment,Scanners and printers by contract makers abroad; services/software
+ZTS,325412,0.75,producer,filing segment,"Animal medicines, vaccines, diagnostics"
+ZTS,325414,0.20,producer,filing segment,"Animal medicines, vaccines, diagnostics"
+ZTS,325413,0.05,producer,filing segment,"Animal medicines, vaccines, diagnostics"

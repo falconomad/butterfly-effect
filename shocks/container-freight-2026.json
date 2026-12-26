@@ -1,0 +1,82 @@
+{
+ "id": "container-freight-2026",
+ "title": "Sea freight price rise on Asia to US routes, 2026",
+ "summary": "Container shipping prices from Asia to the US almost tripled after the Iran war began on 28 February 2026. Importers pay more to bring in goods.",
+ "status": "in force",
+ "first_public": "2026-02-28",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.seatrade-maritime.com/regulations/geopolitics-shipping-and-trade-2026-in-review",
+   "what it shows": "The war on Iran began on 28 February 2026. Iran declared the Strait of Hormuz closed on 2 March."
+  },
+  {
+   "url": "https://gcaptain.com/transpacific-defies-downtrend-as-container-spot-rates-climb-on-war-driven-demand/",
+   "what it shows": "1 May 2026: Shanghai to Los Angeles cost $2,930 per 40-foot container, 34% above the rate before the war. Carriers largely achieved an increase of about $1,000 in yearly contracts."
+  },
+  {
+   "url": "https://www.freshplaza.com/asia/article/9904131/global-container-freight-rates-rise-6-to-4-609/",
+   "what it shows": "Week of 17 December 2026: Shanghai to Los Angeles $6,316 and Shanghai to New York $7,660 per 40-foot container."
+  },
+  {
+   "url": "https://shipuniverse.com/news/drewry-world-container-index-rises-to-4358-as-december-freight-rate-recovery-continues",
+   "what it shows": "10 December 2026: the world index was 123% higher than a year earlier. Demand, port congestion and carrier pricing are also named as causes."
+  },
+  {
+   "url": "https://www.thedcn.com.au/news/world-container-index-26-february-2026",
+   "what it shows": "26 February 2026: the world index stood at $1,899 per 40-foot container after weeks of falls."
+  },
+  {
+   "url": "https://porteconomicsmanagement.org/pemp/contents/part1/maritime-shipping-and-international-trade/value-containerized-trade/",
+   "what it shows": "World average value of goods: about $109,000 per 40-foot container (2020)."
+  }
+ ],
+ "assumptions": [
+  "Extra freight is written as a percentage of the value of the goods. The engine handles it like a duty, but no duty is charged and no government receives the money.",
+  "The rate before the war was about $2,190 from Shanghai to Los Angeles. This is worked out from $2,930 being 34% higher.",
+  "High case, 3.8%: every container pays the one-off price. The rise is $6,316 minus $2,190, about $4,130, on goods worth $109,000.",
+  "Low case, 0.9%: every container pays a yearly contract that rose by $1,000.",
+  "Central case, 2.4%: half of the containers pay each price. The half is our estimate.",
+  "The value per container is a world average for 2020. Cheap and bulky goods such as furniture carry far more freight per dollar, clothes and shoes far less.",
+  "Goods that mostly fly or do not travel in containers are left out: computers, phones, chips, medicines, jewellery, aircraft, cars, oil and gas. This list is our judgement.",
+  "The Shanghai price is used for all East and Southeast Asian countries listed.",
+  "The whole rise is counted as the event. Strong demand, port congestion and early orders explain part of it.",
+  "The gain of shipping lines and freight brokers is not shown."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "CN",
+    "HK",
+    "TW",
+    "KR",
+    "JP",
+    "VN",
+    "TH",
+    "MY",
+    "ID",
+    "PH",
+    "SG",
+    "KH"
+   ],
+   "exclude_hs": [
+    "27",
+    "30",
+    "71",
+    "88",
+    "89",
+    "8703",
+    "8471",
+    "8473",
+    "8517",
+    "8523",
+    "8541",
+    "8542"
+   ],
+   "rate_low": 0.009,
+   "rate": 0.024,
+   "rate_high": 0.038
+  }
+ ]
+}

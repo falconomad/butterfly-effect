@@ -1,0 +1,59 @@
+{
+ "id": "ukraine-war-grain-fertilizer-2022",
+ "title": "Grain and fertiliser price rise after Russia invaded Ukraine, 2022",
+ "summary": "Russia's invasion on 24 February 2022 cut grain and fertiliser supply. Food makers paid more for wheat and maize, and US fertiliser makers earned more.",
+ "status": "ended",
+ "first_public": "2022-02-24",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Pink-Sheet-July-2022.pdf",
+   "what it shows": "World Bank indices. Grains: 125.4 in the last quarter of 2021, 143.5 and 163.9 in the first two quarters of 2022, 169.0 in May 2022. Fertiliser: 194.7, then 210.0 and 233.1, and 255.0 in April 2022."
+  },
+  {
+   "url": "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Pink-Sheet-January-2024.pdf",
+   "what it shows": "The grain index averaged 150.4 in 2022 and 133.0 in 2023, against 123.8 in 2021."
+  }
+ ],
+ "assumptions": [
+  "This is a past event applied to today's company accounts. It shows what the same price rise would do now, not what companies lost in 2022.",
+  "All changes are measured from the last quarter of 2021. Fertiliser had already risen a lot by then, and that part is not counted.",
+  "Grain: central +19.9% is the 2022 average, low +14.4% the first quarter, high +34.8% May 2022.",
+  "Fertiliser: central +19.7% is the second quarter of 2022, low +7.9% the first quarter, high +31.0% April 2022.",
+  "The whole rise is counted as the event. Drought and energy prices also played a part.",
+  "The grain index covers wheat, maize and rice at world prices.",
+  "Only farms and makers of food and drinks pay more for grain. Ethanol and chemical plants are left out: their code mixes many products and the ethanol price rose too.",
+  "Grain traders and processors such as ADM and Bunge often gain when grain prices swing. This is not included, so their cost is overstated.",
+  "Vylor (seed) is listed under farming but does not sell grain, so it gets no gain.",
+  "Oil and gas prices also rose in 2022. They are not included."
+ ],
+ "channels": [
+  {
+   "type": "input_price",
+   "bea": [
+    "1111B0"
+   ],
+   "users": [
+    "111",
+    "112",
+    "311",
+    "312"
+   ],
+   "change_low": 0.144,
+   "change": 0.199,
+   "change_high": 0.348,
+   "not_makers": [
+    "VYLR"
+   ]
+  },
+  {
+   "type": "input_price",
+   "bea": [
+    "325310"
+   ],
+   "change_low": 0.079,
+   "change": 0.197,
+   "change_high": 0.31
+  }
+ ]
+}

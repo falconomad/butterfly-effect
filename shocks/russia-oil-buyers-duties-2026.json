@@ -1,0 +1,56 @@
+{
+ "id": "russia-oil-buyers-duties-2026",
+ "title": "Duties on Russia and buyers of its oil (Graham Act), waived",
+ "summary": "A US law signed on 18 September 2026 provides for an extra 500% on Russian goods and 100% on goods from the largest buyers of Russian oil and gas. The President waived the duties on 17 October 2026, so importers pay nothing now.",
+ "status": "suspended",
+ "first_public": "2026-09-18",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/10/implementing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026/",
+   "what it shows": "The order: rates, who is covered, stacking on all other duties, and the waiver."
+  },
+  {
+   "url": "https://energyandcleanair.org/october-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+   "what it shows": "October 2026 buyers of Russian fossil fuels: China, India, the EU, Türkiye and South Korea; crude bought by China, India, Türkiye and the EU."
+  }
+ ],
+ "assumptions": [
+  "This shows what would happen if the waiver ended. Nothing is charged today.",
+  "Rates are compared with 16 October 2026 and come on top of every other duty.",
+  "The order names no countries besides Russia. We picked China, India and Türkiye, the three largest single-country buyers of Russian crude in October 2026.",
+  "EU members and South Korea are left out. If they were counted among the largest five, the cost would be far higher.",
+  "The 100% applies only to countries that knowingly make new purchases after 18 October 2026. We assume all three do.",
+  "The law's exceptions (section 114) were not read, so all goods are charged. This overstates the cost.",
+  "A further 100% on five countries that help Russia avoid sanctions is left out because none is named.",
+  "At duties this high, most trade would stop rather than pay. Read the result as exposure, not as a bill."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "RU"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "*"
+   ],
+   "exclude_hs": [],
+   "rate": 5.0
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "CN",
+    "IN",
+    "TR"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "*"
+   ],
+   "exclude_hs": [],
+   "rate": 1.0
+  }
+ ]
+}

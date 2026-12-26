@@ -1,0 +1,53 @@
+{
+ "id": "canada-us-alcohol-ban-2025",
+ "title": "Canadian provinces take US alcohol off the shelves, since 2025",
+ "summary": "Most Canadian provinces stopped selling US wine and spirits in March 2025 in answer to US tariffs. Eight of ten still did in autumn 2026.",
+ "status": "in force",
+ "first_public": "2025-03-04",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.winespectator.com/articles/white-house-ban-on-canadian-alcoholic-beverages-takes-effect",
+   "what it shows": "US wine exports to Canada fell from $456 million to $60 million (87%), and spirits from $232 million to $72 million. US wine is still off the shelves in eight provinces."
+  },
+  {
+   "url": "https://www.cp24.com/local/toronto/2025/03/04/ontario-removing-us-alcohol-from-lcbo-as-first-round-of-retaliation-against-trumps-tariffs/",
+   "what it shows": "4 March 2025: Ontario takes US alcohol out of its stores."
+  },
+  {
+   "url": "https://www.vinetur.com/en/20261103110275/us-spirits-exports-to-canada-fell-70-after-provincial-bans.html",
+   "what it shows": "3 November 2026: the same spirits figures from the Distilled Spirits Council. Alberta and Saskatchewan resumed sales in June 2025, the other eight have not."
+  }
+ ],
+ "assumptions": [
+  "Wine: 87% of sales to Canada lost. Spirits: 69%. These are the measured falls, so low, central and high differ only by how much each company sells in Canada.",
+  "The articles do not state the exact months compared. We apply the falls to 2024 trade.",
+  "Beer is left out because we found no figure for it.",
+  "Companies do not report sales to Canada in our data, so each one gets the industry average.",
+  "Constellation Brands is counted with 15% of its business in wine, which may be too high after its wine brand sales.",
+  "Part of the fall is buyers' choice and Canada's own duties, not only the bans.",
+  "The US ban on Canadian wine and spirits since 29 September 2026 is not included."
+ ],
+ "channels": [
+  {
+   "type": "export_limit",
+   "countries": [
+    "CA"
+   ],
+   "hs": [
+    "2204"
+   ],
+   "share": 0.87
+  },
+  {
+   "type": "export_limit",
+   "countries": [
+    "CA"
+   ],
+   "hs": [
+    "2208"
+   ],
+   "share": 0.69
+  }
+ ]
+}

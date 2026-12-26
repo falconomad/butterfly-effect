@@ -1,0 +1,56 @@
+{
+ "id": "china-us-beef-lockout-2025",
+ "title": "China shuts out most US beef, 2025 to 2026",
+ "summary": "China let the export permits of more than 400 US beef plants run out in 2025. It renewed 425 of them in May 2026, but sales had recovered only in small part by October.",
+ "status": "in force",
+ "first_public": "2025-03-16",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.drovers.com/news/ag-policy/china-grants-5-year-extension-hundreds-u-s-beef-plant-registrations-key-trade-brea",
+   "what it shows": "US beef sales to China fell from about $1.6 billion a year in 2023 and 2024 to a little under $500 million. 425 permits were renewed from 15 May 2026."
+  },
+  {
+   "url": "https://www.rfdtv.com/china-beef-access-improves-but-export-headwinds-remain?p=115",
+   "what it shows": "Beef exports to China in the first quarter of 2026 were 95% lower than a year earlier."
+  },
+  {
+   "url": "https://www.provisioneronline.com/articles/120101-us-beef-remains-locked-out-of-china",
+   "what it shows": "China let the permits expire in mid-March 2025. From January to November 2025, beef exports to China fell 66% in value."
+  },
+  {
+   "url": "https://www.feedstuffs.com/agribusiness-news/u-s-red-meat-exports-gain-ground-in-october",
+   "what it shows": "October 2026 beef exports to China were one-fourth of the October 2024 volume. Trade barriers still limit them."
+  }
+ ],
+ "assumptions": [
+  "All shares are measured against 2024 trade.",
+  "The sources say mid-March 2025. We use 16 March as the date.",
+  "Central case, 75%: October 2026 volume was one-fourth of October 2024.",
+  "Low case, 69%: the fall in yearly value from $1.6 billion to $500 million.",
+  "High case, 95%: the fall in the first quarter of 2026. Its base, early 2025, was before most permits ran out.",
+  "No large US meat company reports its beef sales to China in our data, so each one gets the industry average.",
+  "These are sales at risk, not lost sales. Beef that China does not buy can be sold elsewhere, often at a lower price.",
+  "Beef parts such as offal are under another product code and are not included."
+ ],
+ "channels": [
+  {
+   "type": "export_limit",
+   "countries": [
+    "CN"
+   ],
+   "hs": [
+    "0201",
+    "0202"
+   ],
+   "share_low": 0.69,
+   "share": 0.75,
+   "share_high": 0.95,
+   "not_makers": [
+    "HRL",
+    "KHC",
+    "BG"
+   ]
+  }
+ ]
+}

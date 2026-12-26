@@ -25,6 +25,7 @@ Times are UTC ISO 8601. Unknown is `null`, never a guess. Numbers are never inve
 | `impacts/<id>.json`, `impacts.json` | `impact_page.py` | Numbers per stock (exists) |
 | `scenarios.json` | `scenarios.py` | Conditional cases per event |
 | `hypotheses.json` | `hypotheses.py` | Questions, tests and verdicts |
+| `whatif.json` | `whatif.py` | Effect per stock of a step in duty, prices, rates, orders |
 | `reactions.json` | `reactions.py` | What prices did around an event |
 | `forecasts.json` | `ledger.py` | What we said, when, and how it turned out |
 | `health.json` | `health.py` | Sources, last success, stale or failed jobs, versions, evaluation |
@@ -46,6 +47,9 @@ Dimensions are 0 to 1 or null, kept apart, never merged into one score. Each has
 the module's document. `category` is one of: conflict, diplomacy, sanctions, tariff, export_control,
 politics, election, trade_agreement, resource_disruption, infrastructure_attack, shipping,
 regulation, central_bank, economic_policy, macro_data, disaster, corporate.
+
+`events.json` also has `moved`: an id shown earlier -> the id it is part of now. The time of a file is
+`generated_at` or `built_at`.
 
 ## Company link
 

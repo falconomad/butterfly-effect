@@ -28,6 +28,7 @@ ROOT = HERE.parents[1]
 APP_FILES = ("index.html", "app.css", "app.js", "world.json")
 SITE_FILES = ("events", "series", "relations", "companies", "links", "channels", "scenarios",
               "hypotheses", "reactions", "forecasts", "whatif", "health")
+PACK_BYTES = 250_000
 MOST_FILES, MOST_BYTES, FIRST_LOAD = 250, 20_000_000, 250_000
 SAFE_ID = re.compile(r"[A-Za-z0-9-]+")
 STRIP = ("brent", "henry_hub", "copper", "ust_10y", "eurusd", "ships_hormuz", "us_cpi",
@@ -87,9 +88,13 @@ class Out:
 
     def __init__(self, folder: Path) -> None:
         self.folder, self.sizes = folder, {}
+        self.waiting: dict[str, str] = {}  # small files, put together by pack()
 
     def write(self, name: str, body: object) -> None:
         text = body if isinstance(body, str) else tight(body)
+        if name.count("/") > 1:
+            self.waiting[name.removeprefix("data/").removesuffix(".json")] = text
+            return
         path = self.folder / name
         path.parent.mkdir(parents=True, exist_ok=True)
         self.sizes[name] = ip.save(path, text + "\n")
@@ -104,6 +109,20 @@ class Out:
         for n, part in enumerate(parts):
             self.write(f"data/{name}/{n}.json", part)
         return where
+
+    def pack(self) -> None:
+        """Join the small files into some 40 larger ones, so that an update of the page is quick."""
+        packs, size = [{}], 0
+        for name, text in self.waiting.items():
+            if packs[-1] and size + len(text) > PACK_BYTES:
+                packs.append({})
+                size = 0
+            packs[-1][name] = text
+            size += len(text)
+        for n, pack in enumerate(packs):
+            self.write(f"data/pack-{n}.json",
+                       "{" + ",\n".join(f"{json.dumps(k)}:{v}" for k, v in pack.items()) + "}")
+        self.write("data/packs.json", {k: n for n, pack in enumerate(packs) for k in pack})
 
     def clean(self) -> None:
         for old in (self.folder / "data").rglob("*.json"):
@@ -449,6 +468,7 @@ def build(data: Path, results: Path, folder: Path, members: Path | None = None,
     for name in APP_FILES:
         shutil.copyfile(HERE / "app" / name, folder / name)
         out.sizes[name] = (folder / name).stat().st_size
+    out.pack()
     out.clean()
     return out
 

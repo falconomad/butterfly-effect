@@ -125,7 +125,7 @@ One row per ticker. Profit effects (gain minus cost) and sales at risk are separ
 
 | 30 companies | |
 | --- | --- |
-| Median of our figure over theirs | 1.01 |
+| Median of our figure over theirs | 1.00 |
 | Between half and double | 22 |
 | Between a third and three times | 26 |
 | Reported figure inside our range | 19 |

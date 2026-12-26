@@ -161,7 +161,13 @@ function load(path) {
   }
   return cache.get(path);
 }
-const get = name => load(`data/${name}.json`);
+/* A name with a slash is one small file inside a larger one. packs.json says which. */
+const get = async name => {
+  if (!name.includes('/')) return load(`data/${name}.json`);
+  const pack = (await load('data/packs.json'))[name];
+  if (pack === undefined) throw new Error(`${name} is missing`);
+  return (await load(`data/pack-${pack}.json`))[name];
+};
 let T = null;          // today.json: the lists that every view needs
 let N = null;          // names.json: ticker -> name, sector, sales $m, year end, profit flag, industry, file
 const names = async () => N || (N = await get('names'));
@@ -1122,7 +1128,7 @@ async function viewRecord() {
 /* ==================== 5. world ==================== */
 
 const TREND = { worsening: 'Getting worse', improving: 'Getting better', stable: 'No clear change' };
-const LEVEL = { tense: 'Tense', mixed: 'Mixed', cooperative: 'Mostly friendly' };
+const LEVEL = { tense: 'News is tense', mixed: 'News is mixed', cooperative: 'News is mostly about talks and deals' };
 const MAP_NOTE = 'Map: Natural Earth.';
 const pairItem = x => h('li', null, h('a', { href: '#pair-' + x.id }, h('b', null, x.name),
   h('div', { class: 'meta' }, h('span', null, TREND[x.status] || 'Too few reports to say'), LEVEL[x.level] && h('span', null, LEVEL[x.level]), x.confidence && h('span', null, `Confidence: ${x.confidence}`), proof('reported')),
@@ -1132,7 +1138,7 @@ async function viewWorld() {
   const top = hero('How countries get along', null, h('p', { class: 'lead' }, 'What the news says about pairs of countries, and who depends on whom.'), asOf('relations', 'Relations'));
   if (!has('relations')) return [top, wrap(sorry('relations'))];
   const W = await get('world'), box = h('div'), mapBox = h('div', { class: 'map-box' }), st = S.list.pairs ||= { q: '' };
-  const KIND = { moving: ['Changing', x => x.status && x.status !== 'stable'], tense: ['Tense', x => x.level === 'tense'], friendly: ['Friendly', x => x.level === 'cooperative'], all: ['All', () => true] };
+  const KIND = { moving: ['Changing', x => x.status && x.status !== 'stable'], tense: ['Tense', x => x.level === 'tense'], friendly: ['Talks and deals', x => x.level === 'cooperative'], all: ['All', () => true] };
   const draw = () => {
     const q = st.q.trim().toLowerCase(), hit = W.pairs.filter(x => q ? x.name.toLowerCase().includes(q) : KIND[S.world][1](x)).sort((a, b) => (b.confidence === 'medium') - (a.confidence === 'medium') || (b.stories_last_month || 0) - (a.stories_last_month || 0));
     box.replaceChildren(hit.length ? chunks(hit, pairItem, { step: 15, key: 'pairs' + S.world }) : empty('No pair matches', `We follow ${W.pairs.length} pairs. Try another country.`));

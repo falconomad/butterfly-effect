@@ -23,17 +23,17 @@ Current values, 26 December 2026. "Not measured" means that nobody has checked i
 | China sales share | Random rows against the filing | 40 of 40 shares right, 20 of 20 "not disclosed" right (`docs/exposures.md`) |
 | Coverage of China sales | Companies with a figure, per year | 9% to 15% |
 | Industry of a company | Random companies against the filing | first sample 6 of 34 wrong, then corrected; new sample 0 clear errors in 35 (`docs/mapping.md`) |
-| US share of sales | Random rows against the filing | 25 of 25; 288 companies have a value |
-| Links with a source and a quote | Share of `links.json` with both | not measured |
-| `confirmed_direct` links that are right | 200 random links against the quoted document | not measured |
-| Wrong exposure | Same 200 links: wrong company, or the document does not say it | not measured |
-| Completeness | Known suppliers of 30 companies from their annual reports: share that is in the graph | not measured |
+| US share of sales | Random rows against the filing | 25 of 25 in the first check; 380 companies have a value from a filing, 5 a range (`docs/graph.md`) |
+| Links with a source and a quote | Share of `links.json` with both | all 2,767, by construction |
+| `confirmed_direct` links that are right | Random links against the quoted sentence, one AI reader that also made them | 59 of 60 state a link, 51 of 60 the exact kind (`docs/graph.md`) |
+| Wrong exposure | Same 60 links | 1 of 60, removed |
+| Completeness | Partner names of an outside list that are in the graph | 177 of 1,137 (16%): low |
 
 ## Numbers and prices
 
 | Measure | How it is measured | Now |
 | --- | --- | --- |
-| Estimated cost against the cost companies stated | August 2025 duties, 30 companies, `impact_check.py` | median ratio 1.01; 22 of 30 between half and double; 19 of 30 inside our range. Not a blind test (`docs/impact.md`) |
+| Estimated cost against the cost companies stated | August 2025 duties, 30 companies, `impact_check.py` | median ratio 1.00; 23 of 30 between half and double; 20 of 30 inside our range. Not a blind test (`docs/impact.md`) |
 | Against a plain baseline | Same companies, rank correlation in dollars | ours 0.71, company size alone 0.67. The gain is small |
 | Estimated cost against the cost stated in 2018 and 2019 | Test fixed beforehand, 6 companies (`docs/validation.md`) | 2 of 6 between half and double, 1 inside our range: inconclusive |
 | Estimated cost against the later change in margins | 4 tests fixed beforehand, 234 to 275 companies, with placebo periods | none passed: **we have not shown that our cost figure predicts margins** (`docs/validation.md`) |
@@ -50,9 +50,9 @@ Current values, 26 December 2026. "Not measured" means that nobody has checked i
 | Measure | How it is measured | Now |
 | --- | --- | --- |
 | Reliability of collection | Runs without a failed source, last 30 days, `runs.jsonl` | not measured: no daily history yet |
-| Time per step | `seconds` in `runs.jsonl` | one partial run on 26 December 2026 on a shared machine: grouping events 161 s, numbers per stock 98 s, transmission 118 s, scenarios 40 s, each other building step below 20 s |
+| Time per step | `seconds` in `runs.jsonl` | first full run on 26 December 2026: about 4 minutes, of which grouping events 100 s |
 | API answer time | 200 requests per address on this machine, 95th percentile | below 5 ms on the same machine, without network |
-| Memory and disk | Peak memory of the API; size of the saved state | API 34 MB; saved state 86 MB, unpacked 302 MB |
+| Memory and disk | Peak memory of the API; size of the saved state | API 34 MB; saved state 111 MB, unpacked 391 MB |
 | Freshness | `age_hours` per file in `health.json`, limits in `health.py` | checked at every run; refused by the API when too old |
 | Cost per event | Paid services divided by new events | $0 for data: all sources are free. Time of AI readers is not measured |
 | Cost per analysis | Same, per event file with numbers | not measured |

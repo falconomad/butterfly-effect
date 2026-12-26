@@ -52,12 +52,19 @@ def build(folder):
     return out, json.loads((folder / "out/data/today.json").read_text())
 
 
+def packed(folder):
+    """Every small file, taken out of the packs the way the page does it."""
+    root = folder / "out/data"
+    packs = json.loads((root / "packs.json").read_text())
+    return {k: json.loads((root / f"pack-{n}.json").read_text())[k] for k, n in packs.items()}
+
+
 def test_events_are_split_and_linked(data):
     _, today = build(data)
     events = [dict(zip(today["event_fields"], e, strict=True)) for e in today["events"]]
     assert [e["id"] for e in events] == ["ev-1", "ev-2"]
     assert [e["impact_id"] for e in events] == ["duty", None]  # only events that have numbers
-    full = json.loads((data / f"out/data/events/{events[0]['file']}.json").read_text())["ev-1"]
+    full = packed(data)[f"events/{events[0]['file']}"]["ev-1"]
     assert full["title"] == "<img onerror=x>"  # the page shows it as text
     assert "javascript:" not in json.dumps(full["sources"])
 
@@ -67,8 +74,8 @@ def test_numbers_reach_the_event_and_the_company(data):
     assert today["impacts"][0]["totals"]["cost"] == [-5, -5, -5]
     names = json.loads((data / "out/data/names.json").read_text())
     assert set(names) == {"AA", "BB"}
-    files = (data / "out/data/companies").glob("*.json")
-    firms = {k: v for f in files for k, v in json.loads(f.read_text()).items()}
+    files = [body for name, body in packed(data).items() if name.startswith("companies/")]
+    firms = {k: v for body in files for k, v in body.items()}
     assert [i[0] for i in firms["AA"]["impacts"]] == ["duty"]
 
 
@@ -84,6 +91,7 @@ def test_missing_and_damaged_files_do_not_stop_the_build(data):
 def test_old_files_go_away(data):
     build(data)
     old = data / "out/data/events/99.json"
+    old.parent.mkdir(exist_ok=True)
     old.write_text("{}")
     build(data)
     assert not old.exists()

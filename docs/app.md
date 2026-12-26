@@ -25,6 +25,9 @@ it shows.
 | `research.json` | tests of ideas, the record of saved numbers | hypotheses, forecasts |
 | `health.json` | sources, versions, measured quality | health, `docs/evaluation.md` |
 
+The files in folders are joined into some 40 packs, `pack-N.json`. `packs.json` says which name is in
+which pack.
+
 A missing or damaged site file does not stop the build. `today.json` marks it, and the app says so
 in its place. The build stops with an error at 250 files or 20 MB. It warns when the first load is
 over 250 kB.

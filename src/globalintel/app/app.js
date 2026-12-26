@@ -715,6 +715,7 @@ function spreadPicture(id, data) {
   const edgesOf = n => data.edges.filter(e => e.from === n || e.to === n).sort((a, b) => size(b) - size(a));
   const amount = v => v ? usd(v, false) : 'No figure';
   const kindOf = e => /gain|orders/.test(e.measure) ? '--gain' : /sales|output/.test(e.measure) ? '--sales' : e.measure === 'not estimated' ? '--edge' : '--cost';
+  for (const n of data.nodes) if (n.kind === 'country' && /^[A-Z]{2}$/.test(n.name)) n.name = country(n.name);
   const top = Math.max(1, ...data.edges.map(size));
   let chosen = byId.has(S.node[id]) ? S.node[id] : data.nodes[0].id, whole = false;
 

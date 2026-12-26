@@ -150,7 +150,8 @@ def impacts(results: Path, data: Path, out: Out, companies: dict[str, list]) -> 
             made.append(ip.event_data(ip.read_results(path), shock, companies, path.stem))
         except (ValueError, KeyError, TypeError) as error:
             log(f"{path.name} was left out: {error}")
-    made.sort(key=lambda e: e["first"], reverse=True)
+    # The events that move the most money come first, within each status.
+    made.sort(key=lambda e: max(abs(e["totals"][k][1] or 0) for k in e["totals"]), reverse=True)
     made.sort(key=lambda e: e["order"])
     for event in made:
         out.write(f"data/impacts/{event['id']}.json", ip.dump(event).rstrip("\n"))

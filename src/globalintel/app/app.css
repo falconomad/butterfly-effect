@@ -40,7 +40,7 @@ ul { margin: 8px 0; padding-left: 1.2em; max-width: 68ch }
 li + li { margin-top: 6px }
 a { color: var(--link); text-underline-offset: 3px }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px }
-main:focus { outline: 0 }
+main:focus, h1:focus, h1:focus-visible, .hero h1:focus-visible { outline: 0 }
 button, input, select { font: inherit; color: inherit }
 button { cursor: pointer }
 .soft { color: var(--soft); font-size: .9375rem }

@@ -126,11 +126,11 @@ One row per ticker. Profit effects (gain minus cost) and sales at risk are separ
 | 30 companies | |
 | --- | --- |
 | Median of our figure over theirs | 1.00 |
-| Between half and double | 22 |
-| Between a third and three times | 26 |
-| Reported figure inside our range | 19 |
+| Between half and double | 23 |
+| Between a third and three times | 27 |
+| Reported figure inside our range | 20 |
 | Rank correlation in dollars | 0.71 (company size alone: 0.67) |
-| Rank correlation in percent of revenue | 0.67 |
+| Rank correlation in percent of revenue | 0.69 |
 
 - Many reported figures cover part of a year, or do not say whether they are before counter-measures.
 - Method and inputs were corrected after a separate review, before the final comparison but after a first look at it. So this is not a blind test.

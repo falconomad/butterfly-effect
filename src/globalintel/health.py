@@ -56,11 +56,11 @@ DEFAULT = Rhythm("", 36)
 MAX_AGE_HOURS = {
     "events": 36, "series": 36, "relations": 36, "companies": 24 * 8, "links": 24 * 8,
     "channels": 36, "impacts": 36, "scenarios": 36, "hypotheses": 24 * 32, "reactions": 24 * 4,
-    "forecasts": 36, "health": 36,
+    "forecasts": 36, "health": 36, "scorecards": 36,
 }
 # Where the list has another name than its file.
 LIST_NAME = {"reactions": "events", "relations": "pairs", "forecasts": "statements",
-             "channels": "events"}
+             "channels": "events", "scorecards": "cards"}
 FAILURE_DAYS = 14
 
 

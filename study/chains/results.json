@@ -1,0 +1,352 @@
+{
+ "last_block": "2026-12-25",
+ "causes_tested": 82,
+ "families": {
+  "A": {
+   "tests": 1970,
+   "smallest_q": 1.0,
+   "p_under_0.05": 27,
+   "p_under_0.001": 0,
+   "q_ok": 0,
+   "learned": 0
+  },
+  "B daily": {
+   "tests": 2525,
+   "smallest_q": 1.0,
+   "p_under_0.05": 28,
+   "p_under_0.001": 0,
+   "q_ok": 0,
+   "learned": 0
+  },
+  "B monthly": {
+   "tests": 3427,
+   "smallest_q": 1.0,
+   "p_under_0.05": 12,
+   "p_under_0.001": 0,
+   "q_ok": 0,
+   "learned": 0
+  }
+ },
+ "placebo": [
+  {
+   "shift": 20,
+   "tests": 7651,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 43,
+   "tests": 6963,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 66,
+   "tests": 6983,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 2,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 89,
+   "tests": 7014,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 112,
+   "tests": 7275,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 135,
+   "tests": 7464,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 158,
+   "tests": 7210,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 181,
+   "tests": 7211,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 204,
+   "tests": 7154,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 227,
+   "tests": 6930,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 250,
+   "tests": 7052,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 273,
+   "tests": 7135,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 1,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 296,
+   "tests": 7152,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 319,
+   "tests": 7074,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 342,
+   "tests": 7259,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 365,
+   "tests": 7465,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 1,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 388,
+   "tests": 7429,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 411,
+   "tests": 7092,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 434,
+   "tests": 6966,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  },
+  {
+   "shift": 458,
+   "tests": 7598,
+   "learned": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   },
+   "p_under_0.001": {
+    "A": 0,
+    "B daily": 0,
+    "B monthly": 0
+   }
+  }
+ ],
+ "pattern": {
+  "learning": {
+   "shares a country": {
+    "cases": 14393,
+    "followed": 2392,
+    "expected": 2356.3,
+    "lift": 1.015,
+    "months": 44,
+    "t": 0.68
+   },
+   "shares none": {
+    "cases": 40737,
+    "followed": 6418,
+    "expected": 6449.1,
+    "lift": 0.995,
+    "months": 44,
+    "t": -0.63
+   }
+  },
+  "check": {
+   "shares a country": {
+    "cases": 7429,
+    "followed": 1328,
+    "expected": 1336.6,
+    "lift": 0.994,
+    "months": 22,
+    "t": -0.23
+   },
+   "shares none": {
+    "cases": 20240,
+    "followed": 3292,
+    "expected": 3284.7,
+    "lift": 1.002,
+    "months": 22,
+    "t": 0.17
+   }
+  }
+ },
+ "links_checked": 0,
+ "links_that_hold": 0
+}

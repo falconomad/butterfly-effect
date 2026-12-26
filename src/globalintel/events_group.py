@@ -519,7 +519,7 @@ class Grouper:
                 continue
             old, keep = sorted((event.id, best[1]), key=lambda k: (
                 min(i.order for i in self.events[k].items), k), reverse=True)
-            self._absorb(old, keep)
+            self.absorb(old, keep)
             self._changed.add(keep)
             done.append((old, keep))
         return done
@@ -570,7 +570,7 @@ class Grouper:
             if best[1]:
                 old, keep = sorted((event.id, best[1]), key=lambda k: (
                     min(i.order for i in self.events[k].items), k), reverse=True)
-                self._absorb(old, keep)
+                self.absorb(old, keep)
                 self._changed.add(keep)
                 done.append((old, keep))
                 cores[keep] = core(self.events[keep])
@@ -638,7 +638,7 @@ class Grouper:
                 return part
         return []
 
-    def _absorb(self, old: str, keep: str) -> None:
+    def absorb(self, old: str, keep: str) -> None:
         for pair in [p for p in self.apart if old in p]:    # what was split from one is split from both
             if other := pair - {old, keep}:
                 self.apart.add(other | {keep})

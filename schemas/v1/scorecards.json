@@ -1,0 +1,234 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "One score per company from all current events",
+ "type": "object",
+ "required": [
+  "version",
+  "generated_at",
+  "compared_with",
+  "coverage",
+  "cards"
+ ],
+ "properties": {
+  "generated_at": {
+   "$ref": "common.json#/$defs/time"
+  },
+  "compared_with": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "cards": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "ticker",
+     "name",
+     "sector",
+     "score",
+     "score_low",
+     "score_high",
+     "score_without_news",
+     "change",
+     "better_than_pct",
+     "positive",
+     "negative",
+     "part_from_figures",
+     "confidence",
+     "drivers_total",
+     "drivers",
+     "could_come_next"
+    ],
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "minLength": 1
+     },
+     "score": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+     },
+     "score_low": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+     },
+     "score_high": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+     },
+     "score_without_news": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+     },
+     "change": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "better_than_pct": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "positive": {
+      "anyOf": [
+       {
+        "type": "object",
+        "required": [
+         "magnitude",
+         "pct_sales"
+        ],
+        "properties": {
+         "magnitude": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "pct_sales": {
+          "type": "number"
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "negative": {
+      "anyOf": [
+       {
+        "type": "object",
+        "required": [
+         "magnitude",
+         "pct_sales"
+        ],
+        "properties": {
+         "magnitude": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "pct_sales": {
+          "type": "number"
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "confidence": {
+      "enum": [
+       "high",
+       "medium",
+       "low",
+       "insufficient"
+      ]
+     },
+     "drivers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "event_id",
+        "title",
+        "kind",
+        "basis",
+        "up",
+        "down",
+        "path",
+        "why",
+        "confidence",
+        "counted"
+       ],
+       "properties": {
+        "kind": {
+         "enum": [
+          "measure",
+          "news",
+          "chain"
+         ]
+        },
+        "up": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3
+        },
+        "down": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3
+        },
+        "path": {
+         "type": "array",
+         "minItems": 2,
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "could_come_next": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "event_id",
+        "title",
+        "kind",
+        "status",
+        "score_if",
+        "why"
+       ],
+       "properties": {
+        "kind": {
+         "enum": [
+          "measure",
+          "rule"
+         ]
+        },
+        "score_if": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

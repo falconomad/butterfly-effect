@@ -250,7 +250,7 @@ COMMENTARY = _c(
     r"|watch|video|photos?|gallery|in pictures|podcast|interview|review|op-ed|guest|perspective"
     r"|feature|timeline|factbox|q&a|vote|poll|cartoon|exclusive interview)\b\s*[:|]"
     r"|\| ?(?:opinion|editorial|column|letters?|commentary|analysis)\b|\bletters? to the editor\b"
-    r"|^(?:why|how|what|who|when|where|is|are|can|could|will|would|should|does|do|did|has)\b"
+    r"|^(?:why|how|what|(?-i:[Ww]ho)|when|where|is|are|can|could|will|would|should|does|do|did|has)\b"
     r"|\?(?:$| \|)|\b(?:explained|what to know|what we know|things to know|here'?s (?:what|why|how)"
     r"|takeaways|year in review|look back|looking back|lessons (?:from|of)|the case for|the myth"
     r"|(?:morning|evening|daily|news) (?:briefing|brief|roundup|digest|headlines|bulletin)"
@@ -292,7 +292,8 @@ _FORMS: dict[str, tuple[str, str]] = {
                "出口|輸出|수출|صادرات|תצוא|निर्यात"),
     "ban": (("prohib|proíb|interdi|divieto|vieta|verbot|verbiet|запре|забор|απαγόρε|yasak|zakaz|cấm"
             "|zabran|verbod|interzi|larang"), "禁止|禁令|금지|حظر|איסור|रोक"),
-    "missile": ("missil|misil|rakete|ракет|πύραυλ|πυραύλ|füze|rakiet|tên lửa|raket|rachet|mísse|míss",
+    "missile": (("missil|misil(?!leme)|rakete|ракет(?!у-носи|а-носи|ы-носи|оноси|[а-я]* .?союз)"
+                "|πύραυλ|πυραύλ|füze|rakiet|tên lửa|raket|rachet|mísse|míss"),
                 "导弹|導彈|飞弹|飛彈|ミサイル|미사일|صاروخ|صواريخ|טיל|मिसाइल"),
     "drone": ("dron|drohne|беспилотн|безпілотн|бпла|дрон|dronów|máy bay không người lái|iha |siha",
               "无人机|無人機|ドローン|드론|무인기|مسيّر|مسيرة|طائرات مسيرة|רחפן|כטב|ड्रोन"),
@@ -326,8 +327,8 @@ _FORMS: dict[str, tuple[str, str]] = {
     "ship": (("buque|petroler|navio|navire|pétrolier|petrolier|nave |navi |tanker|schiff|судн|судно"
              "|корабл|кораб|πλοί|τάνκερ|δεξαμενόπλοι|gemi|statek|statk|tàu |brod|schip|naviga"
              "|kapal|anija"), "船|油轮|油輪|タンカー|선박|유조선|سفينة|سفن|ناقلة|ספינ|जहाज"),
-    "strait": (("estrecho|estreito|détroit|stretto|straße von|пролив|проток|στεν[άώ]|boğaz|cieśnin"
-               "|eo biển|moreuz|strâmtoare|selat|ormuz|hormuz|hürmüz|ормуз|ορμούζ"),
+    "strait": (("estrecho|estreito|détroit|stretto|straße von|пролив|проток|στεν[άώ]|cieśnin"
+               "|(?:istanbul|çanakkale|türk) boğaz|eo biển|moreuz|strâmtoare|selat|ormuz|hormuz|hürmüz|ормуз|ορμούζ"),
                "海峡|海峽|해협|호르무즈|مضيق|הורמוז|होर्मुज"),
     "blockade": (("bloqueo|bloqueio|blocus|blocco navale|blockade|блокад|αποκλεισμ|abluka|blokad"
                  "|phong tỏa|blocad"), "封锁|封鎖|봉쇄|حصار|מצור|नाकाबंदी"),

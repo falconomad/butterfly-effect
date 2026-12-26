@@ -2,6 +2,7 @@
 
     python -m globalintel.drafts find --db DB --data DIR --since 2026-12-01
     python -m globalintel.drafts check --data DIR
+    python -m globalintel.drafts auto --data DIR        accepts by fixed rules, lists the others
     python -m globalintel.drafts list --data DIR
     python -m globalintel.drafts accept ID --name NAME --reason TEXT --data DIR
     python -m globalintel.drafts reject ID --name NAME --reason TEXT --data DIR
@@ -33,9 +34,9 @@ import httpx
 
 from . import drafts_extract as extract
 from . import timeline
+from .events_auto import by_ai
 from .http import Client
 
-LABEL = "Automatic, not yet reviewed"
 # The Federal Register's own site turns programs away. govinfo.gov is the official copy.
 HOSTS = {"www.govinfo.gov", "www.whitehouse.gov"}
 MAX_SCANS = 150         # pages of one document that are read from pictures
@@ -1031,23 +1032,20 @@ def figures(event: dict, others: list[dict], engine: dict, facts: dict) -> list[
     return out + same_as(event, others, trade)
 
 
-def publishable(event: dict, label: str | None, review: dict | None) -> dict:
+def publishable(event: dict, review: dict | str) -> dict:
+    """The event as it is shown. review: who accepted it and when, or "automatic rules"."""
     drop = {"draft", "needs_check", "made", "documents", "partial_codes", "scope_limited", "kind",
             "replaced"}
-    out = {k: v for k, v in event.items() if k not in drop}
-    if label:
-        out["label"] = label
-    if review:
-        out["review"] = review
-    return out
+    return {k: v for k, v in event.items() if k not in drop} | {"review": review}
 
 
 def check(data: Path, shocks: Path, engine: dict | None, only: str | None = None) -> list[dict]:
+    """Runs the gate on every draft without a decision. It publishes nothing: see drafts_auto.py."""
     folder, out = data / "drafts", []
     decided = decisions(folder)
     others = [json.loads(p.read_text()) for p in sorted(shocks.glob("*.json"))]
     for path in sorted(folder.glob("*.json")):
-        if path.name == "found.json" or (only and path.stem != only):
+        if path.name in ("found.json", "waiting.json") or (only and path.stem != only):
             continue
         event = json.loads(path.read_text())
         if event["id"] in decided:
@@ -1058,11 +1056,8 @@ def check(data: Path, shocks: Path, engine: dict | None, only: str | None = None
                 texts[name] = json.loads(kept.read_text())
         result = judge(event, texts, others, engine)
         write(folder / "checks" / f"{event['id']}.json", result)
-        live = folder / "published" / path.name
-        if result["status"] == "passed":
-            write(live, publishable(event, LABEL, None))
-        else:
-            live.unlink(missing_ok=True)
+        if result["status"] != "passed":
+            (folder / "published" / path.name).unlink(missing_ok=True)
         before = last_entry(folder, event["id"], "gate")
         if not before or (before["status"], before["draft_sha"]) != (
                 result["status"], result["draft_sha"]):
@@ -1089,8 +1084,9 @@ def last_entry(folder: Path, name: str, action: str) -> dict | None:
 
 
 def decisions(folder: Path) -> dict[str, dict]:
-    """The latest decision of a person for each draft."""
-    return {e["id"]: e for e in entries(folder) if e["action"] in ("accept", "reject")}
+    """The latest decision of a person for each draft. Those of an AI stay in the log, unused."""
+    return {e["id"]: e for e in entries(folder) if e["action"] in ("accept", "reject")
+            and not by_ai(e["name"])}
 
 
 def log(folder: Path, entry: dict) -> dict:
@@ -1111,6 +1107,8 @@ def review(data: Path, name: str, action: str, who: str, reason: str) -> dict:
         raise SystemExit(f"There is no draft {name}.")
     if not who.strip() or not reason.strip():
         raise SystemExit("A name and a reason are needed.")
+    if by_ai(who):
+        raise SystemExit("Only a person can decide. Fixed rules do it with the command auto.")
     event = json.loads(path.read_text())
     live = folder / "published" / path.name
     if action == "accept":
@@ -1123,7 +1121,7 @@ def review(data: Path, name: str, action: str, who: str, reason: str) -> dict:
     entry = log(folder, {"action": action, "id": name, "name": who, "reason": reason,
                          "draft_sha": sha(event)})
     if action == "accept":
-        write(live, publishable(event, None, {"by": who, "at": entry["at"], "reason": reason}))
+        write(live, publishable(event, {"by": who, "at": entry["at"], "reason": reason}))
     else:
         live.unlink(missing_ok=True)
     return entry
@@ -1155,6 +1153,8 @@ def main() -> None:
     two.add_argument("--shocks", type=Path, default=Path("shocks"))
     two.add_argument("--home", type=Path, default=home, help="folder with the impact tables")
     two.add_argument("--id")
+    auto = commands.add_parser("auto", parents=[shared])
+    auto.add_argument("--home", type=Path, default=home, help="folder with the impact tables")
     commands.add_parser("list", parents=[shared])
     for name in ("accept", "reject"):
         three = commands.add_parser(name, parents=[shared])
@@ -1174,12 +1174,17 @@ def main() -> None:
             print(f"{result['status']:13} {result['id']}")
             for reason in result["reasons"]:
                 print(f"              - {reason[:220]}")
+    elif args.command == "auto":
+        from . import drafts_auto, impact
+
+        print(drafts_auto.summary(drafts_auto.run(args.data, impact.load(args.home / "impact").trade)))
     elif args.command == "list":
         folder = args.data / "drafts"
         decided = decisions(folder)
         for path in sorted((folder / "checks").glob("*.json")):
             result = json.loads(path.read_text())
-            word = decided.get(result["id"], {}).get("action", result["status"])
+            word = decided.get(result["id"], {}).get("action") or (
+                "auto accept" if (folder / "published" / path.name).exists() else result["status"])
             print(f"{word:13} {result['id']}")
     else:
         entry = review(args.data, args.id, args.command, args.name, args.reason)

@@ -1,0 +1,217 @@
+"""One score per company, on invented data. The expected numbers are worked out by hand."""
+
+import ast
+import json
+import math
+from datetime import timedelta
+from pathlib import Path
+
+import pytest
+from api_data import FUEL, NEXT, NOW, change, companies, link, make, news
+
+from globalintel import scorecard as sc
+
+SRC = Path(sc.__file__).parent
+
+
+def cards(folder, **more):
+    make(folder, **more)
+    return read(folder)
+
+
+def read(folder):
+    body = json.loads((folder / "site" / "scorecards.json").read_text())
+    return {c["ticker"]: c for c in body["cards"]} | {"file": body}
+
+
+def test_the_scale_and_the_formula():
+    assert [round(sc.magnitude(p)) for p in (0, 0.1, 1, 10, 100, 1e9)] == [0, 26, 50, 75, 100, 100]
+    assert sc.magnitude(-3) == 0
+    assert sc.score(0, 0) == 50 and sc.score(1e9, 0) == 100 and sc.score(0, 1e9) == 0
+    assert sc.score(2, 2) == 50 and sc.score(1, 0) + sc.score(0, 1) == 100
+    assert sc.score(0, 2) == round(50 - 25 * math.log10(201) / 2) == 21
+
+
+def test_figures_of_measures_in_force_make_the_score(tmp_path):
+    found = cards(tmp_path, events=[])
+    air, oil, chip = found["AIRX"], found["OILX"], found["CHPX"]
+    assert air["negative"]["pct_sales"] == 2 and air["score"] == 21 == air["score_without_news"]
+    assert oil["positive"]["pct_sales"] == 4 and oil["score"] == sc.score(4, 0) == 83
+    # 5% of sales is lost. Only the margin of 40% on them is lost profit.
+    assert chip["negative"]["pct_sales"] == pytest.approx(2)
+    assert (air["confidence"], found["REFX"]["confidence"]) == ("medium", "low")
+
+
+def test_what_is_not_in_force_is_named_but_not_counted(tmp_path):
+    air = cards(tmp_path, events=[])["AIRX"]
+    assert [d["event_id"] for d in air["drivers"]] == [FUEL]  # not the proposed, not the ended one
+    assert [(c["event_id"], c["score_if"]) for c in air["could_come_next"]] == [
+        (NEXT, sc.score(0, 3))]
+
+
+def test_news_that_belongs_to_a_measure_is_not_counted_twice(tmp_path):
+    hit = {"category": "disaster", "countries": ["CN"], "severity": 0.8}
+    title = "China port hit by massive explosion"
+    alone = cards(tmp_path / "a", events=[news("ev-1", title, **hit)])["CHPX"]
+    tied = cards(tmp_path / "b", events=[news("ev-1", title, **hit, impact_id=FUEL)])["CHPX"]
+    assert [d["kind"] for d in alone["drivers"]] == ["measure", "news"]
+    assert [d["kind"] for d in tied["drivers"]] == ["measure"]
+    over = cards(tmp_path / "c", events=[news("ev-1", title, **hit, status="resolved")])["CHPX"]
+    assert [d["kind"] for d in over["drivers"]] == ["measure"]
+
+
+def test_the_figure_of_a_news_event(tmp_path):
+    event = news("ev-1", "China port hit by massive explosion nationwide", "disaster", ["CN"], 0.8)
+    driver = cards(tmp_path, events=[event])["CHPX"]["drivers"][1]
+    central = 0.4 * 0.8 * 1 * sc.STAKE  # share in China x severity x credibility x stake
+    assert driver["down"] == pytest.approx([central / 3, central, central * 3], abs=1e-4)
+    assert driver["path"] == ["ev-1", "country:CN", "company:CHPX"]
+    local = news("ev-1", "China port hit by massive explosion", "disaster", ["CN"], 0.8)
+    small = cards(tmp_path / "b", events=[local])["CHPX"]["drivers"][1]
+    assert small["down"][1] == pytest.approx(central * sc.LOCAL, abs=1e-4)
+
+
+def test_repeated_news_fades(tmp_path):
+    many = [news(f"ev-{n}", f"China quake kills {n} people nationwide", "disaster", ["CN"], 0.8)
+            for n in range(2, 6)]
+    found = [d for d in cards(tmp_path, events=many)["CHPX"]["drivers"] if d["kind"] == "news"]
+    assert [d["counted"] for d in found] == [1, 0.5, 0.25, 0.125]
+    assert sum(d["down"][1] for d in found) < 2 * found[0]["down"][1]
+
+
+@pytest.mark.parametrize("title", [
+    "China could be hit by an earthquake", "China denies that a blast hit its port",
+    "Anniversary of the China quake that killed thousands", "China plans for a strike on its ports",
+    "Study: China floods of 1931 killed millions", "Threat of a blackout in China"])
+def test_what_did_not_happen_is_ignored(tmp_path, title):
+    assert sc.NOT_SO.search(title)
+    found = cards(tmp_path, events=[news("ev-1", title, "disaster", ["CN"], 1)])
+    assert [d["kind"] for d in found["CHPX"]["drivers"]] == ["measure"]
+    assert found["file"]["coverage"]["news_without_a_rule"] == 1
+
+
+def meaning(title, kind, countries, goods=()):
+    return [(w, x, round(s, 2)) for w, x, s, _ in sc.meaning(
+        news("e", title, kind, countries), list(goods))]
+
+
+def test_direction_of_news():
+    assert meaning("US imposes sanctions on China", "sanctions", ["US", "CN"]) == [
+        ("place", "CN", -1)]
+    assert meaning("EU imposes sanctions on China", "sanctions", ["CN"]) == []  # not the US
+    assert meaning("US and Vietnam sign trade deal", "trade_agreement", ["US", "VN"]) == [
+        ("place", "VN", 1)]
+    assert meaning("Oil terminal struck", "shipping", [], ["crude_oil"]) == [
+        ("goods", "crude_oil", -0.1)]
+    assert meaning("Oil terminal reopens", "shipping", [], ["crude_oil"]) == [
+        ("goods", "crude_oil", 0.1)]
+    # A bridge that opens again after an attack is not a new attack.
+    assert meaning("Crimea bridge re-opens after strikes", "infrastructure_attack", ["UA"]) == []
+
+
+def test_a_maker_gains_from_what_hurts_a_buyer(tmp_path):
+    event = news("ev-1", "All oil exports halted as fuel depots are struck, blockade goes on",
+                 "resource_disruption", [], 1)
+    found = cards(tmp_path, events=[event])
+    maker = next(d for d in found["OILX"]["drivers"] if d["kind"] == "news")
+    buyer = next(d for d in found["AIRX"]["drivers"] if d["kind"] == "news")
+    assert maker["up"][1] == pytest.approx(0.8 * sc.STAKE) and maker["down"][1] == 0
+    assert buyer["down"][1] == pytest.approx(0.2 * sc.STAKE) and buyer["up"][1] == 0
+
+
+def test_a_blow_is_passed_on_one_step_and_no_further(tmp_path):
+    ties = [link("SOFX", "CHPX", "supplier"), link("SHPX", "SOFX", "supplier")]
+    found = cards(tmp_path, ties=ties)
+    first = next(d for d in found["CHPX"]["drivers"] if d["kind"] == "news")
+    second = next(d for d in found["SOFX"]["drivers"] if d["kind"] == "chain")
+    assert second["path"] == ["ev-china", "country:CN", "company:CHPX", "company:SOFX"]
+    assert second["down"][1] == pytest.approx(first["down"][1] * sc.SECOND)
+    assert not found["SHPX"]["drivers"]
+    # A gain at a supplier is not passed on.
+    gain = news("ev-1", "US and China sign trade deal", "trade_agreement", ["US", "CN"], 1)
+    assert not [d for d in cards(tmp_path / "b", events=[gain], ties=ties)["SOFX"]["drivers"]
+                if d["kind"] == "chain"]
+
+
+def test_unknown_is_null_and_not_fifty(tmp_path):
+    none = cards(tmp_path)["HLDX"]
+    assert none["confidence"] == "insufficient"
+    assert {none[k] for k in ("score", "score_low", "score_high", "score_without_news",
+                              "better_than_pct", "change", "part_from_figures")} == {None}
+
+
+def test_the_range_holds_the_score(tmp_path):
+    found = cards(tmp_path)
+    known = [c for t, c in found.items() if t != "file" and c["score"] is not None]
+    assert len(known) == 5
+    assert all(c["score_low"] <= c["score"] <= c["score_high"] for c in known)
+    # A gain in the low case and a cost in the high case must not turn the range around.
+    size = sc.from_figures(["X", 0, [], [None, [1, 0.5, -2], None, []], 0], 0.4)
+    assert size == {"up": [0, 0.5, 1], "down": [0, 0, 2]}
+
+
+def test_change_against_the_last_day(tmp_path):
+    first = cards(tmp_path, events=[], now=NOW - timedelta(days=2))
+    assert first["file"]["compared_with"] is None and first["CHPX"]["change"] is None
+    second = cards(tmp_path)
+    assert second["file"]["compared_with"] == "2026-12-24"
+    assert second["CHPX"]["change"] == second["CHPX"]["score"] - first["CHPX"]["score"] < 0
+    assert second["AIRX"]["change"] == 0 and second["HLDX"]["change"] is None
+    sc.build(tmp_path, NOW)  # again on the same day: still against the day before
+    assert read(tmp_path)["file"]["compared_with"] == "2026-12-24"
+
+
+def test_rank_and_missing_input(tmp_path):
+    found = cards(tmp_path)
+    assert found["OILX"]["better_than_pct"] == 80  # better than 4 of the 5 with a score
+    assert found["CHPX"]["better_than_pct"] == 0
+    with pytest.raises(SystemExit, match="companies.json"):
+        sc.build(tmp_path / "empty", NOW)
+    change(tmp_path, "impacts", impacts=[])
+    assert sc.build(tmp_path, NOW)["coverage"]["measures_counted"] == 0
+
+
+def test_a_link_that_was_not_named_again_counts_no_more(tmp_path):
+    ties = [link("SHPX", "commodity:crude_oil", "uses_commodity"),
+            link("SOFX", "commodity:crude_oil", "uses_commodity", status="not named again")]
+    firms = {f["ticker"]: sc.Firm(f, [x for x in ties if x["from"] == f["ticker"]], {})
+             for f in companies()}
+    assert firms["SHPX"].uses["crude_oil"][0] == sc.STATED and not firms["SOFX"].uses
+
+
+def test_no_ai_model_is_used_anywhere():
+    """No module of an AI provider is imported, and no address of one is in the code."""
+    banned = {"openai", "anthropic", "google.generativeai", "google.genai", "vertexai", "cohere",
+              "mistralai", "groq", "litellm", "langchain", "llama_index", "llama_cpp", "ollama",
+              "transformers", "torch", "tensorflow", "huggingface_hub", "sentence_transformers",
+              "replicate", "together", "boto3", "dspy", "spacy"}
+    hosts = ("api.openai", "api.anthropic", "generativelanguage", "api.mistral", "api.cohere",
+             "api.groq", "openrouter", "huggingface", ":11434")
+    paths = sorted(SRC.rglob("*.py"))
+    assert len(paths) > 30
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        for node in ast.walk(ast.parse(text)):
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else (
+                [f"{node.module}.{a.name}" for a in node.names] + [node.module]
+                if isinstance(node, ast.ImportFrom) and node.module and not node.level else [])
+            for name in names:
+                assert not any(name == b or name.startswith((f"{b}.", f"{b}_")) for b in banned), (
+                    path.name, name)
+        assert not [h for h in hosts if h in text], path.name
+
+
+def test_the_network_page_holds_what_the_scorecards_say(tmp_path):
+    from globalintel import network_page
+    data, out = make(tmp_path / "live"), tmp_path / "out"
+    made = network_page.build(data, out)
+    cards = {c["ticker"]: c for c in json.loads(
+        (data / "site" / "scorecards.json").read_text())["cards"]}
+    start = json.loads((out / "start.json").read_text())
+    assert made["companies"] == len(cards) == len(start["companies"])
+    for ticker, _, _, score, part in start["companies"]:
+        card = json.loads((out / "cards" / f"{part}.json").read_text())[ticker]
+        assert score == card["score"] == cards[ticker]["score"]
+        assert len(card["drivers"]) == len(cards[ticker]["drivers"])
+    page = (out / "index.html").read_text()
+    assert "innerHTML" not in page and "Not a probability" in page

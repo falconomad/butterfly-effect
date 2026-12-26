@@ -1,14 +1,14 @@
 # World news and events
 
     uv run python -m globalintel.events collect --data DATA     # network, 1 to 2 minutes a day
-    uv run python -m globalintel.events build --data DATA       # about 80 to 110 seconds
-    uv run python -m globalintel.events todo --data DATA        # events that need a reader
-    uv run python -m globalintel.events edit FILE --data DATA   # apply a list of edits
+    uv run python -m globalintel.events build --data DATA       # about 2 minutes
+    uv run python -m globalintel.events todo --data DATA        # optional: new events for a person
+    uv run python -m globalintel.events edit FILE --name NAME --data DATA   # optional: edits of a person
     uv run python -m globalintel.events prune --data DATA       # counts old rows, deletes nothing
 
 `collect` adds headlines and official posts to `DATA/engine.db`. `build` groups them into events and
 writes `DATA/site/events.json` in the form of `docs/contracts.md`. No article text is stored. No
-translation service, no paid data and no AI model is used.
+translation service, no paid data and no AI model is used. The file says `"method": "fixed rules"`.
 
 | File | Job |
 | --- | --- |
@@ -18,9 +18,11 @@ translation service, no paid data and no AI model is used.
 | `event_rules.py`, `places.py` | Word lists: subjects, languages, countries, publishers |
 | `events_official.py` | US official documents that are already in the store |
 | `events_group.py` | Puts documents into events and counts independent publishers |
+| `events_auto.py` | What an editor did before: noise, repeats, category, title, summary, link to a measure |
+| `../../data/event_measures.csv` | One row per measure: the words and countries that link an event to it |
 | `events.py` | History, status, dimensions, choice, edits, the command |
 
-The daily reading and editing is described in `docs/daily-review.md`.
+Nobody has to read or edit. A person may correct the list: `docs/daily-review.md`.
 
 ## What is collected
 
@@ -69,6 +71,29 @@ are from general knowledge: check them before you sell or republish anything.
    `--restart` forgets all earlier grouping. Use it only after a change of the rules, because it can
    change ids.
 
+## What the fixed rules do instead of an editor
+
+All of it is in `events_auto.py`: word lists, counts and dates. Nothing is learned and no model runs.
+
+- **Noise.** Eight lists of words, such as feast days, market prices of the day, routine meetings or
+  local matters. An event is hidden if half of its English headlines match one list, or its title and
+  a quarter of them. Official events are only hidden if their title says nothing, such as "Remarks by".
+- **Repeats.** Two events are joined if they are one matter by a plain rule, at most 4 days apart: rates
+  or the head of one central bank, oil prices, the closed strait, chips for China, a tariff on one kind
+  of goods, trade between two countries, a truce in one country, force between two countries. The last
+  one is off for a pair with 6 or more large events, because a long war is not one event. The older id
+  stays. The joins are made anew at each build, so a better rule can take them back.
+- **Category.** Each headline is read by finer rules first, then all headlines of the event vote.
+- **Title.** The clearest English headline: like the others, a fact, of the right subject and country.
+  Opinion, questions, forecasts and quotes lose points. Site names and words like "Breaking" are cut.
+- **No English headline?** Then the title is put together from the data, such as "Attack on ships
+  reported: Yemen, Iran, Saudi Arabia". `title_from` is then `data`, else `headline` or `editor`.
+- **Summary.** A fixed form: kind of news, countries, first and latest report, number of independent
+  publishers and languages, official source or not, latest headline in quotes. Nothing else is said.
+- **`impact_id`.** A row of `data/event_measures.csv` must fit half of the headlines, or the title and a
+  fifth of them. The rows are narrow on purpose: a missing link is better than a wrong one. Measures
+  that have ended have no row. Add a row when you add a file to `shocks/`.
+
 ## What each field means
 
 - **Independent publishers.** Stories that two or more of the same sites print count as one supplier.
@@ -96,13 +121,13 @@ are from general knowledge: check them before you sell or republish anything.
 The starting values are our judgement. The six numbers are not added up for readers. The number of
 articles is in none of them. Independent publishers count only as confirmation, up to five.
 
-**Choice.** The page has a fixed number of places per category, 225 or so in all. Events that an
-editor has read can take up to half as many again in a category. An event needs three
-independent publishers, or two with an established newsroom, or an official source. Of two events
-that are much alike, one is shown and the other is named under `also`. The order for places uses
-significance, severity, credibility and novelty together, only inside a category.
+**Choice.** The page has a fixed number of places per category, 225 or so in all. Events that a person
+has edited can take up to half as many again in a category. An event needs three independent
+publishers, or two if established newsrooms carry it more than once, or an official source. Of two
+events that are much alike, one is shown and the other is named under `also`. The order for places
+uses significance, severity, credibility and novelty together, only inside a category.
 
-## Edits by a person or an AI
+## Edits by a person
 
     from globalintel.events import attach_edit
     attach_edit(DATA, "ev-20261222-d95a194160", "name of the editor", title="...", summary="...")
@@ -114,6 +139,9 @@ significance, severity, credibility and novelty together, only inside a category
 | `merge_into` | The event becomes a part of the event with this id |
 | `hide` | The event is not shown. The text is the reason |
 
+- **Edits of an AI are not used.** An edit counts as made by an AI if the author's name says so, such as
+  "Claude" or "AI". They stay in the file, and `coverage.ai_edits_not_used` counts them. `build
+  --with-ai-edits` uses them, for a comparison.
 - All edits are kept in `DATA/event_edits.json`, with author and time. The newest one counts. An empty
   `merge_into` or `hide` takes it back.
 - The automatic title and category stay under `original`, in the edit and in the event.
@@ -180,23 +208,46 @@ pages were labelled.
 - One AI reader did all of it and knew which page was which. A strict count of "same matter": six
   separate attacks on tankers in the Gulf count as repeats.
 
-**The live list after the editing pass**, 26 December 2026. The editor judged its own work, so read
-this as what the pass aims at, not as proof.
+**Rules alone against the list that an AI had edited.** Until 26 December 2026 an AI (Claude) edited the
+list. Its edits served to write the present rules. A hash split them in two halves: the rules
+were written on one half and measured on the other. The table holds the events of that other half
+that the page showed. One AI reader labelled both lists. The edited list was judged by its own editor.
 
-| | Before, two samples | After rules and editing |
+| Share of the shown events | Rules alone, now | Edited by an AI |
 | --- | --- | --- |
-| Events | 120 and 110 | 240 |
-| Same matter as another shown event | 0.26 and 0.26 | 0.10 |
-| Could go without loss, one per matter kept | not counted | 0.07 |
-| On a subject that matters here | 0.78 and 0.90 | 0.98 |
-| Right category | 0.82 and 0.95 | 0.99 |
-| Title readable, in English and to the point | 0.93 and 0.81 | 0.99 |
+| Events read | 116 | 111 |
+| Same matter as another shown event | 0.17 | 0.08 |
+| On a subject that matters here | 0.87 | 0.97 |
+| Right category | 0.84 | 0.99 |
+| Title readable, in English and true to the event | 0.91 | 0.98 |
 
-- The pass wrote edits for 355 events: 62 merges, 47 hidden, the others with a new title
-  and summary. It took several rounds, because freed places fill again.
-- Every number in the new titles and summaries was searched by a script in the headlines of its event.
-  All were found, apart from one that is a change of unit. Names and claims were not checked this way.
-- Without the daily review the list falls back to the values of the rules alone.
+**So the list gets worse without the AI.** About one event in eight is noise, one in six is a repeat and one
+in six has a wrong category. With an editor it was at most one in twelve.
+
+How the rules compare with each decision of the editor, on the half that was not used for the rules:
+
+| | Rules before | Rules now | Half used for the rules |
+| --- | --- | --- | --- |
+| Events that the editor hid, not shown | 15 of 28 | 11 of 25 | 15 of 17 |
+| Events that the editor merged, joined too | 0 of 26 | 8 of 26 | 18 of 36 |
+| Merged by the editor, but both shown | 11 of 26 | 6 of 26 | 4 of 36 |
+| Same category as the editor | 0.83 | 0.84 | 0.93 |
+| Words of the editor's title that are in ours | not kept | 0.66 | 0.66 |
+
+- **Repeats** became fewer. This is the clearest gain. Attacks on ships in the Gulf stay apart, about eight
+  events: the rules can not tell one long story from many attacks, and leave them.
+- **Noise is not solved.** The word lists hide what they were written on and little else. On the other
+  half more noise is shown than before, because joined events free places and noise fills some of them.
+- **Category**: the gain on the first half did not carry over to the other half.
+- **Titles** are all in English now. About one in eleven is put together from the data. Those are dull, and
+  a few name a country that is only mentioned.
+- **Wrong joins**: 6 of 247 events that the editor kept apart are now joined.
+- **Links to a measure**: all 6 links on the page of 26 December are right. That is a small number.
+- After the last count three small rules were changed: a second sense of the Turkish word for strait,
+  space rockets, and the link by title. They took three odd events off the list. The labels are from the
+  list before that.
+
+Files: `rules_only.py`, `rules_only.json` and `event_labels_rules_only.csv` in `study/news/`.
 
 Older samples are kept in `study/news/`, also a check of 36 unseen events (repeats 0.31, titles 0.78).
 
@@ -206,10 +257,9 @@ Older samples are kept in `study/news/`, also a check of 36 unseen events (repea
 - Large stories can take in nearby ones, and some events are a theme more than an event, such as
   "US inflation in December".
 - Separate attacks in one war or one sea are hard to tell from one long story, for rules and readers.
-- An edited title does not change by itself. If nobody follows `docs/daily-review.md`, numbers in it
-  get old.
-- A word can have two senses in another language. The Turkish word for strait also means throat, and let
-  a crime story in.
+- A title that a person wrote does not change by itself, so numbers in it get old.
+- A word can have two senses in another language. The Turkish word for strait also means throat. That one
+  is fixed, others are not.
 - Word rules miss new expressions and rarer languages. They still let through some gold prices,
   opinion pieces and local matters.
 - `history` depends on wording. A real change told in old words is missed, and a new phrase for an old

@@ -11,8 +11,11 @@ dependencies = [
     "pyarrow>=27.0.0",
 ]
 
+[project.optional-dependencies]
+api = ["fastapi>=0.115", "uvicorn>=0.30"]
+
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "butterfly-effect[api]"]
 
 [build-system]
 requires = ["hatchling"]

@@ -48,3 +48,10 @@ Addresses are plain: `#today`, `#event-ID`, `#impact-ID`, `#spread-ID`, `#whatif
 `world.json` is made by `src/globalintel/app_map.py` from Natural Earth 1:110m countries,
 simplified, in the Equal Earth projection. Natural Earth is in the public domain
 (naturalearthdata.com). Outlines follow Natural Earth and take no position on borders.
+
+## The network page
+
+`python -m globalintel.network_page --data DATA` writes `DATA/out/network`: one small page that draws
+the events that reach a company, or the companies that an event reaches. It reads only
+`site/scorecards.json`, the same file that the API serves. Lines are orange for bad and blue for good,
+and thicker for larger effects.

@@ -1,0 +1,23 @@
+impact_id,words,countries,not_words,why
+section-232-anthracite-coal-2026,anthracite|антрацит*|ανθρακίτ*|antracit*|antracyt*|antrasit* + tariff*|duty|duties|imports|мит*|пошлин*|δασμ*|cło|cła|dazi|arancel*,,,The 100% duty on anthracite coal from January 2027
+match-act-2026,MATCH Act,,,Names the bill
+match-act-2026,chip|chips|chipmaking|semiconductor* + bill|bills|act|Senate|Congress + export*|China|Chinese|restrict*|curb*,US|CN,CHIPS Act|subsid*|Taiwan,The bill on chip equipment for China
+hormuz-oil-shock-2026,Hormuz + oil|crude|LNG|tanker*|ship|ships|shipping|vessel*|closure|closed|close|closes|reopen*|blockade*|mine|mines|crisis|transit*|traffic,,,The closed strait and what it does to oil supply
+hormuz-oil-shock-2026,oil|crude|Brent + price*|barrel|rise|rises|fall|falls|climb*|jump*|settle*|surge*|soar*|gain*|slip*|dip* + Hormuz|Iran*|Gulf|Middle East|tanker*,,palm|olive|edible|cooking,Oil price moves that the reports tie to the Gulf
+fertilizer-price-shock-2026,fertiliser*|fertilizer*|urea + price*|shortage*|cost|costs|supply|supplies + Hormuz|Iran*|Gulf|Middle East,,subsid*,Dearer fertiliser because of the closed strait
+container-freight-2026,freight|container|shipping + rate|rates|price|prices + Hormuz|Iran*|Red Sea|Asia*|China|transpacific|trans-Pacific|Shanghai,,rail*|air freight|tariff*,Dearer sea freight from Asia
+section-232-steel-aluminum-50,steel|aluminum|aluminium + tariff*|duty|duties,US,EU steel|anti-dumping|antidumping|countervailing|Canada slaps|India extends|safeguard*,US duties on steel and aluminium
+section-232-autos-parts,car|cars|auto|autos|automobile*|vehicle*|auto parts + Section 232|US tariff*|U.S. tariff*|American tariff*|Trump tariff*|Trump's tariff*,US,truck*|electric vehicle tariffs|Chinese|50%|threat*|could|may,US duties on cars and parts that are in force
+section-232-trucks-buses,truck|trucks|buses + tariff*|duty|duties,US,pickup*|fuel,US duties on heavy trucks and buses
+section-232-copper,copper + tariff*|duty|duties,US,,US duties on copper goods
+section-232-wood-2025,lumber|timber|furniture|kitchen cabinets|vanities + tariff*|duty|duties,US,countervailing|anti-dumping|antidumping,US duties on lumber and furniture
+section-232-polysilicon-2026,polysilicon|solar cells|solar panels|solar wafers + tariff*|duty|duties,US,countervailing|anti-dumping|antidumping,US duties on polysilicon and solar panels
+section-232-drones-2026,tariff* on drones|drone tariff*|duties on drones|duty on drones|tariff* on imported drones,US,,US duties on drones
+section-201-quartz-2026,quartz + tariff*|duty|duties|safeguard*|quota,US,,US safeguard on quartz worktops
+section-301-brazil-2026,Section 301|tariff*|duties + Brazil*,US|BR,jet*|India*|WTO|Mexico|Canada|deal|coffee exempt*,The 25% duty on goods from Brazil
+section-301-excess-capacity-2026,Section 301|tariff*|duties + excess capacity|overcapacity|excess industrial capacity|structural excess,US,,The proposed duties on 14 economies
+section-301-forced-labor-2026,Section 301|tariff*|duties + forced labor|forced labour,US,,The duties on 60 economies
+section-338-canada-2026,Section 338,US|CA,,The duty of 50% on chosen Canadian goods
+russia-oil-buyers-duties-2026,Graham Act|Graham's Act|secondary tariff*|tariff* on buyers of Russian oil|duties on buyers of Russian oil,,,Duties on buyers of Russian oil
+canada-us-alcohol-ban-2025,liquor board*|shelves|provinces|LCBO + US alcohol|U.S. alcohol|American alcohol|US liquor|U.S. liquor|American liquor|American wine|US wine|bourbon,CA,,Provinces that do not sell US alcohol
+china-us-beef-lockout-2025,US beef|U.S. beef|American beef + China|Chinese + permit*|registration*|plant*|licen?e*|ban*|export*,CN,,Chinese permits for US beef plants

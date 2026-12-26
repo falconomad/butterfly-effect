@@ -1,6 +1,6 @@
 # Kaibo and this engine: design for a read-only link
 
-Status: design only. Nothing is connected, and nothing in kaibo was changed. Written 26 December 2026 against kaibo commit `4f413cb`. Every file name below was checked in that commit.
+Status: design only. Nothing is connected, and nothing in kaibo was changed. Written 26 December 2026 against kaibo commit `4f413cb`. The API that section 3 needs now exists as a preview. It is not validated and not hosted anywhere. How to use it is in `docs/api/kaibo.md`. Every file name below was checked in that commit.
 
 **Recommendation: do not connect yet.** The first study did not show an effect on prices (`study/RESULTS.md`), later tests did not show that our cost figure predicts margins (`docs/validation.md`), and most measures in `docs/evaluation.md` have no value. Section 6 says what must be shown first.
 
@@ -25,7 +25,7 @@ Kaibo already has a place for this: the nightly collector of extra data. A reade
 
 | Step | File in kaibo | Change |
 | --- | --- | --- |
-| Fetch | new `src/kaibot/ingest/alt/butterfly.py`, next to `gdelt.py` | GET, check, store. Uses `common/http.py`, which has time and size limits and accepts HTTPS only |
+| Fetch | new `src/kaibot/ingest/alt/butterfly.py`, next to `gdelt.py` | GET, check, store. Either with the client in `sdk/python` or with `common/http.py`. Both have time and size limits and want HTTPS |
 | Start | `scripts/collect_alt.py`, one more entry in `RUNNERS` | Runs at night, in its own process. The installed nightly job passes `--source listings` only (`docs/ops/alt_data.md`), so its arguments change too |
 | Limit and licence | `config/sources.yaml`, one entry with `engine: no` | At most 20 requests a day |
 | Store | `data/alt/butterfly/date=.../`, through `ingest/alt/store.py` | Append-only, with `available_ts` = the time kaibo received it |
@@ -46,27 +46,28 @@ Kaibo pulls. This engine never calls kaibo, holds no kaibo key and does not know
 
 | Request | Use |
 | --- | --- |
-| `GET /v1/health` | First. Stop if `status` is `failed` |
-| `GET /v1/events?since=...` | New and changed events |
-| `GET /v1/events/{event_id}/intelligence` | One full record |
+| `GET /api/v1/health` | First. Stop if `status` is `unavailable` |
+| `GET /api/v1/scorecards` | The scores of all companies, in 3 pages of 200 |
+| `GET /api/v1/companies/{ticker}/scorecard` | One score with the events behind it |
+| `GET /api/v1/events?since=...` | New and changed events |
+| `GET /api/v1/events/{event_id}/companies` | Which companies an event touches, with figures |
 
-- Shapes are in `schemas/v1/`. Kaibo keeps its own copy and checks every answer against it.
-- `v1` may gain fields. A field is never removed or given a new meaning. That would be `v2`, and `v1` stays for at least 90 days.
-- Every answer has `generated_at`, `model_version` and `freshness`. `If-None-Match` with the last `ETag` avoids loading the same data twice.
-- The record has no field for an order, a size, a price target or a buy or sell signal. Its schema refuses unknown fields at the top and in `data`. Blocks from other modules are looser, so kaibo must keep only the fields that it names.
+- Shapes are in `openapi/v1.json`. The client in `sdk/python` checks every answer against its own copy of them.
+- `v1` may gain fields and words. A field is never removed or given a new meaning (`docs/api/versioning.md`). That would be `v2`, and `v1` stays for at least 90 days.
+- Every answer with data has `meta` with `generated_at`, `data_version`, `model_version`, `freshness` and `gaps`. `If-None-Match` with the last `ETag` avoids loading the same data twice.
+- No answer has a field for an order, a size, a price target or a buy or sell signal. The score is a size of pressure, not a signal and not a probability (`docs/scorecard.md`). Kaibo must keep only the fields that it names.
 - All text is foreign text. Kaibo must never put it into an AI prompt as instructions or into a page as markup.
-- The API listens only on its own machine by default. Kaibo's reader needs HTTPS. A host with a certificate and a read-only key is therefore needed, and is not built.
+- The API listens only on its own machine by default, and refuses to start on another address without TLS. Read-only keys exist (`docs/api/authentication.md`). A host with a certificate is still needed. There is none.
 
 ## 4. Freshness
 
-| Data | Refused after |
+| Data | Called old after |
 | --- | --- |
-| Events, channels, scenarios, forecasts, relations | 36 hours since news was last collected |
-| Numbers per stock, series | 36 hours |
-| Price reactions | 4 days |
+| Events, paths, scorecards | 36 hours since news was last collected |
+| Figures per company and event | 36 hours |
 | Company profiles and links | 8 days |
 
-The age of news counts from the last collection that worked, not from the time a file was written. A file made today from last week's news is old. After the limit the API answers 503 with the code `stale` and no data. `allow_stale=1` is for people who look at history. A kaibo reader must not use it.
+The age of news counts from the last collection that worked, not from the time a file was written. A file made today from last week's news is old. After the limit the API still answers, and says `stale` in `meta.freshness`. With `require_fresh=true` it answers 503 with the code `stale_data` and no data. A kaibo reader must send it, or use `ContextReader`, which gives no figures from old data.
 
 Kaibo checks again on its side with its own clock: it drops a record if `fresh_until` has passed, or if `generated_at` is more than 5 minutes in the future.
 
@@ -77,11 +78,14 @@ Kaibo checks again on its side with its own clock: it drops a record if `fresh_u
 | Failure | Kaibo does |
 | --- | --- |
 | No answer in 10 seconds, or 5xx | Two more tries, then nothing until the next night. Logs one line |
-| `stale`, `invalid`, `missing` | Stores nothing. Notes the gap |
-| Answer does not fit kaibo's copy of the schema | Drops the whole answer |
+| 401 or 403 | No more tries. A note for the owner |
+| `stale_data`, `part_unavailable`, or `gaps` that name what it needs | Stores no values. Notes the gap |
+| Answer does not fit the agreed shape | Drops the whole answer |
 | Unknown `v1` field | Ignores it |
 | Gap in the data | The value is unknown. Unknown never removes or changes a trade, as in `evaluation/ablation.py` |
 | Several nights fail | A note for the owner. No stop of trading |
+
+`integration/kaibo_client` tests these cases with a stand-in for kaibo and invented data. Kaibo itself has not been tested.
 
 Test before stage 1: replay the same sessions in kaibo with the reader on, off, and returning damaged answers. The journals must be the same byte for byte.
 
@@ -149,6 +153,6 @@ Stage 4 is not planned. It may never come. If it does, the rule is plain code wi
 
 - Its usefulness for prices is not shown. The one finished price test missed its mark.
 - It reads news that others write. Someone could plant a story. A path from a headline to an order would let them move the account.
-- Parts of its reading are done by AI models. Kaibo's first rule is that such output never sets an order.
+- News is read by word rules from headlines. They misread some (`docs/scorecard.md`). Parts of the link tables were made with an AI reader (`docs/evaluation.md`), and kaibo's first rule is that such output never sets an order.
 - Estimates are gross yearly amounts for a company, not price forecasts (`docs/impact.md`).
 - Kaibo's results stay comparable only while its rule stays the same.

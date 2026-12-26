@@ -1,0 +1,61 @@
+from,to,family,times_seen,times_followed,base_rate,lift,p,q,p_shift,check_seen,check_followed,check_base_rate,check_lift,check_p,check_q,holds,lag_days
+country:BR,series:tankers_suez:up,B daily,9,5,0.124,4.46,0.00235,1.0,,,,,,,,False,28.0
+pair:BR-CN,pair:SY-US,A,8,5,0.198,3.15,0.00911,1.0,,,,,,,,False,24.0
+pair:CN-PH,series:ships_bab_el_mandeb:down,B daily,11,5,0.132,3.44,0.00926,1.0,,,,,,,,False,28.0
+pair:KP-RU,series:ships_gibraltar:up,B daily,12,5,0.12,3.48,0.00939,1.0,,,,,,,,False,28.0
+country:TH,series:ships_dover:down,B daily,10,4,0.097,4.14,0.0114,1.0,,,,,,,,False,28.0
+pair:CO-US,pair:CA-CN,A,9,5,0.182,3.06,0.0122,1.0,,,,,,,,False,15.0
+country:AZ,series:ships_good_hope:down,B daily,8,4,0.13,3.85,0.0127,1.0,,,,,,,,False,28.0
+pair:CN-FR,pair:KH-TH,A,9,3,0.06,5.55,0.0131,1.0,,,,,,,,False,9.0
+country:IE,series:coal:down,B monthly,8,4,0.132,3.79,0.0137,1.0,,,,,,,,False,28.0
+pair:CN-TW,pair:ID-US,A,10,5,0.164,3.05,0.0139,1.0,,,,,,,,False,6.0
+country:PK,series:ships_taiwan:down,B daily,9,4,0.118,3.76,0.015,1.0,,,,,,,,False,28.0
+country:TH,series:ships_gibraltar:down,B daily,9,4,0.118,3.75,0.0151,1.0,,,,,,,,False,28.0
+pair:IR-PK,series:ships_taiwan:down,B daily,9,4,0.118,3.75,0.0152,1.0,,,,,,,,False,28.0
+country:CO,series:tankers_bab_el_mandeb:up,B daily,9,4,0.119,3.75,0.0152,1.0,,,,,,,,False,28.0
+country:VE,series:ships_good_hope:down,B daily,9,4,0.122,3.63,0.0167,1.0,,,,,,,,False,28.0
+pair:IR-OM,pair:CN-KR,A,9,4,0.13,3.42,0.0203,1.0,,,,,,,,False,18.0
+pair:CN-GB,series:ships_taiwan:down,B daily,10,4,0.118,3.4,0.0224,1.0,,,,,,,,False,28.0
+pair:IR-PK,pair:BR-US,A,9,3,0.072,4.63,0.0224,1.0,,,,,,,,False,21.0
+country:VN,series:soybeans:down,B monthly,8,5,0.24,2.6,0.0231,1.0,,,,,,,,False,28.0
+country:DE,series:brent:up,B daily,13,3,0.049,4.72,0.0231,1.0,,,,,,,,False,28.0
+pair:CO-US,pair:BE-US,A,9,3,0.073,4.54,0.0233,1.0,,,,,,,,False,9.0
+country:DE,series:tankers_bab_el_mandeb:up,B daily,10,4,0.12,3.34,0.0237,1.0,,,,,,,,False,28.0
+pair:IL-US,pair:BE-US,A,9,3,0.075,4.44,0.0251,1.0,,,,,,,,False,12.0
+pair:EU-US,series:zinc:up,B monthly,9,4,0.14,3.17,0.0269,1.0,,,,,,,,False,28.0
+country:DE,series:diesel:up,B daily,13,4,0.093,3.3,0.0272,1.0,,,,,,,,False,28.0
+pair:CA-MX,series:ships_bosporus:down,B daily,11,4,0.113,3.23,0.0274,1.0,,,,,,,,False,28.0
+pair:TR-US,pair:AU-CN,A,8,4,0.163,3.06,0.0277,1.0,,,,,,,,False,13.5
+pair:CN-JP,pair:IR-KW,A,8,3,0.092,4.08,0.0298,1.0,,,,,,,,False,12.0
+pair:EU-US,pair:CN-JP,A,8,4,0.167,3.0,0.0299,1.0,,,,,,,,False,10.5
+country:LB,series:diesel:down,B daily,9,3,0.081,4.12,0.0308,1.0,,,,,,,,False,28.0
+country:BR,series:sugar:up,B monthly,9,4,0.148,3.0,0.0319,1.0,,,,,,,,False,28.0
+country:KP,series:ships_good_hope:up,B daily,10,4,0.132,3.02,0.0328,1.0,,,,,,,,False,28.0
+country:LB,series:coal:down,B monthly,10,4,0.132,3.03,0.0331,1.0,,,,,,,,False,28.0
+pair:CN-JP,pair:TH-US,A,9,4,0.151,2.94,0.0331,1.0,,,,,,,,False,9.0
+pair:SY-US,series:ships_dover:down,B daily,8,3,0.095,3.95,0.0331,1.0,,,,,,,,False,28.0
+country:FR,series:coal:down,B monthly,10,4,0.133,3.01,0.0338,1.0,,,,,,,,False,28.0
+pair:CA-CN,pair:MY-SG,A,8,3,0.096,3.89,0.0342,1.0,,,,,,,,False,21.0
+country:PL,series:dap:up,B monthly,10,3,0.075,3.98,0.0343,1.0,,,,,,,,False,28.0
+pair:EU-US,series:dap:up,B monthly,10,3,0.075,3.98,0.0343,1.0,,,,,,,,False,28.0
+pair:TR-US,pair:MY-US,A,8,4,0.176,2.84,0.0355,1.0,,,,,,,,False,12.0
+country:GB,series:zinc:down,B monthly,8,3,0.097,3.85,0.0356,1.0,,,,,,,,False,28.0
+country:MY,series:wheat:down,B monthly,8,4,0.176,2.84,0.0365,1.0,,,,,,,,False,28.0
+country:DE,series:wti:up,B daily,13,3,0.059,3.94,0.0369,1.0,,,,,,,,False,28.0
+pair:CN-PK,pair:ES-GB,A,8,3,0.1,3.76,0.0377,1.0,,,,,,,,False,6.0
+pair:DE-RU,pair:NL-US,A,8,4,0.183,2.74,0.0393,1.0,,,,,,,,False,10.5
+country:QA,series:ships_malacca:down,B daily,9,3,0.089,3.74,0.0394,1.0,,,,,,,,False,28.0
+pair:CN-DE,pair:CA-GB,A,8,3,0.103,3.64,0.0399,1.0,,,,,,,,False,12.0
+pair:CN-TW,pair:AU-CN,A,10,4,0.141,2.83,0.0404,1.0,,,,,,,,False,15.0
+pair:IR-US,series:ships_panama:up,B daily,10,4,0.142,2.81,0.042,1.0,,,,,,,,False,28.0
+pair:US-VN,pair:IR-PK,A,8,5,0.279,2.24,0.0421,1.0,,,,,,,,False,9.0
+pair:IE-US,pair:ES-GB,A,8,3,0.105,3.57,0.0425,1.0,,,,,,,,False,18.0
+pair:DE-RU,series:ships_suez:up,B daily,9,3,0.092,3.63,0.0425,1.0,,,,,,,,False,28.0
+country:AU,series:ships_malacca:down,B daily,9,3,0.092,3.62,0.0429,1.0,,,,,,,,False,28.0
+country:GB,series:jet_fuel:down,B daily,8,3,0.105,3.57,0.0432,1.0,,,,,,,,False,28.0
+pair:BR-CN,series:tankers_suez:up,B daily,11,4,0.13,2.79,0.0441,1.0,,,,,,,,False,28.0
+pair:US-VN,pair:BH-IR,A,8,2,0.044,5.73,0.0446,1.0,,,,,,,,False,12.0
+country:IQ,series:tankers_suez:down,B daily,13,4,0.109,2.82,0.0452,1.0,,,,,,,,False,28.0
+pair:CN-GB,pair:PL-US,A,8,3,0.108,3.49,0.0453,1.0,,,,,,,,False,6.0
+country:IT,series:copper:down,B monthly,13,4,0.11,2.8,0.0461,1.0,,,,,,,,False,28.0
+pair:IE-US,pair:IT-US,A,8,3,0.108,3.46,0.0462,1.0,,,,,,,,False,24.0

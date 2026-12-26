@@ -128,6 +128,8 @@ STEPS = [
     Step("drafts find", "drafts", lambda c: ["find", "--db", c.db, "--data", c.data], 10),
     Step("drafts check", "drafts",
          lambda c: ["check", "--data", c.data, "--home", c.data.parent], 10),
+    Step("drafts auto", "drafts",
+         lambda c: ["auto", "--data", c.data, "--home", c.data.parent], 10),
     Step("gather events", "pipeline", _plain("gather"), 2),
     Step("debt", "debt", lambda c: ["--accounts", c.impact / "accounts.csv", "--cache",
          c.data / "debt_frames", "--out", c.data / "debt.csv"], 10, "collect", days=30),
@@ -141,6 +143,8 @@ STEPS = [
          lambda c: [*_table_args(c), "--members", c.impact / "members.csv"], 10, makes=("scenarios.json",)),
     Step("whatif", "whatif", _table_args, 10, makes=("whatif.json",)),
     Step("graph build", "graph", _plain("build"), 15, makes=("companies.json", "links.json")),
+    Step("chains", "chains", _plain("build"), 5, makes=("chains.json",)),
+    Step("scorecard", "scorecard", _plain("build"), 5, makes=("scorecards.json",)),
     Step("reactions", "reactions", lambda c: ["site", "--data", c.data, *_shocks(c)], 15, makes=("reactions.json",)),
     Step("hypotheses page", "hypotheses", _plain("page"), 5, makes=("hypotheses.json",)),
     # The ledger itself compares with what it wrote before: only new or changed numbers are added.
@@ -151,6 +155,7 @@ STEPS = [
     Step("health", "health", lambda c: ["--data", c.data, "--db", c.db], 5,
          makes=("health.json",)),
     # Last, so that the app also shows the state of this run.
+    Step("network page", "network_page", _plain(), 5),
     Step("app", "app_build", lambda c: ["--data", c.data, "--results", c.impact / "results",
                                         "--out", c.data / "out" / "app"], 10),
 ]
@@ -173,8 +178,9 @@ def gather(data: Path) -> list[str]:
             continue
         event = json.loads(path.read_text(encoding="utf-8"))
         seen = event.get("review")
-        words = (f"Found by the program and accepted by {seen['by']} on {seen['at'][:10]}." if seen
-                 else "Found and worked out by the program. No person has checked it yet.")
+        words = (f"Found by the program and accepted by {seen['by']} on {seen['at'][:10]}."
+                 if isinstance(seen, dict) else
+                 "Found by the program and accepted by fixed rules. No person has checked it.")
         event["assumptions"] = [words, *event.get("assumptions", [])]
         save(target / path.name, event)
         names.append(path.name)

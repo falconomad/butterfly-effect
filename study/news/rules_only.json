@@ -1,0 +1,75 @@
+{
+ "dev": {
+  "hidden_by_editor_and_not_shown": {
+   "share": 0.882,
+   "of": 17
+  },
+  "kept_by_editor_and_shown": {
+   "share": 0.688,
+   "of": 128
+  },
+  "merged_by_editor_and_joined": {
+   "share": 0.5,
+   "of": 36
+  },
+  "merged_by_editor_and_both_shown": {
+   "share": 0.111,
+   "of": 36
+  },
+  "same_category": {
+   "share": 0.93,
+   "of": 128
+  },
+  "title_from_a_headline": {
+   "share": 0.891,
+   "of": 128
+  },
+  "words_of_the_editors_title": 0.663
+ },
+ "test": {
+  "hidden_by_editor_and_not_shown": {
+   "share": 0.44,
+   "of": 25
+  },
+  "kept_by_editor_and_shown": {
+   "share": 0.781,
+   "of": 105
+  },
+  "merged_by_editor_and_joined": {
+   "share": 0.308,
+   "of": 26
+  },
+  "merged_by_editor_and_both_shown": {
+   "share": 0.231,
+   "of": 26
+  },
+  "same_category": {
+   "share": 0.838,
+   "of": 105
+  },
+  "title_from_a_headline": {
+   "share": 0.895,
+   "of": 105
+  },
+  "words_of_the_editors_title": 0.661
+ },
+ "read_by_hand": {
+  "events": 116,
+  "relevant": {
+   "share": 0.871,
+   "of": 116
+  },
+  "category_right": {
+   "share": 0.836,
+   "of": 116
+  },
+  "duplicate": {
+   "share": 0.172,
+   "of": 116
+  },
+  "title_ok": {
+   "share": 0.905,
+   "of": 116
+  }
+ }
+}

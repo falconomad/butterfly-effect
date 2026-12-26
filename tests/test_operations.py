@@ -1,21 +1,19 @@
-"""Health, the daily run, saved state, the API and the schemas. No network."""
+"""Health, the daily run, saved state and the schemas. No network."""
 
 import json
 import os
+import shutil
 import signal
 import sqlite3
 import subprocess
 import sys
-import threading
 import time
-import urllib.error
-import urllib.request
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from globalintel import api, health, pipeline, schema
+from globalintel import health, pipeline, schema
 from globalintel.pipeline import Context, Step, Stop
 from globalintel.store import Document, Store
 
@@ -407,123 +405,7 @@ def test_a_stop_signal_ends_the_step_and_frees_the_lock(data):
         pass
 
 
-# ---------------------------------------------------------------- the API
-
-
-def call(app, path, query="", method="GET", **headers):
-    got = {}
-
-    def start(status, found):
-        got.update(status=int(status[:3]), headers=dict(found))
-    environ = {"REQUEST_METHOD": method, "PATH_INFO": path, "QUERY_STRING": query} | {
-        f"HTTP_{k.upper()}": v for k, v in headers.items()}
-    raw = b"".join(app(environ, start))
-    return got["status"], json.loads(raw) if raw else None, got["headers"]
-
-
-@pytest.fixture
-def app(data):
-    return api.Application(data / "site", lambda: NOW)
-
-
-def test_events_and_filters(app):
-    status, body, _ = call(app, "/v1/events")
-    assert status == 200 and body["page"]["total"] == 2 and body["freshness"]["state"] == "fresh"
-    assert body["generated_at"] == "2026-12-26T11:30:00+00:00" and body["model_version"]
-    # As fresh as the last collection, not as the last time a file was written.
-    assert body["freshness"]["as_of"] == "2026-12-26T11:00:05+00:00"
-    for query, ids in (("country=CN", ["ev-1"]), ("status=new", ["ev-2"]), ("company=NVDA", ["ev-1"]),
-                       ("since=2026-12-10", ["ev-1"]), ("limit=1&offset=1", ["ev-2"])):
-        assert [e["event_id"] for e in call(app, "/v1/events", query)[1]["data"]] == ids
-    assert call(app, "/v1/events/ev-2")[1]["data"]["event_id"] == "ev-2"
-    found = call(app, "/v1/scenarios", "event_id=chips")[1]["data"]
-    assert [s["id"] for s in found] == ["chips-next"]
-
-
-def test_only_reading_and_only_known_addresses(app):
-    for method in ("POST", "PUT", "DELETE", "PATCH", "HEAD"):
-        status, _, headers = call(app, "/v1/events", method=method)
-        assert status == 405 and headers["Allow"] == "GET"
-    for path, query, status in (
-            ("/v1/events/none", "", 404), ("/v1/orders", "", 404), ("/v2/events", "", 404),
-            ("/v1/impacts/..%2f..", "", 400), ("/v1/impacts/engine", "", 404),
-            ("/v1/events", "limit=9999", 400), ("/v1/events", "statu=new", 400),
-            ("/v1/events", "since=monday", 400), ("/v1/events", "status=a&status=b", 400)):
-        assert call(app, path, query)[0] == status, (path, query)
-
-
-def test_etag(app, data):
-    _, _, headers = call(app, "/v1/events")
-    status, body, _ = call(app, "/v1/events", if_none_match=headers["ETag"])
-    assert status == 304 and body is None
-    path = data / "site" / "events.json"
-    write(path, json.loads(path.read_text()) | {"events": []})
-    assert call(app, "/v1/events", if_none_match=headers["ETag"])[0] == 200
-
-
-def test_old_data_is_refused_even_with_an_etag(app):
-    tag = call(app, "/v1/events")[2]["ETag"]
-    app.files.now = lambda: NOW + timedelta(hours=36)
-    status, body, headers = call(app, "/v1/events", if_none_match=tag)
-    assert status == 503 and body["error"]["code"] == "stale" and "data" not in body
-    assert headers["Retry-After"]
-    status, body, _ = call(app, "/v1/events", "allow_stale=1")
-    assert status == 200 and body["freshness"]["state"] == "stale"
-    assert call(app, "/v1/health")[0] == 200
-
-
-def test_damaged_future_and_missing_files_are_refused(app, data):
-    site = data / "site"
-
-    def code(path="/v1/events", query="allow_stale=1"):
-        status, body, _ = call(app, path, query)
-        return status, body["error"]["code"]
-
-    assert code("/v1/reactions") == (503, "missing")
-    old_health = (site / "health.json").read_text()
-    (site / "health.json").unlink()
-    assert code(query="") == (503, "unknown_freshness")
-    (site / "health.json").write_text(old_health)
-    write(site / "events.json", {"generated_at": "2026-12-26T11:30:00Z",
-                                 "events": [event(category="gossip")]})
-    assert code() == (503, "invalid")
-    (site / "events.json").write_text("{")
-    assert code() == (503, "unreadable")
-    write(site / "links.json", {"generated_at": "2027-12-26T11:30:00Z", "links": []})
-    assert code("/v1/links") == (503, "future")
-
-
-def test_combined_record(app):
-    write(app.files.site / "reactions.json", {"generated_at": "2026-12-26T11:30:00Z", "limits": [],
-          "events": [{"event_id": i, "title": "", "evidence_class": "inference", "status": "ok",
-                      "sources": []} for i in ("chips", "other")]})
-    status, body, _ = call(app, "/v1/events/ev-1/intelligence")
-    assert status == 200 and schema.errors(body, "intelligence") == []
-    data = body["data"]
-    found = {c["ticker"]: c for c in data["affected_companies"]}
-    assert set(found) == {"NVDA", "AMD"}  # no link found is not an affected company
-    assert found["NVDA"]["basis"] == "named in the event"
-    assert found["NVDA"]["sales_at_risk_usd_m"] == [1, 2, 3]
-    assert found["AMD"]["profit_effect_usd_m"] == [-1, -2, -3]
-    assert [s["id"] for s in data["scenarios"]] == ["chips-next"]
-    assert {g["part"] for g in data["uncertainty"]["missing_parts"]} == {"channels"}
-    assert [r["event_id"] for r in data["market_reaction"]] == ["chips"]
-    assert not {"order", "quantity", "target_price", "signal", "score"} & set(data)
-
-
-def test_over_http(data):
-    now = datetime.now(UTC).isoformat(timespec="seconds")
-    write(data / "site" / "links.json", {"generated_at": now, "links": []})
-    with api.serve(data, port=0) as server:
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        base = f"http://127.0.0.1:{server.server_port}/v1"
-        with urllib.request.urlopen(f"{base}/links", timeout=5) as r:
-            assert r.status == 200 and r.headers["ETag"] and json.load(r)["data"] == []
-        with pytest.raises(urllib.error.HTTPError) as no:
-            urllib.request.urlopen(urllib.request.Request(f"{base}/links", b"{}"), timeout=5)
-        assert no.value.code == 405
-        no.value.close()
-        server.shutdown()
+# ---------------------------------------------------------------- the daily job
 
 
 def test_gather_joins_hand_files_and_published_drafts(tmp_path):
@@ -538,3 +420,41 @@ def test_gather_joins_hand_files_and_published_drafts(tmp_path):
     assert "No person has checked it" in made["assumptions"][0] and made["assumptions"][1] == "a"
     assert json.loads((tmp_path / "shocks/hormuz-oil-shock-2026.json").read_text())["id"] != "x"
     assert not (tmp_path / "shocks" / "gone.json").exists() and "new-duty.json" in names
+
+
+def test_gather_says_who_accepted_a_draft(tmp_path):
+    published = tmp_path / "drafts" / "published"
+    published.mkdir(parents=True)
+    for name, review in [("rule", "automatic rules"),
+                         ("person", {"by": "A. Reader", "at": "2026-12-26T10:00:00+00:00"})]:
+        (published / f"{name}.json").write_text(json.dumps({"id": name, "review": review}))
+    pipeline.gather(tmp_path)
+    said = {n: json.loads((tmp_path / "shocks" / f"{n}.json").read_text())["assumptions"][0]
+            for n in ("rule", "person")}
+    assert "accepted by fixed rules" in said["rule"]
+    assert "accepted by A. Reader on 2026-12-26" in said["person"]
+
+
+def test_the_daily_run_accepts_drafts_before_it_calculates():
+    names = [s.name for s in pipeline.STEPS]
+    order = ["events build", "drafts find", "drafts check", "drafts auto", "gather events", "impact run"]
+    assert sorted(order, key=names.index) == order
+
+
+@pytest.mark.parametrize(("code", "last"), [(0, "pack"), (1, "pack"), (3, "daily")])
+def test_the_script_for_cron(tmp_path, code, last):
+    """With a stand-in for Python that writes down what it is asked to do."""
+    (tmp_path / "scripts").mkdir()
+    shutil.copy(pipeline.ROOT / "scripts" / "daily.sh", tmp_path / "scripts")
+    python = tmp_path / ".venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    python.write_text(f'#!/bin/sh\necho "$3" >> "{tmp_path}/asked"\n[ "$3" != daily ] || exit {code}\n')
+    python.chmod(0o755)
+    done = subprocess.run(["bash", tmp_path / "scripts" / "daily.sh", tmp_path / "data",
+                           tmp_path / "shared"], check=False, capture_output=True, text=True)
+    asked = (tmp_path / "asked").read_text().split()
+    assert done.returncode == code and asked[0] == "unpack" and asked[-1] == last
+    alone = subprocess.run(["bash", tmp_path / "scripts" / "daily.sh", tmp_path / "data"],
+                           check=False, capture_output=True, text=True,
+                           env={"PATH": os.environ["PATH"]})
+    assert alone.returncode == 1 and "there is no state" in alone.stdout

@@ -1,0 +1,46 @@
+{
+ "learned_on": "2021-01-01 to 2024-12-31",
+ "checked_on": "2025-01-01 to 2026-12-25",
+ "tests": 7922,
+ "links_carried_over": 0,
+ "links": [],
+ "not_confirmed": [],
+ "pattern": {
+  "learning": {
+   "shares a country": {
+    "cases": 14393,
+    "followed": 2392,
+    "expected": 2356.3,
+    "lift": 1.015,
+    "months": 44,
+    "t": 0.68
+   },
+   "shares none": {
+    "cases": 40737,
+    "followed": 6418,
+    "expected": 6449.1,
+    "lift": 0.995,
+    "months": 44,
+    "t": -0.63
+   }
+  },
+  "check": {
+   "shares a country": {
+    "cases": 7429,
+    "followed": 1328,
+    "expected": 1336.6,
+    "lift": 0.994,
+    "months": 22,
+    "t": -0.23
+   },
+   "shares none": {
+    "cases": 20240,
+    "followed": 3292,
+    "expected": 3284.7,
+    "lift": 1.002,
+    "months": 22,
+    "t": 0.17
+   }
+  }
+ }
+}

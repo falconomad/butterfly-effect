@@ -192,10 +192,15 @@ _NOT_A_COUNTRY = re.compile(
     r"|American Express|Chinese New Year|Bank of England|Turkey (?:dinner|sandwich|day)")
 
 
+# "India-EU deal" names two countries. The names with a hyphen of their own stay whole.
+_PAIR = re.compile(r"(?<=[A-Za-z.])(?<!Guinea)(?<!Congo)(?<!Al)[-\u2013/](?=[A-Z])")
+
+
 def in_title(title: str) -> list[str]:
     """ISO2 codes in the order in which an English title names them. "EU" is used for the Union."""
     held = title.replace("Bank of England", "UK central bank")
     held = _NOT_A_COUNTRY.sub(" ", held)
+    held = _PAIR.sub(" ", held)
     if held.isupper():
         held = held.title().replace("Us ", "US ").replace("Uk ", "UK ").replace("Eu ", "EU ")
     return list(dict.fromkeys(m.lastgroup[2:] for m in _ANY.finditer(held)))

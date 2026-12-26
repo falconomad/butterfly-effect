@@ -8,10 +8,13 @@
 export PYTHONPATH=src
 .venv/bin/python -m globalintel.drafts find --db /home/user/kgi-data/events.db --data /home/user/kgi-data/live --since 2026-12-12
 .venv/bin/python -m globalintel.drafts check --data /home/user/kgi-data/live
+.venv/bin/python -m globalintel.drafts auto --data /home/user/kgi-data/live
 .venv/bin/python -m globalintel.drafts list --data /home/user/kgi-data/live
 .venv/bin/python -m globalintel.drafts accept ID --name NAME --reason "Why" --data /home/user/kgi-data/live
 .venv/bin/python -m globalintel.drafts reject ID --name NAME --reason "Why" --data /home/user/kgi-data/live
 ```
+
+The daily job runs `find`, `check` and `auto`. `accept` and `reject` are for a person and are optional.
 
 Without `--since`, `find` looks at the last 14 days. `check --id ID` checks one draft. `find --offline` uses only texts that are already kept. `find --shocks DIR` names the folder with hand-written events, which a new order may change. Run the commands from the repository folder. A check takes about two seconds per draft. A list that is a picture takes about a second per page the first time.
 
@@ -23,7 +26,8 @@ Without `--since`, `find` looks at the last 14 days. `check --id ID` checks one 
 | `found.json` | every document looked at, what was decided and why; sanctions changes per day |
 | `text/` | the full text and annexes as fetched |
 | `checks/ID.json` | the result of the gate: status, reasons, duty, largest losses |
-| `published/ID.json` | events that may be shown. The page builder must read this folder |
+| `published/ID.json` | accepted events. `review` is `"automatic rules"`, or the name, time and reason of a person |
+| `waiting.json` | what `auto` accepted, and every other draft with the reasons |
 | `log.jsonl` | every publication and decision. Lines are only added. Each holds the hash of the line before |
 
 A draft that a person has edited or decided on is never overwritten.
@@ -91,7 +95,35 @@ A draft passes only if all of this holds:
 
 The rules only find duties. The other kinds are for drafts that a person fills in. "25 basis points" and "1/4 percentage point" count as passages for 0.0025. A fall is compared by its size.
 
-`passed` publishes with the label "Automatic, not yet reviewed". Everything else is `needs review`. `accept` works only on the exact version that was checked, and never on a draft with a fault of form.
+The gate alone publishes nothing. The result is `passed` or `needs review`. `accept` works only on the exact version that was checked, and never on a draft with a fault of form. An AI can not decide: the name of one is refused, and its old decisions in the log do not count.
+
+## Acceptance by fixed rules
+
+`drafts auto` (`drafts_auto.py`) accepts a draft that passed the gate, if nothing in the official text is left over. It reads the text again and compares:
+
+1. Every source is an official site. All texts and annexes are kept, and none is a picture.
+2. It is a duty, in force or signed. It changes no earlier order, takes no goods off a duty and bans nothing.
+3. Every percent figure in the binding part and in the lists is a rate of the draft, and the other way round.
+4. A sentence that gives one rate to a country agrees with the draft. Every country of the draft stands in a sentence with a rate. No country pays two rates for one good.
+5. Every product code in the text is in the draft, and the other way round. A range of codes stops it.
+6. The start date is in the text, at most 120 days after the order, and no later date is named.
+7. Rates are between 1% and 150%. At most 5% of the codes are finer than six digits. The order is at most 30 days old.
+8. The text has no quota, USMCA goods, duty per unit, duty on a part of the value, end date, later rate, court decision or process for exclusions.
+9. A sentence that frees goods must be in the draft. Two small exemptions with fixed words are allowed: goods already on their way, and books, films and gifts. The event then says that they are counted as paying.
+10. It repeats no other event, and no later document changes it. If a later one does, the event is taken back and waits.
+
+Everything else waits and is listed. Waiting drafts have no effect on any figure.
+
+| Test, 26 December 2026 (`study/drafts/auto.py`) | Drafts with rates | Pass the gate | Accepted by rule | Wrong |
+|---|---|---|---|---|
+| Orders since January 2025, as if on the day, without hand files | 39 | 2 | 2 | 0 |
+| 12 orders of 2018 and 2019 that the rules had never seen | 5 | 1 | 0 | 0 |
+| Accepted drafts with one planted fault (rate, country, code, start day) | 105 | not counted | 0 | 0 |
+
+- **Coverage is very low: 2 of 39, or 5%.** They are the first China duty of February 2025 and the coal duty of December 2026. The coal duty has a hand file, so in the real run it waits as a repeat.
+- The gate alone would have shown the steel order of March 2018 with a wrong list and without its exemption for Canada and Mexico. The new tests stop it for three reasons.
+- The tests were tuned while looking at the two accepted orders and at some of the others. The 2018 orders were run after the tests were written, and one test (a range of codes) was added after that. It was not needed to stop the steel order.
+- Two right acceptances prove little. A new kind of order can still hold a trap that no test knows.
 
 ## How good it is
 

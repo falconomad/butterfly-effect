@@ -1,0 +1,11 @@
+# Only what the image needs. Data, keys and logs must never get into it.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!schemas
+!data
+**/__pycache__
+**/*.db*
+**/*.jsonl

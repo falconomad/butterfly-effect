@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from globalintel import drafts
+from globalintel import drafts, drafts_auto
 from globalintel import drafts_extract as extract
 from globalintel.http import Client
 from globalintel.impact import Company, Tables
@@ -411,11 +411,10 @@ def test_check_accept_reject_and_the_log(tmp_path, coal):
     with pytest.raises(SystemExit):  # not checked yet
         drafts.review(tmp_path, name, "accept", "A. Reader", "Read it.")
     assert drafts.check(tmp_path, shocks, engine())[0]["status"] == "passed"
-    shown = json.loads(live.read_text())
-    assert shown["label"] == drafts.LABEL and "draft" not in shown and "review" not in shown
+    assert not live.exists()  # passing the gate is not enough
     drafts.review(tmp_path, name, "accept", "A. Reader", "Read it.")
     shown = json.loads(live.read_text())
-    assert "label" not in shown and shown["review"]["by"] == "A. Reader"
+    assert "draft" not in shown and shown["review"]["by"] == "A. Reader"
     drafts.review(tmp_path, name, "reject", "B. Reader", "Wrong list.")
     assert not live.exists()
     drafts.check(tmp_path, shocks, engine())
@@ -428,3 +427,83 @@ def test_check_accept_reject_and_the_log(tmp_path, coal):
         drafts.review(tmp_path, name, "accept", "", "")
     with pytest.raises(SystemExit):
         drafts.review(tmp_path, "../x", "accept", "A", "B")
+    with pytest.raises(SystemExit, match="Only a person"):
+        drafts.review(tmp_path, name, "accept", "Claude (daily review)", "Read it.")
+    drafts.log(tmp_path / "drafts", {"action": "accept", "id": "x", "name": "Claude", "reason": ""})
+    assert "x" not in drafts.decisions(tmp_path / "drafts")  # an old decision of an AI
+
+
+# ------------------------------------------------------------------ acceptance by fixed rules
+
+
+def ready(tmp_path, event=None):
+    """Runs the gate and then the acceptance by rule."""
+    if event:
+        next((tmp_path / "drafts").glob("2*.json")).write_text(json.dumps(event))
+    (tmp_path / "shocks").mkdir(exist_ok=True)
+    drafts.check(tmp_path, tmp_path / "shocks", engine())
+    return drafts_auto.run(tmp_path, engine()["tables"].trade)
+
+
+def test_a_fully_read_order_is_accepted_by_rule(tmp_path, coal):
+    path, event = coal
+    live = tmp_path / "drafts" / "published" / path.name
+    drafts.check(tmp_path, tmp_path, engine())
+    assert not live.exists()  # the gate alone publishes nothing
+    result = ready(tmp_path)
+    assert result["accepted"] == [event["id"]] and not result["waiting"]
+    shown = json.loads(live.read_text())
+    assert shown["review"] == "automatic rules" and "draft" not in shown
+    lines = len(drafts.entries(tmp_path / "drafts"))
+    ready(tmp_path)
+    assert len(drafts.entries(tmp_path / "drafts")) == lines  # nothing new, so no new line
+    drafts.review(tmp_path, event["id"], "reject", "A. Reader", "Wrong.")
+    assert ready(tmp_path)["accepted"] == [] and not live.exists()  # a person's decision stands
+
+
+@pytest.mark.parametrize("change, words", [
+    (lambda e: e["channels"][0]["countries"].__setitem__(0, "FR"), "does not name"),
+    (lambda e: e["channels"][0].update(hs=["270112"]), "not in the text"),
+    (lambda e: e.update(effective="2027-03-01"), "not in the text"),
+    (lambda e: e.update(effective=None), "No start date"),
+    (lambda e: e.update(status="proposed"), "The status is"),
+    (lambda e: e.update(changes=[{"act": "Proclamation 1", "events": []}]), "changes an earlier"),
+    (lambda e: e.update(scope_limited=True), "finer than six digits"),
+    (lambda e: e["sources"][0].update(url="https://example.org/a"), "not an official site"),
+    (lambda e: e.update(as_of="2027-02-15"), "more than 30 days"),
+])
+def test_one_wrong_detail_keeps_a_draft_waiting(tmp_path, coal, change, words):
+    texts = {"wh-1": json.loads((tmp_path / "drafts/text/wh-1.json").read_text())}
+    assert drafts_auto.refusals(coal[1], texts) == []
+    change(coal[1])
+    why = drafts_auto.refusals(coal[1], texts)
+    assert any(words in w for w in why), why
+
+
+@pytest.mark.parametrize("extra, words", [
+    ("A rate of 35 percent shall apply to goods of Poland.", "does not use: 35%"),
+    ("Imports within the quota shall pay less.", "a quota"),
+    ("Goods of Canada shall not be subject to this duty.", "frees some goods"),
+    ("Coal of 2704.00.00 shall pay the same duty.", "not in the draft: 270400"),
+    ("The duty shall apply to subheadings 7206.10 through 7216.50.", "a range of product codes"),
+    ("This duty shall end on March 1, 2028.", "a later day"),
+    ("The duty shall be fifty percent for some goods.", "written in words"),
+    ("See the Annex.", "an annex that is not kept"),
+])
+def test_one_unread_sentence_keeps_a_draft_waiting(tmp_path, coal, extra, words):
+    text = json.loads((tmp_path / "drafts/text/wh-1.json").read_text())
+    text["text"] += "\n" + extra
+    why = drafts_auto.refusals(coal[1], {"wh-1": text})
+    assert any(words in w for w in why), why
+
+
+def test_a_later_order_takes_an_accepted_event_back(tmp_path, coal):
+    path, event = coal
+    assert ready(tmp_path)["accepted"]
+    later = {**event, "id": "2026-12-24-ending-coal", "documents": ["wh-2"], "channels": [],
+             "changes": [{"act": "Proclamation 1", "how": "ends", "events": [event["id"]]}]}
+    (path.parent / "2026-12-24-ending-coal.json").write_text(json.dumps(later))
+    result = ready(tmp_path)
+    assert not result["accepted"] and len(result["waiting"]) == 2
+    assert not (path.parent / "published" / path.name).exists()
+    assert json.loads((path.parent / "waiting.json").read_text())["waiting"]

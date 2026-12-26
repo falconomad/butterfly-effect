@@ -1,14 +1,14 @@
 """World and policy events with their history, from news metadata and official documents.
 
     python -m globalintel.events collect --data DIR [--hours 24] [--days 14 --every 60]
-    python -m globalintel.events build   --data DIR [--window 14] [--restart]
+    python -m globalintel.events build   --data DIR [--window 14] [--restart] [--with-ai-edits]
     python -m globalintel.events todo    --data DIR [--limit 60]
-    python -m globalintel.events edit FILE --data DIR
+    python -m globalintel.events edit FILE --name NAME --data DIR
     python -m globalintel.events prune   --data DIR [--days 60]
 
-collect fills DATA/engine.db. build groups the documents and writes DATA/site/events.json, in the
-form of docs/contracts.md. todo prints the events that an editor should read, edit records the
-editor's answers (docs/daily-review.md). prune only counts old rows: the store is append-only.
+collect fills DATA/engine.db. build groups the documents by fixed rules and writes DATA/site/events.json,
+in the form of docs/contracts.md. No reader is needed. todo prints the events that a person may want
+to improve, edit records the answers (docs/daily-review.md). prune only counts old rows: the store is append-only.
 The method, its limits and its measured quality are in docs/news.md.
 """
 
@@ -24,6 +24,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from . import event_rules as rules
+from . import events_auto as auto
 from . import places
 from .events_collect import collect, index
 from .events_group import (
@@ -76,7 +77,8 @@ def _news_item(row) -> Item | None:
         language=data["language"], published=utc(row["published_at"]), seen=utc(data["seen"]),
         received=row["received_at"], day_only=False, publisher=data["domain"],
         voice=rules.publisher_group(data["domain"]), category=kind, official=False,
-        commentary=bool(english and rules.COMMENTARY.search(row["title"])), countries=data["title_countries"],
+        commentary=bool(english and rules.COMMENTARY.search(row["title"])),
+        countries=places.in_title(row["title"]) if english else data["title_countries"],
         lead_countries=data["lead_countries"], people=data["people"],
         organisations=data["organisations"], names=data["names"],
         concepts=rules.concepts(row["title"], "eng") if english else set(data["concepts"]),
@@ -181,13 +183,25 @@ def _title_score(story: Story, others: list[Story], weights: Weights, last: date
     return score - 0.03 * max(0.0, (last - item.seen) / timedelta(days=1))
 
 
-def best_title(event: Event, weights: Weights) -> tuple[Item, Item]:
-    """The headline that stands for the event, in English if there is one, and the first item."""
+def best_title(event: Event, weights: Weights, kind: str | None = None,
+               lead: list[str] | None = None) -> tuple[Item, Item]:
+    """The headline that stands for the event, in English if there is one, and the first item.
+
+    kind and lead: the category and the main countries, which the headline should show.
+    """
     english = [s for s in event.stories if s.first.language == "en"]
     pool = english or event.stories
-    others, last = pool[:60], event.last
-    best = max(pool[-80:], key=lambda s: (_title_score(s, others, weights, last), s.first.key))
-    return best.first, event.items[0]
+    others, last = (pool[:60] if len(pool) <= 60 else pool[:: len(pool) // 60 + 1]), event.last
+
+    def points(story: Story) -> tuple[float, str]:
+        score = _title_score(story, others, weights, last)
+        if kind and english:
+            score += auto.title_points(story.first, kind, lead or [])
+            score -= 0.25 * any(rule.search(story.first.title) for rule in (
+                rules.COMMENTARY, rules.NOT_NEWS, LOCAL))
+        return score, story.first.key
+
+    return max(pool[-80:], key=points).first, event.items[0]
 
 
 def source(item: Item) -> dict:
@@ -414,11 +428,6 @@ def _names(items: list[Item], field: str, limit: int) -> list[str]:
             if c >= need and len(n) > 3 and not re.search(bad, n)][:limit]
 
 
-IMPACT = {  # events whose numbers per company are already in shocks/, by words of the headline
-    "hormuz-oil-shock-2026": re.compile(r"\bHormuz\b", re.IGNORECASE),
-    "match-act-2026": re.compile(r"\bMATCH Act\b"),
-    "section-232-trucks-buses": re.compile(r"\btariffs? on .{0,20}(?:trucks|buses)\b", re.IGNORECASE),
-    "section-232-steel-aluminum-50": re.compile(r"\btariffs? on .{0,20}(?:steel|alumin)", re.IGNORECASE)}
 SKIP_COMPANY = re.compile(  # company names that are everyday words in a headline
     r"^(?:target|gap|visa|ball|fox|match|block|news|key|best|ford|dover|loews|progressive|southern"
     r"|public|state street|international|universal|everest|nasdaq|cboe|cme|s&p|travelers|allstate"
@@ -456,17 +465,17 @@ def company_names(data: Path) -> dict[str, str]:
 def describe(event: Event, weights: Weights, now: datetime, companies: re.Pattern | None,
              tickers: dict[str, str]) -> dict:
     items = sorted(event.items, key=lambda i: (i.published, i.order))
-    chosen, _ = best_title(event, weights)
     voices = independent(event.stories)
-    votes = Counter()
-    for story in event.stories:
-        votes[story.first.category] += 3 if story.first.official else 1
-    category = max(votes, key=lambda c: (votes[c], c == chosen.category, c))
     english = [s.first.title for s in event.stories if s.first.language == "en"]
     count = Counter(c for s in event.stories
                     for c in (s.first.countries or s.first.lead_countries[:3]))
     need = max(1, sum(1 for s in event.stories if s.first.countries or s.first.lead_countries) * 0.2)
     countries = [c for c, n in count.most_common(6) if n >= need]
+    category = auto.category(event.stories, best_title(event, weights)[0])
+    countries = auto.with_union(event.stories, category, countries)
+    chosen, _ = best_title(event, weights, category, countries)
+    own_title = chosen.language != "en"
+    title = auto.plain_title(event.stories, category, countries) if own_title else auto.tidy(chosen.title)
     official = any(i.official for i in items)
     entries, repeats = history(event, now)
     denies = sum(e["kind"] == "contradiction" for e in entries) >= max(1, len(event.stories) / 10)
@@ -486,15 +495,19 @@ def describe(event: Event, weights: Weights, now: datetime, companies: re.Patter
     fresh = 1.0 if newest["kind"] == "new_event" else newest["share_new"]
     places_named = Counter(i.place for i in items if i.place)
     names = {}
-    for title in english:
-        for match in companies.finditer(title) if companies else ():
+    for line in english:
+        for match in companies.finditer(line) if companies else ():
             names[tickers[match[0]]] = names.get(tickers[match[0]], 0) + 1
     kinds = Counter(rules.publisher_kind(i.publisher) for i in items if not i.official)
     sources = _pick_sources(event, items, chosen)
     text = english or [chosen.title]
     return {
-        "event_id": event.id, "title": chosen.title, "title_language": chosen.language,
-        "category": category, "summary": _summary(items, chosen, voices, languages, entries, repeats),
+        "event_id": event.id, "title": title, "title_language": "en",
+        "title_from": "data" if own_title else "headline",      # data: put together by a fixed rule
+        "category": category, "summary": auto.summary(
+            items, category, countries, voices, own_title=own_title,
+            latest=next((e for e in reversed(entries[1:]) if e["title"] != chosen.title
+                         and e["sources"][0]["language"] == "en"), None)),
         "evidence_class": "fact" if official else "reported",
         "countries": countries, "actors": _names(items, "people", 6),
         "organisations": _names(items, "organisations", 6),
@@ -514,9 +527,10 @@ def describe(event: Event, weights: Weights, now: datetime, companies: re.Patter
         "history": shorten(entries), "history_total": len(entries), "repeats": repeats,
         "independent_sources": voices, "documents": len(items), "languages": languages[:20],
         "publisher_kinds": dict(kinds), "related": [],
-        "impact_id": next((k for k, rule in IMPACT.items()
-                           if sum(bool(rule.search(t)) for t in text) * 2 >= len(text)), None),
-        "sources": sources}
+        "impact_id": auto.impact_id(event.stories, title),
+        "sources": sources} | ({"noise": why} if (why := auto.noise(
+            {"title": title, "verification": verification}, english,
+            [i.title for i in items if i.official])) else {})
 
 
 def _short_place(name: str) -> str:
@@ -537,38 +551,6 @@ def _pick_sources(event: Event, items: list[Item], chosen: Item, limit: int = 8)
             found[item.url] = source(item)
             voices.add(item.voice)
     return list(found.values())
-
-
-def _day(moment: datetime) -> str:
-    return f"{moment.day} {moment:%B %Y}"
-
-
-def _summary(items: list[Item], chosen: Item, voices: int, languages: list[str],
-             entries: list[dict], repeats: int) -> str:
-    """Only what the metadata shows: who reports it, since when, and how it was confirmed."""
-    first = items[0]
-    official = list(dict.fromkeys(i.publisher for i in items if i.official))
-    parts = []
-    if official:
-        parts.append(f"Published by {' and '.join(official[:2])}.")
-    press = [i for i in items if not i.official]
-    if press:
-        many = f"{voices} independent publishers" if voices > 1 else "one independent publisher"
-        said = f"Reported by {many}" if voices else "Reported by news sites that reprint others"
-        parts.append(f"{said} in {len(languages)} language{'s' if len(languages) > 1 else ''}.")
-    parts.append(f"First seen on {_day(first.published)}, from {first.publisher}.")
-    later = [e for e in entries[1:] if e["title"] != chosen.title]
-    if later:
-        last = later[-1]
-        verb = {"official_confirmation": "Official source", "reversal": "Latest change",
-                "contradiction": "Disputed"}.get(last["kind"], "Latest")
-        parts.append(f"{verb}: \"{last['title']}\" ({last['sources'][0]['publisher']}, "
-                     f"{_day(utc(last['at']))}).")
-    if chosen.language != "en":
-        parts.append("We found no English headline, so the title is in the original language.")
-    if first.description and official and first.official:
-        parts.append(f"The source says: \"{first.description[:220].rsplit(' ', 1)[0]}\"")
-    return " ".join(parts)
 
 
 # ------------------------------------------------------------------------------------- choosing
@@ -599,14 +581,17 @@ def worth_showing(event: dict) -> bool:
         return False
     if "title" in event.get("original", {}):     # an editor read it, so word rules are not needed
         return True
+    if "noise" in event:
+        return False
     if LOCAL.search(event["title"]):
         return False
-    if event["title_language"] == "en" and event["verification"] != "official" and (
+    if event["title_from"] == "headline" and event["verification"] != "official" and (
             rules.COMMENTARY.search(event["title"]) or rules.NOT_NEWS.search(event["title"])):
         return False  # opinion, forecasts and reports on the day's market prices
     if event["verification"] != "official" and event["independent_sources"] < 3 and not (
-            event["title_language"] == "en" and event["publisher_kinds"].get("established newsroom")):
-        return False  # two small sites are too thin: a third one or an established newsroom is needed
+            event["title_from"] == "headline"
+            and event["publisher_kinds"].get("established newsroom", 0) > 1):
+        return False  # two publishers are too thin: a third is needed, or two established newsrooms
     if event["category"] == "corporate":
         return bool(event["companies"])
     if event["category"] == "election" and event["verification"] != "official":
@@ -637,7 +622,7 @@ def _one_subject(a: dict, b: dict, shape: dict[str, dict[str, float]], cores: di
             value = max(value, alike / ONE_TOPIC)
         elif a["category"] == b["category"]:
             value = max(value, alike / ONE_CATEGORY)
-    if a["title_language"] != b["title_language"] and gap <= timedelta(days=3) and (
+    if a["title_from"] != b["title_from"] and gap <= timedelta(days=3) and (
             a["category"] == b["category"] or (near and topic)):
         value = max(value, dot(shared(left), shared(right)) / ONE_FOREIGN)
     return value
@@ -655,7 +640,7 @@ def _rank(event: dict) -> float:
     size = event["dimensions"]
     return (size["economic_significance"] + size["severity"] + size["credibility"]
             + 0.3 * size["novelty"] - 0.5 * (event["status"] == "dormant")
-            - 0.2 * (event["title_language"] != "en"))
+            - 0.2 * (event["title_from"] == "data"))
 
 
 def choose(events: list[dict], grouper: Grouper) -> list[dict]:
@@ -668,7 +653,7 @@ def choose(events: list[dict], grouper: Grouper) -> list[dict]:
     shape = {e["event_id"]: profile(grouper.events[e["event_id"]]) for e in rows}
     cores = {e["event_id"]: core(grouper.events[e["event_id"]]) for e in rows}
     # Of two like events, show the one with an English headline, then the better confirmed one.
-    rows.sort(key=lambda e: (e["title_language"] != "en", -e["independent_sources"], e["event_id"]))
+    rows.sort(key=lambda e: (e["title_from"] == "data", -e["independent_sources"], e["event_id"]))
     single: list[dict] = []
     by_country: dict[str, list[dict]] = {}
     for event in rows:
@@ -708,7 +693,6 @@ def choose(events: list[dict], grouper: Grouper) -> list[dict]:
 
 
 EVENT_ID = re.compile(r"ev-\d{8}-[0-9a-f]{10}")
-EDITOR = "Claude (editor)"
 FIELDS = ("title", "summary", "category", "impact_id")      # what an edit can replace
 SHOCKS = Path(__file__).parents[2] / "shocks"
 UNSAFE = re.compile(r"[\x00-\x1f\x7f\u2014<>]|https?:|www\.|javascript:", re.IGNORECASE)
@@ -843,7 +827,7 @@ def apply_edits(event: dict, edits: dict, aliases: dict[str, str] | None = None)
     event["original"] = {k: event[k] for k in fields}
     event.update(fields)
     if "title" in fields:
-        event["title_language"] = "en"
+        event["title_from"] = "editor"
     last = max(used, key=lambda e: e["at"])
     event["edited"] = {"by": last["author"], "at": last["at"], "edits": len(used)}
     return event
@@ -939,7 +923,11 @@ def _write(path: Path, value) -> None:
 
 
 def build(data: Path, *, window: int = WINDOW, restart: bool = False,
-          now: datetime | None = None) -> dict:
+          now: datetime | None = None, with_ai_edits: bool = False) -> dict:
+    """Group, describe and choose the events by fixed rules.
+
+    Edits of people are applied. Those of an AI stay in the file and count only with with_ai_edits.
+    """
     data, now = Path(data), now or datetime.now(UTC)
     store, db = Store(data / "engine.db"), index(data)
     items = load(store, now - timedelta(days=window))
@@ -948,6 +936,10 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
             for table in ("member", "merged", "split"):
                 db.execute(f"DELETE FROM {table}")
     edits = read_edits(data)
+    every_edit = sum(map(len, edits.values()))
+    if not with_ai_edits:
+        edits = auto.human_only(edits)
+    unused = every_edit - sum(map(len, edits.values()))
     by_editor = _latest(edits, "merge_into")
     known = {(s, k): e for s, k, e in db.execute("SELECT source, source_key, event_id FROM member")}
     placed = set(known)
@@ -972,7 +964,6 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
         if not found:
             break
     aliases |= dict(merged)
-    final = resolver(aliases, by_editor)
     stamp = utcnow()
     origin = {(s, k): old for s, k, _, old in moved}
     with db:
@@ -983,6 +974,11 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
                        " VALUES (?,?,?,?,?)", [(*row, stamp) for row in moved])
         db.executemany("INSERT OR IGNORE INTO merged VALUES (?,?,?)",
                        [(old, new, stamp) for old, new in merged])
+    # One matter, one event. Not stored in the index, so a better rule can take it back.
+    one_matter = auto.same_matter(grouper)
+    for old, keep in one_matter:
+        grouper.absorb(old, keep)
+    final = resolver(aliases | dict(one_matter), by_editor)
     tickers = company_names(data)
     pattern = re.compile(rf"\b(?:{'|'.join(re.escape(n) for n in sorted(tickers, key=len)[::-1])})\b"
                          ) if tickers else None
@@ -1002,7 +998,11 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
         "generated_at": now.isoformat(timespec="seconds"), "window_days": window,
         "credit": "News metadata: The GDELT Project, https://www.gdeltproject.org",
         "coverage": _coverage(db, items, every, kept)
-        | {"events_hidden_by_editor": sum(bool(e.get("hidden")) for e in every)},
+        | {"events_hidden_by_editor": sum(bool(e.get("hidden")) for e in every),
+           "events_hidden_by_rules": sum("noise" in e for e in every),
+           "events_joined_by_rules": len(one_matter), "ai_edits_not_used": unused,
+           "titles_from_data": sum(e["title_from"] == "data" for e in kept)},
+        "method": "fixed rules and edits, some by an AI" if with_ai_edits else "fixed rules",
         "moved": gone, "events": kept}      # moved: ids shown earlier, and where they are now
     _write(path, result)
     return result
@@ -1037,6 +1037,9 @@ def main() -> None:
     parser.add_argument("--every", type=int, default=60, help="collect: minutes between older files")
     parser.add_argument("--limit", type=int, default=60, help="todo: how many events to print")
     parser.add_argument("--window", type=int, default=WINDOW, help="build: days of documents to read")
+    parser.add_argument("--with-ai-edits", action="store_true",
+                        help="build: also apply the edits whose author is an AI")
+    parser.add_argument("--name", help="edit: who made the edits, if the file does not say it")
     parser.add_argument("--restart", action="store_true", help="build: forget earlier grouping")
     args = parser.parse_args()
     if args.command == "collect":
@@ -1056,14 +1059,15 @@ def main() -> None:
         if not isinstance(edits, list):
             raise SystemExit("the file must hold a JSON list")
         try:
-            count = attach_edits(args.data, [{"author": EDITOR} | e for e in edits])
+            count = attach_edits(args.data, [{"author": args.name or ""} | e for e in edits])
         except ValueError as problem:
             raise SystemExit(f"nothing was stored. {problem}") from None
         print(f"{count} edits stored. Run build to show them.")
     elif args.command == "prune":
         print(json.dumps(prune(args.data, args.days or 60), indent=1))
     else:
-        result = build(args.data, window=args.window, restart=args.restart)
+        result = build(args.data, window=args.window, restart=args.restart,
+                       with_ai_edits=args.with_ai_edits)
         print(json.dumps(result["coverage"], indent=1))
 
 

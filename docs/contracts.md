@@ -23,12 +23,16 @@ Times are UTC ISO 8601. Unknown is `null`, never a guess. Numbers are never inve
 | `links.json` | `graph.py` | Supplier, customer, plant, commodity and country links with evidence |
 | `channels.json` | `transmission.py` | Per event: the steps from event to industry to company |
 | `impacts/<id>.json`, `impacts.json` | `impact_page.py` | Numbers per stock (exists) |
+| `scorecards.json` | `scorecard.py` | One score per company with the events behind it (`docs/scorecard.md`) |
+| `chains.json` | `chains.py` | What may follow an event (`docs/chains.md`) |
 | `scenarios.json` | `scenarios.py` | Conditional cases per event |
 | `hypotheses.json` | `hypotheses.py` | Questions, tests and verdicts |
 | `whatif.json` | `whatif.py` | Effect per stock of a step in duty, prices, rates, orders |
 | `reactions.json` | `reactions.py` | What prices did around an event |
 | `forecasts.json` | `ledger.py` | What we said, when, and how it turned out |
 | `health.json` | `health.py` | Sources, last success, stale or failed jobs, versions, evaluation |
+
+These files are internal and can change. Other programs read the API instead: `openapi/v1.json`, described in `docs/api/`. It has its own shapes, so a change here does not break a reader.
 
 ## Event
 
@@ -48,7 +52,9 @@ the module's document. `category` is one of: conflict, diplomacy, sanctions, tar
 politics, election, trade_agreement, resource_disruption, infrastructure_attack, shipping,
 regulation, central_bank, economic_policy, macro_data, disaster, corporate.
 
-`events.json` also has `moved`: an id shown earlier -> the id it is part of now. The time of a file is
+An event also has `title_from`: `headline`, `data` (put together by a fixed rule, because no headline is
+in English) or `editor`. `events.json` also has `method` (`fixed rules`, or a text that names the AI
+edits) and `moved`: an id shown earlier -> the id it is part of now. The time of a file is
 `generated_at` or `built_at`.
 
 ## Company link

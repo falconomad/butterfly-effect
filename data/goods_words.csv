@@ -1,0 +1,41 @@
+commodity,words
+crude_oil,crude|oil price\w*|oil (?:exports?|production|output|fields?|supply|terminals?|tankers?)|petroleum|OPEC\+?
+diesel_and_fuel,diesel|jet fuel|gasoline|petrol|fuel (?:exports?|prices?|depots?|shortage\w*)|refiner(?:y|ies)
+natural_gas,LNG|natural gas|gas (?:pipelines?|exports?|supply|supplies|fields?|prices?|terminals?)
+coal,coal
+steel,steel
+aluminium,alumini?um
+copper,copper
+nickel,nickel
+cobalt,cobalt
+lithium,lithium
+zinc,zinc
+gold,gold (?:mines?|exports?|prices?)
+silver,silver (?:mines?|exports?|prices?)
+palladium,palladium
+platinum,platinum
+titanium,titanium
+tungsten,tungsten
+uranium,uranium (?:exports?|imports?|mines?|supply)
+rare_earths,rare[- ]earths?|magnets?
+gallium_germanium,gallium|germanium
+neon_and_gases,neon gas
+helium,helium
+semiconductors,semiconductors?|(?:memory|AI|computer) chips?|chip (?:exports?|supply|shortage\w*|plants?|factor\w+)
+ammonia_fertiliser,ammonia|fertili[sz]ers?|urea|potash
+wheat,wheat|grain (?:exports?|terminals?|ships?)
+corn,corn|maize
+soybeans,soy(?:a|beans?)
+vegetable_oils,palm oil|sunflower oil|vegetable oils?
+sugar,sugar
+coffee,coffee
+cocoa,cocoa
+beef,beef
+pork,pork
+poultry,poultry|chicken
+dairy,dairy
+cotton,cotton
+rubber,(?:natural )?rubber
+lumber,lumber|timber
+ethylene_petrochemicals,petrochemicals?|ethylene
+resins_and_plastics,plastics?

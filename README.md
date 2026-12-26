@@ -26,10 +26,16 @@ Rules that the code enforces:
 | Prices, rates, ship traffic, price reactions | `markets.py`, `reactions.py` | `docs/markets.md` |
 | Tests of ideas and the record of our numbers | `hypotheses.py`, `ledger.py` | `docs/validation.md`, `docs/ledger.md` |
 | The app | `app_build.py`, `app/` | `docs/app.md` |
-| Daily run, health, API | `pipeline.py`, `health.py`, `api.py` | `docs/operations.md`, `docs/daily-job.md` |
+| One score per company | `scorecard.py`, `chains.py` | `docs/scorecard.md`, `docs/chains.md` |
+| The network page | `network_page.py`, `network/` | `docs/app.md` |
+| The API: send a ticker, get a scorecard | `webapi/`, `openapi/`, `sdk/python` | `docs/api/README.md` |
+| Daily run, health | `pipeline.py`, `health.py` | `docs/operations.md`, `docs/daily-job.md` |
 
 How the parts fit together: `docs/contracts.md`. How good it is: `docs/evaluation.md`. How kaibo could
-read it later: `docs/kaibo-integration.md`.
+read it later: `docs/api/kaibo.md` and `docs/kaibo-integration.md`.
+
+**The score and the API are a preview.** They are not validated, and the API is not hosted anywhere. The score is
+a size, not a probability.
 
 ## Use
 
@@ -38,6 +44,7 @@ uv sync
 uv run python -m globalintel.pipeline steps                 # what the daily run does
 uv run python -m globalintel.pipeline daily --data DATA     # collect, calculate, build the app
 uv run python -m globalintel.impact tables                  # once: trade and industry tables
+uv run python -m globalintel.webapi serve --data DATA       # the API on this machine, see docs/api
 uv run pytest
 ```
 

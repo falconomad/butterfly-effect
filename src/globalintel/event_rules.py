@@ -226,7 +226,7 @@ NOT_NEWS = _c(
     r"|museum|book review|novel|author|podcast|documentary|exhibition|festival|carol"
     r"|student council|school board|county|city council|town council|village|township|borough"
     r"|sheriff|mayor(?:al)?|parish council|high school|alderm[ae]n|panchayat|municipal\w*|zilla"
-    r"|civic poll\w*|local (?:body|bodies|elections?)|student union|union elections?|by-?election"
+    r"|civic poll\w*|local (?:body|bodies|elections?)|student union|union elections?|by-?election|hill council|LAHDC|mock (?:bomb|drills?)|gold rate"
     r"|bar association|press club|homecoming|Santa|reindeer|gift guide"
     r"|cruise ship|travell?ers?|commuters?|motorist|driver|shoppers?|supermarket|pub"
     r"|storm (?:the|out)|by storm|home invasion|invaded? .{0,30}homes?|archives|parish|see full results|flood of|flooded with|perfect storm|brainstorm|firestorm"

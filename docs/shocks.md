@@ -6,12 +6,20 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 |---|---|---|---|---|
 | `match-act-2026` | Chipmaking equipment for China | 35% of sales blocked (0 to 69%) | passed, not signed | low on the share |
 | `section-301-forced-labor-2026` | Duties on 60 economies | 10% or 12.5% | in force | high |
-| `section-301-excess-capacity-2026` | Further duties on 14 economies | 2.5 to 22.5 points | proposed | medium |
+| `section-301-excess-capacity-2026` | Further duties on 14 economies | 2.5 to 22.5 points | proposed | medium (all 14 lists read) |
+| `section-301-brazil-2026` | Duties on Brazil | 25%, many goods exempt | in force | high |
+| `section-338-canada-2026` | Duties on 744 tariff lines from Canada | 50% (25% in partly listed groups) | in force | high on goods, medium on trade |
 | `reciprocal-tariffs-april-2025` | April 2025 plan as announced | 10 to 50% | withdrawn | high |
 | `us-tariffs-in-force-august-2025` | All 2025 duties at end of August 2025 | 10 to 50%, China 30% | withdrawn | medium |
-| `section-232-steel-aluminum-50` | Steel and aluminium | 50% | in force | medium |
-| `section-232-autos-parts` | Cars and parts | 25%, 12.5 points for Japan, EU, South Korea | in force | medium |
+| `section-232-steel-aluminum-50` | Steel, aluminium and goods made of them | 50%, 25% or 15% in total | in force | high on basic metal, medium on goods |
+| `section-232-copper` | Copper products | 50%, some cable 25% | in force | high |
+| `section-232-autos-parts` | Cars and parts | 25%, 12.5 points for Japan, EU, South Korea | in force | high on cars, medium on parts |
 | `section-232-trucks-buses` | Heavy trucks and buses | 25% and 10% | in force | medium |
+| `section-232-wood-2025` | Lumber, padded furniture, kitchen cabinets | 10% and 25% (30% and 50% from 2027) | in force | medium on lumber, low on furniture |
+| `section-232-polysilicon-2026` | Silicon wafers, solar cells and panels | 15%, UK 10% | in force | high on rate, low on minimum prices |
+| `section-232-drones-2026` | Drones | 100% and 25% | in force | medium, very small trade |
+| `section-232-anthracite-coal-2026` | Anthracite coal | 100%, 15% for allies, UK 10% | signed, starts 11 January 2027 | high on rate, very small trade |
+| `section-201-quartz-2026` | Quartz worktops | 25% (50% above the quota) | in force | low on trade |
 | `hormuz-oil-shock-2026` | Oil price rise | +33% (0 to +64%) | in force | high on price |
 | `russia-oil-buyers-duties-2026` | Duties on Russia and buyers of its oil | 500% and 100% | suspended by waiver | low on countries |
 | `fertilizer-price-shock-2026` | Fertiliser price rise | +14% (0 to +50%) | in force | medium |
@@ -31,23 +39,33 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 
 ## Do not add these files together blindly
 
-- The August 2025 file already contains the metal and car duties. The April 2025 file does not.
+- The August 2025 file already contains the metal, car and copper duties. The April 2025 file does not.
 - The July 2026 duties replaced a 10% surcharge that ended the same day. Their rates are compared with no duty at all. Against the day before, the change is close to zero or 2.5 points.
 - The oil, fertiliser and container price files of 2026 cover different goods and can be added. The 2022 file is a past event and should not be added to them.
+- `section-232-polysilicon-2026`: these goods stopped paying the July 2026 duties on 4 December 2026. Do not add it to `section-301-forced-labor-2026`.
+- `section-301-brazil-2026` is paid on top of the July 2026 duties, so the two can be added.
+- The metal, copper, car, truck and wood files can be added. Four six-digit groups (electric cable, springs, mountings) are in two files, each time for other lines.
 - The November 2026 proposal is counted on top of the July 2026 duties, so those two can be added.
 
 ## Limits
 
 - `container-freight-2026` uses the channel `freight`. Its figures are the same as when it was written as a duty.
 - Exemptions are written at eight or ten digits and we work at six. A six-digit group is exempt if any line in it is listed.
-- Federal Register annexes were not read. Codes for cars come from two trade firms' copies. Codes for the 2025 metal duties come from the White House list of April 2026.
+- Official lists were read for metals, copper, cars and parts, wood, polysilicon, drones, quartz, Brazil, Canada, and the 14 proposals of November 2026.
+- Lists that are scans were read with text recognition. Single codes may be wrong.
+- A code that is only partly on a list counts nothing in the low case, its share of the tariff lines in the central case, and everything in the high case. The share of lines is not the share of trade.
+- US makers can sell more, or at higher prices, when rivals pay a duty. That is not counted. Losses shown for steel makers (Nucor, Steel Dynamics) and First Solar are too large or have the wrong sign.
 - Average tariffs stand in for product tariffs where a rate is capped including the normal tariff.
 
 ## Left out
 
 - Duties on patented medicines (in force since July 2026): most large makers have company deals at lower or zero rates, so no single rate is honest.
 - The February 2026 end of the emergency duties, and the 10% surcharge that followed until July 2026.
-- Brazil (25%), Canada (50% on selected goods), drones, polysilicon, chips and wood: smaller, or lists not read.
+- Chips (25% since 15 January 2026): the duty covers two narrow classes of AI chips, and most uses in the US are exempt. Trade data cannot show what is left.
+- Aircraft, wind turbines, robots and machines, critical minerals: the President chose talks. No duty was found.
+- Mexico (excess capacity): a decision of 11 December 2026 names no rate.
+- Nicaragua: 0% in 2026 and 10% from January 2027, only on goods outside the trade agreement. The share is not known.
+- China's older Section 301 duties of 2018 to 2024: they were already paid before every event here.
 - US AI chip limits on China, and China's stop on Boeing jets: the engine spreads the loss over every company with the same industry code. Qualcomm, First Solar and Lockheed Martin would show losses they do not have.
 - China's stop on US crude oil and LNG in 2025: 2024 exports are divided by 2017 output, which roughly doubles the share for oil, and most cargoes went to other buyers.
 - Companies leaving Russia in 2022: our trade data is for 2024, after they left, so the figures would be close to zero.
@@ -57,5 +75,14 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 - The aluminium price rise of spring 2026: by 24 December the price was below its level before the war.
 - China's robot export limits from 29 December 2026: no price or trade figure was found.
 - Red Sea attacks of 2024: the water transport code also covers river barges and cruises, and misses freight inside import prices. The 2026 container file covers freight instead.
-
 - A Taiwan blockade: it has not happened. It is in `scenarios/taiwan-chips.json`.
+
+## Change of 26 December 2026
+
+The lists for metals and cars were compared with the official annexes. Added duty on 2024 trade, central case:
+
+| File | Before | After | Why |
+|---|---|---|---|
+| `section-232-steel-aluminum-50` | $50.7bn | $83.8bn (70.6 to 103.9) | Goods made of metal pay on their full value since April 2026. Machines were missing. |
+| `section-232-autos-parts` | $52.0bn | $52.7bn (43.7 to 64.1) | 27 parts groups added. Partly listed groups now count in part. Taiwan pays 15% in total on parts. |
+| `section-301-excess-capacity-2026` | $73.2bn | $81.5bn (65.0 to 203.7) | Goods we had taken as exempt for China would pay up to 10%. Each economy now has its own list of exempt goods. |

@@ -20,8 +20,9 @@ from globalintel.exposures import ZENODO as ARCHIVE
 
 ROOT = Path(__file__).parents[2]
 STUDY = ROOT / "study" / "graph"
+NEWER = STUDY / "round2"  # reports filed from October 2025 on, read in December 2026
 COLUMNS = ["from", "to", "kind", "link", "confidence", "share", "as_of", "published_at", "quote",
-           "source_url", "publisher", "accession", "reader"]
+           "source_url", "publisher", "accession", "reader", "status", "newest_report"]
 READER = "rule found it, one reader (Claude) accepted it"
 LONGEST = 420
 
@@ -159,11 +160,14 @@ def partner_links(row: dict, verdict: str) -> list[dict]:
     out, labels = [], json.loads(row["labels"])
     for target in targets:
         name, _, spelled = target.partition("=")
+        spelled, _, share = spelled.partition("@") if spelled else ("", "", "")
+        if "@" in name:
+            name, _, share = name.partition("@")
         name, spelled = name.replace("_", " "), spelled.replace("_", " ")
         out.append({"to": PARENTS.get(name, name), "kind": kind.removeprefix("indirect_"),
                     "link": how, "confidence": sure,
-                    "share": told_share(row["text"]) if kind == "customer" and len(targets) == 1
-                    else "",
+                    "share": share or (told_share(row["text"]) if kind == "customer"
+                                       and len(targets) == 1 else ""),
                     "at": find_name(row["text"], name, spelled, labels)})
     return out
 
@@ -212,7 +216,7 @@ class Texts:
 
 def heading(lines: list[str], at: int) -> str:
     """The sentence above a table that says what its rows are."""
-    says = re.compile(r"[^.|]*(?:customers?|wholesalers?|distributors?|tenants?)\b[^.|]*", re.IGNORECASE)
+    says = re.compile(r"[^.|]*(?:customers?|wholesalers?|distributors?|tenants?|suppliers)\b[^.|]*", re.IGNORECASE)
     for line in reversed(lines[max(0, at - 14):at]):
         if (found := says.search(line)) and " | " not in line and len(found[0]) > 30:
             return found[0].strip()
@@ -225,16 +229,16 @@ def source_of(filing: dict) -> dict:
             "publisher": f"{filing['filer'].title()}, annual report ({filing['form']})"}
 
 
-def reviewed(texts: Texts, refused: list) -> list[dict]:
+def reviewed(texts: Texts, refused: list, study: Path = STUDY) -> list[dict]:
     rows = {}
-    with gzip.open(STUDY / "candidates.csv.gz", "rt", encoding="utf-8", newline="") as file:
+    with gzip.open(study / "candidates.csv.gz", "rt", encoding="utf-8", newline="") as file:
         for r in csv.DictReader(file):
             rows[r["list"], int(r["n"])] = r
     out = []
     for name, file, make in (("partner", "partner_accepts.txt", partner_links),
                              ("commodity", "commodity_verdicts.txt", commodity_links),
                              ("plant", "plant_accepts.txt", plant_links)):
-        for n, verdict in verdicts(STUDY / file).items():
+        for n, verdict in verdicts(study / file).items():
             row = rows[name, n]
             for link in make(row, verdict):
                 at, text = link.pop("at"), row["text"]
@@ -250,9 +254,9 @@ def reviewed(texts: Texts, refused: list) -> list[dict]:
     return out
 
 
-def extra(texts: Texts, refused: list) -> list[dict]:
+def extra(texts: Texts, refused: list, study: Path = STUDY) -> list[dict]:
     out = []
-    for line in (STUDY / "extra_links.tsv").read_text(encoding="utf-8").splitlines():
+    for line in (study / "extra_links.tsv").read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):
             continue
         ticker, kind, to, how, sure, patterns, *given = line.split("\t")
@@ -264,7 +268,7 @@ def extra(texts: Texts, refused: list) -> list[dict]:
         if None in parts:
             refused.append(("extra", ticker, to, patterns[:60]))
             continue
-        share = given[0] if given else ""
+        share = given[0].strip("-") if given else ""  # "-": a share that we do not take
         if kind == "customer" and not given:
             told = re.search(r"([\d.]+) ?(?:\| )?(?:%|percent)", parts[-1])
             share = str(round(float(told[1]) / 100, 4)) if told else ""
@@ -280,11 +284,47 @@ def best(rows: list[dict]) -> list[dict]:
     """One row per from, to and kind: the direct and surer one."""
     order = {"high": 0, "medium": 1, "low": 2}
     kept: dict[tuple, dict] = {}
-    for r in sorted(rows, key=lambda r: (not r["accession"], not r["share"],
+    for r in sorted(rows, key=lambda r: (r.get("status") == "not named again",
+                                         not r["accession"], not r["share"],
                                          order[r["confidence"]], r["link"] != "confirmed_direct",
                                          len(r["quote"]))):
         kept.setdefault((r["from"], r["to"], r["kind"]), r)
     return sorted(kept.values(), key=lambda r: (r["from"], r["kind"], r["to"]))
+
+
+def compare(old: list[dict], new: list[dict], reports: dict[str, dict],
+            over: dict[tuple, str] | None = None) -> tuple[list, list]:
+    """The links to use now, and the older rows that a newer one replaced.
+
+    An older link that we did not find again stays, with the status `not named again` and the end
+    of the year of the newest report. That is weak evidence of an end: we may have missed it.
+    """
+    now = {(r["from"], r["to"], r["kind"]) for r in new}
+    kept, replaced = [r | {"status": "current", "newest_report": ""} for r in new], []
+    for r in old:
+        report = reports.get(r["from"], {}).get("fiscal_year_end", "")
+        if (r["from"], r["to"], r["kind"]) in now:
+            replaced.append(r | {"status": "replaced", "newest_report": report})
+        elif (r["from"], r["to"], r["kind"]) in (over or {}):
+            words = over[r["from"], r["to"], r["kind"]]
+            replaced.append(r | {"status": f"ended: {words}", "newest_report": report})
+        elif report > r["as_of"]:
+            kept.append(r | {"status": "not named again", "newest_report": report})
+        else:
+            kept.append(r | {"status": "current", "newest_report": ""})
+    return kept, replaced
+
+
+def ended(study: Path, texts: Texts) -> dict[tuple, str]:
+    """Links that the newest report says have ended, with the words that say so."""
+    out = {}
+    for line in (study / "ended.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.startswith("#"):
+            ticker, kind, to, quote = line.split("\t")
+            if not texts.holds(ticker, quote):
+                raise SystemExit(f"ended.tsv: the words for {ticker} {to} are not in the report")
+            out[ticker, to, kind] = quote
+    return out
 
 
 def read_csv(path: Path) -> list[dict]:
@@ -319,19 +359,31 @@ def sales_links(geo: Path, members: set[str]) -> list[dict]:
     return out
 
 
-def china_links(table: Path, stated: Path, have: set[str], members: set[str]) -> list[dict]:
-    """China sales from our own earlier work, for companies the table above leaves out."""
+def country_links(stated: Path, reports: dict[str, dict], names: set[str],
+                  ends: dict[str, str]) -> list[dict]:
+    """Sales by country from data/country_sales.csv: read in the newest annual report."""
+    out = []
+    for r in read_csv(stated):
+        report = reports.get(r["ticker"], {})
+        if r["ticker"] not in names or not 0 < float(r["share"]) <= 1:
+            continue
+        ours = r["source"] == report.get("accession")
+        where = source_of(report) if ours else {
+            "as_of": ends.get(r["source"], r["fiscal_year"]), "published_at": ""}
+        if not ours or "; tagged country:" in r["quote"]:  # the text we hold does not print it
+            where |= {"accession": r["source"], "source_url": "https://zenodo.org/records/25561454",
+                      "publisher": "MetricsHour, figures the company tagged in its annual report"}
+        out.append({"from": r["ticker"], "to": f"country:{r['country']}", "kind": "sells_in",
+                    "link": "confirmed_direct", "confidence": "high", "share": r["share"], **where,
+                    "quote": r["quote"], "reader": "data/country_sales.csv"})
+    return out
+
+
+def china_links(table: Path, have: set[str], members: set[str]) -> list[dict]:
+    """China sales from our own earlier work, for companies the newer tables leave out."""
     import pandas
 
     out = []
-    for r in read_csv(stated):
-        if r["ticker"] not in have:
-            out.append({"from": r["ticker"], "to": f"country:{r['country']}", "kind": "sells_in",
-                        "link": "confirmed_direct", "confidence": "high", "share": r["share"],
-                        "as_of": r["fiscal_year"], "published_at": "", "quote": r["quote"],
-                        "source_url": r["source"], "publisher": "see link", "accession": "",
-                        "reader": "data/country_sales.csv"})
-            have = have | {r["ticker"]}
     held = pandas.read_parquet(table)
     held = held[(held["class"] == "measured") & (held.fiscal_year_end.astype(str) >= "2023")]
     for r in held.sort_values("accepted_at").drop_duplicates("ticker", keep="last").itertuples():
@@ -365,16 +417,31 @@ def main() -> None:
     filings = {r["ticker"]: r for r in read_csv(graph / "texts.csv")}
     refused: list = []
     texts = Texts(graph / "text", filings)
-    rows = reviewed(texts, refused) + extra(texts, refused)
+    before = best(reviewed(texts, refused) + extra(texts, refused))
+    reports = {r["ticker"]: r for r in read_csv(graph / "texts_new.csv")}
+    texts = Texts(graph / "text_new", reports)
+    rows, replaced = compare(before, best(reviewed(texts, refused, NEWER)
+                                          + extra(texts, refused, NEWER)), reports,
+                             ended(NEWER, texts))
     sales = sales_links(graph / "inputs" / "geo.csv.gz", names)
+    newer = country_links(ROOT / "data" / "country_sales.csv", reports, names, {
+        r["accession"]: r["period_end"] for r in read_csv(graph / "inputs" / "geo.csv.gz")
+        if r["line_type"] == "revenue" and r["ticker"] in names})
+    held = {(r["from"], r["to"]) for r in newer}
+    sales = newer + [r for r in sales if (r["from"], r["to"]) not in held]
     have = {r["from"] for r in sales if r["to"] == "country:CN"}
-    sales += china_links(args.data / "exposures" / "exposures.parquet",
-                         ROOT / "data" / "country_sales.csv", have, names)
+    older = china_links(args.data / "exposures" / "exposures.parquet", have, names)
     if (ROOT / "data" / "link_checks.csv").exists():
-        rows += read_csv(ROOT / "data" / "link_checks.csv")
+        rows += [r | {"status": "current", "newest_report": ""}
+                 for r in read_csv(ROOT / "data" / "link_checks.csv")]
+    sales = [r | {"status": "current", "newest_report": ""} for r in sales]
+    sales += [r | {"status": "older report", "newest_report": ""} for r in older]
     rows = best(rows + sales)
     write(args.out, rows)
-    print(f"{len(rows)} links, {len(refused)} refused")
+    write(args.out.with_name("links_history.csv"), replaced)
+    again = sum(r["status"] == "not named again" for r in rows)
+    print(f"{len(rows)} links, {again} not named again, {len(replaced)} replaced or ended, "
+          f"{len(refused)} refused")
     for r in refused:
         print("refused:", *r)
 

@@ -30,8 +30,8 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=Path("/home/user/kgi-data"))
     graph = parser.parse_args().data / "graph"
     links = read_csv(ROOT / "data" / "links.csv")
-    filings = {r["ticker"]: r for r in read_csv(graph / "texts.csv")}
-    texts, seen, same, loose, wrong = Texts(graph / "text", filings), 0, 0, 0, []
+    filings = {r["ticker"]: r for r in read_csv(graph / "texts_new.csv")}
+    texts, seen, same, loose, wrong = Texts(graph / "text_new", filings), 0, 0, 0, []
     for r in read_csv(graph / "inputs" / "geo.csv.gz"):
         held = filings.get(r["ticker"])
         if (not held or r["line_type"] != "revenue" or len(r["iso_codes"]) != 2

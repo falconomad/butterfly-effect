@@ -1,504 +1,504 @@
-ticker,us_share,us_low,us_high,fiscal_year,basis,source,quote
-MMM,,0.347,0.578,,"earlier filing, before a deal",,Not used: Solventum spun off 2024. Earlier figure FY2023 0.462 (0000066740-24-000016)
-AOS,0.661,,,2023,filing,0000091142-24-000041,"United States: 2,547.1 of total 3,852.8 ($ millions; tagged country:US)"
-ABT,0.385,,,2023,filing,0001628280-24-005348,"Total: 15,452.0 of total 40,109.0 ($ millions; tagged country:US)"
-ABBV,0.771,,,2023,filing,0001551152-24-000011,"United States: 41,883.0 of total 54,318.0 ($ millions; tagged country:US)"
-ACN,,,,,not_known,,
-ADBE,0.539,,,2023,filing,0000796343-24-000006,"United States: 10,460.0 of total 19,409.0 ($ millions; tagged country:US)"
-AMD,0.346,,,2023,filing,0000002488-24-000012,"United States: 7,837.0 of total 22,680.0 ($ millions; tagged country:US)"
-AFL,,,,,not_known,,
-A,0.353,,,2023,filing,0001090872-23-000020,"United States: 2,410.0 of total 6,833.0 ($ millions; tagged country:US)"
-APD,0.415,,,2023,filing,0000002969-23-000047,"United States: 5,234.2 of total 12,600.0 ($ millions; tagged country:US)"
-ABNB,0.433,,,2023,filing,0001559720-24-000006,"United States: 4,290.0 of total 9,917.0 ($ millions; tagged country:US)"
-AKAM,0.516,,,2023,filing,0001086222-24-000040,"United States: 1,968.8 of total 3,811.9 ($ millions; tagged country:US)"
-ALB,0.097,,,2023,filing,0000915913-24-000016,"United States: 930.8 of total 9,617.2 ($ millions; tagged country:US)"
-ALGN,0.431,,,2023,filing,0001097149-24-000011,"United States: 1,665.9 of total 3,862.3 ($ millions; tagged country:US)"
-ALLE,0.755,,,2023,filing,0001579241-24-000006,"United States: 2,754.7 of total 3,650.8 ($ millions; tagged country:US)"
-LNT,,0.9,1,,"our estimate, mostly US business",,
-ALL,,,,,not_known,,
-GOOGL,0.476,,,2023,filing,0001652044-24-000022,"United States: 146,286.0 of total 307,394.0 ($ millions; tagged country:US)"
-GOOG,0.476,,,2023,filing,0001652044-24-000022,"United States: 146,286.0 of total 307,394.0 ($ millions; tagged country:US)"
-MO,1.000,,,2023,filing,0000764180-24-000018,"Substantially all of our net revenues for the years ended December 31, 2023, 2022 and 2021 were from sales generated in the United States"
-AMZN,0.688,,,2023,filing,0001018724-24-000008,"United States: 395,637.0 of total 574,785.0 ($ millions; tagged country:US)"
-AMCR,,,,,not_known,,
-AEE,,0.9,1,,"our estimate, mostly US business",,
-AEP,,0.9,1,,"our estimate, mostly US business",,
-AXP,0.779,,,2023,filing,0000004962-24-000013,"Total revenues net of interest expense: 47,140.0 of total 60,515.0 ($ millions; tagged country:US)"
-AIG,,,,,not_known,,
-AMT,,0.9,1,,"our estimate, mostly US business",,
-AWK,,0.9,1,,"our estimate, mostly US business",,
-AMP,,,,,not_known,,
-AME,0.526,,,2023,filing,0001037868-24-000009,"United States: 3,468.8 of total 6,596.9 ($ millions; tagged country:US)"
-AMGN,0.703,,,2023,filing,0000318154-24-000011,"Total revenues: 19,806.0 of total 28,190.0 ($ millions; tagged country:US)"
-APH,0.351,,,2023,filing,0001558370-24-000866,"United States: 4,405.4 of total 12,554.7 ($ millions; tagged country:US)"
-ADI,0.338,,,2023,filing,0000006281-23-000203,"United States: 4,165.3 of total 12,305.5 ($ millions; tagged country:US)"
-AON,0.443,,,2023,filing,0001628280-24-005392,"United States: 5,923.0 of total 13,376.0 ($ millions; tagged country:US)"
-APA,,,,,not_known,,
-APO,,,,,not_known,,
-AAPL,0.362,,,2023,filing,0000320193-23-000106,"United States: 138,573.0 of total 383,285.0 ($ millions; tagged country:US)"
-AMAT,0.151,,,2023,filing,0000006951-23-000041,"United States: 4,006.0 of total 26,517.0 ($ millions; tagged country:US)"
-APP,,,,,not_known,,
-APTV,,0.262,0.438,,"earlier filing, before a deal",,Not used: wiring business spun off 2026. Earlier figure FY2023 0.350 (0001521332-24-000011)
-ACGL,,,,,not_known,,
-ADM,0.413,,,2023,filing,0000007084-24-000009,"United States: 38,783.0 of total 93,935.0 ($ millions; tagged country:US)"
-ARES,,,,,not_known,,
-ANET,0.775,,,2023,filing,0001596532-24-000043,"United States: 4,541.5 of total 5,860.2 ($ millions; tagged country:US)"
-AJG,0.638,,,2023,filing,0000950170-24-013370,"United States: 6,426.5 of total 10,071.9 ($ millions; tagged country:US)"
-AIZ,0.835,,,2023,filing,0001267238-24-000008,"United States: 9,295.7 of total 11,131.6 ($ millions; tagged country:US)"
-T,0.956,,,2023,filing,0000732717-24-000009,"United States: 117,097.0 of total 122,428.0 ($ millions; tagged country:US)"
-ATO,,0.9,1,,"our estimate, mostly US business",,
-ADSK,0.360,,,2024,filing,0000769397-24-000090,"United States: 1,978.0 of total 5,497.0 ($ millions; tagged country:US)"
-ADP,0.882,,,2024,filing,0000008670-24-000024,"Revenues: 16,934.2 of total 19,202.6 ($ millions; tagged country:US)"
-AZO,,,,,not_known,,
-AVY,0.308,,,2023,filing,0000008818-24-000003,"United States: 2,578.3 of total 8,364.3 ($ millions; tagged country:US)"
-AXON,0.856,,,2023,filing,0001069183-24-000006,"United States: 1,338.2 of total 1,563.4 ($ millions; tagged country:US)"
-BKR,0.257,,,2023,filing,0001701605-24-000033,"United States: 6,557.0 of total 25,506.0 ($ millions; tagged country:US)"
-BALL,0.559,,,2023,filing,0001558370-24-001349,"United States: 7,839.0 of total 14,029.0 ($ millions; tagged country:US)"
-BAC,0.868,,,2023,filing,0000070858-24-000122,"United States: 85,571.0 of total 98,581.0 ($ millions; tagged country:US)"
-BAX,,0.355,0.591,,"earlier filing, before a deal",,Not used: kidney care sold 2025. Earlier figure FY2023 0.473 (0001628280-24-003932)
-BDX,,0.43,0.717,,"earlier filing, before a deal",,Not used: biosciences moved to Waters 2026. Earlier figure FY2023 0.574 (0000010795-23-000098)
-BRK.B,,,,,not_known,,
-BBY,0.923,,,2023,filing,0000764478-24-000010,"United States: 40,097.0 of total 43,452.0 ($ millions; tagged country:US)"
-BIIB,,,,,not_known,,
-BLK,,,,,not_known,,
-BX,,,,,not_known,,
-XYZ,,,,,not_known,,
-BE,,,,,not_known,,
-BNY,,,,,not_known,,
-BA,0.583,,,2023,filing,0000012927-24-000010,"United States: 45,380.0 of total 77,794.0 ($ millions; tagged country:US)"
-BKNG,0.109,,,2023,filing,0001075531-24-000014,"December 31, 2023: 2,327.0 of total 21,365.0 ($ millions; tagged country:US)"
-BSX,0.592,,,2023,filing,0000885725-24-000017,"Total Net Sales: 8,425.0 of total 14,240.0 ($ millions; tagged country:US)"
-BMY,0.701,,,2023,filing,0000014272-24-000044,"United States: 31,555.0 of total 45,006.0 ($ millions; tagged country:US)"
-AVGO,0.195,,,2023,filing,0001730168-23-000096,"United States: 6,975.0 of total 35,819.0 ($ millions; tagged country:US)"
-BR,0.864,,,2024,filing,0001383312-24-000039,"Revenues: 5,620.1 of total 6,506.8 ($ millions; tagged country:US)"
-BRO,0.876,,,2023,filing,0000950170-24-018890,"United States: 3,730.1 of total 4,257.1 ($ millions; tagged country:US)"
-BF.B,0.355,,,2024,filing,0000014693-24-000086,"United States: 1,889.0 of total 5,328.0 ($ millions; tagged country:US)"
-BG,0.266,,,2023,filing,0001996862-24-000007,"United States: 15,819.0 of total 59,540.0 ($ millions; tagged country:US)"
-BXP,,0.9,1,,"our estimate, mostly US business",,
-CHRW,0.841,,,2023,filing,0001043277-24-000011,"United States: 14,795.7 of total 17,596.4 ($ millions; tagged country:US)"
-CDNS,0.414,,,2023,filing,0000813672-24-000034,"United States: 1,694.5 of total 4,090.0 ($ millions; tagged country:US)"
-CPT,,0.9,1,,"our estimate, mostly US business",,
-COF,,,,,not_known,,
-CAH,0.993,,,2024,filing,0000721371-24-000056,"United States: 225,231.0 of total 226,827.0 ($ millions; tagged country:US)"
-CCL,,,,,not_known,,
-CARR,0.552,,,2023,filing,0001783180-24-000009,"United States Operations: 12,205.0 of total 22,098.0 ($ millions; tagged country:US)"
-CVNA,,,,,not_known,,
-CASY,,,,,not_known,,
-CAT,0.463,,,2023,filing,0000018230-24-000009,"Inside United States: 31,053.0 of total 67,060.0 ($ millions; tagged country:US)"
-CBOE,,,,,not_known,,
-CBRE,0.546,,,2023,filing,0001138118-24-000006,"United States: 17,458.0 of total 31,949.0 ($ millions; tagged country:US)"
-CDW,0.877,,,2023,filing,0001402057-24-000015,"United States: 18,754.9 of total 21,376.0 ($ millions; tagged country:US)"
-COR,,0.9,1,,"our estimate, mostly US business",,
-CNC,,,,,not_known,,
-CNP,,0.9,1,,"our estimate, mostly US business",,
-CF,0.732,,,2023,filing,0001324404-24-000008,"United States: 4,856.0 of total 6,631.0 ($ millions; tagged country:US)"
-CRL,0.568,,,2023,filing,0001100682-24-000007,"Revenue: 2,347.5 of total 4,129.4 ($ millions; tagged country:US)"
-SCHW,,,,,not_known,,
-CHTR,,,,,not_known,,
-LNG,,,,,not_known,,
-CVX,,,,,not_known,,
-CMG,,,,,not_known,,
-CB,,,,,not_known,,
-CHD,0.779,,,2023,filing,0000950170-24-015810,"Total Consumer Domestic | 4,571.2"
-CIEN,,,,,not_known,,
-CI,0.972,,,2023,filing,0001739940-24-000005,"United States: 189,840.0 of total 195,265.0 ($ millions; tagged country:US)"
-CINF,,,,,not_known,,
-CTAS,0.900,,,2024,filing,0000723254-24-000036,"U.S. operations, which generated over 90% of its consolidated revenue"
-CSCO,0.533,,,2024,filing,0000858877-24-000017,"United States: 28,700.0 of total 53,803.0 ($ millions; tagged country:US)"
-C,,,,,not_known,,
-CFG,,,,,not_known,,
-CLX,0.840,,,2024,filing,0000021076-24-000030,84% of the Company’s net sales were attributable to U.S. markets
-CME,,,,,not_known,,
-CMS,,0.9,1,,"our estimate, mostly US business",,
-KO,0.362,,,2023,filing,0000021344-24-000009,"Total: 16,550.0 of total 45,754.0 ($ millions; tagged country:US)"
-CTSH,,,,,not_known,,
-COHR,,,,,not_known,,
-COIN,,,,,not_known,,
-CL,0.330,,,2023,filing,0000021665-24-000003,Approximately two-thirds of our Net sales are generated from markets outside the U.S.
-CMCSA,0.776,,,2023,filing,0001166691-24-000011,"United States: 94,375.0 of total 121,572.0 ($ millions; tagged country:US)"
-FIX,,,,,not_known,,
-COP,0.803,,,2023,filing,0001163165-24-000010,"United States: 45,101.0 of total 56,141.0 ($ millions; tagged country:US)"
-ED,,0.9,1,,"our estimate, mostly US business",,
-STZ,0.979,,,2024,filing,0000016918-24-000054,"United States: 9,748.1 of total 9,961.8 ($ millions; tagged country:US)"
-CEG,,0.9,1,,"our estimate, mostly US business",,
-COO,0.504,,,2023,filing,0000711404-23-000072,"Net sales to unaffiliated customers: 1,812.2 of total 3,593.2 ($ millions; tagged country:US)"
-CPRT,0.818,,,2024,filing,0000900075-24-000024,we generated 81.8% of our revenue in our U.S. segment
-GLW,0.353,,,2023,filing,0001437749-24-003735,"United States: 4,439.0 of total 12,588.0 ($ millions; tagged country:US)"
-CPAY,0.568,,,2023,filing,0001628280-24-008060,"United States (country of domicile): 2,134.7 of total 3,757.7 ($ millions; tagged country:US)"
-CSGP,,0.9,1,,"our estimate, mostly US business",,
-COST,0.729,,,2023,filing,0000909832-23-000042,"Total revenue: 176,630.0 of total 242,290.0 ($ millions; tagged country:US)"
-CRH,,,,,not_known,,
-CRWD,0.683,,,2024,filing,0001535527-24-000007,"United States: 2,088.1 of total 3,055.6 ($ millions; tagged country:US)"
-CCI,,0.9,1,,"our estimate, mostly US business",,
-CSX,,,,,not_known,,
-CMI,0.567,,,2023,filing,0000026172-24-000012,"United States (1): 19,302.0 of total 34,065.0 ($ millions; tagged country:US)"
-CVS,,0.9,1,,"our estimate, mostly US business",,
-DHR,0.401,,,2023,filing,0000313616-24-000052,"United States: 9,579.0 of total 23,890.0 ($ millions; tagged country:US)"
-DRI,,,,,not_known,,
-DDOG,,,,,not_known,,
-DVA,,,,,not_known,,
-DECK,0.668,,,2024,filing,0000910521-24-000017,"Domestic | $ | 2,863,674 |"
-DE,0.557,,,2023,filing,0001558370-23-019812,"United States: 34,105.0 of total 61,251.0 ($ millions; tagged country:US)"
-DELL,0.497,,,2024,filing,0001571996-24-000036,"United States: 43,986.0 of total 88,425.0 ($ millions; tagged country:US)"
-DAL,,,,,not_known,,
-DVN,,,,,not_known,,
-DXCM,0.725,,,2023,filing,0001093557-24-000021,"United States: 2,625.3 of total 3,622.3 ($ millions; tagged country:US)"
-FANG,,,,,not_known,,
-DLR,0.518,,,2023,filing,0001558370-24-001575,"Inside the United States: 2,836.0 of total 5,477.1 ($ millions; tagged country:US)"
-DG,1.000,,,2023,filing,0001558370-24-003813,"store operations were primarily located within the United States, with three retail stores in Mexico"
-DLTR,1.000,,,2023,filing,0000935703-24-000011,Our revenue and assets in Canada are not material
-D,,0.9,1,,"our estimate, mostly US business",,
-DPZ,,,,,not_known,,
-DASH,,,,,not_known,,
-DOV,0.558,,,2023,filing,0000029905-24-000008,"United States: 4,711.0 of total 8,438.1 ($ millions; tagged country:US)"
-DOW,0.344,,,2023,filing,0001751788-24-000010,"Sales to external customers: 15,328.0 of total 44,622.0 ($ millions; tagged country:US)"
-DHI,,,,,not_known,,
-DTE,,0.9,1,,"our estimate, mostly US business",,
-DUK,,0.9,1,,"our estimate, mostly US business",,
-DD,,0.243,0.405,,"earlier filing, before a deal",,Not used: Qnity spun off 2025. Earlier figure FY2023 0.324 (0001666700-24-000008)
-ETN,0.607,,,2023,filing,0001551182-24-000006,"United States: 14,071.0 of total 23,200.0 ($ millions; tagged country:US)"
-EBAY,0.502,,,2023,filing,0001065088-24-000036,"United States: 5,073.0 of total 10,112.0 ($ millions; tagged country:US)"
-ECHO,,,,,not_known,,
-ECL,0.530,,,2023,filing,0001558370-24-001581,approximately 47% of our net sales originated outside the United States
-EIX,,0.9,1,,"our estimate, mostly US business",,
-EW,0.584,,,2023,filing,0001099800-24-000004,"United States: 3,508.7 of total 6,004.8 ($ millions; tagged country:US)"
-ELV,,,,,not_known,,
-EME,,,,,not_known,,
-EMR,0.417,,,2023,filing,0000032604-23-000044,"United States: 6,327.0 of total 15,165.0 ($ millions; tagged country:US)"
-ETR,,0.9,1,,"our estimate, mostly US business",,
-EOG,,,,,not_known,,
-EQT,1.000,,,2023,filing,0000033213-24-000008,"Substantially all of the Company's operating revenues, income from operations and assets are generated and located in the United States"
-EFX,0.767,,,2023,filing,0000033185-24-000017,"United States: 4,036.2 of total 5,265.2 ($ millions; tagged country:US)"
-EQIX,0.379,,,2023,filing,0001628280-24-005350,"United States: 3,100.0 of total 8,188.1 ($ millions; tagged country:US)"
-ERIE,,,,,not_known,,
-ESS,,0.9,1,,"our estimate, mostly US business",,
-EL,0.249,,,2024,filing,0001001250-24-000116,"United States: 3,887.0 of total 15,608.0 ($ millions; tagged country:US)"
-EG,,,,,not_known,,
-EVRG,,0.9,1,,"our estimate, mostly US business",,
-P,0.672,,,2026,filing,https://www.bullfincher.io/companies/pure-storage/revenue-by-geography,"Third-party page, filing not opened. United States $2.46 B; total revenue $3.66 B"
-ES,,0.9,1,,"our estimate, mostly US business",,
-EXC,,0.9,1,,"our estimate, mostly US business",,
-EXE,1.000,,,2023,filing,0000895126-24-000013,All of our operations are conducted onshore in the United States
-EXPE,0.635,,,2023,filing,0001324424-24-000007,"United States: 8,147.0 of total 12,839.0 ($ millions; tagged country:US)"
-EXPD,0.356,,,2023,filing,0000950170-24-019394,"Revenues: 3,311.3 of total 9,300.1 ($ millions; tagged country:US)"
-EXR,,0.9,1,,"our estimate, mostly US business",,
-XOM,0.425,,,2025,filing,https://bullfincher.io/companies/exxon-mobil-corporation/revenue-by-geography,"Third-party page, filing not opened. United States $137.64 B; total revenue $323.91 B"
-FFIV,0.529,,,2023,filing,0001048695-23-000039,"United States: 1,487.4 of total 2,813.2 ($ millions; tagged country:US)"
-FDS,0.607,,,2023,filing,0001013237-23-000128,"United States: 1,265.0 of total 2,085.5 ($ millions; tagged country:US)"
-FICO,0.730,,,2023,filing,0000814547-23-000022,"During fiscal 2023, 27% of our revenues were derived from business outside the U.S"
-FAST,0.836,,,2023,filing,0000815556-24-000009,"United States: 6,139.8 of total 7,346.7 ($ millions; tagged country:US)"
-FRT,,0.9,1,,"our estimate, mostly US business",,
-FDX,,0.543,0.905,,"earlier filing, before a deal",,Not used: FedEx Freight spun off 2026. Earlier figure FY2024 0.724 (0000950170-24-083577)
-FDXF,,,,,not_known,,
-FERG,,0.9,1,,"our estimate, mostly US business",,
-FIS,,,,,not_known,,
-FITB,,,,,not_known,,
-FSLR,0.961,,,2023,filing,0001274494-24-000004,"United States: 3,187.6 of total 3,318.6 ($ millions; tagged country:US)"
-FE,,0.9,1,,"our estimate, mostly US business",,
-FISV,,,,,not_known,,
-FLEX,,0.15,0.4,,our estimate,,
-F,0.664,,,2023,filing,0000037996-24-000009,"United States: 116,995.0 of total 176,191.0 ($ millions; tagged country:US)"
-FTNT,0.303,,,2023,filing,0001262039-24-000014,"United States: 1,605.9 of total 5,304.8 ($ millions; tagged country:US)"
-FTV,0.542,,,2023,filing,0001659166-24-000046,"United States: 3,288.4 of total 6,065.3 ($ millions; tagged country:US)"
-FOXA,,,,,not_known,,
-FOX,,,,,not_known,,
-BEN,0.749,,,2023,filing,0000038777-23-000169,"Total: 5,880.8 of total 7,849.4 ($ millions; tagged country:US)"
-FCX,0.318,,,2023,filing,0000831259-24-000011,"United States: 7,264.0 of total 22,855.0 ($ millions; tagged country:US)"
-GRMN,,0.35,0.5,,our estimate,,
-IT,,,,,not_known,,
-GE,0.397,,,2025,filing,0000040545-26-000008,"Read on app.edgar.tools/companies/GE/disclosures/segments. U.S. 18,194; total 45,855 ($ millions)"
-GEHC,0.421,,,2023,filing,0001932393-24-000013,"United States: 8,228.0 of total 19,552.0 ($ millions; tagged country:US)"
-GEV,,,,,not_known,,
-GEN,0.595,,,2024,filing,0000849399-24-000036,"United States: 2,270.0 of total 3,812.0 ($ millions; tagged country:US)"
-GNRC,0.770,,,2023,filing,0001437749-24-005040,The Company’s sales in the United States represent approxim ately 77 %
-GD,0.855,,,2023,filing,0000040533-24-000007,"United States: 36,160.0 of total 42,272.0 ($ millions; tagged country:US)"
-GIS,0.809,,,2024,filing,0001193125-24-168943,"United States: 16,062.2 of total 19,857.2 ($ millions; tagged country:US)"
-GM,0.812,,,2023,filing,0001467858-24-000031,"U.S. | $ | 127,472 |"
-GPC,0.660,,,2023,filing,0000040987-24-000024,"United States: 15,247.7 of total 23,090.6 ($ millions; tagged country:US)"
-GILD,0.717,,,2023,filing,0000882095-24-000007,"Total revenues: 19,438.0 of total 27,116.0 ($ millions; tagged country:US)"
-GPN,,,,,not_known,,
-GL,,,,,not_known,,
-GDDY,0.675,,,2023,filing,0001609711-24-000022,"United States: 2,873.0 of total 4,254.1 ($ millions; tagged country:US)"
-GS,,,,,not_known,,
-HAL,0.440,,,2023,filing,0000045012-24-000007,"based on the location of services provided and products sold, 44%, 45%, and 40%, respectively, of our consolidated revenue was from the United States"
-HIG,,,,,not_known,,
-HAS,0.602,,,2023,filing,0000046080-24-000034,"United States: 3,010.1 of total 5,003.3 ($ millions; tagged country:US)"
-HCA,,,,,not_known,,
-DOC,,0.9,1,,"our estimate, mostly US business",,
-HSIC,0.699,,,2023,filing,0001000228-24-000011,"United States: 8,631.0 of total 12,339.0 ($ millions; tagged country:US)"
-HSY,0.873,,,2023,filing,0000047111-24-000009,"United States: 9,752.3 of total 11,165.0 ($ millions; tagged country:US)"
-HPE,0.356,,,2023,filing,0001645590-23-000117,"United States: 10,369.0 of total 29,135.0 ($ millions; tagged country:US)"
-HLT,0.780,,,2023,filing,0001585689-24-000027,"United States: 7,986.0 of total 10,235.0 ($ millions; tagged country:US)"
-HD,0.918,,,2023,filing,0000354950-24-000062,"Net sales – in the U.S.: 140,083.0 of total 152,669.0 ($ millions; tagged country:US)"
-HONA,,,,,not_known,,
-HON,,0.427,0.712,,"earlier filing, before a deal",,"Not used: Aerospace spun off 2026, Solstice 2025. Earlier figure FY2023 0.570 (0000773840-24-000014)"
-HRL,0.951,,,2023,filing,0000048465-23-000083,"United States: 11,515.1 of total 12,110.0 ($ millions; tagged country:US)"
-HST,0.983,,,2023,filing,0001070750-24-000081,"Domestic: 5,219.0 of total 5,311.0 ($ millions; tagged country:US)"
-HWM,0.493,,,2023,filing,0000004281-24-000007,"United States: 3,273.0 of total 6,640.0 ($ millions; tagged country:US)"
-HPQ,0.351,,,2023,filing,0000047217-23-000100,"United States: 18,829.0 of total 53,718.0 ($ millions; tagged country:US)"
-HUBB,0.916,,,2023,filing,0001628280-24-003792,"United States: 4,922.4 of total 5,372.9 ($ millions; tagged country:US)"
-HUM,,,,,not_known,,
-HBAN,,,,,not_known,,
-HII,1.000,,,2023,filing,0001501585-24-000007,Substantially all of our revenues in 2023 were derived from products and services sold to the U.S. Government
-IBM,0.400,,,2023,filing,0000051143-24-000012,deriving about sixty percent of its revenues from sales outside the United States
-IEX,0.502,,,2023,filing,0000832101-24-000009,"United States: 1,643.1 of total 3,273.9 ($ millions; tagged country:US)"
-IDXX,0.653,,,2023,filing,0000874716-24-000057,"United States: 2,391.4 of total 3,661.0 ($ millions; tagged country:US)"
-ITW,0.470,,,2023,filing,0000049826-24-000008,"United States: 7,576.0 of total 16,107.0 ($ millions; tagged country:US)"
-ILMN,0.524,,,2023,filing,0001110803-24-000010,"United States: 2,359.0 of total 4,504.0 ($ millions; tagged country:US)"
-INCY,0.947,,,2023,filing,0000879169-24-000045,"United States: 3,500.0 of total 3,695.6 ($ millions; tagged country:US)"
-IR,0.421,,,2023,filing,0001628280-24-006642,"United States: 2,895.2 of total 6,876.1 ($ millions; tagged country:US)"
-PODD,0.758,,,2023,filing,0001145197-24-000011,"United States: 1,287.0 of total 1,697.1 ($ millions; tagged country:US)"
-INTC,0.257,,,2023,filing,0000050863-24-000010,"United States: 13,958.0 of total 54,228.0 ($ millions; tagged country:US)"
-IBKR,,,,,not_known,,
-ICE,,,,,not_known,,
-IFF,0.280,,,2023,filing,0000051253-24-000006,sales in the U.S. representing approximately 28% of sales in 2023
-IP,,0.648,1,,"earlier filing, before a deal",,Not used: DS Smith bought 2025. Earlier figure FY2023 0.864 (0000051434-24-000024)
-INTU,,,,,not_known,,
-ISRG,0.660,,,2023,filing,0001035267-24-000021,"Revenue generated in the U.S. accounted for 66%, 67%, and 67% of total revenue"
-IVZ,,,,,not_known,,
-INVH,,0.9,1,,"our estimate, mostly US business",,
-IQV,,,,,not_known,,
-IRM,0.640,,,2023,filing,0001020569-24-000040,"United States: 3,507.1 of total 5,480.3 ($ millions; tagged country:US)"
-JBHT,,0.9,1,,"our estimate, mostly US business",,
-JBL,0.142,,,2023,filing,0001193125-23-259599,"United States: 4,935.0 of total 34,702.0 ($ millions; tagged country:US)"
-JKHY,,,,,not_known,,
-J,0.670,,,2023,filing,0000052988-23-000084,"United States: 10,963.1 of total 16,352.4 ($ millions; tagged country:US)"
-JNJ,0.545,,,2023,filing,0000200406-24-000013,"United States: 46,444.0 of total 85,159.0 ($ millions; tagged country:US)"
-JCI,0.522,,,2023,filing,0000833444-23-000048,"United States: 13,989.0 of total 26,793.0 ($ millions; tagged country:US)"
-JPM,,,,,not_known,,
-KDP,0.875,,,2023,filing,0001418135-24-000007,"United States: 12,961.0 of total 14,814.0 ($ millions; tagged country:US)"
-KEY,,,,,not_known,,
-KEYS,0.353,,,2023,filing,0001601046-23-000134,"Year ended October 31, 2023: 1,928.0 of total 5,464.0 ($ millions; tagged country:US)"
-KMB,,0.38,0.634,,"earlier filing, before a deal",,Not used: Kenvue bought 2026. Earlier figure FY2023 0.507 (0000055785-24-000018)
-KIM,,0.9,1,,"our estimate, mostly US business",,
-KMI,0.995,,,2023,filing,0001506307-24-000011,"United States: 15,255.0 of total 15,334.0 ($ millions; tagged country:US)"
-KKR,,,,,not_known,,
-KLAC,,0.05,0.15,,our estimate,,
-KHC,0.690,,,2023,filing,0001637459-24-000018,"United States: 18,377.0 of total 26,640.0 ($ millions; tagged country:US)"
-KR,1.000,,,2023,filing,0001558370-24-004603,All of our operations are domestic.
-LHX,0.903,,,2023,filing,0000202058-24-000029,"Revenue from U.S. operations: 17,537.0 of total 19,419.0 ($ millions; tagged country:US)"
-LH,,,,,not_known,,
-LRCX,0.074,,,2024,filing,0000707549-24-000106,"United States: 1,104.1 of total 14,905.4 ($ millions; tagged country:US)"
-LVS,,0,0.02,,our estimate,,
-LDOS,0.914,,,2023,filing,0001336920-24-000008,"United States: 14,015.0 of total 15,339.0 ($ millions; tagged country:US)"
-LEN,,,,,not_known,,
-LII,0.887,,,2023,filing,0001628280-24-004446,"United States: 4,416.9 of total 4,981.9 ($ millions; tagged country:US)"
-LLY,0.639,,,2023,filing,0000059478-24-000065,"Revenue: 21,791.0 of total 34,124.1 ($ millions; tagged country:US)"
-LIN,0.322,,,2023,filing,0001628280-24-007424,"United States: 10,566.0 of total 32,854.0 ($ millions; tagged country:US)"
-LYV,,,,,not_known,,
-LMT,0.739,,,2023,filing,0000936468-24-000010,"United States: 49,927.0 of total 67,571.0 ($ millions; tagged country:US)"
-L,,,,,not_known,,
-LOW,1.000,,,2023,filing,0000060667-24-000033,"United States: 86,377.0 of total 86,377.0 ($ millions; tagged country:US)"
-LULU,0.660,,,2023,filing,0001397187-24-000010,"United States: 6,346.4 of total 9,619.3 ($ millions; tagged country:US)"
-LITE,,,,,not_known,,
-LYB,0.487,,,2023,filing,0001489393-24-000012,"United States: 20,003.0 of total 41,107.0 ($ millions; tagged country:US)"
-MTB,,,,,not_known,,
-MPC,1.000,,,2023,filing,0001510295-24-000015,"revenues in foreign countries and long-lived assets located in foreign countries, including property, plant and equipment and investments, are not material to our operations"
-MAR,,,,,not_known,,
-MRSH,0.480,,,2023,filing,0000062709-24-000016,"United States (a): 10,924.0 of total 22,736.0 ($ millions; tagged country:US)"
-MLM,0.990,,,2023,filing,0000950170-24-019275,"Domestic: 6,707.2 of total 6,777.2 ($ millions; tagged mlm:DomesticMember)"
-MRVL,0.143,,,2026,filing,https://bullfincher.io/companies/marvell-technology/revenue-by-geography,"Third-party page, filing not opened. United States $1.17 B; total revenue $8.19 B (by shipping destination)"
-MAS,,,,,not_known,,
-MA,,,,,not_known,,
-MKC,0.613,,,2023,filing,0000063754-24-000027,"Net sales: 4,083.8 of total 6,662.2 ($ millions; tagged country:US)"
-MCD,0.415,,,2023,filing,0000063908-24-000072,"U.S. | $ | 10,568.4 |"
-MCK,,0.9,1,,"our estimate, mostly US business",,
-MDT,0.512,,,2024,filing,0001613103-24-000072,"Total net sales: 16,562.0 of total 32,364.0 ($ millions; tagged country:US)"
-MRK,0.474,,,2023,filing,0001628280-24-006850,"United States: 28,480.0 of total 60,115.0 ($ millions; tagged country:US)"
-META,0.369,,,2023,filing,0001326801-24-000012,"United States: 49,780.0 of total 134,902.0 ($ millions; tagged country:US)"
-MET,0.551,,,2023,filing,0001099219-24-000035,"United States: 36,869.0 of total 66,905.0 ($ millions; tagged country:US)"
-MTD,0.355,,,2023,filing,0001037646-24-000007,"United States: 1,346.5 of total 3,788.3 ($ millions; tagged country:US)"
-MGM,,,,,not_known,,
-MCHP,,,,,not_known,,
-MU,0.502,,,2023,filing,0000723125-23-000054,"United States: 7,805.0 of total 15,540.0 ($ millions; tagged country:US)"
-MSFT,0.509,,,2024,filing,0000950170-24-087843,"United States (a): 124,704.0 of total 245,122.0 ($ millions; tagged country:US)"
-MAA,,0.9,1,,"our estimate, mostly US business",,
-MRNA,0.277,,,2023,filing,0001682852-24-000015,"United States: 1,895.0 of total 6,848.0 ($ millions; tagged country:US)"
-MDLZ,0.266,,,2023,filing,0001103982-24-000019,"United States: 9,581.0 of total 36,016.0 ($ millions; tagged country:US)"
-MPWR,0.053,,,2023,filing,0001437749-24-006133,"United States: 97.3 of total 1,821.1 ($ millions; tagged country:US)"
-MNST,0.620,,,2023,filing,0001104659-24-029425,Our net sales to customers outside of the United States were approximately 38%
-MCO,0.524,,,2023,filing,0001059556-24-000017,"Total MCO: 3,098.0 of total 5,916.0 ($ millions; tagged country:US)"
-MS,,,,,not_known,,
-MSI,0.657,,,2023,filing,0000068505-24-000008,"United States: 6,559.0 of total 9,978.0 ($ millions; tagged country:US)"
-MSCI,0.413,,,2023,filing,0001408198-24-000030,"United States: 1,044.0 of total 2,528.9 ($ millions; tagged country:US)"
-NDAQ,0.803,,,2023,filing,0001120193-24-000006,"United States: 4,870.0 of total 6,064.0 ($ millions; tagged country:US)"
-NTAP,0.471,,,2024,filing,0000950170-24-071327,"United States: 2,952.0 of total 6,268.0 ($ millions; tagged country:US)"
-NFLX,0.409,,,2023,filing,0001065280-24-000030,"United States: 13,800.0 of total 33,723.3 ($ millions; tagged country:US)"
-NEM,0.004,,,2023,filing,0001164727-24-000016,"United States: 48.0 of total 11,812.0 ($ millions; tagged country:US)"
-NWSA,0.387,,,2024,filing,0001564708-24-000408,"United States: 3,900.0 of total 10,085.0 ($ millions; tagged country:US)"
-NWS,0.387,,,2024,filing,0001564708-24-000408,"United States: 3,900.0 of total 10,085.0 ($ millions; tagged country:US)"
-NEE,,0.9,1,,"our estimate, mostly US business",,
-NKE,0.420,,,2024,filing,0000320187-24-000044,"United States: 21,551.0 of total 51,362.0 ($ millions; tagged country:US)"
-NI,,0.9,1,,"our estimate, mostly US business",,
-NDSN,0.340,,,2023,filing,0000072331-23-000242,approximately 34 percent of our revenue was generated in the United States
-NSC,,,,,not_known,,
-NTRS,0.682,,,2023,filing,0000073124-24-000073,"United States: 4,617.4 of total 6,773.5 ($ millions; tagged country:US)"
-NOC,0.875,,,2023,filing,0001133421-24-000006,"United States: 34,385.0 of total 39,290.0 ($ millions; tagged country:US)"
-NCLH,0.840,,,2023,filing,0001558370-24-001935,Revenue attributable to U.S.-sourced guests was 84 %
-NRG,,0.9,1,,"our estimate, mostly US business",,
-NUE,,0.9,1,,"our estimate, mostly US business",,
-NVDA,0.443,,,2024,filing,0001045810-24-000029,"United States: 26,966.0 of total 60,922.0 ($ millions; tagged country:US)"
-NVR,,,,,not_known,,
-NXPI,0.108,,,2023,filing,0001413447-24-000013,"United States: 1,437.0 of total 13,276.0 ($ millions; tagged country:US)"
-ORLY,,0.9,1,,"our estimate, mostly US business",,
-OXY,0.873,,,2023,filing,0000797468-24-000034,"Consolidated: 24,736.0 of total 28,325.0 ($ millions; tagged country:US)"
-OKTA,,,,,not_known,,
-ODFL,0.950,,,2023,filing,0000950170-24-020176,more than 95% of our revenue was derived from services performed in the United States
-OMC,0.509,,,2023,filing,0000029989-24-000007,"United States: 7,471.6 of total 14,692.2 ($ millions; tagged country:US)"
-ON,0.191,,,2023,filing,0001628280-24-003201,"United States: 1,573.7 of total 8,253.0 ($ millions; tagged country:US)"
-OKE,,,,,not_known,,
-ORCL,0.549,,,2024,filing,0000950170-24-075605,"United States: 29,055.0 of total 52,961.0 ($ millions; tagged country:US)"
-OTIS,0.284,,,2023,filing,0001781335-24-000013,"United States Operations: 4,030.0 of total 14,209.0 ($ millions; tagged country:US)"
-PCAR,0.536,,,2023,filing,0000950170-24-017900,"United States: 18,841.6 of total 35,127.4 ($ millions; tagged country:US)"
-PKG,,,,,not_known,,
-PLTR,0.619,,,2023,filing,0001321655-24-000022,"United States: 1,378.2 of total 2,225.0 ($ millions; tagged country:US)"
-PANW,0.640,,,2024,filing,0001327567-24-000029,"United States: 5,134.0 of total 8,027.5 ($ millions; tagged country:US)"
-PH,0.640,,,2024,filing,0000076334-24-000044,Our net sales attributable to selling locations outside of the United States were approximately 36 percent in 2024
-PAYX,0.990,,,2024,filing,0000950170-24-082958,Substantially all of the Company’s revenue is generated within the U.S. Approximately 1 % of the Company’s total revenue was generated within Europe
-PYPL,0.580,,,2023,filing,0001633917-24-000024,"United States: 17,253.0 of total 29,771.0 ($ millions; tagged country:US)"
-PNR,0.691,,,2023,filing,0000077360-24-000007,"United States: 2,835.9 of total 4,104.5 ($ millions; tagged country:US)"
-PEP,0.570,,,2023,filing,0000077476-24-000008,"United States: 52,165.0 of total 91,471.0 ($ millions; tagged country:US)"
-PFE,0.463,,,2023,filing,0000078003-24-000039,"United States: 27,088.0 of total 58,496.0 ($ millions; tagged country:US)"
-PCG,,0.9,1,,"our estimate, mostly US business",,
-PM,,0.05,0.12,,our estimate,,
-PSX,0.806,,,2023,filing,0001534701-24-000078,"United States: 118,786.0 of total 147,399.0 ($ millions; tagged country:US)"
-PNW,,0.9,1,,"our estimate, mostly US business",,
-PNC,,,,,not_known,,
-PPG,0.370,,,2023,filing,0000079879-24-000040,Net sales recognized in the United States represented 37 %
-PPL,,0.9,1,,"our estimate, mostly US business",,
-PFG,,,,,not_known,,
-PG,0.482,,,2024,filing,0000080424-24-000083,"United States: 40,500.0 of total 84,039.0 ($ millions; tagged country:US)"
-PGR,,,,,not_known,,
-PLD,,0.9,1,,"our estimate, mostly US business",,
-PRU,0.575,,,2023,filing,0001137774-24-000045,"United States: 31,031.0 of total 53,979.0 ($ millions; tagged country:US)"
-PTC,0.474,,,2023,filing,0000950123-23-011049,"United States: 993.8 of total 2,097.1 ($ millions; tagged country:US)"
-PEG,,0.9,1,,"our estimate, mostly US business",,
-PSA,,0.9,1,,"our estimate, mostly US business",,
-PHM,,,,,not_known,,
-Q,,,,,not_known,,
-QCOM,0.035,,,2023,filing,0000804328-23-000055,"United States: 1,259.0 of total 35,820.0 ($ millions; tagged country:US)"
-PWR,0.858,,,2023,filing,0001050915-24-000009,"United States: 17,910.9 of total 20,882.2 ($ millions; tagged country:US)"
-DGX,,,,,not_known,,
-RL,0.448,,,2024,filing,0001037038-24-000014,"United States: 2,971.0 of total 6,631.4 ($ millions; tagged country:US)"
-RJF,0.817,,,2023,filing,0000720005-23-000079,"United States: 10,609.0 of total 12,992.0 ($ millions; tagged country:US)"
-RDDT,,,,,not_known,,
-O,,0.9,1,,"our estimate, mostly US business",,
-REG,,0.9,1,,"our estimate, mostly US business",,
-REGN,,,,,not_known,,
-RF,,,,,not_known,,
-RSG,,,,,not_known,,
-RMD,0.636,,,2024,filing,0000943819-24-000013,"United States: 2,980.1 of total 4,685.3 ($ millions; tagged country:US)"
-RVTY,0.406,,,2023,filing,0000031791-24-000004,"United States: 1,117.7 of total 2,750.6 ($ millions; tagged country:US)"
-HOOD,,,,,not_known,,
-RKT,,,,,not_known,,
-ROK,0.527,,,2023,filing,0001024478-23-000126,"United States: 4,773.2 of total 9,058.0 ($ millions; tagged country:US)"
-ROIV,,,,,not_known,,
-ROL,0.928,,,2023,filing,0000084839-24-000025,"United States: 2,853.3 of total 3,073.3 ($ millions; tagged country:US)"
-ROP,0.878,,,2023,filing,0000882835-24-000008,"Net revenues: 5,427.1 of total 6,177.8 ($ millions; tagged country:US)"
-ROST,1.000,,,2023,filing,0000745732-24-000009,"we operated a total of 2,109 stores, of which 1,764 were Ross stores in 43 states, the District of Columbia, and Guam"
-RCL,0.740,,,2023,filing,0000884887-24-000075,United States | 74 | %
-RTX,0.651,,,2023,filing,0000101829-24-000008,"United States: 44,881.0 of total 68,920.0 ($ millions; tagged country:US)"
-SPGI,0.604,,,2023,filing,0000064040-24-000071,"United States: 7,542.0 of total 12,497.0 ($ millions; tagged country:US)"
-CRM,0.621,,,2024,filing,0001108524-24-000005,Americas revenue attributed to the United States was approximately 93 percent (Americas = 66.8% of revenue)
-SNDK,,0.15,0.4,,our estimate,,
-SBAC,,0.9,1,,"our estimate, mostly US business",,
-SLB,0.163,,,2023,filing,0000950170-24-006884,"United States: 5,400.0 of total 33,135.0 ($ millions; tagged country:US)"
-STX,0.352,,,2024,filing,0001137789-24-000068,"United States: 2,308.0 of total 6,551.0 ($ millions; tagged country:US)"
-SRE,,0.9,1,,"our estimate, mostly US business",,
-NOW,,,,,not_known,,
-SN,,,,,not_known,,
-SHW,,,,,not_known,,
-SPG,,0.9,1,,"our estimate, mostly US business",,
-SKYD,,,,,not_known,,
-SWKS,0.755,,,2023,filing,0000004127-23-000030,"United States | $ | 3,603.9 |"
-SJM,0.936,,,2024,filing,0000091419-24-000054,"United States: 7,653.0 of total 8,178.7 ($ millions; tagged country:US)"
-SW,,,,,not_known,,
-SNA,0.717,,,2023,filing,0000091440-24-000005,"United States: 3,664.3 of total 5,108.3 ($ millions; tagged country:US)"
-SOLV,,,,,not_known,,
-SO,,0.9,1,,"our estimate, mostly US business",,
-LUV,,,,,not_known,,
-SWK,0.625,,,2023,filing,0000093556-24-000032,"United States: 9,861.3 of total 15,781.1 ($ millions; tagged country:US)"
-SBUX,0.734,,,2023,filing,0000829224-23-000058,"United States: 26,398.3 of total 35,975.6 ($ millions; tagged country:US)"
-STT,0.572,,,2023,filing,0000093751-24-000498,"Total revenue: 6,837.0 of total 11,945.0 ($ millions; tagged country:US)"
-STLD,0.903,,,2023,filing,0001558370-24-002152,"External: 16,967.7 of total 18,795.3 ($ millions; tagged country:US)"
-STE,0.730,,,2024,filing,0001757898-24-000008,"United States: 3,751.4 of total 5,138.7 ($ millions; tagged country:US)"
-SYK,0.744,,,2023,filing,0000310764-24-000024,"Total: 15,257.0 of total 20,498.0 ($ millions; tagged country:US)"
-SMCI,0.679,,,2023,filing,0001375365-23-000036,"United States: 4,834.1 of total 7,123.5 ($ millions; tagged country:US)"
-SYF,,,,,not_known,,
-SNPS,0.477,,,2023,filing,0000883241-23-000019,"United States: 2,786.1 of total 5,842.6 ($ millions; tagged country:US)"
-SYY,0.811,,,2024,filing,0000096021-24-000128,"United States: 63,931.0 of total 78,844.0 ($ millions; tagged country:US)"
-TMUS,1.000,,,2023,filing,0001283699-24-000008,"Substantially all of our revenues for the years ended December 31, 2023, 2022 and 2021, were earned in the United States, including Puerto Rico and the U"
-TROW,,,,,not_known,,
-TTWO,0.613,,,2024,filing,0001628280-24-024623,"United States: 3,279.2 of total 5,349.6 ($ millions; tagged country:US)"
-TPR,0.592,,,2024,filing,0001116132-24-000018,"Net sales (1): 3,949.7 of total 6,671.2 ($ millions; tagged country:US)"
-TRGP,,,,,not_known,,
-TGT,1.000,,,2023,filing,0000027419-24-000032,Nearly all of our revenues are generated within the U.S.
-TEL,0.256,,,2023,filing,0001558370-23-018833,"United States: 4,107.0 of total 16,034.0 ($ millions; tagged country:US)"
-TDY,0.514,,,2023,filing,0001094285-24-000044,"United States: 2,895.4 of total 5,635.5 ($ millions; tagged country:US)"
-TER,0.162,,,2023,filing,0000950170-24-018701,"United States: 433.7 of total 2,676.3 ($ millions; tagged country:US)"
-TSLA,0.467,,,2023,filing,0001628280-24-002390,"United States: 45,235.0 of total 96,773.0 ($ millions; tagged country:US)"
-TXN,0.350,,,2023,filing,0000097476-24-000007,About 65% of our revenue comes from customers with headquarter locations outside the United States
-TPL,,,,,not_known,,
-TXT,0.680,,,2023,filing,0000217346-24-000017,"United States: 9,305.0 of total 13,683.0 ($ millions; tagged country:US)"
-TMO,0.514,,,2023,filing,0000097745-24-000007,"United States: 22,013.0 of total 42,857.0 ($ millions; tagged country:US)"
-TJX,0.780,,,2023,filing,0000109198-24-000014,Total United States | 78 | %
-TKO,,,,,not_known,,
-TSCO,1.000,,,2023,filing,0000916365-24-000046,"we operated 2,414 retail stores in 49 states"
-TT,0.720,,,2023,filing,0001466258-24-000047,Approximately 28% of our net revenues in 2023 were derived outside the U.S
-TDG,0.648,,,2023,filing,0001260221-23-000081,"United States: 4,265.0 of total 6,585.0 ($ millions; tagged country:US)"
-TRV,0.945,,,2023,filing,0000086312-24-000012,"United States: 39,086.0 of total 41,364.0 ($ millions; tagged country:US)"
-TRMB,0.488,,,2023,filing,0000864749-24-000047,"United States: 1,855.2 of total 3,798.7 ($ millions; tagged country:US)"
-TFC,,,,,not_known,,
-TWLO,,,,,not_known,,
-TYL,,,,,not_known,,
-TSN,0.950,,,2023,filing,0000100493-23-000105,"Approximately 95 % of sales to external customers for each of fiscal 2023, 2022 and 2021 were sourced from the United States"
-USB,,,,,not_known,,
-UBER,0.499,,,2023,filing,0001543151-24-000012,"United States: 18,620.0 of total 37,281.0 ($ millions; tagged country:US)"
-UDR,,0.9,1,,"our estimate, mostly US business",,
-ULTA,1.000,,,2023,filing,0001558370-24-003941,"we operated 1,385 stores across 50 states"
-UNP,,,,,not_known,,
-UAL,,,,,not_known,,
-UPS,0.789,,,2023,filing,0001090727-24-000008,"Revenue: 71,749.0 of total 90,958.0 ($ millions; tagged country:US)"
-URI,0.911,,,2023,filing,0001067701-24-000007,"Total revenue: 13,063.0 of total 14,332.0 ($ millions; tagged country:US)"
-UNH,0.970,,,2023,filing,0000731766-24-000081,U.S. customer revenue represented approximately 97 % of consolidated total revenues for 2023
-UHS,,,,,not_known,,
-VLO,0.720,,,2023,filing,0001035002-24-000007,"United States: 104,208.0 of total 144,766.0 ($ millions; tagged country:US)"
-VEEV,,,,,not_known,,
-VTR,0.890,,,2023,filing,0000740260-24-000067,"United States: 4,004.2 of total 4,497.8 ($ millions; tagged country:US)"
-VLTO,0.434,,,2023,filing,0001967680-24-000033,"United States: 2,177.0 of total 5,021.0 ($ millions; tagged country:US)"
-VRSN,0.666,,,2023,filing,0001014473-24-000006,"United States: 994.7 of total 1,493.1 ($ millions; tagged country:US)"
-VRSK,0.835,,,2023,filing,0001437749-24-004939,"United States: 2,238.3 of total 2,681.4 ($ millions; tagged country:US)"
-VZ,,0.9,1,,"our estimate, mostly US business",,
-VRTX,0.612,,,2023,filing,0000875320-24-000062,"Total product revenues outside of the United States | 3,828.8"
-VRT,,,,,not_known,,
-VTRS,0.231,,,2023,filing,0001792044-24-000008,"United States: 3,551.8 of total 15,388.4 ($ millions; tagged country:US)"
-VICI,,0.9,1,,"our estimate, mostly US business",,
-V,0.433,,,2023,filing,0001403161-23-000099,"United States: 14,138.0 of total 32,653.0 ($ millions; tagged country:US)"
-VST,,0.9,1,,"our estimate, mostly US business",,
-VMRK,,0.9,1,,"our estimate, mostly US business",,
-VMC,0.998,,,2023,filing,0001396009-24-000006,"United States: 7,769.7 of total 7,781.9 ($ millions; tagged country:US)"
-VYLR,,,,,not_known,,
-WRB,,,,,not_known,,
-GWW,0.813,,,2023,filing,0000277135-24-000011,"United States: 13,389.0 of total 16,478.0 ($ millions; tagged country:US)"
-WAB,0.470,,,2023,filing,0001628280-24-004774,"United States: 4,553.0 of total 9,677.0 ($ millions; tagged country:US)"
-WMT,0.821,,,2024,filing,0000104169-24-000056,"U.S. operations: 532,076.0 of total 648,125.0 ($ millions; tagged country:US)"
-DIS,,,,,not_known,,
-WM,0.959,,,2023,filing,0001558370-24-001049,"United States: 19,595.0 of total 20,426.0 ($ millions; tagged country:US)"
-WAT,,0.235,0.393,,"earlier filing, before a deal",,Not used: Becton Dickinson biosciences added 2026. Earlier figure FY2023 0.314 (0001193125-24-047491)
-WEC,,0.9,1,,"our estimate, mostly US business",,
-WFC,,,,,not_known,,
-WELL,0.832,,,2023,filing,0000766704-24-000008,"United States: 5,521.9 of total 6,638.0 ($ millions; tagged country:US)"
-WST,0.420,,,2023,filing,0000105770-24-000015,"United States: 1,238.5 of total 2,949.8 ($ millions; tagged country:US)"
-WDC,,0.207,0.345,,"earlier filing, before a deal",,Not used: Sandisk spun off 2025. Earlier figure FY2024 0.276 (0000106040-24-000031)
-WY,0.860,,,2023,filing,0000950170-24-016434,"United States: 6,602.0 of total 7,674.0 ($ millions; tagged country:US)"
-WSM,0.959,,,2025,filing,https://tracenable.com/company/williams-sonoma/revenue-by-geographic-segment,"Third-party page, filing not opened. Total net revenues 7,807; international operations 321 ($ millions); US = the rest"
-WMB,,,,,not_known,,
-WTW,0.528,,,2023,filing,0000950170-24-018575,"United States: 5,011.0 of total 9,483.0 ($ millions; tagged country:US)"
-WDAY,0.752,,,2024,filing,0001327811-24-000044,"United States: 5,457.0 of total 7,259.0 ($ millions; tagged country:US)"
-WYNN,,,,,not_known,,
-XEL,,0.9,1,,"our estimate, mostly US business",,
-XYL,0.537,,,2023,filing,0001524472-24-000006,"United States: 3,956.0 of total 7,364.0 ($ millions; tagged country:US)"
-YUM,0.579,,,2023,filing,0001041061-24-000011,"United States: 4,100.0 of total 7,076.0 ($ millions; tagged country:US)"
-ZBRA,0.508,,,2023,filing,0000877212-24-000029,"United States: 2,330.0 of total 4,584.0 ($ millions; tagged country:US)"
-ZBH,0.580,,,2023,filing,0000950170-24-019353,"United States: 4,288.8 of total 7,394.2 ($ millions; tagged country:US)"
-ZTS,0.533,,,2023,filing,0001555280-24-000143,"United States: 4,555.0 of total 8,544.0 ($ millions; tagged country:US)"
+ticker,us_share,us_low,us_high,fiscal_year,basis,source,quote,us_share_before,measured_by
+MMM,0.438,,,2025,filing,0000066740-26-000014,"United States | $10,936 | $10,788 | $10,607",,not stated
+AOS,0.684,,,2025,filing,0000091142-26-000008,"United States | $447.7 | $441.4 | $422.6 | United States | $2,619.1 | $2,573.7 | $2,547.1",0.661,ship-to place
+ABT,0.386,,,2025,filing,0001628280-26-010185,"United States | $17,126 | $16,323 | $15,452",0.385,not stated
+ABBV,0.762,,,2025,filing,0001551152-26-000008,"United States | $46,603 | $43,029 | $41,883 | 8.3% | 2.7% | 8.3% | 2.7%",0.771,not stated
+ACN,0.44,,,2026,filing,0001467373-26-000049,"Our business in the United States represented 44%, 45% and 45% of our consolidated revenues during fiscal 2026, 2025 and 2024, respectively.",,not stated
+ADBE,0.527,,,2025,filing,0000796343-26-000003,"United States | $12,529 | $11,499 | $10,460",0.539,not stated
+AMD,0.328,,,2025,filing,0000002488-26-000018,"United States | $11,363 | $8,693 | $7,837",0.346,billing address
+AFL,0.425,,,2025,filing,0001628280-26-011402,"United States: 6,902.4 of total 16,260.0 ($ millions; tagged country:US)",,not stated
+A,0.337,,,2025,filing,0001090872-25-000087,"United States | $2,342 | $2,246 | $2,410",0.353,ship-to place
+APD,0.395,,,2026,filing,0000002969-26-000050,"United States | $5,132.3 | $4,692.5 | $4,914.0",0.415,not stated
+ABNB,0.39,,,2025,filing,0001559720-26-000004,"For the year ended December 31, 2025, 61% of our revenue was generated from listings outside of the United States. We expect to continue to make investments to expand our international operations; however, there can be no assurance that our international expansion efforts will be successful or result in revenue growth.",0.433,not stated
+AKAM,0.508,,,2025,filing,0001086222-26-000022,"U.S. | $2,139,173 | $2,075,533 | 3% | 3% | $2,075,533 | $1,968,779 | 5% | 5%",0.516,seller's own site
+ALB,0.173,,,2025,filing,0000915913-26-000018,"United States | $890,498 | $901,870 | $930,838",0.097,ship-to place
+ALGN,0.412,,,2025,filing,0001097149-26-000014,"U.S. | $1,661,185 | $1,695,696 | $1,665,925",0.431,seller's own site
+ALLE,0.75,,,2025,filing,0001579241-26-000007,"U.S. | $3,049.8 | $2,858.7 | $2,754.7",0.755,not stated
+LNT,1,,,2025,filing,0000352541-26-000007,"All of Alliant Energy’s, IPL’s and WPL’s operations and assets are located in the U.S. Certain financial information relating to Alliant Energy’s, IPL’s and WPL’s reportable segments, which represents the services provided to their customers, and reconciliation to consolidated amounts, was as follows (in millions):",,not stated
+ALL,,,,,not_known,,,,
+GOOGL,0.482,,,2025,filing,0001652044-26-000018,"United States | $146,286 | 47% | $170,447 | 49% | $194,229 | 48%",0.476,not stated
+GOOG,0.482,,,2025,filing,0001652044-26-000018,"United States | $146,286 | 47% | $170,447 | 49% | $194,229 | 48%",0.476,not stated
+MO,1,,,2025,filing,0000764180-26-000017,"Substantially all of our consolidated net revenues for the years ended December 31, 2025, 2024 and 2023 were from sales generated in the United States.",1.000,not stated
+AMZN,0.683,,,2025,filing,0001018724-26-000004,"United States | $395,637 | $438,015 | $489,657",0.688,not stated
+AMCR,,,,,not_known,,,,
+AEE,,0.9,1,,"our estimate, mostly US business",,,,
+AEP,,0.9,1,,"our estimate, mostly US business",,,,
+AXP,0.776,,,2025,filing,0000004962-26-000080,"United States: 56,015.0 of total 72,229.0 ($ millions; tagged country:US)",0.779,not stated
+AIG,,,,,not_known,,,,
+AMT,0.623,,,2025,filing,0001053507-26-000035,"United States (2) | 6,629.4 | 6,353.3 | 6,182.2",,not stated
+AWK,,0.9,1,,"our estimate, mostly US business",,,,
+AMP,,,,,not_known,,,,
+AME,0.518,,,2025,filing,0001037868-26-000016,"United States | $2,381,766 | $1,448,873 | $3,830,639",0.526,customer location
+AMGN,0.719,,,2025,filing,0000318154-26-000010,"United States: 26,419.0 of total 36,751.0 ($ millions; tagged country:US)",0.703,customer location
+APH,0.346,,,2025,filing,0001104659-26-013549,"United States | | $7,987.7 | $5,272.3 | | 52% | | —% | | 51% | | 25% | | 26% | ",0.351,ship-to place
+ADI,0.29,,,2026,filing,0000006281-26-000089,"United States | $4,408,975 | $3,238,145 | $1,170,830 | 36%",0.338,ship-to place
+AON,0.482,,,2025,filing,0001628280-26-008116,"U.S. | $4,991 | $3,304 | $(16) | $8,279",0.443,where the work is done
+APA,0.619,,,2025,filing,0001841666-26-000015,"United States: 5,541.0 of total 8,951.0 ($ millions; tagged country:US)",,not stated
+APO,,,,,not_known,,,,
+AAPL,0.35,,,2026,filing,0000320193-26-000026,"U.S. | $167,746 | $151,790 | $142,196",0.362,ship-to place
+AMAT,0.124,,,2026,filing,0001628280-26-078645,"United States: 4,284.0 of total 34,445.9 ($ millions; tagged country:US)",0.151,customer location
+APP,0.516,,,2025,filing,0001751008-26-000010,"United States | $2,827,248 | $1,726,202 | $1,015,897",,not stated
+APTV,0.361,,,2025,filing,0001521332-26-000009,"United States (2) | $7,361 | $1,062 | $6,934 | $1,167 | $7,021 | $1,204",,not stated
+ACGL,,,,,not_known,,,,
+ADM,0.388,,,2025,filing,0000007084-26-000011,"United States | $31,175 | $33,550 | $38,783",0.413,seller's own site
+ARES,,,,,not_known,,,,
+ANET,0.784,,,2025,filing,0001596532-26-000013,"(1) Includes $7,063.8 million, $5,663.0 million and $4,541.5 million revenue generated from the U.S. for the three years ended December 31, 2025, 2024 and 2023, respectively",0.775,ship-to place
+AJG,0.674,,,2025,filing,0001628280-26-008662,"United States | $8,003 | $1,387 | $1 | $9,391",0.638,not stated
+AIZ,0.823,,,2025,filing,0001267238-26-000010,"United States | $10,549.0 | $759.3",0.835,not stated
+T,0.957,,,2025,filing,0000732717-26-000120,"United States | $120,219 | $128,181 | $116,882 | $125,573 | $117,097 | $124,387",0.956,not stated
+ATO,,0.9,1,,"our estimate, mostly US business",,,,
+ADSK,0.356,,,2026,filing,0000769397-26-000015,"U.S. | $2,566 | $338 | 15% | * | $2,228 | $250 | 13% | * | $1,978",0.360,billing address
+ADP,0.878,,,2026,filing,0000008670-26-000030,"United States: 19,279.8 of total 21,947.4 ($ millions; tagged country:US)",0.882,billing address
+AZO,0.866,,,2026,filing,0001104659-26-118791,"In the United States | $17,613,832 | $16,671,606 | $16,219,570",,not stated
+AVY,0.311,,,2025,filing,0000008818-26-000015,"U.S. | $2,751.0 | $2,613.4 | $2,578.3",0.308,seller's own site
+AXON,0.829,,,2025,filing,0001628280-26-011360,"United States | $2,305,012 | 83% | $1,775,194 | 85%",0.856,ship-to place
+BKR,0.278,,,2025,filing,0001701605-26-000007,"U.S. | $7,700 | $7,383 | $6,557",0.257,where the work is done
+BALL,0.468,,,2025,filing,0001104659-26-017410,"United States: 6,163.0 of total 13,161.0 ($ millions; tagged country:US)",0.559,not stated
+BAC,0.864,,,2025,filing,0000070858-26-000157,"U.S. (3) | 2025 | $2,870,362 | $97,687 | $33,397 | $27,327",0.868,not stated
+BAX,0.544,,,2025,filing,0001628280-26-007733,"United States: 6,122.0 of total 11,244.0 ($ millions; tagged country:US)",,customer location
+BDX,0.62,,,2026,filing,0000010795-26-000039,"United States | $12,061 | $11,443 | $10,305 | 5.4% | — | 5.4% | 11.0% | — | 11.0%",,seller's own site
+BRK.B,,,,,not_known,,,,
+BBY,0.918,,,2026,filing,0000764478-26-000009,"Total Domestic revenue | 38,278 | 38,238 | 40,097",0.923,not stated
+BIIB,0.58,,,2025,filing,0000875045-26-000013,"United States: 5,738.0 of total 9,891.4 ($ millions; tagged country:US)",,customer location
+BLK,,,,,not_known,,,,
+BX,,,,,not_known,,,,
+XYZ,0.917,,,2025,filing,0001628280-26-012254,"United States | $22,186,575 | $22,351,832 | $20,416,462",,not stated
+BE,0.81,,,2025,filing,0001628280-26-006516,"In the years ended December 31, 2025, 2024 and 2023, total revenue in the U.S. was 81%, 74% and 70%, respectively, of our total revenue.",,not stated
+BNY,0.647,,,2025,filing,0001390777-26-000033,"United States: 12,996.0 of total 20,080.0 ($ millions; tagged country:US)",,not stated
+BA,0.537,,,2025,filing,0001628280-26-004357,"United States | 48,083 | 36,171 | 45,380",0.583,customer location
+BKNG,0.096,,,2025,filing,0001075531-26-000009,"United States: 2,579.0 of total 26,917.0 ($ millions; tagged country:US)",0.109,seller's own site
+BSX,0.641,,,2025,filing,0000885725-26-000010,"U.S. | $12,864 | $10,210 | $8,425",0.592,seller's own site
+BMY,0.691,,,2025,filing,0000014272-26-000004,"United States | $33,279 | $34,105 | (2)% | —",0.701,not stated
+AVGO,0.173,,,2026,filing,0001730168-26-000094,"United States: 18,449.0 of total 106,530.8 ($ millions; tagged country:US)",0.195,not stated
+BR,0.85,,,2026,filing,0001628280-26-052243,"While the substantial majority of our business is conducted within the U.S., approximately 15% of our fiscal year 2026 revenues were earned outside of the U.S. Our operations outside of the U.S. primarily reside in Canada, Europe and India.",0.864,not stated
+BRO,0.857,,,2025,filing,0001193125-26-046984,"U.S. | $5,059 | $4,140 | $3,730",0.876,not stated
+BF.B,0.42,,,2026,filing,0000014693-26-000024,"United States | $1,889 | $1,765 | $1,649",0.355,customer location
+BG,0.222,,,2025,filing,0001628280-26-009842,"United States | $15,637 | $14,187 | $15,819",0.266,seller's own site
+BXP,,0.9,1,,"our estimate, mostly US business",,,,
+CHRW,0.883,,,2025,filing,0001043277-26-000009,"U.S. | $14,339,494 | $14,872,311 | $14,795,659",0.841,customer location
+CDNS,0.436,,,2025,filing,0000813672-26-000016,"United States | $2,311.0 | $2,159.7 | $151.3 | 7%",0.414,ship-to place
+CPT,,0.9,1,,"our estimate, mostly US business",,,,
+COF,,,,,not_known,,,,
+CAH,0.994,,,2026,filing,0000721371-26-000038,"United States | $252,639 | $220,993 | $225,231",0.993,not stated
+CCL,0.558,,,2025,filing,0000815097-26-000007,"United States | $14,847 | $14,061 | $12,253",,not stated
+CARR,0.512,,,2025,filing,0001783180-26-000008,"United States Operations | $11,136 | $11,294 | $10,457 | $789 | $807",0.552,seller's own site
+CVNA,1,,,2025,filing,0001690820-26-000009,Substantially all revenue is generated and all assets are held in the U.S. for all periods presented.,,not stated
+CASY,,,,,not_known,,,,
+CAT,0.486,,,2025,filing,0000018230-26-000008,"Inside United States | $32,880 | $30,624 | $31,053 | $9,455 | $8,213",0.463,customer location
+CBOE,0.873,,,2025,filing,0001628280-26-010013,"United States: 2,119.3 of total 2,429.0 ($ millions; tagged country:US)",,not stated
+CBRE,0.563,,,2025,filing,0001138118-26-000005,"United States | $22,848 | $20,162 | $17,458",0.546,where the work is done
+CDW,0.875,,,2025,filing,0001402057-26-000011,"United States | $9,371.7 | $1,699.9 | $8,524.8 | $24.8 | $19,621.2",0.877,ship-to place
+COR,0.91,,,2026,filing,0001140859-26-000044,"We conduct operations in over 50 countries and, in fiscal 2026, approximately 9% of our revenue was derived from our international operations, which subjects us to various risks inherent in global operations.",,not stated
+CNC,,,,,not_known,,,,
+CNP,,0.9,1,,"our estimate, mostly US business",,,,
+CF,0.754,,,2025,filing,0001324404-26-000007,"United States | $5,338 | $4,419 | $4,856",0.732,ship-to place
+CRL,0.533,,,2025,filing,0001100682-26-000022,"United States: 2,141.8 of total 4,015.4 ($ millions; tagged country:US)",0.568,seller's own site
+SCHW,,,,,not_known,,,,
+CHTR,,,,,not_known,,,,
+LNG,0.188,,,2025,filing,0000003570-26-000005,"U.S. | $3,664 | $2,792 | $3,012",,not stated
+CVX,0.461,,,2025,filing,0000093410-26-000078,"United States: 84,939.0 of total 184,431.9 ($ millions; tagged country:US)",,not stated
+CMG,0.979,,,2025,filing,0001058090-26-000009,"U.S. segment total revenue | 11,679,417 | 11,111,732 | 9,720,369",,not stated
+CB,,,,,not_known,,,,
+CHD,0.809,,,2025,filing,0001193125-26-048139,"United States: 4,774.7 of total 5,904.2 ($ millions; tagged country:US)",0.779,not stated
+CIEN,0.72,,,2025,filing,0001628280-25-056698,"Our revenue is concentrated, with approximately 72% of our revenue in fiscal 2025 coming from the United States. Tariffs recently implemented that have impacted or could materially impact our business include tariffs on U.S. imports:",,not stated
+CI,0.98,,,2025,filing,0001739940-26-000006,"Revenues from U.S. external customers as a percentage of total revenues from external customers were 98% for the years ended December 31, 2025, 2024 and 2023.",0.972,not stated
+CINF,,,,,not_known,,,,
+CTAS,0.9,,,2026,filing,0000723254-26-000028,"In addition to Cintas’ U.S. operations, which generated over 90% of its consolidated revenue in all periods presented, Cintas also operates its business through wholly owned subsidiaries in foreign jurisdictions, primarily in Canada.",0.900,not stated
+CSCO,0.543,,,2026,filing,0000858877-26-000132,"Revenue in the United States was $34.4 billion, $30.4 billion, and $28.7 billion for fiscal 2026, 2025, and 2024, respectively.",0.533,customer location
+C,,,,,not_known,,,,
+CFG,1,,,2025,filing,0000759944-26-000028,Substantially all revenues generated and long-lived assets held by the Company’s business segments are derived from customers that reside in the United States.,,not stated
+CLX,0.838,,,2026,filing,0000021076-26-000034,"United States: 5,629.0 of total 6,720.0 ($ millions; tagged country:US)",0.840,not stated
+CME,0.683,,,2025,filing,0001156375-26-000009,"United States | $4,456.0 | $4,178.4 | $3,797.5 | $27,258.0 | $27,433.5",,customer location
+CMS,,0.9,1,,"our estimate, mostly US business",,,,
+KO,0.399,,,2025,filing,0001628280-26-010047,"United States | $19,127 | $18,362 | $16,550",0.362,not stated
+CTSH,,,,,not_known,,,,
+COHR,0.651,,,2026,filing,0000820318-26-000020,"North America | $4,633,696 | $3,564,846 | $2,622,569",,"customer headquarters, all of North America"
+COIN,0.837,,,2025,filing,0001679788-26-000015,"U.S.(1) | $6,010,607 | $5,460,820 | $2,725,620",,not stated
+CL,0.33,,,2025,filing,0000021665-26-000006,"Approximately two-thirds of our Net sales are generated from markets outside the United States, with approximately 45% of our Net sales coming from emerging markets (which consist of Latin America, Asia (excluding Japan), Africa/Eurasia and Central Europe).",0.330,not stated
+CMCSA,0.769,,,2025,filing,0001628280-26-004994,"United States | $95,143 | $96,237 | $94,375",0.776,not stated
+FIX,1,,,2025,filing,0001104659-26-017530,"Substantially all of our revenue is generated, and all of our assets are located, in the United States, our country of domicile.",,not stated
+COP,0.791,,,2025,filing,0001163165-26-000009,"U.S. | $46,611 | 43,480 | 45,101 | 77,453 | 79,141 | 53,955",0.803,seller's own site
+ED,1,,,2025,filing,0001047862-26-000031,"All revenues of these business segments are from customers located in the United States of America. Also, all assets of the business segments are located in the United States of America.",,not stated
+STZ,0.985,,,2026,filing,0000016918-26-000011,"U.S. | $9,005.7 | $10,016.4 | $9,748.1",0.979,customer location
+CEG,,0.9,1,,"our estimate, mostly US business",,,,
+COO,0.499,,,2026,filing,0001628280-26-078440,"United States: 2,120.5 of total 4,246.3 ($ millions; tagged country:US)",0.504,not stated
+CPRT,0.816,,,2026,filing,0001193125-26-405731,"United States: 3,807.6 of total 4,666.2 ($ millions; tagged country:US)",0.818,not stated
+GLW,0.412,,,2025,filing,0000024741-26-000124,"United States | $6,760 | $10,242 | $5,172 | $8,617 | $4,439 | $8,698",0.353,customer location
+CPAY,0.487,,,2025,filing,0001175454-26-000018,"United States | $2,204.6 | 49% | $2,078.6 | 52%",0.568,not stated
+CSGP,,0.9,1,,"our estimate, mostly US business",,,,
+COST,0.725,,,2026,filing,0000909832-26-000093,"United States: 219,823.0 of total 303,154.0 ($ millions; tagged country:US)",0.729,not stated
+CRH,0.61,,,2025,filing,0001628280-26-009043,"United States: 22,834.0 of total 37,447.0 ($ millions; tagged country:US)",,not stated
+CRWD,0.668,,,2026,filing,0001535527-26-000010,"United States | $3,216,654 | 67% | $2,682,942 | 68% | $2,088,054 | 68%",0.683,billing address
+CCI,1,,,2025,filing,0001051470-26-000016,"Virtually all of our towers operations are located in the U.S. Following the classification of the Fiber Business as discontinued operations, the Company has one reportable segment, which is also its single operating segment, that constitutes consolidated results consisting of its towers operations.",,not stated
+CSX,,,,,not_known,,,,
+CMI,0.564,,,2025,filing,0000026172-26-000009,"United States | $18,974 | $19,422 | $19,302",0.567,customer location
+CVS,,0.9,1,,"our estimate, mostly US business",,,,
+DHR,0.41,,,2025,filing,0000313616-26-000062,"During 2025, approximately 59% of Danaher’s sales were derived from customers outside the United States. As a diversified, global business, Danaher’s operations are affected by worldwide, regional and industry-specific economic, political and geopolitical factors.",0.401,not stated
+DRI,,,,,not_known,,,,
+DDOG,0.677,,,2025,filing,0001628280-26-008819,"1)Includes revenue from the United States of $2,320.3 million, $1,785.5 million, and $1,411.0 million for the years ended December 31, 2025, 2024, and 2023, respectively.",,billing address
+DVA,0.86,,,2025,filing,0000927066-26-000012,"Our U.S. dialysis revenues represent approximately 86% of our consolidated revenues for the year ended December 31, 2025.",,not stated
+DECK,0.583,,,2026,filing,0001628280-26-037664,"United States: 3,191.5 of total 5,472.3 ($ millions; tagged country:US)",0.668,not stated
+DE,0.537,,,2026,filing,0001104659-26-138268,"United States: 25,633.0 of total 47,704.0 ($ millions; tagged country:US)",0.557,customer location
+DELL,0.556,,,2026,filing,0001571996-26-000008,"United States | $63,140 | $51,014 | $43,986",0.497,customer location
+DAL,0.705,,,2025,filing,0000027904-26-000013,"Domestic | $35,731 | $35,226 | $33,968 | $44,655 | $43,508 | $40,845",,flights inside the US
+DVN,1,,,2025,filing,0001193125-26-056485,"Devon’s oil and gas exploration and production activities are solely focused in the U.S. For financial reporting purposes, Devon aggregates its U.S. operating segments into one reporting segment due to the similar nature of these operations.",,not stated
+DXCM,0.72,,,2025,filing,0001093557-26-000027,"Our operations in countries outside the United States, which accounted for approximately 28% of our revenue for the twelve months ended December 31, 2025, are accompanied by certain financial and other risks.",0.725,not stated
+FANG,,,,,not_known,,,,
+DLR,0.518,,,2025,filing,0001104659-26-015365,"United States: 3,167.7 of total 6,112.7 ($ millions; tagged country:US)",0.518,not stated
+DG,1,,,2026,filing,0001104659-26-032325,"As of February 27, 2026, we operated 20,959 retail stores, including those located in 48 U.S. states as listed in the table below and 17 stores in Mexico.",1.000,not stated
+DLTR,1,,,2026,filing,0000935703-26-000025,Our revenue and assets in Canada are not material.,1.000,not stated
+D,,0.9,1,,"our estimate, mostly US business",,,,
+DPZ,,,,,not_known,,,,
+DASH,0.835,,,2025,filing,0001792789-26-000013,"United States | $7,781 | $9,403 | $11,460",,not stated
+DOV,0.544,,,2025,filing,0000029905-26-000009,"United States | $4,400,499 | $4,201,427 | $3,970,828 | $646,934 | $599,090",0.558,customer location
+DOW,0.344,,,2023,filing,0001751788-24-000010,"Sales to external customers: 15,328.0 of total 44,622.0 ($ millions; tagged country:US)",0.344,
+DHI,,,,,not_known,,,,
+DTE,,0.9,1,,"our estimate, mostly US business",,,,
+DUK,1,,,2025,filing,0001326160-26-000014,Substantially all assets and revenues from continuing operations for each of the Duke Energy Registrants are within the U.S. Segment assets as presented in the tables that follow exclude all intercompany assets.,,not stated
+DD,0.465,,,2025,filing,0001666700-26-000013,"United States | $3,188 | $3,139 | $2,917",,customer location
+ETN,0.624,,,2025,filing,0001551182-26-000007,"United States | $17,122 | $15,151 | $14,071",0.607,ship-to place
+EBAY,0.522,,,2025,filing,0001065088-26-000027,"United States | $5,789 | 11% | $5,238 | 3% | $5,073",0.502,customer location
+ECHO,,,,,not_known,,,,
+ECL,0.53,,,2025,filing,0001104659-26-018357,"We conduct business in more than 170 countries and, in 2025, approximately 47% of our net sales were generated from customers outside the United States. There are inherent risks in our international operations, including:",0.530,ship-to place
+EIX,,0.9,1,,"our estimate, mostly US business",,,,
+EW,0.584,,,2025,filing,0001099800-26-000009,"United States | $3,543.1 | $3,206.0 | $337.1 | 10.5%",0.584,ship-to place
+ELV,1,,,2025,filing,0001156039-26-000013,An immaterial amount of our total consolidated revenues is derived from activities outside of the U.S. and Puerto Rico.,,not stated
+EME,0.97,,,2025,filing,0000105634-26-000025,"Of our 2025 revenues, approximately 97% were generated in the United States and approximately 3% were generated in the United Kingdom.",,not stated
+EMR,0.425,,,2026,filing,0000032604-26-000054,"Sales in the U.S. were $8,064, $7,405 and $7,023 for 2026, 2025 and 2024, respectively, while Asia, Middle East & Africa includes sales in China of $1,773, $1,829 and $1,901 in those years.",0.417,not stated
+ETR,1,,,2025,filing,0000065984-26-000174,Entergy and the Registrant Subsidiaries derive substantially all revenue from inside of the United States and all long-lived assets are located within the United States.,,not stated
+EOG,,,,,not_known,,,,
+EQT,1,,,2025,filing,0000033213-26-000018,Substantially all of the Company's operating revenues and assets are generated and located in the United States.,1.000,not stated
+EFX,0.767,,,2025,filing,0000033185-26-000010,"U.S. | $4,660.8 | 77% | $4,326.8 | 76% | $4,036.2 | 77%",0.767,not stated
+EQIX,0.39,,,2025,filing,0001101239-26-000032,"For the years ended December 31, 2025, 2024 and 2023, we recognized approximately 61%, 62% and 63%, respectively, of our revenues outside the U.S. We currently operate outside of the U.S. in Canada, Mexico, South America, the Asia-Pacific region and the EMEA region.",0.379,seller's own site
+ERIE,,,,,not_known,,,,
+ESS,,0.9,1,,"our estimate, mostly US business",,,,
+EL,0.249,,,2026,filing,0001001250-26-000041,"United States | $3,749 | $3,762 | $3,887",0.249,seller's own site
+EG,,,,,not_known,,,,
+EVRG,,0.9,1,,"our estimate, mostly US business",,,,
+P,0.673,,,2026,filing,0001474432-26-000027,"United States | $1,979,325 | $2,207,375 | $2,464,546",0.672,billing address
+ES,,0.9,1,,"our estimate, mostly US business",,,,
+EXC,,0.9,1,,"our estimate, mostly US business",,,,
+EXE,1,,,2025,filing,0000895126-26-000011,"All of our operations are conducted onshore in the United States. Our industry is subject to a wide range of regulations, laws, rules, taxes, fees and other policy implementation actions that are under constant review for amendment or expansion.",1.000,not stated
+EXPE,0.591,,,2025,filing,0001324424-26-000008,"United States | $8,710 | $8,372 | $8,147",0.635,not stated
+EXPD,0.324,,,2025,filing,0001193125-26-071569,"United States: 3,583.8 of total 11,069.0 ($ millions; tagged country:US)",0.356,not stated
+EXR,,0.9,1,,"our estimate, mostly US business",,,,
+XOM,0.425,,,2025,filing,0000034088-26-000045,"United States | 137,639 | 138,657 | 127,374",0.425,seller's own site
+FFIV,0.5,,,2026,filing,0001048695-26-000077,"United States | $1,709,334 | $1,631,180 | $1,488,413",0.529,customer location
+FDS,0.612,,,2026,filing,0001628280-26-066391,"United States | $1,516,107 | $1,415,864 | $1,340,350",0.607,customer location
+FICO,0.8,,,2026,filing,0000814547-26-000042,"20% of our revenues was derived from business outside the U.S. As part of our growth strategy, we plan to continue to pursue opportunities outside the U.S., including opportunities in countries with economic systems that are in early stages of development and that may not mature sufficiently to result in growth for our business.",0.730,not stated
+FAST,0.832,,,2025,filing,0000815556-26-000009,"United States | $6,818.9 | 6,273.1 | 6,139.8",0.836,seller's own site
+FRT,1,,,2025,filing,0000034903-26-000017,No individual commercial or residential property constitutes more than 10% of our revenues or property operating income and we have no operations outside of the United States of America. We do not distinguish or group our operations on a geographical basis for purposes of allocation of resources or capital.,,not stated
+FDX,0.717,,,2026,filing,0001048911-26-000105,"U.S. | $67,944 | $62,916 | $63,531",,not stated
+FDXF,0.972,,,2026,filing,0001628280-26-053359,"U.S. | $8,552 | $8,645 | $9,158",,not stated
+FERG,0.951,,,2025,filing,0002011641-25-000027,"United States: 29,269.0 of total 30,762.0 ($ millions; tagged country:US)",,not stated
+FIS,,,,,not_known,,,,
+FITB,,,,,not_known,,,,
+FSLR,0.957,,,2025,filing,0001274494-26-000021,"United States | $4,994,679 | $3,904,844 | $3,187,603",0.961,billing address
+FE,,0.9,1,,"our estimate, mostly US business",,,,
+FISV,0.84,,,2025,filing,0000798354-26-000009,"The majority of the Company’s revenue is earned in the U.S., with revenue generated within its EMEA, LATAM and APAC regions comprising approximately 16% of total revenue for the year ended December 31, 2025, and approximately 15% of total revenue for each of the years ended December 31, 2024 and 2023.",,seller's own site
+FLEX,,0.19,0.44,2026,range from filings,0000866374-26-000012,"We have a very balanced global manufacturing footprint with 44% of net sales in North America, 16% in China, 20% in Europe, and 20% in other areas in our fiscal year ended March 31, 2026 (with net sales attributable to the country in which the product is manufactured, or service is provided).",,"Sites, not buyers. Low: made in the US. High: made in North America."
+F,0.655,,,2025,filing,0000037996-26-000015,"United States | $116,995 | $42,235 | $124,968 | $45,392 | $122,574 | $44,994",0.664,not stated
+FTNT,0.284,,,2025,filing,0001262039-26-000007,"United States | $1,929.5 | $1,778.9 | $1,605.9",0.303,billing address
+FTV,0.56,,,2025,filing,0001659166-26-000007,"In 2025, approximately 44% of our sales were derived from customers outside the United States. Our principal markets outside the United States are in Europe and Asia.",0.542,not stated
+FOXA,,,,,not_known,,,,
+FOX,,,,,not_known,,,,
+BEN,0.73,,,2026,filing,0000038777-26-000289,"United States: 6,874.9 of total 9,415.3 ($ millions; tagged country:US)",0.749,not stated
+FCX,0.349,,,2025,filing,0000831259-26-000012,"U.S. | $9,034 | $7,806 | $7,264",0.318,customer location
+GRMN,,0.35,0.477,2025,"our estimate, ceiling from filing",0001193125-26-056028,"Net sales to external customers (1) | $3,453,936 | $2,741,580 | $1,050,003 | $7,245,519",,High: all of the Americas. Low is our estimate. The filing does not print the US amount.
+IT,,,,,not_known,,,,
+GE,0.397,,,2025,filing,0000040545-26-000008,"U.S. | $18,194 | $17,340 | $17,105",0.397,not stated
+GEHC,0.445,,,2025,filing,0001932393-26-000007,"United States | $9,168 | $8,617 | $8,228",0.421,not stated
+GEV,0.456,,,2025,filing,0001996810-26-000015,"U.S. | $17,341 | $14,679 | $12,467",,not stated
+GEN,0.662,,,2026,filing,0000849399-26-000017,"Revenues from customers inside the U.S. were $3,309 million, $2,358 million and $2,265 million during fiscal 2026, 2025 and 2024, respectively.",0.595,billing address
+GNRC,0.78,,,2025,filing,0001437749-26-004568,"The Company’s sales in the United States represent approximately 78%, 79%, and 77% of total sales for the years ended December 31, 2025, 2024 and 2023, respectively.",0.770,not stated
+GD,0.824,,,2025,filing,0000040533-26-000006,"United States | $43,314 | $39,759 | $36,160",0.855,customer location
+GIS,0.798,,,2026,filing,0001628280-26-046466,"United States | $14,704.7 | $15,780.4 | $16,062.2",0.809,not stated
+GM,0.825,,,2025,filing,0001467858-26-000013,"United States: 152,685.0 of total 185,027.9 ($ millions; tagged country:US)",0.812,not stated
+GPC,0.65,,,2025,filing,0000040987-26-000003,"United States | $15,788,840 | $15,318,989 | $15,247,740",0.660,not stated
+GILD,0.709,,,2025,filing,0000882095-26-000006,"Total revenues | $20,876 | $5,064 | $3,503 | $29,443 | $20,591 | $4,634 | $3,529 | $28,754 | 2%",0.717,not stated
+GPN,0.73,,,2025,filing,0001123360-26-000008,"As a percentage of our total consolidated revenues, revenues from external customers in the United States were 73% for the year ended December 31, 2025, 74% for the year ended December 31, 2024, and 76% for the year ended December 31, 2023.",,customer location
+GL,1,,,2025,filing,0000320335-26-000090,Substantially all of Globe Life's business is conducted in the United States.,,not stated
+GDDY,0.671,,,2025,filing,0001609711-26-000010,"U.S. | $3,324.3 | $3,113.4 | $2,873.0",0.675,billing address
+GS,,,,,not_known,,,,
+HAL,0.39,,,2025,filing,0000045012-26-000015,"In 2025, 2024, and 2023, based on the location of the services provided and products sold, 39%, 40%,",0.440,not stated
+HIG,0.95,,,2025,filing,0000874766-26-000012,Over 95% of the Company’s revenues are generated in the United States (“U.S.”).,,not stated
+HAS,0.597,,,2025,filing,0000046080-26-000011,"United States | $2,806.1 | $2,599.8 | $3,010.1",0.602,customer location
+HCA,,,,,not_known,,,,
+DOC,,0.9,1,,"our estimate, mostly US business",,,,
+HSIC,0.69,,,2025,filing,0001000228-26-000013,"United States: 9,096.0 of total 13,184.0 ($ millions; tagged country:US)",0.699,not stated
+HSY,0.877,,,2025,filing,0001628280-26-008586,"United States | $10,251,643 | $9,771,343 | $9,752,314",0.873,not stated
+HPE,0.38,,,2026,filing,0001645590-26-000100,"United States: 17,778.0 of total 46,738.9 ($ millions; tagged country:US)",0.356,customer location
+HLT,0.791,,,2025,filing,0001585689-26-000007,"U.S. | $9,523 | $8,779 | $7,986",0.780,not stated
+HD,0.924,,,2026,filing,0001628280-26-019436,"Net sales – in the U.S. | $152,170 | $147,007 | $140,083",0.918,seller's own site
+HONA,,,,,not_known,,,,
+HON,0.582,,,2025,filing,0000773840-26-000013,"United States | $21,784 | $19,531 | $18,697 | $3,192 | $3,139 | $2,660",,seller's own site
+HRL,0.945,,,2026,filing,0000048465-26-000071,"United States: 11,401.0 of total 12,063.2 ($ millions; tagged country:US)",0.951,not stated
+HST,0.983,,,2025,filing,0001070750-26-000054,"United States | $6,010 | $10,575 | $5,583 | $10,852 | $5,219 | $9,556",0.983,not stated
+HWM,0.53,,,2025,filing,0000004281-26-000012,"United States | $4,377 | $3,713 | $3,273",0.493,ship-to place
+HPQ,0.347,,,2025,filing,0000047217-25-000071,"United States | $19,212 | $18,790 | $18,829",0.351,customer location
+HUBB,0.926,,,2025,filing,0001628280-26-007500,"United States | $5,411.3 | $5,159.3 | $4,922.4",0.916,not stated
+HUM,,,,,not_known,,,,
+HBAN,,,,,not_known,,,,
+HII,1,,,2025,filing,0001501585-26-000006,Substantially all of our revenues in 2025 was derived from products and services sold to the U.S. Government.,1.000,not stated
+IBM,0.398,,,2025,filing,0000051143-26-000010,"United States | $26,892 | $25,144 | $25,309",0.400,customer location
+IEX,0.509,,,2025,filing,0000832101-26-000003,"Domestic sales | $1,760.8 | $1,618.1 | $142.7 | 9%",0.502,customer location
+IDXX,0.64,,,2025,filing,0000874716-26-000038,"United States | 2,752,785 | 2,533,174 | 219,611 | 8.7% | — | 0.1% | 8.6%",0.653,not stated
+ITW,0.461,,,2025,filing,0000049826-26-000008,"United States | $7,395 | $7,374 | $7,576",0.470,customer location
+ILMN,0.52,,,2025,filing,0001110803-26-000024,"Shipments to customers outside the United States totaled $2,100 million, or 48%, of total consolidated revenue in 2025, compared to $2,084 million, or 48%, and $2,145 million, or 48%, in 2024 and 2023, respectively.",0.524,not stated
+INCY,0.934,,,2025,filing,0000879169-26-000010,"United States | $4,799,941 | $3,974,567 | $3,514,873",0.947,not stated
+IR,0.417,,,2025,filing,0001628280-26-008617,"United States | $2,473.5 | $2,461.2 | $716.4 | $651.1 | $3,189.9 | $3,112.3",0.421,not stated
+PODD,0.722,,,2025,filing,0001145197-26-000028,"U.S. | $1,953.9 | $1,548.2 | $1,287.0",0.758,customer location
+INTC,0.298,,,2025,filing,0000050863-26-000011,"United States | $15,757 | $12,994 | $13,958",0.257,billing address
+IBKR,0.697,,,2025,filing,0001381197-26-000062,"United States | $4,324 | $3,589 | $3,028",,not stated
+ICE,0.636,,,2025,filing,0001571949-26-000004,"United States: 6,316.0 of total 9,931.0 ($ millions; tagged country:US)",,not stated
+IFF,0.28,,,2025,filing,0000051253-26-000006,"Our business is geographically diverse, with sales in the U.S. representing approximately 28% of sales in 2025. No other country represented more than 10% of sales.",0.280,ship-to place
+IP,0.611,,,2025,filing,0000051434-26-000055,"United States | $14,431 | $— | $8 | $14,439",,seller's own site
+INTU,0.92,,,2026,filing,0000896878-26-000037,"Total international net revenue was approximately 8% of consolidated total net revenue in each of the twelve months ended July 31, 2026, 2025, and 2024.",,not stated
+ISRG,0.677,,,2025,filing,0001035267-26-000010,"U.S. | $6,815.8 | $5,589.4 | $4,688.6",0.660,customer location
+IVZ,,,,,not_known,,,,
+INVH,,0.9,1,,"our estimate, mostly US business",,,,
+IQV,0.42,,,2025,filing,0001628280-26-008322,"For the years ended December 31, 2025, 2024 and 2023, revenues in the United States accounted for approximately 42%, 42%, and 45% of total revenues, respectively, using this revenue attribution approach.",,where the work is done
+IRM,0.663,,,2025,filing,0001020569-26-000013,"United States | $4,573,462 | $4,008,402 | $3,507,134",0.640,not stated
+JBHT,1,,,2025,filing,0001437749-26-005294,"Although we conduct business in foreign countries, international operations are not material to our consolidated financial position, results of operations, or cash flows.",,not stated
+JBL,0.269,,,2026,filing,0001628280-26-067038,"U.S. | 9,674 | 751 | 7,444 | 632 | 5,047 | 575",0.142,seller's own site
+JKHY,0.99,,,2026,filing,0000779152-26-000067,"International sales accounted for less than 1% of Jack Henry’s total revenue in each of fiscal 2026, 2025, and 2024.",,not stated
+J,0.677,,,2026,filing,0001628280-26-075495,"United States | $10,675,699 | $7,415,464 | $7,178,610",0.670,not stated
+JNJ,0.571,,,2025,filing,0000200406-26-000016,Sales by U.S. companies were $53.8 billion in 2025 and $50.3 billion in 2024.,0.545,not stated
+JCI,0.575,,,2026,filing,0000833444-26-000108,"United States | $14,753 | $13,303 | $13,171",0.522,seller's own site
+JPM,,,,,not_known,,,,
+KDP,0.873,,,2025,filing,0001418135-26-000016,"U.S. | $14,502 | $13,368 | $12,961",0.875,not stated
+KEY,1,,,2025,filing,0001628280-26-010546,(a)Substantially all revenue generated by our reportable business segments is derived from clients that reside in the United States.,,not stated
+KEYS,0.348,,,2025,filing,0001601046-25-000127,"Year ended October 31, 2025 | $1,869 | $938 | $2,568 | $5,375",0.353,ship-to place
+KMB,0.614,,,2025,filing,0001628280-26-007567,Net sales in the U.S. to third parties totaled $10.1 billion in 2025 and $10.4 billion in 2024 and 2023.,,not stated
+KIM,1,,,2025,filing,0001193125-26-060760,"The Company is an owner and operator of open-air, grocery-anchored shopping centers and mixed-use assets of which all the Company's properties are located within the U.S., inclusive of Puerto Rico. Management does not distinguish or group its operations on a geographical basis for purposes of allocating resources or capital.",,not stated
+KMI,0.999,,,2025,filing,0001506307-26-000011,"U.S. | $16,926 | $15,057 | $15,255",0.995,not stated
+KKR,,,,,not_known,,,,
+KLAC,0.13,,,2026,filing,0000319201-26-000027,"North America | 1,757,337 | 13.0% | 1,362,311 | 11.2% | 1,070,791 | 10.9%",,"ship-to place, all of North America"
+KHC,0.673,,,2025,filing,0001637459-26-000009,"United States | $16,784 | $17,768 | $18,377",0.690,not stated
+KR,1,,,2026,filing,0001104659-26-037723,All of the Company’s operations are domestic.,1.000,not stated
+LHX,0.78,,,2025,filing,0000202058-26-000015,"revenue where the end consumer is located outside the U.S., including foreign military sales funded through the U.S. Government, whether directly or through prime contractors, was $4.8 billion (22% of our revenue) and came from over 100 countries with no single foreign country accounting for more than 5% of our total revenue.",0.903,not stated
+LH,0.835,,,2025,filing,0000920148-26-000111,"United States: 11,650.1 of total 13,952.2 ($ millions; tagged country:US)",,where the work is done
+LRCX,0.066,,,2026,filing,0000707549-26-000037,"United States | 1,528,912 | 1,376,857 | 1,104,087",0.074,customer location
+LVS,0,,,2025,filing,0001300514-26-000013,"Net revenues | 2,736 | 2,556 | 872 | 872 | 294 | 103 | 7,433 | 5,584 | — | 13,017",,"where the work is done; Macao 7,433 plus Singapore 5,584 is the whole 13,017"
+LDOS,0.918,,,2025,filing,0001336920-26-000030,"United States | $7,520 | $5,044 | $993 | $2,146 | $15,703",0.914,not stated
+LEN,,,,,not_known,,,,
+LII,0.928,,,2025,filing,0001069202-26-000028,"United States | $3,097.4 | $1,724.5 | $— | $4,821.9",0.887,not stated
+LLY,0.667,,,2025,filing,0000059478-26-000013,"U.S. | $43,481 | $30,375 | 43",0.639,customer location
+LIN,0.358,,,2025,filing,0001628280-26-011430,"United States | $12,182 | $11,497 | $10,566",0.322,seller's own site
+LYV,0.57,,,2025,filing,0001335258-26-000009,"our international operations accounted for approximately 43% of our revenue. We cannot predict the future relationship between the United States Dollar and the currencies used by our international businesses, principally the British Pound, Euro, Australian Dollar, Canadian Dollar and Mexican Peso.",,not stated
+LMT,0.716,,,2025,filing,0001628280-26-004195,"United States | $19,341 | $10,205 | $11,345 | $12,814 | $53,705",0.739,not stated
+L,,,,,not_known,,,,
+LOW,0.999,,,2026,filing,0000060667-26-000029,"United States | $86,225 | $83,674 | $86,377",1.000,not stated
+LULU,0.57,,,2026,filing,0001397187-26-000020,"United States | $6,328,380 | $6,483,183 | $6,346,392",0.660,not stated
+LITE,0.208,,,2026,filing,0001628280-26-057358,United States | $627.9 | 20.8% | $312.3 | 19.0% | $356.1 | 26.2%,,ship-to place
+LYB,0.367,,,2025,filing,0001489393-26-000012,"United States | $11,059 | $12,587 | $12,386",0.487,ship-to place
+MTB,,,,,not_known,,,,
+MPC,1,,,2025,filing,0001510295-26-000009,"Therefore, revenues in foreign countries and long-lived assets located in foreign countries, including property, plant and equipment and investments, are not material to our operations.",1.000,not stated
+MAR,,,,,not_known,,,,
+MRSH,0.495,,,2025,filing,0000062709-26-000022,"United States (a) | $13,344 | $11,671 | $10,924",0.480,where the work is done
+MLM,0.991,,,2025,filing,0001193125-26-059193,"Domestic | $6,092 | $5,613 | $5,781",0.990,not stated
+MRVL,0.143,,,2026,filing,0001835632-26-000011,"United States | 1,174.1 | 14% | 956.9 | 17% | 795.6 | 14%",0.143,ship-to place
+MAS,,,,,not_known,,,,
+MA,0.29,,,2025,filing,0001141391-26-000013,"was approximately 29% of net revenue in 2025, 30% in 2024 and 30% in 2023.",,customer location
+MKC,0.61,,,2025,filing,0000063754-26-000037,"In fiscal year 2025, approximately 39% of sales were from non-U.S. operations. For information on how we manage some of these risks, see the “Market Risk Sensitivity” section of “Management’s Discussion and Analysis.”",0.613,not stated
+MCD,0.443,,,2025,filing,0000063908-26-000035,"U.S. | $10,825 | $10,631 | $10,568",0.415,not stated
+MCK,0.96,,,2026,filing,0000927653-26-000069,"Our foreign operations represented approximately 4% of our consolidated revenues in each of fiscal 2026 and fiscal 2025, respectively.",,not stated
+MDT,0.498,,,2026,filing,0001628280-26-044354,"United States | 18,103 | 17,171 | 16,562 | 5,455 | 5,133",0.512,ship-to place
+MRK,0.562,,,2025,filing,0000310158-26-000063,"United States | $36,510 | 13% | 13% | $32,277 | 13% | 13% | $28,480",0.474,not stated
+META,0.37,,,2025,filing,0001628280-26-003942,"We generated 37%, 36%, and 37% of our revenue for the years ended December 31, 2025, 2024, and 2023, respectively, from marketers and developers based in the United States, with a majority of the revenue outside of the United States in 2025 coming from customers located in western Europe, China, Singapore, and Brazil.",0.369,ship-to place
+MET,0.716,,,2025,filing,0001099219-26-000013,"U.S. | $41,234 | $37,266 | $36,869",0.551,not stated
+MTD,0.353,,,2025,filing,0001037646-26-000011,"United States | $1,420,729 | $1,358,761 | $1,346,468 | $207,331 | $216,317",0.355,seller's own site
+MGM,0.708,,,2025,filing,0000789570-26-000018,"United States | $12,411,625 | $12,664,897 | $12,577,085",,where the work is done
+MCHP,0.25,,,2026,filing,0000827054-26-000016,"Sales to unaffiliated customers located outside the U.S., primarily in Asia and Europe, aggregated approximately 75% of consolidated net sales for each of fiscal 2026, fiscal 2025 and fiscal 2024.",,not stated
+MU,0.3,,,2026,filing,0000723125-26-000023,"Further, in 2026, approximately one-third of our revenue was from sales to customers who have headquarters located outside the United States, while approximately 70% of our revenue in 2026 was from products shipped to customer locations outside the United States.",0.502,ship-to place
+MSFT,0.515,,,2026,filing,0001193125-26-323660,"United States (a) | $170,794 | $144,546 | $124,704",0.509,not stated
+MAA,,0.9,1,,"our estimate, mostly US business",,,,
+MRNA,0.617,,,2025,filing,0001682852-26-000033,"United States | $1,199 | $1,785 | $1,895",0.277,not stated
+MDLZ,0.242,,,2025,filing,0001628280-26-005345,"United States | $9,343 | $9,469 | $9,581",0.266,not stated
+MPWR,0.035,,,2025,filing,0001437749-26-006113,"U.S. | 96,744 | 55,235 | 97,294",0.053,ship-to place
+MNST,0.59,,,2025,filing,0001104659-26-020831,"Our net sales to customers outside of the United States were approximately 41%, 40% and 38% of consolidated net sales for the years ended December 31, 2025, 2024 and 2023, respectively.",0.620,not stated
+MCO,0.54,,,2025,filing,0001628280-26-009136,"United States | $4,171 | $3,836 | 9%",0.524,not stated
+MS,,,,,not_known,,,,
+MSI,0.679,,,2025,filing,0000068505-26-000010,"United States | $7,929 | $7,432 | $6,559 | $15,365 | $11,456 | $10,207",0.657,ship-to place
+MSCI,0.404,,,2025,filing,0001408198-26-000011,"United States | $1,267,406 | $1,168,998 | $1,044,016",0.413,ship-to place
+NDAQ,0.72,,,2025,filing,0001628280-26-007703,"United States | $5,947 | $5,817 | $4,870",0.803,not stated
+NTAP,0.476,,,2026,filing,0001193125-26-259683,"Sales to customers inside the U.S. were $3,293 million, $3,092 million and $2,952 million during fiscal 2026, 2025 and 2024, respectively.",0.471,not stated
+NFLX,0.409,,,2023,filing,0001065280-24-000030,"United States: 13,800.0 of total 33,723.3 ($ millions; tagged country:US)",0.409,
+NEM,0,,,2025,filing,0001164727-26-000010,United States | — | 2 | 48,0.004,customer location
+NWSA,0.465,,,2026,filing,0001564708-26-000175,"(b)Revenues include approximately $4.2 billion for fiscal 2026, $4.0 billion for fiscal 2025 and $3.9 billion for fiscal 2024 from customers in the U.S.",0.387,customer location
+NWS,0.465,,,2026,filing,0001564708-26-000175,"(b)Revenues include approximately $4.2 billion for fiscal 2026, $4.0 billion for fiscal 2025 and $3.9 billion for fiscal 2024 from customers in the U.S.",0.387,customer location
+NEE,,0.9,1,,"our estimate, mostly US business",,,,
+NKE,0.44,,,2026,filing,0000320187-26-000088,"For fiscal 2026, NIKE Brand and Converse sales in the United States accounted for approximately 44% of total revenues, compared to 43% and 42% in fiscal 2025 and fiscal 2024, respectively.",0.420,seller's own site
+NI,,0.9,1,,"our estimate, mostly US business",,,,
+NDSN,0.33,,,2025,filing,0000072331-25-000144,"In 2025, approximately 33 percent of our revenue was generated in the United States, while approximately 67 percent was generated outside the United States.",0.340,ship-to place
+NSC,,,,,not_known,,,,
+NTRS,0.699,,,2025,filing,0000073124-26-000016,"U.S. | 122,329.2 | 69 | 5,651.8 | 70 | 1,782.9 | 76 | 1,297.4 | 75",0.682,not stated
+NOC,0.857,,,2025,filing,0001133421-26-000003,"United States | 35,964 | 86% | 36,033 | 88% | 34,385 | 88%",0.875,customer location
+NCLH,0.84,,,2025,filing,0001104659-26-022067,"Although we sell cruises on an international basis, our passenger ticket revenue is primarily attributed to U.S.-sourced guests who make reservations through the U.S. Revenue attributable to U.S.-sourced guests was 84% for each of the years ended December 31, 2025, 2024 and 2023.",0.840,not stated
+NRG,,0.9,1,,"our estimate, mostly US business",,,,
+NUE,,0.9,1,,"our estimate, mostly US business",,,,
+NVDA,,0.443,0.693,2026,range from filings,0001045810-26-000021,"United States | $149,617 | $77,482 | $31,533",0.443,"Two measures. Low: billing place, year to January 2024. High: customer headquarters, year to January 2026. The filing gives no ship-to split."
+NVR,,,,,not_known,,,,
+NXPI,0.096,,,2025,computed from filing,0001413447-26-000008,"For 2025, the largest impacts from the change were to the United States, Germany, and China, which reflected changes of approximately 174.4%, 135.7%, and (57.0)%, respectively.",0.108,"ship-to place, worked back from 3,221 of 12,269 by sale origin"
+ORLY,,0.9,1,,"our estimate, mostly US business",,,,
+OXY,0.813,,,2025,filing,0001628280-26-009059,"United States: 18,024.0 of total 22,157.0 ($ millions; tagged country:US)",0.873,not stated
+OKTA,0.795,,,2026,filing,0001660134-26-000020,"United States | $2,321 | $2,062 | $1,783",,billing address
+ODFL,0.95,,,2025,filing,0001193125-26-067161,"For the last three fiscal years, more than 95% of our revenue was derived from services performed in the United States and less than 5% of our revenue was generated from services performed internationally.",0.950,not stated
+OMC,0.53,,,2025,filing,0000029989-26-000006,"In 2025, our international operations represented approximately 47% of our revenue. We operate in all major international markets including the Euro Zone, the United Kingdom, or the U.K., Australia, Brazil, Canada, China and Japan.",0.509,not stated
+ON,0.205,,,2025,filing,0001097864-26-000006,"United States | 1,230.6 | 20.5% | 1,307.5 | 18.5%",0.191,billing address
+OKE,,,,,not_known,,,,
+ORCL,0.591,,,2026,filing,0001193125-26-277521,"U.S. | $39,835 | $102,717 | $32,075 | $45,439 | $29,055 | $24,798",0.549,customer location
+OTIS,0.29,,,2025,filing,0001781335-26-000011,"United States Operations | $4,192 | $4,239 | $4,030 | $323 | $315 | $325",0.284,seller's own site
+PCAR,0.542,,,2025,filing,0001193125-26-057025,"United States | $15,429.9 | $18,664.5 | $18,841.6",0.536,customer location
+PKG,,,,,not_known,,,,
+PLTR,0.742,,,2025,filing,0001321655-26-000011,"United States | $3,320,043 | 74% | $1,900,247 | 66% | $1,378,247 | 62%",0.619,customer headquarters
+PANW,0.619,,,2026,filing,0001327567-26-000023,"United States | $7,108 | $5,786 | $5,134",0.640,not stated
+PH,0.643,,,2026,filing,0000076334-26-000105,"United States | $13,819 | $12,853 | $12,862 | $1,751 | $1,702 | $1,718",0.640,seller's own site
+PAYX,0.99,,,2026,filing,0001193125-26-307785,"Geographic information: Substantially all of the Company's revenue is generated within the U.S. Approximately 1% of the Company's total revenue was generated within Europe for fiscal 2026, 2025, and 2024.",0.990,where the work is done
+PYPL,0.569,,,2025,filing,0001633917-26-000024,"U.S. | $18,868 | $18,267 | $17,253",0.580,not stated
+PNR,0.704,,,2025,filing,0000077360-26-000007,"U.S. | $2,938.1 | $2,833.6 | $2,835.9",0.691,ship-to place
+PEP,0.556,,,2025,filing,0000077476-26-000007,"United States | $52,228 | $51,668 | $52,165",0.570,not stated
+PFE,0.592,,,2025,filing,0000078003-26-000026,"United States | $37,078 | $38,691 | $28,145",0.463,customer location
+PCG,,0.9,1,,"our estimate, mostly US business",,,,
+PM,,0.05,0.12,2025,"our estimate, ceiling from filing",0001628280-26-005939,"Americas | 2,691 | 2,279 | 1,508",,High: all of the Americas segment. Low is our estimate.
+PSX,0.788,,,2025,filing,0001534701-26-000006,"United States | $104,259 | 113,599 | 118,786",0.806,seller's own site
+PNW,,0.9,1,,"our estimate, mostly US business",,,,
+PNC,,,,,not_known,,,,
+PPG,0.32,,,2025,filing,0000079879-26-000046,"(2)Net sales recognized in the United States represented 32% of the Company’s total Net sales for each of the years ended December 31, 2025, 2024 and 2023, respectively.",0.370,seller's own site
+PPL,,0.9,1,,"our estimate, mostly US business",,,,
+PFG,,,,,not_known,,,,
+PG,0.479,,,2026,filing,0000080424-26-000103,United States | $41.7 | $41.6 | $40.5,0.482,not stated
+PGR,,,,,not_known,,,,
+PLD,0.91,,,2025,filing,0001193125-26-051453,"or 9.0% of our consolidated revenues, from operations outside the U.S. Circumstances and developments related to international operations that could negatively impact us include, but are not limited to, the following factors:",,not stated
+PRU,0.606,,,2025,filing,0001137774-26-000048,"United States | $36,801 | $48,568 | $31,031",0.575,not stated
+PTC,0.474,,,2023,filing,0000950123-23-011049,"United States: 993.8 of total 2,097.1 ($ millions; tagged country:US)",0.474,
+PEG,,0.9,1,,"our estimate, mostly US business",,,,
+PSA,,0.9,1,,"our estimate, mostly US business",,,,
+PHM,,,,,not_known,,,,
+Q,0.12,,,2025,filing,0002058873-26-000010,"The percentage of net sales generated by international operations, including U.S. exports, was approximately 88% of our total net sales for the year ended December 31, 2025.",,customer location
+QCOM,,0.035,0.25,2026,range from filings,0000804328-26-000128,"We report revenues by country based on our customer’s/licensee’s headquarters. As a result, the revenues by country presented herein are not necessarily indicative of the country in which the device containing our products and/or intellectual property are ultimately sold to consumers.",0.035,"Two measures. Low: old split, fiscal 2023. High: customer headquarters, fiscal 2026. Phones with these chips can be built and sold elsewhere."
+PWR,0.93,,,2025,filing,0001050915-26-000006,"United States | $26,482,963 | 93.0% | $21,606,807 | 91.3% | $17,910,892 | 85.8%",0.858,where the work is done
+DGX,1,,,2025,filing,0001022079-26-000015,"We are a leading provider of diagnostic information services in the United States, where we conduct substantially all of our business. We see opportunities to bring our experience and expertise in diagnostic information services to markets outside the United States, including leveraging existing facilities to serve new markets.",,not stated
+RL,0.41,,,2026,filing,0001628280-26-037074,"Approximately 59% of our Fiscal 2026 net revenues were earned outside of the U.S. See Note 19 to the accompanying consolidated financial statements for a summary of net revenues by segment and by geographic location, as well as additional financial metrics by segment.",0.448,not stated
+RJF,0.915,,,2026,filing,0000720005-26-000086,"U.S. | $14,442 | $12,871 | $11,728",0.817,not stated
+RDDT,0.811,,,2025,filing,0001713445-26-000022,"United States | $1,785,554 | $1,063,556 | $651,378",,billing address
+O,0.835,,,2025,filing,0000726728-26-000011,"United States: 4,542.1 of total 5,437.3 ($ millions; tagged country:US)",,not stated
+REG,,0.9,1,,"our estimate, mostly US business",,,,
+REGN,,,,,not_known,,,,
+RF,,,,,not_known,,,,
+RSG,,,,,not_known,,,,
+RMD,0.63,,,2026,filing,0000943819-26-000047,"United States | $3,562,024 | $3,285,581 | $2,980,053",0.636,ship-to place
+RVTY,0.394,,,2025,filing,0000031791-26-000012,"U.S. | $1,126,274 | $1,097,856 | $1,117,654",0.406,customer location
+HOOD,1,,,2025,filing,0001783879-26-000023,Substantially all of our revenues and assets are attributed to or located in the United States. Significant segment expenses required to be disclosed as part of the segment disclosure of a single segment entity under ASC 280 are presented throughout the consolidated financial statements including the consolidated statements of,,not stated
+RKT,,,,,not_known,,,,
+ROK,0.527,,,2023,filing,0001024478-23-000126,"United States: 4,773.2 of total 9,058.0 ($ millions; tagged country:US)",0.527,
+ROIV,,,,,not_known,,,,
+ROL,0.928,,,2025,filing,0000084839-26-000008,"United States | $3,491,325 | $3,143,372 | $2,853,321",0.928,not stated
+ROP,0.87,,,2025,filing,0000882835-26-000009,"United States | $6,872.8 | $6,063.3 | $5,304.4",0.878,ship-to place
+ROST,1,,,2026,filing,0000745732-26-000006,"As of January 31, 2026, we operated a total of 2,267 stores, comprised of 1,904 Ross stores and 363 dd’s DISCOUNTS stores.",1.000,not stated
+RCL,0.74,,,2025,filing,0000884887-26-000007,United States | 74% | 75% | 74%,0.740,not stated
+RTX,0.534,,,2025,filing,0000101829-26-000006,"United States | $14,136 | $13,636 | $19,313 | $206 | $47,291",0.651,customer location
+SPGI,0.608,,,2025,filing,0000064040-26-000013,"U.S. revenue | $9,322 | $8,640 | $7,542 | 8% | 15%",0.604,not stated
+CRM,0.609,,,2026,filing,0001108524-26-000060,"Americas revenue attributed to the United States was approximately 93 percent during fiscal 2026, 2025, and 2024, respectively.",0.621,seller's own site
+SNDK,0.183,,,2026,filing,0001628280-26-057406,"United States | $3,714 | $1,447 | $933",,ship-to place
+SBAC,0.726,,,2025,filing,0001034054-26-000002,"United States: 1,865.5 of total 2,570.6 ($ millions; tagged country:US)",,not stated
+SLB,0.176,,,2025,filing,0001193125-26-021017,"Revenue in the United States in 2025, 2024, and 2023 was $6.3 billion, $5.3 billion, and $5.4 billion, respectively.",0.163,not stated
+STX,0.504,,,2026,filing,0001137789-26-000159,"United States | $6,146 | $4,410 | $2,308",0.352,seller's own site
+SRE,0.886,,,2025,filing,0001032208-26-000010,"United States | $12,136 | $11,623 | $14,973",,not stated
+NOW,0.591,,,2025,filing,0001373715-26-000007,"(1)Revenues attributed to the United States were 94% of North America revenues for each of the years ended December 31, 2025, 2024, and 2023.",,customer location
+SN,0.625,,,2025,filing,0001957132-26-000015,"Net sales from the United States represented 62.5%, 63.1% and 65.4% of total net sales for the years ended December 31, 2025, 2024 and 2023, respectively.",,billing address
+SHW,0.804,,,2025,filing,0000089800-26-000008,"United States: 18,959.3 of total 23,575.4 ($ millions; tagged country:US)",,not stated
+SPG,0.947,,,2025,filing,0001104659-26-019419,"approximately 5.3%, 4.4%, and 4.2%, respectively, of our consolidated total revenues were derived from assets located outside the United States.",,not stated
+SKYD,0.808,,,2025,filing,0002041610-26-000011,"United States: 23,342.0 of total 28,892.2 ($ millions; tagged country:US)",,customer location
+SWKS,0.764,,,2026,filing,0000004127-26-000055,"United States | $3,023.2 | $3,157.1 | $3,202.2",0.755,customer headquarters
+SJM,0.947,,,2026,filing,0000091419-26-000050,"United States | $8,568.2 | $8,245.7 | $7,653.0",0.936,not stated
+SW,0.464,,,2025,filing,0001628280-26-012555,"U.S. | 14,467 | 7,311 | 303",,not stated
+SNA,0.705,,,2025,filing,0000091440-26-000045,"United States | $3,635.3 | $3,640.9 | $3,664.3",0.717,billing address
+SOLV,0.561,,,2025,filing,0001964738-26-000007,"United States | $4,668 | $4,559 | $4,471",,ship-to place
+SO,,0.9,1,,"our estimate, mostly US business",,,,
+LUV,,,,,not_known,,,,
+SWK,0.616,,,2025,filing,0000093556-26-000009,"United States | $9,316.8 | $9,505.4 | $9,861.3",0.625,customer location
+SBUX,0.759,,,2026,filing,0000829224-26-000162,"United States | $28,791.9 | $27,124.7 | $26,707.4",0.734,customer location
+STT,0.574,,,2025,filing,0000093751-26-000124,"United States: 8,008.0 of total 13,944.0 ($ millions; tagged country:US)",0.572,not stated
+STLD,0.936,,,2025,filing,0001104659-26-021395,"United States: 17,022.3 of total 18,176.6 ($ millions; tagged country:US)",0.903,not stated
+STE,0.73,,,2026,filing,0001628280-26-039136,"United States revenues | 4,333.8 | 4,007.6 | 326.2 | 8.1%",0.730,seller's own site
+SYK,0.757,,,2025,filing,0000310764-26-000010,"United States | $19,006 | $16,943 | $15,257 | 12.2% | 12.2% | 11.0% | 11.0%",0.744,not stated
+SMCI,0.709,,,2026,filing,0001375365-26-000022,"United States | $27,690,067 | $13,052,563 | $10,187,331",0.679,ship-to place
+SYF,1,,,2025,filing,0001601712-26-000006,We primarily conduct our business within the United States and substantially all of our revenues are from U.S. customers. The operating activities conducted by our non-U.S. affiliates use the local currency as their functional currency.,,not stated
+SNPS,0.44,,,2026,filing,0000883241-26-000027,"United States: 4,299.9 of total 9,774.0 ($ millions; tagged country:US)",0.477,not stated
+SYY,0.806,,,2026,filing,0000096021-26-000033,"United States | $68,108 | $66,073 | $63,931",0.811,not stated
+TMUS,1,,,2025,filing,0001283699-26-000010,"Substantially all of our revenues for the years ended December 31, 2025, 2024 and 2023, were earned in the United States, including Puerto Rico and the U.S. Virgin Islands.",1.000,not stated
+TROW,,,,,not_known,,,,
+TTWO,0.592,,,2026,filing,0001628280-26-037434,"United States | $3,940.4 | $3,406.8 | $3,279.2",0.613,ship-to place
+TPR,0.587,,,2026,filing,0001116132-26-000018,"We operate on a global basis, with approximately 41.3% of our net sales coming from operations outside of the United States for fiscal year 2026.",0.592,customer location
+TRGP,,,,,not_known,,,,
+TGT,1,,,2026,filing,0000027419-26-000016,Virtually all of our consolidated revenues are generated in the United States. The vast majority of our properties and equipment are located within the United States.,1.000,not stated
+TEL,0.265,,,2026,filing,0001104659-26-124497,"U.S. | 5,272 | 4,408 | 4,020 | 1,152 | 1,085 | 953",0.256,not stated
+TDY,0.52,,,2025,filing,0001094285-26-000017,"In both 2025 and 2024, sales to customers outside the United States accounted for approximately 48% of total net sales.",0.514,not stated
+TER,0.113,,,2025,filing,0001193125-26-059002,"United States | 360,892 | 374,333 | 433,661",0.162,customer location
+TSLA,0.502,,,2025,filing,0001628280-26-003952,"United States | $47,627 | $47,725 | $45,235",0.467,not stated
+TXN,0.383,,,2025,filing,0000097476-26-000059,"United States | $6,763 | 38% | $5,957 | 38% | $5,814 | 33%",0.350,customer headquarters
+TPL,,,,,not_known,,,,
+TXT,0.695,,,2025,filing,0000217346-26-000006,"United States | $4,281 | $3,156 | $1,129 | $1,668 | $14 | $35 | $10,283",0.680,not stated
+TMO,0.499,,,2025,filing,0000097745-26-000018,"United States | $22,240 | $21,755 | $22,013",0.514,customer location
+TJX,0.775,,,2026,filing,0000109198-26-000008,"United States: 46,757.0 of total 60,370.6 ($ millions; tagged country:US)",0.780,not stated
+TKO,,,,,not_known,,,,
+TSCO,1,,,2025,filing,0000916365-26-000014,"At December 27, 2025, we operated 2,602 retail stores in 49 states (2,395 Tractor Supply retail stores and 207 Petsense by Tractor Supply retail stores).",1.000,not stated
+TT,0.75,,,2025,filing,0001628280-26-005731,Approximately 25% of our net revenues in 2025 were derived outside the U.S. and we sold products in approximately 100 countries.,0.720,not stated
+TDG,0.65,,,2026,filing,0001260221-26-000077,"United States | $6,859 | $5,535 | $5,032",0.648,ship-to place
+TRV,0.949,,,2025,filing,0000086312-26-000065,"U.S. | $46,360 | $43,924 | $39,086",0.945,not stated
+TRMB,0.531,,,2025,filing,0000864749-26-000015,"Total revenue in the United States as included in the Consolidated Statements of Income was $1,905.8 million, $1,911.2 million, and $1,855.2 million in 2025, 2024, and 2023.",0.488,customer location
+TFC,,,,,not_known,,,,
+TWLO,0.641,,,2025,filing,0001447669-26-000021,"United States | $3,246,863 | $2,898,056 | $2,757,470",,not stated
+TYL,,,,,not_known,,,,
+TSN,0.95,,,2026,filing,0000100493-26-000079,"Approximately 95% of sales to external customers for each of fiscal 2026, 2025 and 2024 were sourced from the United States.",0.950,not stated
+USB,,,,,not_known,,,,
+UBER,0.457,,,2025,filing,0001543151-26-000015,"United States | $18,620 | $21,429 | $23,771",0.499,ship-to place
+UDR,,0.9,1,,"our estimate, mostly US business",,,,
+ULTA,1,,,2026,filing,0001104659-26-035243,The Company’s net sales are primarily generated within the United States and its long-lived assets are located primarily in the United States.,1.000,not stated
+UNP,,,,,not_known,,,,
+UAL,,,,,not_known,,,,
+UPS,0.761,,,2025,filing,0001628280-26-008432,"United States: 67,432.0 of total 88,661.0 ($ millions; tagged country:US)",0.789,not stated
+URI,0.91,,,2025,filing,0001067701-26-000007,"The majority of our revenue is recognized in our general rentals segment and in the U.S. (for the year ended December 31, 2025, 68 percent and 91 percent, respectively).",0.911,not stated
+UNH,0.970,,,2023,filing,0000731766-24-000081,U.S. customer revenue represented approximately 97 % of consolidated total revenues for 2023,0.970,
+UHS,0.94,,,2025,filing,0001193125-26-071676,"UK Revenue | 0 | 0% | 1,001,356 | 13% | 1,001,356 | 6%",,not stated
+VLO,0.716,,,2025,filing,0001628280-26-011499,"U.S. | $87,819 | $93,311 | $104,208",0.720,customer location
+VEEV,,,,,not_known,,,,
+VTR,0.893,,,2025,filing,0000740260-26-000006,"United States | $5,209,830 | $4,366,953 | $4,004,173",0.890,where the work is done
+VLTO,0.443,,,2025,filing,0001967680-26-000011,"United States | $2,440 | $2,312 | $2,177",0.434,not stated
+VRSN,0.66,,,2025,filing,0001014473-26-000006,"U.S | $1,093.1 | 6% | $1,035.5 | 4% | $994.7",0.666,billing address
+VRSK,0.821,,,2025,filing,0001437749-26-004452,"United States | $2,522.3 | $2,386.1 | $2,238.3",0.835,not stated
+VZ,,0.9,1,,"our estimate, mostly US business",,,,
+VRTX,0.629,,,2025,filing,0000875320-26-000056,"United States | $7,548.6 | 13% | $6,684.9 | 11% | $6,040.4",0.612,customer location
+VRT,0.588,,,2025,filing,0001674101-26-000008,"United States | $6,013.6 | $4,085.8 | $3,430.3",,not stated
+VTRS,0.211,,,2025,filing,0001792044-26-000013,"United States | $3,006.7 | $3,434.7 | $3,551.8",0.231,seller's own site
+VICI,,0.9,1,,"our estimate, mostly US business",,,,
+V,0.38,,,2026,filing,0001403161-26-000134,"United States: 17,423.0 of total 45,903.0 ($ millions; tagged country:US)",0.433,customer location
+VST,,0.9,1,,"our estimate, mostly US business",,,,
+VMRK,,0.9,1,,"our estimate, mostly US business",,,,
+VMC,0.998,,,2023,filing,0001396009-24-000006,"United States: 7,769.7 of total 7,781.9 ($ millions; tagged country:US)",0.998,
+VYLR,,,,,not_known,,,,
+WRB,,,,,not_known,,,,
+GWW,0.805,,,2025,filing,0000277135-26-000011,"United States | $14,441 | $13,947 | $13,389",0.813,ship-to place
+WAB,0.481,,,2025,filing,0001628280-26-008067,"United States | $5,367 | $4,924 | $4,553 | $935 | $927",0.470,ship-to place
+WMT,0.815,,,2026,filing,0000104169-26-000055,"U.S. operations | $581,175 | $557,622 | $532,076",0.821,not stated
+DIS,,,,,not_known,,,,
+WM,0.949,,,2025,filing,0001104659-26-012049,"U.S. | | $23,911 | | $21,107 | | $19,595",0.959,not stated
+WAT,0.305,,,2025,filing,0001193125-26-062604,"United States | 965,782 | 933,926 | 927,982 | 3% | 1%",,ship-to place
+WEC,1,,,2025,filing,0000783325-26-000018,All of our operations are located within the United States.,,not stated
+WFC,,,,,not_known,,,,
+WELL,0.732,,,2025,filing,0000766704-26-000010,"United States | $7,936,873 | 73.2% | $6,564,077 | 82.1% | $5,521,933 | 83.2%",0.832,where the work is done
+WST,0.433,,,2025,filing,0000105770-26-000010,"United States | $1,329.6 | $1,230.8 | $1,238.5 | $834.7 | $832.0",0.420,not stated
+WDC,0.4,,,2026,filing,0001628280-26-057139,"United States | $5,169 | $4,328 | $2,636",,ship-to place
+WY,0.869,,,2025,filing,0001193125-26-051422,"U.S. | $5,998 | $6,150 | $6,602",0.860,not stated
+WSM,0.959,,,2025,filing,https://tracenable.com/company/williams-sonoma/revenue-by-geographic-segment,"Third-party page, filing not opened. Total net revenues 7,807; international operations 321 ($ millions); US = the rest",0.959,
+WMB,,,,,not_known,,,,
+WTW,0.464,,,2025,filing,0001193125-26-069307,"United States | 4,504 | 5,128 | 5,011 | 282 | 307",0.528,not stated
+WDAY,0.751,,,2026,filing,0001327811-26-000014,"U.S. | $7,176 | $6,332 | $5,457",0.752,not stated
+WYNN,,,,,not_known,,,,
+XEL,,0.9,1,,"our estimate, mostly US business",,,,
+XYL,0.577,,,2025,filing,0001524472-26-000012,"United States | $5,209 | 58% | $4,862 | 57% | $3,956 | 54%",0.537,customer location
+YUM,0.551,,,2025,filing,0001041061-26-000084,"United States | $4,525 | $4,333 | $4,106",0.579,not stated
+ZBRA,0.49,,,2025,filing,0001628280-26-007668,"U.S. | $2,643 | $2,431 | $2,277",0.508,customer location
+ZBH,0.579,,,2025,filing,0001193125-26-059853,"United States | $4,764.0 | $4,439.0 | $4,288.8 | 7.3% | 3.5%",0.580,customer location
+ZTS,0.54,,,2025,filing,0001555280-26-000011,"•United States (U.S.) with revenue of $5,097 million, or 54% of total revenue for the year ended December 31, 2025; and",0.533,not stated

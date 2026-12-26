@@ -1,0 +1,480 @@
+1 -
+2 uses semiconductors,rare_earths medium
+3 -
+4 uses silicon,resins_and_plastics high
+5 uses wheat,corn high
+6 makes nuts high
+7 -
+8 uses soybeans high
+9 -
+10 uses natural_gas high
+11 -
+12 uses natural_gas,uranium,diesel_and_fuel high
+13 uses coal high
+14 uses coal,natural_gas medium
+15 uses uranium,coal,natural_gas high
+16 uses diesel_and_fuel medium
+17 makes lithium,iodine_bromine high
+18 uses crude_oil,rare_earths high
+19 uses aluminium,ethylene_petrochemicals,cobalt,nickel high
+20 uses resins_and_plastics high
+21 uses steel,zinc high
+22 uses aluminium,resins_and_plastics,pulp_and_paper high
+23 uses natural_gas medium
+24 -
+25 uses semiconductors high
+26 uses electricity medium
+27 uses semiconductors high
+28 -
+29 uses steel high
+30 -
+31 makes hydrogen high;uses natural_gas high
+32 uses steel,aluminium high
+33 makes helium medium
+34 uses copper,steel,aluminium,titanium,gold,silver,palladium,resins_and_plastics high
+35 -
+36 uses copper,aluminium,palladium,neon_and_gases medium
+37 uses resins_and_plastics high
+38 uses semiconductors,ethylene_petrochemicals high
+39 -
+40 uses natural_gas high
+41 uses gallium_germanium,copper,rare_earths high
+42 -
+43 uses resins_and_plastics high
+44 uses electricity high
+45 uses ethylene_petrochemicals high
+46 uses resins_and_plastics,semiconductors high
+47 uses aluminium,titanium high
+48 uses aluminium high
+49 uses resins_and_plastics high
+50 uses resins_and_plastics,ethylene_petrochemicals,glass high
+51 uses resins_and_plastics high;uses crude_oil low
+52 uses copper,steel,aluminium high
+53 -
+54 uses semiconductors high
+55 uses corn,aluminium,natural_gas high
+56 uses resins_and_plastics,glass high
+57 uses wheat,sugar high
+58 makes vegetable_oils high
+59 uses soybeans high
+60 uses electricity,natural_gas high
+61 makes vegetable_oils medium
+62 uses diesel_and_fuel,coal high
+63 uses copper,steel,nickel,titanium,tungsten,lead high
+64 uses rare_earths,nickel,tungsten high
+65 -
+66 uses cobalt,nickel,titanium,tantalum high
+67 uses steel,aluminium,copper high
+68 uses steel,zinc,nickel high
+69 uses crude_oil,ethylene_petrochemicals high
+70 uses steel,resins_and_plastics,lumber high
+71 uses tungsten high
+72 -
+73 uses diesel_and_fuel,cotton,resins_and_plastics high
+74 uses pulp_and_paper high
+75 uses copper,steel,aluminium high
+76 uses dairy high
+77 uses coffee medium
+78 -
+79 uses steel high
+80 uses steel medium
+81 uses diesel_and_fuel high
+82 -
+83 makes electricity high;uses natural_gas high
+84 makes ammonia_fertiliser high;uses natural_gas high
+85 uses electricity high
+86 -
+87 uses diesel_and_fuel high
+88 uses resins_and_plastics high
+89 uses resins_and_plastics,corn,soybeans,poultry,pulp_and_paper high
+90 uses natural_gas high
+91 uses diesel_and_fuel high
+92 -
+93 uses soybeans,pulp_and_paper,resins_and_plastics high
+94 uses beef,poultry,dairy,pork high
+95 uses palladium,platinum high
+96 uses rare_earths medium
+97 uses natural_gas,coal,diesel_and_fuel,electricity high
+98 uses natural_gas,coal high
+99 -
+100 uses rare_earths high
+101 uses gallium_germanium,rare_earths high
+102 uses gallium_germanium high
+103 -
+104 -
+105 makes natural_gas,crude_oil high
+106 uses steel,aluminium medium
+107 uses natural_gas,electricity high
+108 -
+109 -
+110 uses electricity,coal high
+111 -
+112 makes cement high
+113 -
+114 -
+115 -
+116 -
+117 makes crude_oil,natural_gas high
+118 -
+119 uses electricity,natural_gas high
+120 uses crude_oil,diesel_and_fuel high
+121 uses steel,resins_and_plastics high
+122 uses lumber,steel,aluminium high
+123 uses cement high
+124 uses resins_and_plastics,ethylene_petrochemicals high
+125 uses diesel_and_fuel high
+126 uses diesel_and_fuel high
+127 uses aluminium,copper,steel high
+128 uses natural_gas,crude_oil high
+129 uses ethylene_petrochemicals high
+130 makes ethylene_petrochemicals high
+131 uses electricity high
+132 uses dairy high
+133 uses dairy,beef,pork,poultry high
+134 uses natural_gas,diesel_and_fuel,wheat,soybeans,coffee high
+135 uses electricity high
+136 uses natural_gas,coal high
+137 uses copper high
+138 -
+139 uses natural_gas,diesel_and_fuel,electricity,coal high
+140 uses rare_earths medium
+141 uses semiconductors medium
+142 uses electricity,natural_gas high
+143 uses copper,steel high
+144 uses diesel_and_fuel high
+145 -
+146 uses steel,aluminium,rare_earths,resins_and_plastics,ethylene_petrochemicals high
+147 makes natural_gas,crude_oil high
+148 uses copper,steel high
+149 uses electricity high
+150 makes natural_gas high
+151 -
+152 -
+153 uses natural_gas high
+154 -
+155 uses copper,steel,aluminium,nickel,titanium,gold,silver,resins_and_plastics,rubber,lead high
+156 uses natural_gas,uranium,coal high
+157 -
+158 uses steel,aluminium medium
+159 -
+160 uses resins_and_plastics high
+161 makes natural_gas high
+162 -
+163 uses lithium,cobalt,nickel high
+164 uses steel,aluminium,natural_gas,palladium,resins_and_plastics,ethylene_petrochemicals,electricity,copper high
+165 uses rare_earths high
+166 makes natural_gas high
+167 uses diesel_and_fuel,natural_gas,electricity high
+168 uses steel,resins_and_plastics low
+169 makes copper,gold high
+170 -
+171 uses diesel_and_fuel high
+172 uses electricity high
+173 uses electricity medium
+174 uses steel,aluminium high
+175 uses electricity,coal high
+176 uses copper,steel,resins_and_plastics low
+177 -
+178 uses steel high
+179 uses diesel_and_fuel high
+180 uses aluminium,steel,natural_gas high
+181 uses glass high
+182 -
+183 uses semiconductors high
+184 uses copper,steel,aluminium,resins_and_plastics,ethylene_petrochemicals high
+185 uses rare_earths,helium,iodine_bromine high
+186 uses sugar,wheat,corn,vegetable_oils,oats,nuts high
+187 uses soybeans high
+188 -
+189 uses copper,steel,aluminium,lithium,nickel,palladium high
+190 uses copper,steel,aluminium,resins_and_plastics,lead high
+191 uses lithium,cobalt,nickel,rare_earths high
+192 uses semiconductors high
+193 uses copper,steel,aluminium high
+194 -
+195 -
+196 -
+197 uses copper,steel,crude_oil,rare_earths low
+198 uses resins_and_plastics,pulp_and_paper high
+199 -
+200 -
+201 -
+202 uses copper,steel,aluminium,nickel,titanium,tungsten high
+203 uses semiconductors high
+204 uses beef,pork,poultry,nuts high
+205 uses diesel_and_fuel,natural_gas high
+206 uses cocoa,dairy,natural_gas,diesel_and_fuel,sugar,wheat,corn,nuts high
+207 uses vegetable_oils medium
+208 uses copper,steel,aluminium,nickel,zinc,resins_and_plastics,ethylene_petrochemicals high
+209 uses aluminium,nickel,titanium,cobalt high
+210 -
+211 -
+212 -
+213 -
+214 uses ethylene_petrochemicals,natural_gas,electricity high
+215 uses vegetable_oils high
+216 uses soybeans high
+217 uses wheat,corn high
+218 -
+219 -
+220 uses rare_earths high
+221 uses pulp_and_paper high
+222 uses natural_gas,electricity high
+223 uses steel,aluminium high
+224 uses copper high
+225 uses steel medium
+226 uses electricity high
+227 uses resins_and_plastics,steel high
+228 -
+229 uses aluminium,palladium,neon_and_gases low
+230 -
+231 uses ethylene_petrochemicals high
+232 uses copper,steel,aluminium,resins_and_plastics,ethylene_petrochemicals high
+233 uses semiconductors,rare_earths high
+234 uses resins_and_plastics,aluminium,glass,coffee,cocoa high
+235 uses natural_gas,corn,pulp_and_paper high
+236 uses diesel_and_fuel,resins_and_plastics high
+237 uses semiconductors,resins_and_plastics high
+238 uses sugar,wheat,soybeans,coffee,dairy,vegetable_oils high
+239 uses corn high
+240 uses natural_gas,diesel_and_fuel,electricity,resins_and_plastics,glass high
+241 uses crude_oil high
+242 uses rare_earths,semiconductors high
+243 uses pulp_and_paper,ethylene_petrochemicals high
+244 uses resins_and_plastics high
+245 -
+246 -
+247 uses steel,aluminium,resins_and_plastics,glass high
+248 uses corn,sugar,coffee high
+249 uses dairy,resins_and_plastics,aluminium,glass high
+250 -
+251 uses diesel_and_fuel medium
+252 -
+253 uses steel,aluminium,lumber high
+254 uses resins_and_plastics high
+255 uses copper,steel,aluminium high
+256 uses hydrogen,helium high
+257 -
+258 uses steel,aluminium,titanium,semiconductors high
+259 uses rare_earths high
+260 -
+261 uses natural_gas high
+262 uses coal,natural_gas high
+263 -
+264 uses natural_gas,diesel_and_fuel,electricity high
+265 uses rare_earths high
+266 uses aluminium,helium,iodine_bromine medium
+267 -
+268 uses cotton,crude_oil,silver high
+269 uses ethylene_petrochemicals high
+270 uses diesel_and_fuel high
+271 uses resins_and_plastics,ethylene_petrochemicals,titanium_dioxide high
+272 uses natural_gas,crude_oil,electricity high
+273 -
+274 uses copper,resins_and_plastics,zinc,titanium_dioxide high
+275 uses natural_gas,crude_oil,ethylene_petrochemicals high
+276 uses beef,pork,poultry high
+277 uses palladium,neon_and_gases medium
+278 uses helium,iodine_bromine medium
+279 uses rare_earths medium
+280 uses dairy,cocoa,sugar,wheat,vegetable_oils,nuts high
+281 -
+282 uses natural_gas,electricity high
+283 uses resins_and_plastics,ethylene_petrochemicals,pulp_and_paper high
+284 uses semiconductors high
+285 uses palladium,neon_and_gases medium
+286 -
+287 uses sugar,soybeans,dairy high
+288 -
+289 uses natural_gas,crude_oil,coal high
+290 uses cement high
+291 -
+292 uses natural_gas high
+293 uses sugar,aluminium,coffee,resins_and_plastics,dairy high
+294 uses pulp_and_paper high
+295 uses cocoa high
+296 uses steel high
+297 uses diesel_and_fuel high
+298 -
+299 uses aluminium high
+300 uses crude_oil high
+301 -
+302 uses natural_gas high
+303 uses copper,gold high
+304 -
+305 uses copper,gold high
+306 -
+307 uses semiconductors high
+308 uses rare_earths high
+309 uses silicon,glass high
+310 uses diesel_and_fuel high
+311 -
+312 makes gold,copper,silver,zinc,lead high
+313 uses steel,electricity high
+314 -
+315 -
+316 uses natural_gas high
+317 uses coal,natural_gas,electricity high
+318 uses crude_oil,cotton high
+319 uses resins_and_plastics,rubber,leather high
+320 uses electricity,natural_gas medium
+321 uses coal high
+322 uses diesel_and_fuel high
+323 -
+324 -
+325 makes steel high
+326 uses natural_gas,copper high
+327 uses electricity,natural_gas high
+328 -
+329 -
+330 uses silicon high
+331 uses gold high
+332 -
+333 uses diesel_and_fuel high
+334 -
+335 -
+336 -
+337 -
+338 -
+339 uses copper,gold,silicon high
+340 uses steel,copper,aluminium high
+341 makes natural_gas high
+342 uses copper,steel,aluminium,crude_oil high
+343 uses natural_gas,electricity high
+344 -
+345 uses sugar,cocoa,wheat,corn,dairy,potatoes,oats,nuts high
+346 uses electricity medium
+347 uses electricity high
+348 uses crude_oil,pulp_and_paper high
+349 uses copper,steel,aluminium,nickel,resins_and_plastics,rubber high
+350 uses rare_earths high
+351 uses copper,steel,lumber,resins_and_plastics,ethylene_petrochemicals high
+352 uses pulp_and_paper high
+353 -
+354 uses tobacco_leaf high
+355 uses resins_and_plastics high
+356 uses steel high
+357 uses copper,aluminium,steel medium
+358 uses electricity,coal,natural_gas high
+359 uses semiconductors high
+360 uses resins_and_plastics,titanium_dioxide high
+361 uses crude_oil high
+362 uses natural_gas high
+363 uses coal high
+364 uses electricity,natural_gas high
+365 uses crude_oil high
+366 -
+367 uses natural_gas high
+368 uses copper,steel,aluminium high
+369 uses diesel_and_fuel high
+370 uses resins_and_plastics high
+371 -
+372 uses diesel_and_fuel high
+373 -
+374 -
+375 uses semiconductors high
+376 uses rare_earths high
+377 uses rare_earths medium
+378 -
+379 uses ethylene_petrochemicals high
+380 uses diesel_and_fuel high
+381 -
+382 uses cobalt,nickel,titanium,tantalum high
+383 uses rare_earths high
+384 uses coffee,dairy,cocoa,diesel_and_fuel,sugar high
+385 uses resins_and_plastics,ethylene_petrochemicals,titanium_dioxide high
+386 uses natural_gas high
+387 uses coffee,resins_and_plastics high
+388 uses sugar,wheat,nuts high
+389 uses corn,soybeans,vegetable_oils high
+390 -
+391 uses steel,copper,aluminium,nickel high
+392 uses natural_gas,electricity high
+393 uses resins_and_plastics high
+394 uses crude_oil high
+395 uses semiconductors high
+396 uses natural_gas,diesel_and_fuel high
+397 uses natural_gas high
+398 uses electricity,natural_gas high
+399 uses steel,aluminium high
+400 uses cobalt,ethylene_petrochemicals high
+401 uses steel,resins_and_plastics,cobalt high
+402 uses nickel high
+403 uses natural_gas,electricity,zinc high
+404 makes steel,aluminium high
+405 -
+406 -
+407 uses rare_earths high
+408 -
+409 uses semiconductors high
+410 uses electricity high
+411 uses aluminium,corn,natural_gas,diesel_and_fuel high
+412 uses aluminium,corn,steel,natural_gas medium
+413 uses glass high
+414 uses electricity,natural_gas,diesel_and_fuel high
+415 uses pulp_and_paper high
+416 uses natural_gas high
+417 uses resins_and_plastics,copper,steel,aluminium,nickel,zinc high
+418 uses cobalt,rare_earths high
+419 uses lithium,cobalt high
+420 uses rare_earths,gallium_germanium high
+421 uses tungsten,gallium_germanium high
+422 uses diesel_and_fuel high
+423 uses rare_earths high
+424 uses gallium_germanium medium
+425 uses copper,steel,aluminium,gold,silver,palladium,resins_and_plastics high
+426 -
+427 uses steel,resins_and_plastics,ethylene_petrochemicals high
+428 uses diesel_and_fuel high
+429 -
+430 uses steel high
+431 uses steel,crude_oil,diesel_and_fuel,corn,cotton low
+432 uses steel,copper,aluminium,lithium,cobalt,nickel high
+433 -
+434 uses poultry,corn,soybeans high
+435 uses beef,pork,wheat,dairy high
+436 uses vegetable_oils,corn,beef,pork,poultry,soybeans high
+437 uses copper,steel,aluminium high
+438 -
+439 uses diesel_and_fuel high
+440 -
+441 -
+442 uses diesel_and_fuel,crude_oil high
+443 uses natural_gas high
+444 -
+445 -
+446 uses diesel_and_fuel high
+447 uses natural_gas,electricity high
+448 -
+449 uses crude_oil,corn high
+450 -
+451 uses vegetable_oils high
+452 uses resins_and_plastics,ethylene_petrochemicals high
+453 uses diesel_and_fuel,electricity,ethylene_petrochemicals high
+454 uses cement high
+455 uses copper,steel,aluminium high
+456 uses natural_gas high
+457 uses coal,uranium high
+458 uses copper,steel,aluminium,rubber high
+459 -
+460 uses rare_earths high
+461 uses natural_gas,coal,electricity high
+462 uses diesel_and_fuel high
+463 uses lumber medium
+464 -
+465 -
+466 -
+467 -
+468 uses cotton high
+469 uses aluminium,resins_and_plastics high
+470 uses crude_oil high
+471 uses pulp_and_paper,electricity,natural_gas,diesel_and_fuel high
+472 makes lumber high
+473 uses natural_gas high
+474 uses uranium,coal,natural_gas high
+475 uses electricity high
+476 -
+477 uses copper,steel,aluminium,nickel,rare_earths,resins_and_plastics,semiconductors high
+478 uses dairy,beef,pork,poultry,wheat,potatoes high
+479 -
+480 uses cobalt,titanium,tantalum high

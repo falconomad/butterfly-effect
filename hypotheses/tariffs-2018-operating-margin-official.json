@@ -1,0 +1,126 @@
+{
+ "id": "tariffs-2018-operating-margin-official",
+ "question": "Did the operating margin fall more where our tariff cost was higher, the US tariffs of 2018 and 2019, with the official product lists?",
+ "claim": "Inside the same sector, a company with one more percent of revenue in estimated cost has a operating margin that falls more. A slope of -1 means that the company carried all of the cost.",
+ "about": "economic result",
+ "companies": "S&P 500 companies of today with the figure tagged the same way in both years. Banks, insurers, real estate, utilities and energy are left out, because their cost figures are partial or follow fuel prices.",
+ "variables": {
+  "exposure": "Our central cost in percent of revenue, with accounts known before the tariffs",
+  "outcome": "Change of the operating margin in points, fiscal 2017 to 2019, trimmed at 2.5% on each side"
+ },
+ "examples": [
+  "the US tariffs of 2018 and 2019"
+ ],
+ "controls": [
+  "Sector",
+  "Margin level before",
+  "Company size (log of revenue)",
+  "The same slope in years without a change in tariffs",
+  "Exposure exchanged at random inside each sector"
+ ],
+ "would_reject": "Supported: corrected p below 0.05, shuffled p below 0.05, and an effect more negative than in every placebo year. Rejected: the whole 90% interval lies above -0.25, so less than a quarter of our cost figure shows up. Otherwise inconclusive.",
+ "sources": [
+  {
+   "publisher": "US Government Publishing Office",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2018-06-20/pdf/2018-13248.pdf",
+   "title": "Section 301 action, list 1, with annexes",
+   "published_at": "2018-06-20"
+  },
+  {
+   "publisher": "US Government Publishing Office",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2018-08-16/pdf/2018-17709.pdf",
+   "title": "Section 301 action, list 2, with annexes",
+   "published_at": "2018-08-16"
+  },
+  {
+   "publisher": "US Government Publishing Office",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2018-09-21/pdf/2018-20610.pdf",
+   "title": "Section 301 action, list 3, with annexes",
+   "published_at": "2018-09-21"
+  },
+  {
+   "publisher": "US Government Publishing Office",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2019-08-20/pdf/2019-17865.pdf",
+   "title": "Section 301 action, list 4, with annexes",
+   "published_at": "2019-08-20"
+  },
+  {
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/",
+   "publisher": "US Securities and Exchange Commission",
+   "title": "Company accounts in XBRL",
+   "published_at": null,
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en"
+  }
+ ],
+ "caveats": [
+  "This is a second version, written after the result of the first version (tariffs-2018-operating-margin) had been seen. Only the product lists, the metal codes and Turkey's higher steel rate changed. The rule, sample, controls and placebo years are the same. It is a repeat with better inputs, not a blind test.",
+  "Product lists are the official ones at eight digits. Our trade data has six, so a product that is only partly on a list pays that share of the rate.",
+  "Fiscal 2019 ends between April 2019 and March 2020, so companies had tariffs for different lengths of time, and a few had one month of the pandemic.",
+  "The company's industries, US sales and import shares are today's. They were not known at the time.",
+  "Input shares are from the 2017 table.",
+  "Only companies that are in the S&P 500 today are included. Those that left or failed are missing.",
+  "Sectors and sub-industries are today's."
+ ],
+ "test": {
+  "kind": "cross_section",
+  "exposure": {
+   "file": "backtest/results2018-official/official-2019.csv"
+  },
+  "outcome": {
+   "variable": "operating_margin",
+   "from": 2017,
+   "to": 2019
+  },
+  "controls": [
+   "level",
+   "log_revenue"
+  ],
+  "fixed_effects": "sector",
+  "cluster": "sub_industry",
+  "exclude_sectors": [
+   "Financials",
+   "Real Estate",
+   "Utilities",
+   "Energy"
+  ],
+  "trim": 0.025,
+  "placebo": [
+   [
+    2011,
+    2013
+   ],
+   [
+    2012,
+    2014
+   ],
+   [
+    2013,
+    2015
+   ],
+   [
+    2014,
+    2016
+   ],
+   [
+    2015,
+    2017
+   ]
+  ],
+  "reject_if_above": -0.25
+ },
+ "replaces": "tariffs-2018-operating-margin"
+}

@@ -1,0 +1,285 @@
+4 customer? GOOGL
+5 customer MCK CAH COR
+12 supplier GOOGL
+13 customer US_government@0.07
+15 contract_manufacturer TSMC
+16 customer Wilmar Stratas_Foods Edible_Oils_Limited SoyVen Olenex
+17 customer TD_Synnex
+18 supplier AMZN
+21 customer NRG VST=Vistra
+26 customer? Telefonica MSFT=Microsoft
+29 supplier UPS
+34 customer OpenAI
+35 contract_manufacturer TSMC GlobalFoundries
+38 customer Sony MSFT
+39 contract_manufacturer UMC
+41 contract_manufacturer? Sanmina
+43 customer MCK COR CAH
+47 customer T TMUS=T-Mobile VZ
+48 customer Bharti_Airtel MTN_Group=MTN
+49 customer Telefónica
+50 customer TIM América_Móvil
+51 customer ECHO=DISH@0.02
+53 customer Vodafone_Idea
+56 contract_manufacturer JBL Sanmina Foxconn_(Hon_Hai)
+57 supplier AVGO
+58 customer LOW
+61 customer? Yara_International=Yara
+62 customer Saudi_Aramco=Aramco
+70 customer GM
+71 customer F Stellantis
+76 supplier ARM_Energy_Management Comstock_Oil_&_Gas East_Tennessee_Natural_Gas EnLink_Gas_Marketing Gulf_South_Pipeline Koch_Energy_Services Southern_Star_Central_Gas_Pipeline Symmetry_Energy_Solutions Tenaska_Marketing_Ventures Texla_Energy_Management
+78 contract_manufacturer TSMC
+87 customer Coca-Cola_Bottlers'_Sales_&_Services@0.14
+88 customer Red_Bull@0.11
+92 supplier AAPL Samsung Sony HPQ=HP LG=LG
+93 customer SK_ecoplant SK_eternix
+94 customer AEP=American_Electric_Power
+95 customer? ORCL=Oracle
+111 supplier GEV=GE_Vernova GE=GE_Aerospace
+121 supplier UPS=United_Parcel_Service
+122 supplier AMZN Kyndryl
+123 customer Insurance_Australia_Group
+124 customer BA Airbus GE Rolls-Royce=Rolls_Royce RTX=Pratt
+125 customer WMT 7-Eleven YUM=Yum
+126 supplier? Toyota GM=General_Motors F Nissan Honda
+139 customer CVS@0.28
+143 customer Watsco
+146 supplier SPGI
+147 supplier LCH
+151 customer TMUS=T-Mobile T VZ
+152 customer? ECHO=DISH
+155 supplier ADBE AAPL AMZN AVGO CSCO DELL GOOGL HPE HPQ=HP_Inc IBM INTC Lenovo MSFT NTAP NVDA=Nvidia PANW P=Pure_Storage Samsung
+156 supplier Ingram_Micro TD_Synnex
+157 customer MSFT
+159 supplier XOM=ExxonMobil
+160 supplier LIN
+164 supplier National_Gas_Company_of_Trinidad_and_Tobago
+165 customer WMT
+166 supplier VZ
+167 supplier TMUS=T-Mobile
+170 customer CMCSA=Comcast
+173 customer T
+175 customer WMT
+177 customer WMT
+178 supplier SKYD=Paramount WBD=Warner_Bros
+179 supplier GOOGL
+180 supplier SPGI
+181 customer PCAR=PACCAR Traton Daimler_Truck=Daimler
+182 customer Stellantis Volkswagen Anhui_Jianghuai_Automobile_Group China_National_Heavy_Duty_Truck_Group
+183 customer PCAR=PACCAR
+184 customer PCAR=PACCAR
+191 supplier Tenaska_Marketing_Ventures
+192 supplier Macquarie_Energy
+193 supplier BP
+195 customer VST
+202 customer Walgreens CI=Evernorth
+207 supplier AMZN
+208 supplier AMZN=AWS
+220 supplier Westinghouse
+221 customer AXP
+225 supplier SkyWest_Airlines
+228 supplier GE=General_Electric
+229 supplier Rolls-Royce
+230 supplier PYPL Stripe
+231 supplier GOOGL=Google_Maps AMZN=Amazon PYPL=PayPal
+232 supplier Hitachi
+234 supplier GOOGL
+235 customer US_government=Medicare@0.11
+239 customer? AAPL AMZN CMCSA WMT
+248 customer HCA@0.07 CommonSpirit@0.03
+251 supplier? UBER DASH
+252 supplier KO
+253 supplier UBER
+260 customer? US_government=Medicare
+267 supplier? Adyen
+268 supplier T TMUS=T-Mobile
+273 supplier Brooklyn_Navy_Yard_Cogeneration_Partners
+274 supplier GOOGL AMZN Kyndryl
+278 customer US_government@0.32
+279 supplier CVS
+282 customer National_Gas_Company_of_Trinidad_and_Tobago Heritage_Petroleum BP
+284 supplier MPC=MarkWest WMB Blue_Racer_Midstream
+286 supplier Tennessee_Gas_Pipeline Algonquin_Gas_Transmission
+287 supplier Millstone_nuclear_plant=Millstone Seabrook_nuclear_plant=Seabrook
+288 customer AMZN
+296 supplier AMZN=AWS
+299 supplier SK_On
+300 supplier Novelis
+301 customer Shell@0.13 Enterprise_Crude_Oil@0.12 Vitol@0.11 Medallion_Midstream@0.16
+305 customer? Mitsubishi
+313 contract_manufacturer FLEX
+315 customer Experian TransUnion EFX=Equifax
+319 customer F
+323 supplier DIS=20th_Television Sony WBD=Warner_Bros
+326 customer NEE=NextEra Silicon_Ranch
+328 customer Arrow_Electronics Ingram_Micro TD_Synnex
+329 contract_manufacturer Toshiba Renesas=Renesas
+330 indirect_supplier TSMC
+331 supplier INTC AMD AVGO MRVL QCOM MU Samsung ADATA
+332 contract_manufacturer Wistron ADLINK IBASE Micro-Star Senao
+333 supplier AMZN MSFT GOOGL EQIX
+336 customer US_government
+339 supplier AMZN
+340 supplier MSFT
+344 customer BA
+345 customer BA Airbus
+348 customer US_government@0.1
+350 supplier AVGO
+351 customer CAH COR MCK
+354 customer WMT@0.22
+356 customer AAPL
+358 supplier LG_Energy_Solution
+366 supplier? DIS
+368 customer AMZN@0.11 WMT=Wal-Mart@0.09
+370 customer US_government=Medicare
+372 supplier? BRK.B
+374 customer? GD
+376 customer US_government
+380 customer Bombardier
+382 supplier AMZN
+384 supplier INTC AMD AVGO NVDA=NVIDIA
+387 supplier Canon
+388 supplier INTC AMD NVDA=NVIDIA
+389 supplier MSFT GOOGL
+391 customer TD_Synnex
+392 customer WMT@0.156
+398 supplier? MAR
+399 indirect_customer WMT
+401 customer US_government=federal_government
+403 customer GE@0.11 RTX@0.11
+412 supplier QuidelOrtho
+413 supplier TMO
+418 customer? Novartis LLY
+422 supplier ASML
+437 customer US_government@0.06
+438 supplier BRK.B
+443 customer WMT
+445 customer WMT@0.21
+446 customer HD KR TJX=TJX ROST=Ross AMZN=Amazon Albertsons
+447 customer TJX@0.038 ROST@0.019 AMZN@0.018 Albertsons@0.017
+451 customer WMT@0.16
+453 supplier Cutrale
+458 customer US_government@0.87
+466 customer MCK COR CAH
+468 customer US_government@0.72
+469 customer TotalEnergies
+474 customer MU Samsung SK_hynix TSMC
+475 supplier BA
+481 customer HD LOW FERG=Ferguson
+482 customer Arrow_Electronics
+483 contract_manufacturer SMIC
+484 customer CVS
+486 customer WMT=Wal-Mart@0.12
+487 customer PEP@0.12
+494 customer WMT=Wal-Mart COST AMZN
+495 customer Coca-Cola_Europacific_Partners@0.15
+510 customer MCK COR CAH
+514 customer CAH@0.11
+521 customer BLK=BlackRock
+523 customer US_government@0.08
+531 supplier AMZN
+533 customer AMZN
+535 customer US_government
+536 supplier GEV
+542 customer Lenovo
+543 supplier XOM=ExxonMobil
+545 contract_manufacturer TSMC Samsung
+546 supplier SK_hynix MU Samsung
+547 contract_manufacturer Foxconn_(Hon_Hai) Wistron Fabrinet
+555 supplier AMZN GOOGL
+556 customer AAPL APTV Hyundai Samsung Aumovio Bosch Denso Harman Visteon
+557 customer Avnet
+562 supplier AMZN=AWS
+570 contract_manufacturer FLEX
+573 supplier CMI
+574 supplier ETN ZF_Friedrichshafen
+575 supplier Magna_International
+579 supplier? KDP
+581 customer WMT
+588 customer MCK@0.25
+589 customer COR@0.16
+590 customer CAH@0.13
+592 customer WMT
+594 customer ODP
+597 supplier AMZN MSFT
+601 supplier? Sanmina
+614 customer Samsung@0.11 TSMC@0.08
+615 contract_manufacturer TSMC Samsung GlobalFoundries
+616 supplier MU Samsung
+617 contract_manufacturer Amkor ASE STATSChipPAC=STATS
+618 customer AAPL Samsung
+623 customer TJX@0.027
+624 customer Albertsons@0.027
+625 customer KR@0.025
+626 customer CVS@0.017
+627 customer SBUX@0.008
+628 customer H.E._Butt@0.008
+647 supplier AMZN GOOGL MSFT ORCL
+648 supplier OpenAI Anthropic GOOGL=Google MSFT=Microsoft
+650 customer BA Airbus
+651 indirect_customer? LMT
+652 customer US_government
+657 customer T
+658 customer VZ
+659 customer Tigo
+665 customer WMT@0.34
+666 supplier Graham_Packaging
+667 supplier ORCL
+669 customer Jane_Street
+670 customer AMZN COST WMT
+672 contract_manufacturer JCET
+674 supplier Kioxia
+683 supplier AMZN=AWS
+685 customer Shell
+686 supplier Tangguh_PSC
+689 customer PEMEX
+690 supplier ETR
+700 customer HD@0.15 LOW@0.12
+703 customer AAPL
+704 customer? LOW=Lowe WMT AMZN PYPL=PayPal
+707 customer? VZ AMZN=Amazon PYPL=PayPal
+709 customer? TJX
+711 supplier FISV
+715 supplier CCI
+716 customer BA Airbus
+718 customer US_government=U.S._Government@0.255
+719 contract_manufacturer FLEX
+720 contract_manufacturer Plexus
+722 supplier AAPL DIS Levi's
+724 customer? IBM PG META=Meta
+725 customer? IBM META=Meta DASH KO
+726 customer TTWO
+734 supplier CCI
+742 contract_manufacturer JBL Benchmark
+747 contract_manufacturer Samsung
+748 supplier Panasonic CATL
+749 customer WMT
+751 customer Sony MSFT AAPL GOOGL
+754 supplier AMZN
+755 customer US_government
+756 supplier AMZN
+757 supplier BA Airbus
+760 supplier EL L’Oréal
+762 customer US_government
+764 customer AMZN@0.106
+767 supplier AMZN CRM=Salesforce
+769 customer MGM Caesars
+776 customer? AIG@0.01
+780 contract_manufacturer Lonza
+781 customer MCK@0.22
+782 customer Accredo@0.12
+783 customer Brookdale_Senior_Living
+784 customer Kindred_Healthcare
+785 customer Ardent_Health
+787 customer COR@0.11
+792 supplier AMT
+800 supplier AMZN=AWS GOOGL
+803 customer Care_UK Cogir_Management Sunrise_Senior_Living
+804 customer Integra_Healthcare
+805 customer DUK Puget_Sound_Energy
+807 customer D
+808 customer Northwest_Natural_Gas
+809 customer Cascade_Natural_Gas
+815 supplier V=Visa MA=Mastercard AXP
+817 supplier McLane

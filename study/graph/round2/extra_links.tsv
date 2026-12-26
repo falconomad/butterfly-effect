@@ -1,0 +1,154 @@
+# Second round: annual reports read in December 2026. Columns as in ../extra_links.tsv
+LHX	customer	US government	d	high	the percentage of our revenue that was derived from sales to U\.S\. Government customers.{0,140}was 75%	0.75
+CVS	customer	US government	d	high	In 2025, 2024 and 2023, revenues from the federal government accounted for 25%.{0,140}CMS	0.25
+NOC	customer	US government	d	high	Our largest customer is the U\.S\. government\. Sales to the U\.S\. government accounted for 84 percent	0.84
+GD	customer	US government	d	high	In 2025, 68% of our consolidated revenue was from the U\.S\. government	0.68
+HII	customer	US government	d	high	In 2025, 2024, and 2023, approximately 81%, 80%, and 81%, respectively, of our revenues were generated from the U\.S\. Navy\.	0.81
+BA	customer	US government	d	high	In 2025, 35% of our revenues were earned pursuant to U\.S\. government contracts, which include FMS	0.35
+RTX	customer	US government	d	high	^Sales to the U\.S\. government as a percentage of total net sales \(1\) \(2\) \| 38%	0.38
+TXT	customer	US government	d	high	Contracts with the U\.S\. Government, including contracts under the U\.S\. Government-sponsored foreign military sales program, generated approximately 27% of our consolidated revenues in 2025	0.27
+UNH	customer	US government	d	high	Premium revenues from CMS represented 44% of UnitedHealth Group’s total consolidated revenues for the year ended December 31, 2025	0.44
+HUM	customer	US government	d	high	During 2025, 83% of our total premiums and services revenue were derived from contracts with the federal government	0.83
+HCA	customer	US government	d	medium	we derived 45\.4% of our revenues from the Medicare and Medicaid programs in 2025\.	0.454
+HON	customer	US government	d	high	^U\.S\. government sales \(\$ in millions\) \| Years Ended December 31, || ^Sales to the U\.S\. Department of Defense \| \$4,209 || ^Sales to other U\.S\. government departments and agencies \| 543	0.1269
+PLTR	customer	Government customers (US and other)	d	medium	Of the \$4\.5 billion in revenue that we generated in 2025, 54% came from customers in the government segment	0.54
+KLAC	customer	TSMC	d	high	the following customers each accounted for more than 10% of total revenues, primarily in the Semiconductor Process Control segment: || ^Taiwan Semiconductor Manufacturing Company Limited
+BMY	customer	MCK	d	high	Gross revenue to the three largest pharmaceutical wholesalers in the U\.S\. as a percentage of U\.S\. gross revenues was as follows: || ^McKesson Corporation \| 36%	0.36
+BMY	customer	COR	d	high	Gross revenue to the three largest pharmaceutical wholesalers in the U\.S\. as a percentage of U\.S\. gross revenues was as follows: || ^Cencora, Inc\. \| 29%	0.29
+BMY	customer	CAH	d	high	Gross revenue to the three largest pharmaceutical wholesalers in the U\.S\. as a percentage of U\.S\. gross revenues was as follows: || ^Cardinal Health, Inc\. \| 22%	0.22
+MRNA	customer	FFF Enterprises	d	high	the following entities that accounted for more than 10% of total revenue || ^FFF Enterprises \| 15%	0.15
+MRNA	customer	Government of Canada	d	high	the following entities that accounted for more than 10% of total revenue || ^Public Works and Government Services Canada \| 13%	0.13
+BALL	customer	AB InBev	d	high	Net sales to major customers, as a percentage of consolidated net sales, were as follows: || ^Anheuser-Busch InBev and affiliates \| ​ \| 15%	0.15
+CNP	customer	NRG	d	high	Houston Electric’s revenues from major external customers are as follows || ^Affiliates of NRG \| \$1,229
+INTC	contract_manufacturer	TSMC	d	high	We expect to continue to use TSMC and other third-party foundry suppliers for various key tiles in a number of current and future products\.
+LUV	supplier	BA	d	high	The Company is currently dependent on Boeing as the sole manufacturer of the Company's aircraft\.
+SMCI	contract_manufacturer	Ablecom	d	high	We use Ablecom Technology, Inc\. \(“Ablecom”\) and its affiliate Compuware Technology, Inc\. \(“Compuware”\), both of which are related parties to us, for contract design and manufacturing coordination support\.
+SMCI	contract_manufacturer	Compuware	d	high	We use Ablecom Technology, Inc\. \(“Ablecom”\) and its affiliate Compuware Technology, Inc\. \(“Compuware”\), both of which are related parties to us, for contract design and manufacturing coordination support\.
+VICI	customer	Caesars	d	high	Caesars and MGM, our two largest tenants representing 39% and 35%, respectively, of our annualized rent as of December 31, 2025	0.39
+VICI	customer	MGM	d	high	Caesars and MGM, our two largest tenants representing 39% and 35%, respectively, of our annualized rent as of December 31, 2025	0.35
+CEG	customer	MSFT	d	high	we executed a 20-year PPA with Microsoft that will support the restart of Three Mile Island Unit 1
+CEG	customer	META	d	high	the PPA with Meta for the output of Clinton
+CEG	supplier	country:RU	d	medium	enrichment services, \(or a combination thereof\) and fabrication services, including contracts sourced from Russia
+O	customer	7-Eleven	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^7-Eleven \| 812 \| 3\.3%	0.033
+O	customer	DG	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^Dollar General \| 1,797 \| 3\.2	0.032
+O	customer	Walgreens	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^Walgreens \| 400 \| 3\.1	0.031
+O	customer	WYNN	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^Wynn Resorts \| 1 \| 1\.9	0.019
+O	customer	FDX	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^FedEx \| 81 \| 1\.8	0.018
+O	customer	TSCO	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^Tractor Supply \| 243 \| 1\.4	0.014
+O	customer	CVS	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^CVS Pharmacy \| 208 \| 1\.1	0.011
+O	customer	HD	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^Home Depot \| 41 \| 1\.1	0.011
+O	customer	WMT	d	high	the 20 largest clients in our property portfolio, expressed as a percentage of total portfolio annualized base rent || ^Wal-Mart / Sam's Club \| 62 \| 1\.0	0.01
+PLD	customer	AMZN	d	high	The following table details our top 25 customers for our consolidated and O&M real estate properties at December 31, 2025 || ^1\. Amazon \| 6\.3 \| 35	0.063
+PLD	customer	HD	d	high	The following table details our top 25 customers for our consolidated and O&M real estate properties at December 31, 2025 || ^2\. Home Depot \| 2\.8 \| 17	0.028
+PLD	customer	FDX	d	high	The following table details our top 25 customers for our consolidated and O&M real estate properties at December 31, 2025 || ^3\. FedEx \| 1\.8 \| 7	0.018
+PLD	customer	UPS	d	high	The following table details our top 25 customers for our consolidated and O&M real estate properties at December 31, 2025 || ^4\. UPS \| 1\.0 \| 7	0.01
+PLD	customer	PEP	d	medium	The following table details our top 25 customers for our consolidated and O&M real estate properties at December 31, 2025 || ^8\. Pepsi \| 0\.7 \| 4	0.007
+CCI	customer	TMUS	d	high	the percentage of the consolidated revenues for those tenants accounting for more than 10% of the Company's consolidated revenues\. || ^T-Mobile \| 40%	0.4
+CCI	customer	T	d	high	the percentage of the consolidated revenues for those tenants accounting for more than 10% of the Company's consolidated revenues\. || ^AT&T \| 27%	0.27
+CCI	customer	VZ	d	high	the percentage of the consolidated revenues for those tenants accounting for more than 10% of the Company's consolidated revenues\. || ^Verizon Wireless \| 22%	0.22
+AMT	customer	TMUS	d	high	The following customers within the property and services segments individually accounted for 10% or more of the Company’s consolidated operating revenues || ^T-Mobile \| 18%	0.18
+AMT	customer	T	d	high	The following customers within the property and services segments individually accounted for 10% or more of the Company’s consolidated operating revenues || ^AT&T \| 17%	0.17
+AMT	customer	VZ	d	high	The following customers within the property and services segments individually accounted for 10% or more of the Company’s consolidated operating revenues || ^Verizon Wireless \| 14%	0.14
+SBAC	customer	TMUS	d	high	The following customers represented at least 10% of our total revenues during the last three years: || ^T-Mobile \| 31\.1%	0.311
+SBAC	customer	T	d	high	The following customers represented at least 10% of our total revenues during the last three years: || ^AT&T Wireless \| 20\.3%	0.203
+SBAC	customer	VZ	d	high	The following customers represented at least 10% of our total revenues during the last three years: || ^Verizon Wireless \| 15\.1%	0.151
+XOM	makes_commodity	commodity:crude_oil	d	high	Our principal business involves exploration for, and production of, crude oil and natural gas
+XOM	makes_commodity	commodity:natural_gas	d	high	Our principal business involves exploration for, and production of, crude oil and natural gas
+CVX	makes_commodity	commodity:crude_oil	d	high	Upstream operations consist primarily of exploring for, developing, producing and transporting crude oil and natural gas
+CVX	makes_commodity	commodity:natural_gas	d	high	Upstream operations consist primarily of exploring for, developing, producing and transporting crude oil and natural gas
+EOG	makes_commodity	commodity:crude_oil	d	high	explores for, develops, produces and markets crude oil, natural gas liquids \(NGLs\) and natural gas
+EOG	makes_commodity	commodity:natural_gas	d	high	explores for, develops, produces and markets crude oil, natural gas liquids \(NGLs\) and natural gas
+COP	makes_commodity	commodity:crude_oil	d	high	explores for, produces, transports and markets crude oil, natural gas and NGLs
+COP	makes_commodity	commodity:natural_gas	d	high	explores for, produces, transports and markets crude oil, natural gas and NGLs
+OXY	makes_commodity	commodity:crude_oil	d	high	The oil and gas segment explores for, develops and produces oil \(which includes condensate\), NGL and natural gas\.
+OXY	makes_commodity	commodity:natural_gas	d	high	The oil and gas segment explores for, develops and produces oil \(which includes condensate\), NGL and natural gas\.
+DVN	makes_commodity	commodity:crude_oil	d	high	an independent energy company engaged primarily in the exploration, development and production of oil, natural gas and NGLs
+DVN	makes_commodity	commodity:natural_gas	d	high	an independent energy company engaged primarily in the exploration, development and production of oil, natural gas and NGLs
+FANG	makes_commodity	commodity:crude_oil	d	high	We are an independent oil and natural gas company
+FANG	makes_commodity	commodity:natural_gas	d	high	We are an independent oil and natural gas company
+APA	makes_commodity	commodity:crude_oil	d	medium	Exploration for and production of crude oil, natural gas, and NGLs involves hazards
+APA	makes_commodity	commodity:natural_gas	d	medium	Exploration for and production of crude oil, natural gas, and NGLs involves hazards
+EQT	makes_commodity	commodity:natural_gas	d	high	We are a vertically integrated natural gas company with upstream, gathering and transmission operations
+STLD	makes_commodity	commodity:steel	d	high	Steel Dynamics is one of the largest domestic steel producers
+BG	makes_commodity	commodity:vegetable_oils	d	high	a leading global oilseed processor and producer of vegetable oils and protein meal
+ALB	makes_commodity	commodity:lithium	d	high	We develop and manufacture a broad range of basic lithium compounds
+NEM	makes_commodity	commodity:gold	d	high	is primarily a gold producer with significant operations
+VLO	uses_commodity	commodity:crude_oil	d	high	We own 15 petroleum refineries located in the U\.S\., Canada, and the U\.K\.
+PSX	uses_commodity	commodity:crude_oil	d	high	Refines crude oil and other feedstocks into petroleum products
+APA	plant_in	country:EG	d	high	The Company’s business has oil and gas operations in three geographic areas: the U\.S\., Egypt, and offshore the U\.K\. in the North Sea
+APA	plant_in	country:GB	d	high	The Company’s business has oil and gas operations in three geographic areas: the U\.S\., Egypt, and offshore the U\.K\. in the North Sea
+CI	customer	US government	d	medium	For the year ended December 31, 2025, revenues from U\.S\. Federal Government agencies were less than 10%\.	-
+DAL	supplier	Airbus	d	high	we entered into a definitive agreement with Airbus S\.A\.S\. to purchase 16 Airbus A330-900 aircraft
+FDX	supplier	BA	d	high	We have several aircraft modernization programs led by the purchase of Boeing 777 Freighters
+MNST	customer	Coca-Cola Consolidated	d	high	Coca-Cola Consolidated, Inc\. accounted for approximately 10% of our net sales for each of the years ended December 31, 2025	0.1
+PLTR	customer	US government	d	high	a significant portion of our revenue from sales to agencies of the U\.S\. federal government	-
+REG	customer	Gap	d	high	^Gap, Inc \| 259 \| 0\.5% \| 8,805 \| 0\.7%	0.007
+REGN	contract_manufacturer	Catalent	d	high	Catalent Indiana, LLC \("Catalent"\), part of Novo Nordisk A/S, the manufacturing filler in the EYLEA HD BLA
+VTR	customer	Atria Senior Living	d	medium	The properties in our SHOP segment managed by Atria, Sunrise Senior Living, LLC.{0,140}accounted for a significant portion of our SHOP segment revenues	-
+VTR	customer	Sunrise Senior Living	d	medium	The properties in our SHOP segment managed by Atria, Sunrise Senior Living, LLC.{0,140}accounted for a significant portion of our SHOP segment revenues	-
+BKNG	supplier	GOOGL	d	medium	A significant portion of consumer traffic to our services is derived from third-party platforms, including Google
+PSA	supplier	GOOGL	d	medium	our increasing dependence on Google to source customers
+ADM	plant_in	country:HU	d	high	700 metric ton/day non-genetically modified crush and extraction facility based in Hungary
+AMGN	plant_in	country:IE	d	high	These activities are performed within the United States, including in the U\.S\. territory of Puerto Rico, Rhode Island, Ohio and California facilities, as well as internationally in our Ireland, Netherlands and Singapore facilities\.
+AMGN	plant_in	country:NL	d	high	These activities are performed within the United States, including in the U\.S\. territory of Puerto Rico, Rhode Island, Ohio and California facilities, as well as internationally in our Ireland, Netherlands and Singapore facilities\.
+AMGN	plant_in	country:SG	d	high	These activities are performed within the United States, including in the U\.S\. territory of Puerto Rico, Rhode Island, Ohio and California facilities, as well as internationally in our Ireland, Netherlands and Singapore facilities\.
+AMGN	plant_in	country:PR	d	high	These activities are performed within the United States, including in the U\.S\. territory of Puerto Rico, Rhode Island, Ohio and California facilities, as well as internationally in our Ireland, Netherlands and Singapore facilities\.
+BALL	plant_in	country:BR	d	high	Our operations consist of 12 facilities—9 in Brazil and one each in Argentina, Chile and Paraguay
+BALL	plant_in	country:AR	d	high	Our operations consist of 12 facilities—9 in Brazil and one each in Argentina, Chile and Paraguay
+BALL	plant_in	country:CL	d	high	Our operations consist of 12 facilities—9 in Brazil and one each in Argentina, Chile and Paraguay
+CAT	plant_in	country:CN	d	high	Component manufacturing is reported in the All Other Segment and is conducted primarily at facilities in the following locations:.*
+CAT	plant_in	country:IT	d	high	Component manufacturing is reported in the All Other Segment and is conducted primarily at facilities in the following locations:.*
+CAT	plant_in	country:MX	d	high	Component manufacturing is reported in the All Other Segment and is conducted primarily at facilities in the following locations:.*
+CAT	plant_in	country:KR	d	high	Component manufacturing is reported in the All Other Segment and is conducted primarily at facilities in the following locations:.*
+CAT	plant_in	country:GB	d	high	Component manufacturing is reported in the All Other Segment and is conducted primarily at facilities in the following locations:.*
+CAT	plant_in	country:ID	d	high	Remanufacturing of our products is reported in our Power & Energy segment and is conducted primarily at the facilities in the following locations:.*
+CAT	plant_in	country:BR	d	high	Remanufacturing of our products is reported in our Power & Energy segment and is conducted primarily at the facilities in the following locations:.*
+DOW	plant_in	country:CN	d	high	The following table includes the major manufacturing sites by operating segment || ^Zhangjiagang, China
+DOW	plant_in	country:AR	d	high	The following table includes the major manufacturing sites by operating segment || ^Bahia Blanca, Argentina
+F	plant_in	country:TW	i	high	Ford badged vehicles produced in Taiwan by Lio Ho Group
+FFIV	plant_in	country:CN	i	high	Assembly, quality control, and systems testing are carried out at Flex's facilities in Guadalajara, Mexico and Zhuhai, China\.
+FFIV	plant_in	country:MX	i	high	Assembly, quality control, and systems testing are carried out at Flex's facilities in Guadalajara, Mexico and Zhuhai, China\.
+GILD	plant_in	country:IE	d	high	Cork and Dublin, Ireland: We utilize the Cork facility for commercial manufacturing, packaging and labeling of our products\.
+GILD	plant_in	country:NL	d	high	Hoofddorp, Netherlands: We utilize the facility for commercial manufacturing and processing of our cell therapy products\.
+KEYS	plant_in	country:JP	d	high	our production facilities in Japan are all located in areas with above-average seismic activity
+LITE	plant_in	country:CN	d	high	We manufacture some of our finished good products as well as some of the components that we provide to our contract manufacturers in our China, Japan, Thailand, United Kingdom, and San Jose, California manufacturing facilities\.
+LITE	plant_in	country:JP	d	high	We manufacture some of our finished good products as well as some of the components that we provide to our contract manufacturers in our China, Japan, Thailand, United Kingdom, and San Jose, California manufacturing facilities\.
+LITE	plant_in	country:TH	d	high	We manufacture some of our finished good products as well as some of the components that we provide to our contract manufacturers in our China, Japan, Thailand, United Kingdom, and San Jose, California manufacturing facilities\.
+LITE	plant_in	country:GB	d	high	We manufacture some of our finished good products as well as some of the components that we provide to our contract manufacturers in our China, Japan, Thailand, United Kingdom, and San Jose, California manufacturing facilities\.
+SYK	plant_in	country:CN	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^and outside the United States in China, France, Germany,
+SYK	plant_in	country:FR	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^and outside the United States in China, France, Germany,
+SYK	plant_in	country:DE	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^and outside the United States in China, France, Germany,
+SYK	plant_in	country:IE	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^Ireland, Mexico, the Netherlands, Poland, Switzerland and$
+SYK	plant_in	country:MX	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^Ireland, Mexico, the Netherlands, Poland, Switzerland and$
+SYK	plant_in	country:NL	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^Ireland, Mexico, the Netherlands, Poland, Switzerland and$
+SYK	plant_in	country:PL	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^Ireland, Mexico, the Netherlands, Poland, Switzerland and$
+SYK	plant_in	country:CH	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^Ireland, Mexico, the Netherlands, Poland, Switzerland and$
+SYK	plant_in	country:TR	d	high	We have principal manufacturing || ^and distribution facilities in the United States || ^Turkey\.
+SYK	plant_in	country:CR	d	high	We develop and manufacture || ^products in the United States, Canada, China, Costa Rica,
+SYK	plant_in	country:CA	d	high	We develop and manufacture || ^products in the United States, Canada, China, Costa Rica,
+SYK	plant_in	country:IN	d	high	We develop and manufacture || ^France, Germany, India, Ireland, Israel, Mexico, Poland,
+SYK	plant_in	country:IL	d	high	We develop and manufacture || ^France, Germany, India, Ireland, Israel, Mexico, Poland,
+SYK	plant_in	country:GB	d	high	We develop and manufacture || ^Switzerland, Turkey and the United Kingdom
+XYL	plant_in	country:DE	d	high	^Ludwigshafen \| Germany \| Manufacturing
+MU	plant_in	country:TW	d	high	We manufacture our products within our own facilities located in Taiwan, Singapore, Japan, the United States, Malaysia, China, and India
+MU	plant_in	country:SG	d	high	We manufacture our products within our own facilities located in Taiwan, Singapore, Japan, the United States, Malaysia, China, and India
+MU	plant_in	country:JP	d	high	We manufacture our products within our own facilities located in Taiwan, Singapore, Japan, the United States, Malaysia, China, and India
+MU	plant_in	country:MY	d	high	We manufacture our products within our own facilities located in Taiwan, Singapore, Japan, the United States, Malaysia, China, and India
+MU	plant_in	country:CN	d	high	We manufacture our products within our own facilities located in Taiwan, Singapore, Japan, the United States, Malaysia, China, and India
+MU	plant_in	country:IN	d	high	We manufacture our products within our own facilities located in Taiwan, Singapore, Japan, the United States, Malaysia, China, and India
+AEE	uses_commodity	commodity:uranium	d	high	the cost and availability of fuel, such as low-sulfur coal, natural gas, and enriched uranium used to produce electricity
+AEE	uses_commodity	commodity:coal	d	high	the cost and availability of fuel, such as low-sulfur coal, natural gas, and enriched uranium used to produce electricity
+AEE	uses_commodity	commodity:natural_gas	d	high	the cost and availability of fuel, such as low-sulfur coal, natural gas, and enriched uranium used to produce electricity
+AME	uses_commodity	commodity:steel	d	high	certain items, including base metals and certain steel components, are available only from a limited number of suppliers
+BE	uses_commodity	commodity:rare_earths	d	medium	China as a country supplies multiple components including rare earth metals and compounds used in electronic and electromechanical components
+DUK	uses_commodity	commodity:uranium	d	high	Uranium concentrates, conversion services and enrichment services are primarily met through a diversified portfolio of long-term supply contracts\.
+HRL	uses_commodity	commodity:corn	d	high	the Company has contracted for the purchase of corn, soybean meal, feed ingredients, and other raw materials
+HRL	uses_commodity	commodity:soybeans	d	high	the Company has contracted for the purchase of corn, soybean meal, feed ingredients, and other raw materials
+LNG	uses_commodity	commodity:natural_gas	d	high	to cover the cost of natural gas purchases, transportation and liquefaction fuel consumed to produce LNG
+SO	uses_commodity	commodity:coal	d	high	The traditional electric operating companies are also dependent on coal, and related coal supply contracts, for a portion of their electric generating capacity
+WM	uses_commodity	commodity:natural_gas	d	high	Fluctuations in the price and supply of natural gas or diesel fuel could substantially increase our operating expenses
+WM	uses_commodity	commodity:diesel_and_fuel	d	high	Fluctuations in the price and supply of natural gas or diesel fuel could substantially increase our operating expenses
+CI	customer	CNC	d	high	Express Scripts and Centene Corporation \("Centene"\) have a multiyear agreement, which began January 1, 2024, to manage pharmacy benefit services	
+SBUX	customer	PEP	d	medium	our global ready-to-drink businesses operate under collaborative relationships with PepsiCo, Inc\., Nestlé, and others	
+TKO	customer	NFLX	d	high	Since January 2025, Netflix has been the exclusive global home to Raw	
+NDAQ	supplier	AMZN	d	high	partnership with AWS, will result in improved performance	

@@ -8,13 +8,24 @@ AMT,TMUS,customer,2026-02-24
 AMT,Telefónica,customer,2026-02-24
 AMT,VZ,customer,2026-02-24
 AOS,LOW,customer,2026-02-10
+APD,Yara International,customer,2026-11-19
 APTV,GM,customer,2026-02-06
+ATO,ARM Energy Management,supplier,2026-11-16
+ATO,Comstock Oil & Gas,supplier,2026-11-16
+ATO,East Tennessee Natural Gas,supplier,2026-11-16
 ATO,EnLink Gas Marketing,supplier,2026-11-16
+ATO,Gulf South Pipeline,supplier,2026-11-16
+ATO,Koch Energy Services,supplier,2026-11-16
+ATO,Southern Star Central Gas Pipeline,supplier,2026-11-16
 ATO,Symmetry Energy Solutions,supplier,2026-11-16
+ATO,Tenaska Marketing Ventures,supplier,2026-11-16
+ATO,Texla Energy Management,supplier,2026-11-16
 BBY,AAPL,supplier,2026-03-18
 BBY,HPQ,supplier,2026-03-18
 BBY,Samsung,supplier,2026-03-18
 BBY,Sony,supplier,2026-03-18
+BKR,GE,supplier,2026-02-05
+BKR,GEV,supplier,2026-02-05
 BR,Kyndryl,supplier,2026-08-04
 CARR,Watsco,customer,2026-02-05
 CCI,T,customer,2026-02-23
@@ -30,10 +41,13 @@ CMI,PCAR,customer,2026-02-10
 CMI,Stellantis,customer,2026-02-10
 CMI,Traton,customer,2026-02-10
 CMI,Volkswagen,customer,2026-02-10
+CNP,Macquarie Energy,supplier,2026-02-19
 CNP,Sunrise Coal,supplier,2026-02-19
+CNP,Tenaska Marketing Ventures,supplier,2026-02-19
 COR,Walgreens,customer,2026-11-24
 DAL,AXP,customer,2026-02-11
 DAL,Airbus,supplier,2026-02-11
+DAL,Rolls-Royce,supplier,2026-02-11
 DAL,SkyWest Airlines,supplier,2026-02-11
 DPZ,KO,supplier,2026-02-23
 ECHO,SpaceX,supplier,2026-03-02
@@ -43,16 +57,23 @@ EOG,Heritage Petroleum,customer,2026-02-24
 EOG,National Gas Company of Trinidad and Tobago,customer,2026-02-24
 EQT,Blue Racer Midstream,supplier,2026-02-18
 ES,Algonquin Gas Transmission,supplier,2026-02-17
+ES,Millstone nuclear plant,supplier,2026-02-17
+ES,Seabrook nuclear plant,supplier,2026-02-17
 ES,Tennessee Gas Pipeline,supplier,2026-02-17
+F,Novelis,supplier,2026-02-11
+F,SK On,supplier,2026-02-11
 FFIV,FLEX,contract_manufacturer,2026-11-17
 FICO,EFX,customer,2026-11-06
 FICO,Experian,customer,2026-11-06
 FICO,TransUnion,customer,2026-11-06
+FSLR,NEE,customer,2026-02-24
+FSLR,Silicon Ranch,customer,2026-02-24
 FTNT,AMD,supplier,2026-02-25
 FTNT,AVGO,supplier,2026-02-25
 FTNT,INTC,supplier,2026-02-25
 FTNT,MRVL,supplier,2026-02-25
 FTNT,MSFT,supplier,2026-02-25
+GDDY,MSFT,supplier,2026-02-25
 GEN,AVGO,supplier,2026-05-21
 GILD,CAH,customer,2026-02-24
 GILD,COR,customer,2026-02-24
@@ -80,8 +101,11 @@ NVDA,SK hynix,supplier,2026-02-25
 NVDA,Samsung,supplier,2026-02-25
 NVDA,Wistron,contract_manufacturer,2026-02-25
 O,7-Eleven,customer,2026-02-25
+O,CVS,customer,2026-02-25
 O,DG,customer,2026-02-25
 O,FDX,customer,2026-02-25
+O,HD,customer,2026-02-25
+O,TSCO,customer,2026-02-25
 O,WMT,customer,2026-02-25
 O,WYNN,customer,2026-02-25
 O,Walgreens,customer,2026-02-25
@@ -95,19 +119,27 @@ PLD,FDX,customer,2026-02-13
 PLD,HD,customer,2026-02-13
 PLD,PEP,customer,2026-02-13
 PLD,UPS,customer,2026-02-13
+Q,Samsung,customer,2026-02-26
 QCOM,AAPL,customer,2026-11-04
 QCOM,Amkor,contract_manufacturer,2026-11-04
 QCOM,GlobalFoundries,contract_manufacturer,2026-11-04
+QCOM,MU,supplier,2026-11-04
 QCOM,STATSChipPAC,contract_manufacturer,2026-11-04
-QCOM,Samsung,customer,2026-11-04
+QCOM,Samsung,supplier,2026-11-04
 REG,Albertsons,customer,2026-02-13
+REG,KR,customer,2026-02-13
 REG,TJX,customer,2026-02-13
 REGN,Catalent,contract_manufacturer,2026-02-04
 SBAC,T,customer,2026-02-27
 SBAC,TMUS,customer,2026-02-27
+SBAC,Tigo,customer,2026-02-27
 SBAC,VZ,customer,2026-02-27
+SN,AMZN,customer,2026-03-02
+SN,COST,customer,2026-03-02
+SN,WMT,customer,2026-03-02
 SNDK,Kioxia,supplier,2026-08-17
 SRE,PEMEX,supplier,2026-02-26
+SRE,Shell,customer,2026-02-26
 SRE,Tangguh PSC,supplier,2026-02-26
 SWK,LOW,customer,2026-02-24
 SWKS,AAPL,customer,2026-11-10
@@ -135,5 +167,7 @@ VTRS,MCK,customer,2026-02-26
 WDAY,AMZN,supplier,2026-03-06
 WDAY,GOOGL,supplier,2026-03-06
 WDAY,MSFT,supplier,2026-03-06
+WELL,Care UK,customer,2026-02-12
+WELL,Cogir Management,customer,2026-02-12
 WELL,Integra Healthcare,customer,2026-02-12
 WELL,Sunrise Senior Living,customer,2026-02-12

@@ -1,0 +1,102 @@
+{
+ "id": "tariffs-2018-import-volumes-official",
+ "question": "Did buyers move away from the Chinese goods that paid the 2018 and 2019 tariffs, with the official product lists?",
+ "claim": "US imports of a taxed good from China fall more than imports of the same good from other countries. If so, our full-trade cost figure is too high, because it assumes that buyers change nothing.",
+ "about": "economic result",
+ "companies": "None. The unit is a six-digit product.",
+ "variables": {
+  "exposure": "Average added duty on the good from China in 2019",
+  "outcome": "Log change of import value from China, 2017 to 2019, less the same for all countries other than China"
+ },
+ "examples": [
+  "the US tariffs of 2018 and 2019"
+ ],
+ "controls": [
+  "Product chapter",
+  "Size of the trade in 2017",
+  "The same test for Germany, Japan and South Korea, which did not pay these duties",
+  "Duty exchanged at random inside each chapter"
+ ],
+ "would_reject": "Supported: corrected p below 0.05, shuffled p below 0.05, and an effect more negative than for each placebo country. Rejected: the whole 90% interval lies above -0.25. Otherwise inconclusive.",
+ "sources": [
+  {
+   "publisher": "US Government Publishing Office",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2018-06-20/pdf/2018-13248.pdf",
+   "title": "Section 301 action, list 1, with annexes",
+   "published_at": "2018-06-20"
+  },
+  {
+   "publisher": "US Government Publishing Office",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2018-08-16/pdf/2018-17709.pdf",
+   "title": "Section 301 action, list 2, with annexes",
+   "published_at": "2018-08-16"
+  },
+  {
+   "publisher": "US Government Publishing Office",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2018-09-21/pdf/2018-20610.pdf",
+   "title": "Section 301 action, list 3, with annexes",
+   "published_at": "2018-09-21"
+  },
+  {
+   "publisher": "US Government Publishing Office",
+   "retrieved_at": "2026-12-26",
+   "official": true,
+   "language": "en",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2019-08-20/pdf/2019-17865.pdf",
+   "title": "Section 301 action, list 4, with annexes",
+   "published_at": "2019-08-20"
+  },
+  {
+   "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+   "publisher": "CEPII",
+   "title": "BACI, HS 2017, version 202601",
+   "published_at": "2026-01-22",
+   "retrieved_at": "2026-12-26",
+   "official": false,
+   "language": "en"
+  }
+ ],
+ "caveats": [
+  "This is a second version, written after the result of the first version (tariffs-2018-import-volumes) had been seen. Only the product lists, the metal codes and Turkey's higher steel rate changed. The rule, sample, controls and placebo years are the same. It is a repeat with better inputs, not a blind test.",
+  "Product lists are the official ones at eight digits. Our trade data has six, so a product that is only partly on a list pays that share of the rate.",
+  "Values are before duty and include price changes.",
+  "Goods bought early in 2018 to avoid the duty do not affect 2017, but stocks may lower 2019.",
+  "Other countries' sales rise when buyers switch, so the effect counts the move twice in part."
+ ],
+ "test": {
+  "kind": "trade_volumes",
+  "exposure": {
+   "shock": "study/hypotheses/shocks/official-china-2019.json"
+  },
+  "outcome": {
+   "variable": "import_value",
+   "files": [
+    "backtest/io/us2017.csv",
+    "backtest/io/us2019.csv"
+   ]
+  },
+  "controls": [
+   "log_size"
+  ],
+  "fixed_effects": "chapter",
+  "cluster": "heading",
+  "trim": 0.025,
+  "minimum_usd_thousand": 1000,
+  "placebo_countries": {
+   "Germany": 276,
+   "Japan": 392,
+   "South Korea": 410
+  },
+  "reject_if_above": -0.25
+ },
+ "replaces": "tariffs-2018-import-volumes"
+}

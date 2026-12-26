@@ -10,6 +10,12 @@ id. The rules were improved once, on the development half of the pairs and on th
 events. The second sample was drawn after that, and nothing was changed afterwards. But the reader
 had seen earlier versions of the same day's list while improving the rules. So events_unseen.csv
 holds a cleaner check: all 36 events that the next run of the daily job added to the page.
+
+The story layer came later. It was built on the live list and on hold (25 November to 8 December
+2026). hold2 (9 to 22 November) was loaded, built with the old and with the new rules, and labelled
+after the rules were frozen. Each file holds every event that the page would have shown. same_as in
+the label files numbers the groups of events that are one matter. "stories" in results.json holds the
+pairs under the new rules. "edited" is the live list after the editing pass, judged by its editor.
 """
 
 from __future__ import annotations
@@ -38,9 +44,10 @@ def half(key: str) -> str:
 def grouped(data: Path, end: datetime) -> Grouper:
     items = events.load(Store(data / "engine.db"), end - timedelta(days=events.WINDOW))
     grouper = events.group([i for i in items if i.seen <= end])
-    for _ in range(4):
-        if not grouper.merge():
-            break
+    for step in (grouper.merge, grouper.split, grouper.merge_stories):      # as in events.build
+        for _ in range(1 if step == grouper.split else 4):
+            if not step():
+                break
     return grouper
 
 
@@ -146,11 +153,14 @@ def score_pairs(grouper: Grouper) -> dict:
 
 
 def score_events(name: str) -> dict:
-    """Share of the read events with each quality, for one of the two samples of shown events."""
+    """Share of the read events with each quality, for one of the samples of shown events."""
     rows = read(f"event_labels_{name}.csv")
+    groups = {r["same_as"] for r in rows if r.get("same_as")}
+    extra = sum(1 for r in rows if r.get("same_as")) - len(groups)      # one event per matter is enough
     return {"events": len(rows)} | {
         column: share(sum(r[column] == "1" for r in rows), len(rows))
-        for column in ("relevant", "category_right", "duplicate", "title_ok")}
+        for column in ("relevant", "category_right", "duplicate", "title_ok") if column in rows[0]} | (
+        {"could_go": share(extra, len(rows))} if "same_as" in rows[0] else {})
 
 
 def main() -> None:
@@ -170,7 +180,9 @@ def main() -> None:
         return
     path = HERE / "results.json"
     results = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    if args.name == "unseen":        # events only: these documents are newer than the pairs
+    if args.name == "stories":
+        results[args.name] = {"pairs": score_pairs(grouped(args.data, args.end))}
+    elif args.name == "unseen" or args.name.startswith(("hold", "edited")):     # not in the pairs
         results[args.name] = {"events": score_events(args.name)}
     else:
         results[args.name] = {"pairs": score_pairs(grouped(args.data, args.end)),

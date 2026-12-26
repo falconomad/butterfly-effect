@@ -1,0 +1,283 @@
+{
+ "id": "section-232-wood-2025",
+ "title": "Section 232 duties on lumber, upholstered furniture and kitchen cabinets",
+ "summary": "Since 14 October 2025 the US has charged an extra 10% on softwood lumber and 25% on upholstered wooden furniture and kitchen cabinets. On 1 January 2027 the last two rise to 30% and 50% for countries without an agreement.",
+ "status": "in force",
+ "first_public": "2025-09-29",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/09/adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states/",
+   "what it shows": "The proclamation: rates, start date, caps for the UK, the EU and Japan."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2025/09/timber-.pdf",
+   "what it shows": "Product codes and tariff headings."
+  },
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/12/amendments-to-adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states/",
+   "what it shows": "The rise to 30% and 50% was moved to 1 January 2027."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-04/html/2025-21940.htm",
+   "what it shows": "South Korea: wood products at 15% in total."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-05-28/html/2026-10571.htm",
+   "what it shows": "Taiwan: wood products at 15% in total."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-10-06/html/2025-19482.htm",
+   "what it shows": "Federal Register print."
+  }
+ ],
+ "assumptions": [
+  "Rates are compared with no extra duty. Most of these goods paid a country duty before, which stopped for them.",
+  "The central case is the rate in force in December 2026. The high case is the rate from 1 January 2027: 30% for upholstered furniture and 50% for kitchen cabinets.",
+  "The EU, Japan, South Korea and Taiwan pay 15% in total on furniture and cabinets, including the normal duty, and the UK 10%. We count these in full.",
+  "Codes are listed at eight or ten digits and our trade data has six. A group that is only partly listed counts nothing in the low case, its share of the tariff lines in the central case, and everything in the high case.",
+  "The furniture codes hold more than kitchen cabinets. Only cabinets, vanities and their parts pay.",
+  "Canadian softwood lumber also pays anti-dumping duties, which are not in this file.",
+  "Hardwood is not covered. The order asks for a report on it by October 2026, and no duty on it was found."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "440311",
+    "440321",
+    "440322",
+    "440323",
+    "440324",
+    "440325",
+    "440326",
+    "440399",
+    "440611",
+    "440691",
+    "440711",
+    "440712",
+    "440713",
+    "440714",
+    "440719"
+   ],
+   "exclude_hs": [],
+   "rate": 0.1
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "JP",
+    "KR",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "TW"
+   ],
+   "hs": [
+    "940161"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.125,
+   "rate_high": 0.3
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "JP",
+    "KR",
+    "TW"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "940161"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.075,
+   "rate_high": 0.15
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "GB"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "940161"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.05,
+   "rate_high": 0.1
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "JP",
+    "KR",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "TW"
+   ],
+   "hs": [
+    "940340",
+    "940360",
+    "940391"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.0625,
+   "rate_high": 0.5
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "JP",
+    "KR",
+    "TW"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "940340",
+    "940360",
+    "940391"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.0375,
+   "rate_high": 0.15
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "GB"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "940340",
+    "940360",
+    "940391"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.025,
+   "rate_high": 0.1
+  }
+ ]
+}

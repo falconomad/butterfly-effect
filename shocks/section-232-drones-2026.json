@@ -1,0 +1,276 @@
+{
+ "id": "section-232-drones-2026",
+ "title": "Section 232 duties on drones",
+ "summary": "Since 3 September 2026 the US has charged an extra 100% on large drones and on drones with thermal cameras, and 25% on other small drones. US imports of whole drones were under $0.5 billion in 2024, so the effect is small.",
+ "status": "in force",
+ "first_public": "2026-08-13",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/08/adjusting-imports-of-unmanned-aircraft-systems-and-unmanned-aircraft-systems-components-into-the-united-states/",
+   "what it shows": "The proclamation: rates, start dates, lower rates for allies under a condition."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/08/ANNEX-I-1.pdf",
+   "what it shows": "Drones and parts at 100%, with the limits of the list."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-II-1.pdf",
+   "what it shows": "Small drones at 25%."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-III.pdf",
+   "what it shows": "Parts at 25% from 9 February 2027."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-19/html/2026-16979.htm",
+   "what it shows": "Federal Register print."
+  }
+ ],
+ "assumptions": [
+  "Rates are compared with no extra duty.",
+  "Small drones pay 100% with a thermal camera and 25% without. The trade data does not separate them. The central case is 25% for all, the high case 100% for all.",
+  "The EU, Japan, South Korea, Taiwan, Switzerland and Liechtenstein pay 15% in total and the UK 10%, but only when nearly all critical parts come from these countries or the US. We do not know which goods qualify. The low case uses the lower rate, the central case the full rate.",
+  "Parts are left out: the lists cover parts of aircraft (8807), power supplies and control panels only when they are used in drones, and those codes hold mostly other goods. This understates the cost. Most parts pay from 9 February 2027 only.",
+  "Firms on two government lists of approved drones pay from February 2027 only. That is not counted.",
+  "Chinese drones also pay older duties, which are not in this file."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "JP",
+    "KR",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "TW"
+   ],
+   "hs": [
+    "880624",
+    "880629",
+    "880694",
+    "880699"
+   ],
+   "exclude_hs": [],
+   "rate": 1.0
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "JP",
+    "KR",
+    "TW",
+    "CH",
+    "LI"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "880624",
+    "880629",
+    "880694",
+    "880699"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.15,
+   "rate": 1.0,
+   "rate_high": 1.0
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "GB"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "880624",
+    "880629",
+    "880694",
+    "880699"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.1,
+   "rate": 1.0,
+   "rate_high": 1.0
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "JP",
+    "KR",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "TW"
+   ],
+   "hs": [
+    "880621",
+    "880622",
+    "880623",
+    "880691",
+    "880692",
+    "880693"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.25,
+   "rate": 0.25,
+   "rate_high": 1.0
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "JP",
+    "KR",
+    "TW",
+    "CH",
+    "LI"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "880621",
+    "880622",
+    "880623",
+    "880691",
+    "880692",
+    "880693"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.15,
+   "rate": 0.25,
+   "rate_high": 1.0
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "GB"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "880621",
+    "880622",
+    "880623",
+    "880691",
+    "880692",
+    "880693"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.1,
+   "rate": 0.25,
+   "rate_high": 1.0
+  }
+ ]
+}

@@ -27,6 +27,13 @@ JOIN_FOREIGN = 0.52      # the same across languages, where only concepts, count
 PER_DAY = 0.03           # added to the limit for each day since the event's last document
 WINDOW = timedelta(days=4)       # an event without news for longer takes no new document
 MERGE = 0.38             # similarity at which two events are found to be one
+STORY_GAP = timedelta(days=4)    # a story that was quiet for longer is not picked up again
+STORY_ALIKE = 0.18       # two parts of a long story need only this much likeness of words, because
+                         # their core is equal
+STORY_SHARED = 0.65      # and in two languages this much likeness of countries, concepts and names
+STORY_ONE = 0.38         # words, where a second country should be part of the core but is missing
+SPLIT_FROM = 12          # an event with fewer stories than this is never split
+SPLIT_PART = 5           # and a part needs this many stories, and a tenth of the event
 LONG_AGO = datetime.min.replace(tzinfo=UTC)
 WEIGHT = {"t": 1.0, "c": 0.8, "k": 0.6, "n": 0.7}  # words, countries, concepts, names
 
@@ -173,7 +180,7 @@ class Weights:
         return {t: v / size for t, v in raw.items()}
 
 
-def _shared(vector: dict[str, float]) -> dict[str, float]:
+def shared(vector: dict[str, float]) -> dict[str, float]:
     """The part of a vector that means the same in every language."""
     part = {t: v for t, v in vector.items() if t[0] != "t"}
     size = math.sqrt(sum(v * v for v in part.values())) or 1.0
@@ -184,6 +191,117 @@ def dot(a: dict[str, float], b: dict[str, float]) -> float:
     if len(b) < len(a):
         a, b = b, a
     return sum(v * b[t] for t, v in a.items() if t in b)
+
+
+# The topic of a headline, from its concepts, so it is the same in every language. A story has every
+# topic whose concepts it holds: all of the first set, one of the second, none of the third.
+_HIT = {"attack", "blast", "missile", "drone"}
+TOPICS: list[tuple[str, set[str], set[str], set[str]]] = [
+    ("trade truce", {"ceasefire"}, {"trade", "tariff", "trade_deal"}, set()),
+    ("truce", {"ceasefire"}, set(), {"trade", "tariff", "trade_deal"}),
+    ("attacks on ships", {"ship"}, _HIT, {"army"}),
+    ("strait", {"strait"}, set(), set()),
+    ("explosion", {"blast"}, set(), {"ship", "missile", "drone"}),
+    ("blockade", {"blockade"}, set(), set()),
+    ("airspace", {"airspace"}, set(), set()),
+    ("attacks on energy", {"attack"}, {"refinery", "energy"}, {"ship", "nuclear"}),
+    ("missiles and drones", set(), {"missile", "drone"}, {"ship", "airspace", "ceasefire"}),
+    ("military moves", {"army"}, set(), {"ceasefire", "budget"}),
+    ("sanctions", {"sanction"}, set(), set()),
+    ("export curbs", {"export", "ban"}, set(), set()),
+    ("trade deal", {"trade_deal"}, set(), {"ceasefire"}),
+    ("tariffs", {"tariff"}, set(), {"ceasefire", "trade_deal"}),
+    ("interest rates", {"rate", "central_bank"}, set(), set()),
+    ("inflation", {"inflation"}, set(), {"rate"}),
+    ("output", {"gdp"}, set(), {"budget"}),
+    ("budget", {"budget"}, set(), set()),
+    ("election", {"election"}, set(), set()),
+    ("resignation", {"resign"}, set(), set()),
+    ("coup", {"coup"}, set(), set()),
+    ("epidemic", {"epidemic"}, set(), set()),
+    ("flood", {"flood"}, set(), set()),
+    ("earthquake", {"earthquake"}, set(), set())]
+# In these a second country is part of the core: a deal with the US is not the deal with the EU.
+PAIRED = {"sanctions", "tariff", "export_control", "trade_agreement", "diplomacy"}
+# These repeat for other reasons or in other places of one country, so the words must agree more.
+STRICT = {"military moves": 0.30, "sanctions": 0.30, "tariffs": 0.30, "missiles and drones": 0.25,
+          "attacks on energy": 0.25, "budget": 0.25, "election": 0.38, "resignation": 0.30,
+          "explosion": 0.25,
+          "trade deal": 0.25, "flood": 0.30, "earthquake": 0.30, "export curbs": 0.25}
+
+
+def topics(item: Item) -> set[str]:
+    has = item.concepts
+    found = {name for name, need, one, none in TOPICS
+             if need <= has and (not one or one & has) and not none & has}
+    return found | {"export curbs"} if item.category == "export_control" else found
+
+
+@dataclass(frozen=True)
+class Core:
+    """What an event is about, from all its stories: who, what, and when."""
+    lead: str | None                 # the country that most stories name
+    countries: frozenset[str]        # those that at least half as many stories name
+    topics: frozenset[str]           # those of at least 40% of the stories
+    category: str
+    start: datetime
+    end: datetime
+    ideas: frozenset[str] = frozenset()              # concepts of at least 40% of the stories
+    languages: tuple[tuple[str, float], ...] = ()    # share of the stories in each language
+
+
+def core(event: Event) -> Core:
+    who: Counter = Counter()
+    what: Counter = Counter()
+    kind: Counter = Counter()
+    ideas: Counter = Counter()
+    tongue: Counter = Counter()
+    many = len(event.stories)
+    for story in event.stories:
+        ideas.update(story.first.concepts)
+        tongue[story.first.language] += 1
+        who.update(set(story.first.countries or story.first.lead_countries[:3]))
+        what.update(topics(story.first))
+        kind[story.first.category] += 1
+    ranked = sorted(who.items(), key=lambda p: (-p[1], p[0]))
+    top = ranked[0][1] if ranked else 0
+    days = [s.first.seen for s in event.stories]
+    return Core(ranked[0][0] if ranked else None,
+                frozenset(c for c, n in ranked if n * 2 >= top and n * 4 >= many),
+                frozenset(t for t, n in what.items() if n >= 0.4 * many),
+                min(kind, key=lambda k: (-kind[k], k)), min(days), max(event.last, max(days)),
+                frozenset(c for c, n in ideas.items() if n >= 0.4 * many),
+                tuple(sorted((k, n / many) for k, n in tongue.items())))
+
+
+def same_core(a: Core, b: Core) -> set[str]:
+    """The topics that make two events parts of one story, or an empty set.
+
+    They need a topic in common, the same countries, and no quiet gap between them. Where a second
+    country is part of the matter, the sets of countries must be equal. Elsewhere the leading
+    country of each must be in the core of the other.
+    """
+    common = a.topics & b.topics
+    if not common or not a.lead or not b.lead or max(a.start, b.start) - min(a.end, b.end) > STORY_GAP:
+        return set()
+    if a.category in PAIRED or b.category in PAIRED:
+        return set(common) if a.countries == b.countries else set()
+    same = a.lead in b.countries and b.lead in a.countries
+    return set(common) if same else set()
+
+
+def overlap(a: Core, b: Core) -> float:
+    """The share of the core countries of two events that both have, 0 to 1."""
+    return len(a.countries & b.countries) / max(1, len(a.countries | b.countries))
+
+
+def profile(event: Event) -> dict[str, float]:
+    """The words of an event: the sum of its stories' vectors, with length one."""
+    total: Counter = Counter()
+    for story in event.stories[:20] + event.stories[20:][-20:]:
+        total.update(story.vector)
+    size = math.sqrt(sum(v * v for v in total.values())) or 1.0
+    return {t: v / size for t, v in total.items()}
 
 
 FAMILY = {"infrastructure_attack": "war", "conflict": "war", "diplomacy": "war", "shipping": "war",
@@ -214,7 +332,7 @@ def similarity(a: Story, b: Story) -> float:
         return 0.0
     if one.language == two.language:
         return factor * dot(a.vector, b.vector)
-    left, right = _shared(a.vector), _shared(b.vector)
+    left, right = shared(a.vector), shared(b.vector)
     common = {t for t in left if t in right}
     if len({t for t in common if t[0] == "k"}) < 2 and not any(t[0] == "n" for t in common):
         return 0.0
@@ -238,6 +356,7 @@ class Grouper:
         self._common = max(60, weights.n // 25)   # words in more headlines than this find nothing
         self._changed: set[str] = set()           # events to compare again when merging
         self._pruned = LONG_AGO
+        self.apart: set[frozenset[str]] = set()   # events that were split, never to be joined again
 
     # -- bookkeeping ------------------------------------------------------------------------------
 
@@ -390,6 +509,8 @@ class Grouper:
             for story in sample:
                 top: dict[str, float] = {}
                 for value, other in self.neighbours(story, posting, 40):
+                    if frozenset((event.id, other.event_id)) in self.apart:
+                        continue
                     top.setdefault(other.event_id, value)
                 for other_id, value in top.items():
                     votes[other_id].append(value)
@@ -403,7 +524,124 @@ class Grouper:
             done.append((old, keep))
         return done
 
+    def merge_stories(self) -> list[tuple[str, str]]:
+        """Join the parts of long stories: events with one core. Returns (old id, kept id).
+
+        merge() compares headlines. This compares what whole events are about, so it finds the later
+        chapters of a story, which use other words. Larger events are taken first. The older id stays.
+        """
+        done: list[tuple[str, str]] = []
+        cores = {e.id: core(e) for e in self.events.values()}
+        shape: dict[str, tuple[dict, dict]] = {}
+
+        def shapes(key: str) -> tuple[dict, dict]:
+            if key not in shape:
+                whole = profile(self.events[key])
+                shape[key] = whole, shared(whole)
+            return shape[key]
+
+        homes: dict[tuple[str, str], list[str]] = defaultdict(list)
+        for event in sorted(self.events.values(), key=lambda e: (-len(e.stories), e.id)):
+            mine, best = cores[event.id], (0.0, "")
+            near = {k for t in mine.topics for c in mine.countries for k in homes[t, c]}
+            for other in sorted(near & set(self.events)):
+                if frozenset((event.id, other)) in self.apart:
+                    continue
+                if not (common := same_core(mine, cores[other])):
+                    continue
+                need = min(STRICT.get(t, STORY_ALIKE) for t in common)
+                if mine.category in PAIRED and len(mine.countries) < 2:
+                    need = max(need, STORY_ONE)     # the second country is not known
+                if all(e.stories[0].first.composed for e in (event, self.events[other])):
+                    continue
+                (whole, part), (whole2, part2) = shapes(event.id), shapes(other)
+                theirs = dict(cores[other].languages)
+                if sum(min(n, theirs.get(k, 0.0)) for k, n in mine.languages) >= 0.3:
+                    value = dot(whole, whole2) / need
+                elif len(mine.ideas & cores[other].ideas) >= 2 or (
+                        len(mine.countries) > 1 and mine.countries == cores[other].countries
+                        and not common <= set(STRICT)):
+                    value = dot(part, part2) / STORY_SHARED
+                else:
+                    value = 0.0
+                if value >= 1 and value > best[0]:
+                    best = value, other
+            keep = event.id
+            if best[1]:
+                old, keep = sorted((event.id, best[1]), key=lambda k: (
+                    min(i.order for i in self.events[k].items), k), reverse=True)
+                self._absorb(old, keep)
+                self._changed.add(keep)
+                done.append((old, keep))
+                cores[keep] = core(self.events[keep])
+                shape.pop(keep, None)
+            for topic in cores[keep].topics:
+                for country in cores[keep].countries:
+                    if keep not in homes[topic, country]:
+                        homes[topic, country].append(keep)
+        return done
+
+    def split(self) -> list[tuple[str, str]]:
+        """Take a second matter out of a large event. Returns (id of the event, id of the new part).
+
+        Only where countries deal with each other (PAIRED), because there the rule is clear: if the
+        event's main partner of the leading country is one, and enough stories name another partner
+        and not the first, or do not name the leading country at all, those stories are a part.
+        """
+        done = []
+        for event in sorted(self.events.values(), key=lambda e: e.id):
+            for _ in range(4):
+                part = self._part(event)
+                if not part:
+                    break
+                first = min((i for s in part for i in s.items), key=lambda i: i.order)
+                code = hashlib.sha256(f"split|{event.id}|{first.source}|{first.key}".encode())
+                new = Event(f"ev-{first.seen:%Y%m%d}-{code.hexdigest()[:10]}")
+                if new.id in self.events:
+                    break
+                self.events[new.id] = new
+                ids = {id(s) for s in part}
+                event.stories = [s for s in event.stories if id(s) not in ids]
+                new.stories = part
+                for story in part:
+                    story.event_id = new.id
+                    for item in story.items:
+                        self.member[item.id] = new.id
+                event.last = max(i.seen for i in event.items)
+                new.last = max(i.seen for i in new.items)
+                self.apart.add(frozenset((event.id, new.id)))
+                self._changed |= {event.id, new.id}
+                done.append((event.id, new.id))
+        return done
+
+    @staticmethod
+    def _part(event: Event) -> list[Story]:
+        if len(event.stories) < SPLIT_FROM or core(event).category not in PAIRED:
+            return []
+        named = [(s, set(s.first.countries)) for s in event.stories if s.first.countries]
+        count = Counter(c for _, found in named for c in found)
+        if not count:
+            return []
+        lead = min(count, key=lambda c: (-count[c], c))
+        need = max(SPLIT_PART, len(event.stories) // 10)
+        partners = Counter(c for _, found in named if lead in found for c in found - {lead})
+        if partners:
+            main = min(partners, key=lambda c: (-partners[c], c))
+            for other, _ in sorted(partners.items(), key=lambda p: (-p[1], p[0])):
+                part = [s for s, found in named if other in found and main not in found]
+                if other != main and len(part) >= need:
+                    return part
+        outside = Counter(c for _, found in named if lead not in found for c in found)
+        for other, _ in sorted(outside.items(), key=lambda p: (-p[1], p[0])):
+            part = [s for s, found in named if other in found and lead not in found]
+            if len(part) >= need:
+                return part
+        return []
+
     def _absorb(self, old: str, keep: str) -> None:
+        for pair in [p for p in self.apart if old in p]:    # what was split from one is split from both
+            if other := pair - {old, keep}:
+                self.apart.add(other | {keep})
         gone = self.events.pop(old)
         for story in gone.stories:
             story.event_id = keep

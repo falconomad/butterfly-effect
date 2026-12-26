@@ -13,6 +13,7 @@ No link is made here: each one has a quote and a source in data/links.csv. Metho
 from __future__ import annotations
 
 import argparse
+import calendar
 import csv
 import json
 import re
@@ -54,12 +55,21 @@ def number(text) -> float | None:
         return None
 
 
+def full_date(text: str) -> str | None:
+    """A date as the contract asks for it. A month or a year stands for its last day."""
+    if re.fullmatch(r"\d{4}", text):
+        return f"{text}-12-31"
+    if re.fullmatch(r"\d{4}-\d\d", text):
+        return f"{text}-{calendar.monthrange(int(text[:4]), int(text[5:]))[1]}"
+    return text or None
+
+
 def source(row: dict) -> dict:
     """The source of one row, in the form of docs/contracts.md."""
     by = row.get("publisher") or None
     title = f"Filing {row['accession']}" if row.get("accession") else None
     return {"url": row["source_url"], "publisher": by, "title": title,
-            "published_at": row.get("published_at") or None, "retrieved_at": "2026-12-26",
+            "published_at": full_date(row.get("published_at") or ""), "retrieved_at": "2026-12-26",
             "official": bool(OFFICIAL.search(by or "")), "language": "en"}
 
 
@@ -72,8 +82,11 @@ def load_links(folder: Path = EVIDENCE) -> list[dict]:
              for r in read_csv(folder / "links_named_again.csv")}
     out = []
     for row in read_csv(folder / "links.csv"):
-        link = {k: row[k] for k in ("from", "to", "kind", "link", "confidence", "as_of")}
-        link |= {"valid_from": None, "share": number(row["share"]), "quote": row["quote"],
+        link = {k: row[k] for k in ("from", "to", "kind", "link", "confidence")}
+        link |= {"as_of": full_date(row["as_of"]),
+                 "status": row.get("status") or "current",
+                 "newest_report": row.get("newest_report") or None, "valid_from": None,
+                 "share": number(row["share"]), "quote": row["quote"],
                  "sources": [source(row)]}
         for check in checks[row["from"], row["to"], row["kind"]]:
             if check["source_url"] != row["source_url"]:
@@ -105,6 +118,7 @@ def add_history(path: Path, links: list[dict], now: str) -> dict[str, str]:
         name = key(link)
         held.add(name)
         state = {k: link[k] for k in ("link", "confidence", "share", "as_of", "quote")}
+        state |= {"status": link["status"]} if link.get("status") else {}
         old = last.get(name)
         if old is None or old["change"] == "gone" or old["state"] != state:
             change = "new" if old is None else "back" if old["change"] == "gone" else "changed"
@@ -125,6 +139,11 @@ def add_history(path: Path, links: list[dict], now: str) -> dict[str, str]:
 def fact(row: dict, value=None) -> dict:
     return {"value": number(row["value"]) if value is None else value, "as_of": row["as_of"],
             "source": row["source_url"]}
+
+
+def ratio(part, whole) -> float | None:
+    part, whole = number(part), number(whole)
+    return round(part / whole, 4) if part is not None and whole else None
 
 
 def energy(industries: list[dict], table: dict[str, dict]) -> dict | None:
@@ -149,6 +168,7 @@ def profiles(links: list[dict], evidence: Path, impact: Path, debt_file: Path) -
             accounts[r["ticker"]] |= {"revenue": r["revenue"], "fiscal_year_end": r["fiscal_year"]}
     debts = {r["ticker"]: r for r in read_csv(debt_file)}
     us = {r["ticker"]: r for r in read_csv(evidence / "us_sales.csv")}
+    fuels = {r["ticker"]: r for r in read_csv(evidence / "fuel_costs.csv")}
     table = {r["bea_code"]: r for r in read_csv(evidence / "energy_inputs.csv")}
     industries, facts, by = defaultdict(list), defaultdict(list), defaultdict(list)
     for r in read_csv(evidence / "mapping.csv"):
@@ -172,12 +192,16 @@ def profiles(links: list[dict], evidence: Path, impact: Path, debt_file: Path) -
         def pick(kind: str, own: list = own) -> list[dict]:
             return sorted((x for x in own if x["kind"] == kind), key=lambda x: -(x["share"] or 0))
 
-        share = number(us.get(ticker, us.get(t, {})).get("us_share"))
-        older = share
-        year = us.get(ticker, us.get(t, {})).get("fiscal_year") or None
-        if newer := one("us_sales"):
-            share, year = newer["value"], newer["as_of"]
-        rate = facts[t, "floating_rate_debt"]
+        sold = us.get(ticker, us.get(t, {}))
+        limits = [number(sold.get("us_low")), number(sold.get("us_high"))]
+        fuel = fuels.get(ticker, {})
+
+        def said(measure: str, t: str = t, ticker: str = ticker) -> dict | None:
+            rows = facts[ticker, measure] or facts[t, measure]
+            return {k: rows[0][k] for k in ("quote", "as_of")} | {
+                "source": rows[0]["source_url"]} if rows else None
+
+        share = number(sold.get("us_share"))
         government = next((x for x in own if x["to"] == "US government"), None)
         profile = {
             "ticker": ticker, "name": m["Security"], "sector": m["GICS Sector"],
@@ -186,8 +210,11 @@ def profiles(links: list[dict], evidence: Path, impact: Path, debt_file: Path) -
             "segments": [{"name": r["label"], "share": number(r["value"]), "as_of": r["as_of"]}
                          for r in facts[t, "segment"]],
             "us_share": share, "non_us_share": None if share is None else round(1 - share, 4),
-            "us_share_as_of": year,
-            "us_share_in_cost_model": older,
+            "us_share_range": limits if limits[0] is not None else None,
+            "us_share_as_of": sold.get("fiscal_year") or None,
+            "us_share_basis": sold.get("basis") or None,
+            "us_share_measured_by": sold.get("measured_by") or None,
+            "us_share_before": number(sold.get("us_share_before")),
             "sales_in": [{"country": x["to"][8:], "share": x["share"], "as_of": x["as_of"]}
                          for x in pick("sells_in")],
             "assets_in": [{"country": r["label"], "share": number(r["value"]), "as_of": r["as_of"]}
@@ -202,8 +229,13 @@ def profiles(links: list[dict], evidence: Path, impact: Path, debt_file: Path) -
             | {"as_of": a.get("fiscal_year_end") or None},
             "debt": {k: number(d.get(k)) for k in ("total_debt", "debt_due_1y", "interest_expense")}
             | {"as_of": d.get("as_of") or None},
-            "floating_rate_debt": {"quote": rate[0]["quote"], "as_of": rate[0]["as_of"]}
-            if rate else None,
+            "floating_rate_debt": said("floating_rate_debt"),
+            "regulation": said("regulation"), "hedging": said("hedging"),
+            "main_plant_output": said("main_plant_output"),
+            "fuel_cost": {"value": number(fuel["fuel_cost_usd"]),
+                          "share_of_revenue": ratio(fuel["fuel_cost_usd"], fuel["revenue_usd"]),
+                          "as_of": fuel["fiscal_year"], "source": fuel["source"],
+                          "quote": fuel["quote"]} if fuel else None,
             "capital_spending": one("capital_spending"), "stocks_of_goods": one("stocks_of_goods"),
             "energy": energy(industries[ticker] or industries[t], table),
             "links": {k: n for k in ("supplier", "contract_manufacturer", "customer")
@@ -213,7 +245,9 @@ def profiles(links: list[dict], evidence: Path, impact: Path, debt_file: Path) -
                                (x["sources"][0]["publisher"] or "")), default=None),
         }
         profile["missing"] = [k for k in ("us_share", "sales_in", "plants_in", "commodities_used",
-                                          "links", "segments") if not profile[k]]
+                                          "links", "segments")
+                              if profile[k] in (None, [], {})
+                              and not (k == "us_share" and profile["us_share_range"])]
         out.append(profile)
     return out
 
@@ -259,7 +293,7 @@ class Graph:
                         continue
                     new = [*path, link]
                     whole = link["link"] if step == 1 and why.get("stated", True) else "inferred"
-                    weakest = max((x["confidence"] for x in new), key=RANK.index)
+                    weakest = max((trust(x) for x in new), key=RANK.index)
                     row = {"company": other, "steps": step, "link": whole,
                            "evidence_class": "inference" if whole == "inferred" else
                            "fact" if link["sources"][0]["official"] else "reported",
@@ -283,6 +317,12 @@ class Graph:
 
 
 RANK = ["high", "medium", "low"]
+
+
+def trust(link: dict) -> str:
+    """Confidence today: one step lower if the newest report does not name the link again."""
+    level = RANK.index(link["confidence"])
+    return RANK[min(level + (link.get("status", "current") != "current"), 2)]
 
 
 def stated(*nodes: str) -> dict[str, dict]:
@@ -314,7 +354,7 @@ def middle_east(graph: Graph) -> dict:
         "buys_oil_gas_or_fuel": graph.walk(goods, steps=1,
                                            keep=lambda x: x["kind"] == "uses_commodity"),
         "makes_oil_or_gas": [{"company": x["from"], "steps": 1, "link": "inferred",
-                              "evidence_class": "inference", "confidence": x["confidence"],
+                              "evidence_class": "inference", "confidence": trust(x),
                               "start": x["to"], "why_start": "a higher price can raise its sales",
                               "share": None, "path": [x]} for x in makes.values()],
         "note": "Buying fuel is stated by the company. That the price depends on the Middle East "
@@ -403,14 +443,19 @@ def coverage(links: list[dict], companies: list[dict]) -> dict:
     kinds = defaultdict(set)
     for x in links:
         kinds[x["kind"]].add(x["from"])
-    return {"companies": len(companies),
+    states = defaultdict(int)
+    for x in links:
+        states[x.get("status", "current")] += 1
+    return {"companies": len(companies), "by_status": dict(sorted(states.items())),
             "by_kind": {k: {"companies": len(v), "links": sum(x["kind"] == k for x in links)}
                         for k, v in sorted(kinds.items())},
             "any_link": len(set().union(*kinds.values())) if kinds else 0,
-            "by_field": {f: sum(bool(c[f]) for c in companies)
+            "us_share_range_only": sum(bool(c["us_share_range"]) and c["us_share"] is None
+                                       for c in companies),
+            "by_field": {f: sum(c[f] not in (None, [], {}) for c in companies)
                          for f in ("segments", "us_share", "sales_in", "assets_in", "plants_in",
                                    "commodities_used", "us_government", "floating_rate_debt",
-                                   "capital_spending", "stocks_of_goods", "energy")}}
+                                   "regulation", "hedging", "fuel_cost", "capital_spending", "stocks_of_goods", "energy")}}
 
 
 def save(path: Path, body: dict) -> int:
@@ -431,11 +476,17 @@ def build(data: Path, evidence: Path = EVIDENCE, impact: Path | None = None) -> 
     companies = profiles(links, evidence, impact or data.parent / "impact", data / "debt.csv")
     counts = coverage(links, companies)
     head = {"generated_at": now, "meaning": MEANING,
-            "note": "Most quotes come from annual reports for 2023. See as_of on each link."}
+            "note": "Most quotes come from annual reports for 2025 and 2026. A link that the newest "
+                    "report does not name again has the status 'not named again'. See as_of."}
     sizes = {"links.json": save(data / "site" / "links.json", head | {"links": links}),
              "companies.json": save(data / "site" / "companies.json", {
                  "generated_at": now, "coverage": counts, "companies": companies})}
     return counts | {"bytes": sizes}
+
+
+def late(link: dict) -> str:
+    status = link.get("status", "current")
+    return "" if status == "current" else f", {status}"
 
 
 def show(answer: dict, limit: int) -> None:
@@ -449,7 +500,7 @@ def show(answer: dict, limit: int) -> None:
                 print(f"  {r}")
                 continue
             path = "; ".join(f"{x['from']} {x['kind'].replace('_', ' ')} {x['to']} "
-                             f"({x['as_of']})" for x in r["path"])
+                             f"({x['as_of']}{late(x)})" for x in r["path"])
             share = f", {r['share']:.0%} of sales" if r["share"] and r["steps"] == 1 else ""
             print(f"  {r['company']}: {r['steps']} step, {r['link']}, {r['evidence_class']}, "
                   f"{r['confidence']}{share}. Path: {path}")

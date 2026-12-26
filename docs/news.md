@@ -2,6 +2,9 @@
 
     uv run python -m globalintel.events collect --data DATA     # network, 1 to 2 minutes a day
     uv run python -m globalintel.events build --data DATA       # about 80 to 110 seconds
+    uv run python -m globalintel.events todo --data DATA        # events that need a reader
+    uv run python -m globalintel.events edit FILE --data DATA   # apply a list of edits
+    uv run python -m globalintel.events prune --data DATA       # counts old rows, deletes nothing
 
 `collect` adds headlines and official posts to `DATA/engine.db`. `build` groups them into events and
 writes `DATA/site/events.json` in the form of `docs/contracts.md`. No article text is stored. No
@@ -17,6 +20,8 @@ translation service, no paid data and no AI model is used.
 | `events_group.py` | Puts documents into events and counts independent publishers |
 | `events.py` | History, status, dimensions, choice, edits, the command |
 
+The daily reading and editing is described in `docs/daily-review.md`.
+
 ## What is collected
 
 - **GDELT 2.0.** A file every 15 minutes for English pages and one for 65 other languages. We read
@@ -26,7 +31,7 @@ translation service, no paid data and no AI model is used.
 - **Backfill is a sample.** `collect --days 14 --every 60` reads one file per hour for older days.
   The first load did this for 12 to 25 December 2026. So older days hold about a third of the pages
   of a full day. `coverage` in the output file shows the files read per day.
-- A day of full files adds about 6,000 pages and roughly 5 MB. Nothing deletes old rows.
+- A day of full files adds about 6,000 pages and roughly 5 MB. Nothing deletes old rows: see Retention.
 
 ## Terms of the sources
 
@@ -53,8 +58,16 @@ are from general knowledge: check them before you sell or republish anything.
    more. A document joins the most similar event at 0.40 or more, or 0.52 across languages. An event
    with no news for 4 days takes no new document.
 4. **Merging.** Two events that become 0.38 alike are joined. The older id stays.
-5. A document never moves once it is placed, so ids stay the same from day to day. `--restart` forgets
-   all earlier grouping. Use it only after a change of the rules, because it can change ids.
+5. **Splitting.** A large event about dealings between countries is divided when at least 5 stories and
+   a tenth of it name another partner. So the Indian deals with the EU and with Canada are two events.
+6. **Long stories.** Two events are chapters of one story when they share the leading countries and a
+   main topic, lie at most 4 days apart and are alike as a whole. For sanctions, tariffs, export
+   controls, trade deals and diplomacy the second country must be the same too. A new event starts only
+   if its own core differs. The older id stays.
+7. A document moves only by a split, and each split is stored. So ids stay the same from day to day.
+   `moved` in the output file gives the present id for an id that was shown earlier and was merged.
+   `--restart` forgets all earlier grouping. Use it only after a change of the rules, because it can
+   change ids.
 
 ## What each field means
 
@@ -83,18 +96,43 @@ are from general knowledge: check them before you sell or republish anything.
 The starting values are our judgement. The six numbers are not added up for readers. The number of
 articles is in none of them. Independent publishers count only as confirmation, up to five.
 
-**Choice.** The page has a fixed number of places per category, 225 or so in all. An event needs three
+**Choice.** The page has a fixed number of places per category, 225 or so in all. Events that an
+editor has read can take up to half as many again in a category. An event needs three
 independent publishers, or two with an established newsroom, or an official source. Of two events
 that are much alike, one is shown and the other is named under `also`. The order for places uses
 significance, severity, credibility and novelty together, only inside a category.
 
-## Better titles by a person or an AI
+## Edits by a person or an AI
 
     from globalintel.events import attach_edit
     attach_edit(DATA, "ev-20261222-d95a194160", "name of the editor", title="...", summary="...")
 
-Edits are kept in `DATA/event_edits.json`, all of them, with author and time. The next `build` shows
-the newest one and keeps the automatic text under `original`.
+| Field | Effect at the next build |
+| --- | --- |
+| `title`, `summary`, `category` | Replace the automatic ones |
+| `impact_id` | Links the event to the file with that name in `shocks/` |
+| `merge_into` | The event becomes a part of the event with this id |
+| `hide` | The event is not shown. The text is the reason |
+
+- All edits are kept in `DATA/event_edits.json`, with author and time. The newest one counts. An empty
+  `merge_into` or `hide` takes it back.
+- The automatic title and category stay under `original`, in the edit and in the event.
+- Merges by an editor are applied at each build and are not written into the grouping itself.
+- An edit with a link, an angle bracket, an em-dash, an unknown category or an unknown file is refused.
+- `todo` lists an edited event again when its history has a new entry, or when at least 5 documents and
+  30% of its documents came after the edit.
+
+## Retention
+
+- The store of documents is append-only by design: the database itself refuses to delete a row. Other
+  parts of the project rely on that, so `prune` does not go around it. It only counts the GDELT rows
+  that are older than 60 days and belong to no shown or edited event.
+- On 26 December 2026 the count is 0, because the oldest row is of 12 December. `engine.db` has 188 MB.
+  At about 5 MB a day it grows by some 1.8 GB a year.
+- **Proposal, not built:** write GDELT rows into one file per month, `news-2027-01.db`, with the same
+  rules. After 60 days copy the rows of kept events into `news-kept.db` and move the whole month file to
+  an archive. No row is ever deleted from a file, and the main store stays small. This needs a change in
+  `store.py` and in `load`, and a decision by the owner. There is no hurry before March 2027.
 
 ## Measured quality
 
@@ -117,26 +155,61 @@ in `study/news/`.
 - Of 30 pairs that the first version called copies of one text, 18 were. The rule is now stricter, but
   the new copies were not labelled.
 
-**Shown events.**
+The table above is from before the story layer. With it, on the same labels: test half precision 0.88,
+recall 0.88, F1 0.88. Development half precision 0.73, recall 0.83, F1 0.78. So more pairs are joined
+that belong together, and a few more that do not. The story layer was built on the same days as these
+pairs, so this is not a clean test.
 
-| | First sample, before | Second sample, after | Unseen events, after |
-| --- | --- | --- | --- |
-| Events | 120 | 110 | 36 |
-| On a subject that matters here | 0.78 | 0.90 | 0.86 |
-| Right category | 0.82 | 0.95 | 0.83 |
-| Same matter as another shown event | 0.26 | 0.26 | 0.31 |
-| Title readable, in English and to the point | 0.93 | 0.81 | 0.78 |
+**Shown events, clean test.** Documents of 9 to 22 November 2026 were loaded only for this. The page was
+built from them with the old and with the new rules, after the new rules were frozen. All events of both
+pages were labelled.
 
-- **Trust the last column most.** The reader saw earlier versions of the list behind the second sample
-  while improving the rules. The last column holds all 36 events that the next run added. It is small.
-- **Duplicates did not improve.** Long stories, such as a truce or a run of tanker attacks, still
-  show up as two to five events.
-- **Titles got worse.** About one event in ten has no English headline. Some others are vague or old.
+| | Old rules | New rules |
+| --- | --- | --- |
+| Events | 214 | 218 |
+| Same matter as another shown event | 0.35 | 0.30 |
+| Could go without loss, one per matter kept | 0.24 | 0.20 |
+| On a subject that matters here | 0.91 | 0.91 |
+| Right category | 0.87 | 0.87 |
+| Title readable, in English and to the point | 0.83 | 0.80 |
+
+- **The rules alone help only a little.** Merged events free places, and the next events in line are
+  often repeats too. Titles got slightly worse: 24 events had no English headline, before 12.
+- An earlier test period, 25 November to 8 December, gave 0.36 before and 0.34 after for repeats. The
+  choice rule was then changed with its labels, so it is no clean test of the final rules.
+- One AI reader did all of it and knew which page was which. A strict count of "same matter": six
+  separate attacks on tankers in the Gulf count as repeats.
+
+**The live list after the editing pass**, 26 December 2026. The editor judged its own work, so read
+this as what the pass aims at, not as proof.
+
+| | Before, two samples | After rules and editing |
+| --- | --- | --- |
+| Events | 120 and 110 | 240 |
+| Same matter as another shown event | 0.26 and 0.26 | 0.10 |
+| Could go without loss, one per matter kept | not counted | 0.07 |
+| On a subject that matters here | 0.78 and 0.90 | 0.98 |
+| Right category | 0.82 and 0.95 | 0.99 |
+| Title readable, in English and to the point | 0.93 and 0.81 | 0.99 |
+
+- The pass wrote edits for 355 events: 62 merges, 47 hidden, the others with a new title
+  and summary. It took several rounds, because freed places fill again.
+- Every number in the new titles and summaries was searched by a script in the headlines of its event.
+  All were found, apart from one that is a change of unit. Names and claims were not checked this way.
+- Without the daily review the list falls back to the values of the rules alone.
+
+Older samples are kept in `study/news/`, also a check of 36 unseen events (repeats 0.31, titles 0.78).
 
 ## Limits
 
 - Headlines only. A wrong or misleading headline gives a wrong event.
-- Large stories can take in nearby ones. One event holds most of the Indian trade deals of December.
+- Large stories can take in nearby ones, and some events are a theme more than an event, such as
+  "US inflation in December".
+- Separate attacks in one war or one sea are hard to tell from one long story, for rules and readers.
+- An edited title does not change by itself. If nobody follows `docs/daily-review.md`, numbers in it
+  get old.
+- A word can have two senses in another language. The Turkish word for strait also means throat, and let
+  a crime story in.
 - Word rules miss new expressions and rarer languages. They still let through some gold prices,
   opinion pieces and local matters.
 - `history` depends on wording. A real change told in old words is missed, and a new phrase for an old

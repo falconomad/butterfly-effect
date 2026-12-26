@@ -77,5 +77,84 @@
    "backtest/results2018/backtest-late-2018.csv": "8673ff00526097ee6e781548bf6c6c12b5004d2991f65835f2ef1ab8f4ef71bc"
   },
   "run_at": "2026-12-26T12:07:08Z"
+ },
+ {
+  "n": 6,
+  "sample": "6 companies",
+  "pairs": [
+   {
+    "ticker": "F",
+    "reported_usd_m": 1000.0,
+    "ours_low": 303.651,
+    "ours_central": 496.86,
+    "ours_high": 864.081,
+    "ratio": 0.49686,
+    "inside": false,
+    "url": "https://finance.yahoo.com/news/ford-13-companies-lost-over-100000529.html"
+   },
+   {
+    "ticker": "GM",
+    "reported_usd_m": 1000.0,
+    "ours_low": 295.801,
+    "ours_central": 483.485,
+    "ours_high": 746.455,
+    "ratio": 0.483485,
+    "inside": false,
+    "url": "https://finance.yahoo.com/news/ford-13-companies-lost-over-100000529.html"
+   },
+   {
+    "ticker": "MMM",
+    "reported_usd_m": 10.0,
+    "ours_low": 10.2632,
+    "ours_central": 17.9083,
+    "ours_high": 37.7651,
+    "ratio": 1.7908300000000001,
+    "inside": false,
+    "url": "https://www.investing.com/news/stock-market-news/factbox-impact-of-uschina-trade-tariffs-on-us-companies-1551626?ampMode=1"
+   },
+   {
+    "ticker": "CAT",
+    "reported_usd_m": 300.0,
+    "ours_low": 150.466,
+    "ours_central": 179.357,
+    "ours_high": 328.708,
+    "ratio": 0.5978566666666667,
+    "inside": true,
+    "url": "https://finance.yahoo.com/news/ford-13-companies-lost-over-100000529.html"
+   },
+   {
+    "ticker": "CMI",
+    "reported_usd_m": 250.0,
+    "ours_low": 74.8621,
+    "ours_central": 93.8052,
+    "ours_high": 155.799,
+    "ratio": 0.3752208,
+    "inside": false,
+    "url": "https://finance.yahoo.com/news/ford-13-companies-lost-over-100000529.html"
+   },
+   {
+    "ticker": "LII",
+    "reported_usd_m": 10.0,
+    "ours_low": 27.1501,
+    "ours_central": 33.6086,
+    "ours_high": 42.0933,
+    "ratio": 3.36086,
+    "inside": false,
+    "url": "https://finance.yahoo.com/news/ford-13-companies-lost-over-100000529.html"
+   }
+  ],
+  "effect": 0.5473583333333334,
+  "within_2x": 2,
+  "inside_range": 1,
+  "p_corrected": null,
+  "tests_in_family": 8,
+  "status": "inconclusive",
+  "plan_sha256": "c973b6e620975f6f3bd4fc42a674477fef72af5dbabd78ae7d9f1384e8ad00ed",
+  "inputs": {
+   "backtest/results2018/backtest-2019.csv": "0c9f8bd65df5c557fc6b173258d80de230d96b8d9fdd1029aeee3faeb4d74e4d",
+   "backtest/results2018/backtest-july-2018.csv": "003929b02c21acbb8a62198b75ad4fca860608bd41ceda4b63a4b1e40081b656",
+   "backtest/results2018/backtest-late-2018.csv": "8673ff00526097ee6e781548bf6c6c12b5004d2991f65835f2ef1ab8f4ef71bc"
+  },
+  "run_at": "2026-12-26T13:35:09Z"
  }
 ]

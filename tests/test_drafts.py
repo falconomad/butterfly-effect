@@ -134,7 +134,7 @@ def test_find_writes_a_draft_and_keeps_a_persons_edit(tmp_path):
 @pytest.mark.parametrize("answer", [
     lambda _: httpx.Response(429), lambda _: httpx.Response(403),
     lambda r: httpx.Response(302, headers={"location": "https://check.example.org/"})
-    if "federalregister" in r.url.host else httpx.Response(200, text="Are you a person?")])
+    if "govinfo" in r.url.host else httpx.Response(200, text="Are you a person?")])
 def test_a_site_that_says_no_is_not_asked_again_and_no_number_is_made(tmp_path, answer):
     title = "Notice of Action in Section 301 Investigation: {}'s Acts, Policies, and Practices"
     db = store(tmp_path / "e.db", notices=[
@@ -142,7 +142,8 @@ def test_a_site_that_says_no_is_not_asked_again_and_no_number_is_made(tmp_path, 
         ("2026-2", title.format("Nicaragua"), "2026-12-02", {})])
     read, calls = reader(tmp_path / "text", answer)
     result = drafts.find(db, tmp_path, "2026-12-01", read, TODAY)
-    assert len([c for c in calls if "federalregister" in c]) == 1
+    assert [c for c in calls if "govinfo" in c] == [
+        "https://www.govinfo.gov/content/pkg/FR-2026-12-01/html/2026-1.htm"]
     names = [d["draft"] for d in result["documents"]]
     assert len(names) == 2 and all(names)
     for name in names:
@@ -162,8 +163,9 @@ def test_a_late_print_joins_the_older_post(tmp_path):
 
 def test_other_sites_are_refused(tmp_path):
     read, calls = reader(tmp_path, page)
-    with pytest.raises(drafts.Blocked):
-        read.get("https://www.sec.gov/x")
+    for url in ("https://www.sec.gov/x", "https://www.federalregister.gov/raw/1.txt"):
+        with pytest.raises(drafts.Blocked):
+            read.get(url)
     assert calls == []
 
 
@@ -179,7 +181,150 @@ def test_federal_register_text_is_read(tmp_path):
     assert [(c["countries"], c["rate"]) for c in draft["channels"]] == [(["NI"], 0.15)]
 
 
+TITLE = "Notice of Action: Brazil's Acts, Policies, and Practices"
+NOTICE = """<pre>DATES: The duty applies to goods entered on or after July 22, 2026.
+    The Trade Representative shall impose a tariff of 25 percent on all goods of
+Brazil, with exemptions for certain goods.
+Annex I
+[GRAPHIC] [TIFF OMITTED] TN20JY26.001
+</pre>"""
+LIST = """(ii) As provided in heading 9903.05.03, the duty shall not apply to articles the product of
+Brazil that are classifiable in the following subheadings: 0901.11.00 2009.11.00 2709.00.10
+(v) As provided in heading 9903.05.06, the duty shall not apply to articles the product of Brazil
+for use in pharmaceutical applications, classifiable in the following provisions: 2922.11.00"""
+
+
+def test_a_list_that_is_a_picture_is_read_and_marked(tmp_path, monkeypatch):
+    monkeypatch.setattr(drafts, "pdf_text", lambda _: "Federal Register page 1\f")
+    monkeypatch.setattr(drafts, "scans", lambda _, pages: dict.fromkeys(pages, LIST))
+    db = store(tmp_path / "e.db", notices=[("2026-1", TITLE, "2026-07-20", {})])
+    read, calls = reader(tmp_path / "text", lambda _: httpx.Response(200, text=NOTICE))
+    name = drafts.find(db, tmp_path, "2026-07-01", read, TODAY)["documents"][0]["draft"]
+    assert [c.rsplit("/", 2)[1:] for c in calls] == [["html", "2026-1.htm"], ["pdf", "2026-1.pdf"]]
+    draft = json.loads((tmp_path / "drafts" / f"{name}.json").read_text())
+    channel, = draft["channels"]
+    assert (channel["countries"], channel["rate"]) == (["BR"], 0.25)
+    assert channel["exclude_hs"] == ["090111", "200911", "270900"]  # not the medicine goods
+    assert draft["effective"] == "2026-07-22"
+    assert any("from a picture" in c for c in draft["needs_check"])
+
+
+def test_pages_that_cannot_be_read_are_reported(tmp_path, monkeypatch):
+    monkeypatch.setattr(drafts, "pdf_text", lambda _: "Federal Register page 1\f")
+    monkeypatch.setattr(drafts, "scans", lambda *_: {})
+    db = store(tmp_path / "e.db", notices=[("2026-1", TITLE, "2026-07-20", {})])
+    read, _ = reader(tmp_path / "text", lambda _: httpx.Response(200, text=NOTICE))
+    name = drafts.find(db, tmp_path, "2026-07-01", read, TODAY)["documents"][0]["draft"]
+    draft = json.loads((tmp_path / "drafts" / f"{name}.json").read_text())
+    assert "1 pages are pictures and were not read." in draft["needs_check"]
+
+
+def test_a_proposed_rate_is_read_and_its_alternative_is_not():
+    made, _, checks = built(
+        "The Trade Representative proposes to determine that action is appropriate and that it "
+        "includes considering to apply tariffs on all goods of Malaysia of up to 18 percent, net of "
+        "existing Section 301 tariffs.\nAlternatively, the Trade Representative proposes to consider"
+        " applying a tariff of up to 25 percent on all products of Malaysia.")
+    assert [(c["rate"], c["countries"], c["hs"]) for c in made] == [(0.18, ["MY"], ["*"])]
+    assert any(c.startswith("cap: ") for c in checks) and any("0.25" in c for c in checks)
+
+
+def test_rows_that_free_a_good_for_one_use_are_not_exempt():
+    annex = ("ANNEX\nAll products listed in this Annex are not covered by the proposed action.\n"
+             "0901.11.00  Coffee\n2922.11.00  Monoethanolamine  Pharma\n8411.11.40  Turbines Aireraft")
+    reading = extract.read("Text.", URL, [{"url": URL, "text": annex}])
+    assert reading.exempt_hs == ["090111"]
+
+
+def test_a_changed_rate_is_tied_to_the_earlier_order(tmp_path):
+    first = order("All articles that are products of Canada shall be subject to an additional 25 "
+                  "percent ad valorem rate of duty, effective March 4, 2026.")
+    second = order("Section 2(a) of Executive Order 14193 is amended by striking the words “25 "
+                   "percent” and inserting in lieu thereof the words “35 percent”.")
+    act = {"type": "Presidential Document", "executive_order_number": "14193"}
+    db = store(tmp_path / "e.db",
+               posts=[("1", "Imposing Duties on the Northern Border", "2026-11-02", first),
+                      ("2", "Amendment to Duties on the Northern Border", "2026-12-20", second)],
+               notices=[("2026-7", "Imposing Duties on the Northern Border", "2026-11-05",
+                         {**act, "signing_date": "2026-11-02"})])
+    link = sqlite3.connect(db)  # two orders have two addresses
+    link.execute("UPDATE document SET url='https://www.whitehouse.gov/one/' WHERE source_key LIKE "
+                 "'%p=1'")
+    link.commit()
+    read, _ = reader(tmp_path / "text", page)
+    listed = drafts.find(db, tmp_path, "2026-11-01", read, TODAY)["documents"]
+    old, new = (json.loads((tmp_path / "drafts" / f"{d['draft']}.json").read_text())
+                for d in listed)
+    assert [(c["rate"], c["countries"]) for c in new["channels"]] == [(0.35, ["CA"])]
+    assert new["changes"][0]["events"] == [old["id"]]
+    assert new["replaced"][0]["event"] == old["id"]
+    assert "25% becomes 35% in Executive Order 14193" in new["summary"]
+    assert any(f"changes the event {old['id']}" in c for c in new["needs_check"])
+
+
 # ------------------------------------------------------------------ the gate
+
+
+GOODS = {"countries": ["*"], "hs": ["2701"]}
+KINDS = [  # one correct channel of each kind, and the passage that states its number
+    ({"type": "export_limit", "share": 0.35, **GOODS}, "35 percent of sales"),
+    ({"type": "foreign_sales_limit", "share": 0.75, **GOODS}, "75 percent of sales"),
+    ({"type": "input_price", "change": -0.2, "bea": ["2121"]}, "prices fell by 20 percent"),
+    ({"type": "freight", "rate": 0.024, **GOODS}, "2.4 percent of the value"),
+    ({"type": "supply_loss", "share": 0.4, "months": 6, "users": ["331"], **GOODS},
+     "40 percent for 6 months"),
+    ({"type": "interest_rate", "change": 0.0025}, "raise the target range by 1/4 percentage point"),
+    ({"type": "interest_rate", "change": -0.005}, "lower the rate by 50 basis points"),
+    ({"type": "currency", "change": -0.1, "countries": ["JP"]}, "the yen fell 10 percent"),
+    ({"type": "demand", "change": -0.05, "buyer": "defence"}, "a cut of 5 percent"),
+]
+
+
+def with_channel(channel, words):
+    name = drafts.NUMBER[channel["type"]]
+    fields = [name] + (["months"] if channel["type"] == "supply_loss" else [])
+    event = {"id": "x", "title": "T", "summary": "S", "status": "in force",
+             "first_public": "2026-12-01", "as_of": "2026-12-26", "compared_with": "no duty",
+             "sources": [{"url": URL, "what it shows": "The text."}], "assumptions": [],
+             "channels": [channel], "evidence": [
+                 {"field": f"channels[0].{f}", "quote": words, "url": URL} for f in fields]}
+    return event, {"x": {"url": URL, "text": f"It says {words} here.", "annexes": []}}
+
+
+@pytest.mark.parametrize("channel, words", KINDS)
+def test_every_kind_of_channel_has_its_rules(channel, words):
+    event, texts = with_channel(channel, words)
+    assert drafts.judge(event, texts, [], None)["reasons"] == ["The figures were not calculated."]
+    name = drafts.NUMBER[channel["type"]]
+    for change in (3.0, "much"):  # far outside, and not a number
+        event["channels"] = [{**channel, name: change}]
+        assert len(drafts.judge(event, texts, [], None)["reasons"]) > 1
+    event["channels"] = [{**channel, name: channel[name] * 0.9}]  # not what the passage says
+    assert any("does not contain" in r for r in drafts.judge(event, texts, [], None)["reasons"])
+
+
+@pytest.mark.parametrize("n, key", [(0, "countries"), (0, "hs"), (2, "bea"), (4, "users"),
+                                    (4, "months"), (7, "countries"), (8, "buyer")])
+def test_a_channel_without_a_needed_field_is_a_fault(n, key):
+    channel = {k: v for k, v in KINDS[n][0].items() if k != key}
+    assert drafts.valid(with_channel(channel, KINDS[n][1])[0])
+
+
+def test_one_document_on_two_sites_is_one_source():
+    one = "https://www.federalregister.gov/documents/2026/07/20/2026-14542/notice-of-action"
+    two = "https://www.govinfo.gov/content/pkg/FR-2026-07-20/pdf/2026-14542.pdf"
+    assert drafts.address(one) == drafts.address(two) == "2026-14542"
+
+
+def test_other_kinds_are_calculated_and_repeats_are_found():
+    event, texts = with_channel(*KINDS[2])
+    assert drafts.judge(event, texts, [], engine())["status"] == "passed"
+    twin = {**event, "id": "by-hand", "sources": [{"url": "https://example.org/"}]}
+    assert any("same kind (input_price)" in r for r in drafts.judge(
+        event, texts, [twin], engine())["reasons"])
+    event, texts = with_channel(*KINDS[8])  # these tables hold no purchases by buyer
+    assert any("could not calculate" in r for r in drafts.judge(
+        event, texts, [], engine())["reasons"])
 
 
 def engine(imports=20.0, used=40.0):

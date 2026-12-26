@@ -14,13 +14,16 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
+import os
 import re
 import shutil
 import sqlite3
 import subprocess
 import tempfile
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -33,14 +36,24 @@ from . import timeline
 from .http import Client
 
 LABEL = "Automatic, not yet reviewed"
-HOSTS = {"www.federalregister.gov", "www.whitehouse.gov"}
+# The Federal Register's own site turns programs away. govinfo.gov is the official copy.
+HOSTS = {"www.govinfo.gov", "www.whitehouse.gov"}
+MAX_SCANS = 150         # pages of one document that are read from pictures
 STATUSES = {"in force", "signed, not in force yet", "passed, not signed", "proposed", "suspended",
             "withdrawn", "ended"}
 FIELDS = ("id", "title", "summary", "status", "first_public", "as_of", "sources", "assumptions",
           "channels")
+# Channel type: its number, and the lowest and highest value that needs no person.
 NUMBER = {"import_duty": "rate", "export_limit": "share", "foreign_sales_limit": "share",
-          "input_price": "change"}
-MAX_RATE = 2.0          # a duty above 200% needs a person
+          "input_price": "change", "supply_loss": "share", "freight": "rate",
+          "interest_rate": "change", "currency": "change", "demand": "change"}
+RANGE = {"import_duty": (0.0, 2.0), "input_price": (-0.9, 2.0), "interest_rate": (-0.05, 0.05),
+         "currency": (-0.5, 0.5), "demand": (-1.0, 1.0)}  # the others: 0 to 1
+NEEDS = {"import_duty": ("countries", "goods"), "export_limit": ("countries", "goods"),
+         "foreign_sales_limit": ("countries", "goods"), "freight": ("countries",),  # all goods by sea
+         "supply_loss": ("countries", "goods", "users", "months"), "input_price": ("bea",),
+         "interest_rate": (), "currency": ("countries",), "demand": ("buyer",)}
+BUYERS = {"consumer", "investment", "exports", "defence", "federal_civil", "state_local"}
 MAX_DUTY = 500e9        # dollars a year. The whole April 2025 plan is about this large
 MIN_DUTY = 1e6          # below this the codes or countries probably miss the trade
 MAX_LOSS = 5.0          # percent of revenue of one company
@@ -58,6 +71,10 @@ WATCH = [(re.compile(pattern, re.IGNORECASE), why) for pattern, why in [
     (r"Entity List|Unverified List|Military End.User", "names companies, gives no figure"),
     (r"Notice of Final Determination: Case", "a decision about one company"),
 ]]
+# Where the tariff lists of a notice begin: the title of an annex, or a tariff table.
+ANNEX_TITLE = re.compile(r"^ *(?:Annex|ANNEX)(?: (?:[A-Z]|[IVX]+|\d+))?[ :.]*$|^-{60,}\n.*Rates of [Dd]uty",
+                         re.MULTILINE)
+CHANGES = re.compile(r"\b(?:modif\w+|amend\w+|suspension|extension|terminat\w+)\b", re.IGNORECASE)
 MEASURE_WORDS = re.compile(
     r"rates? of duty|duty rate|ad valorem|additional dut(?:y|ies)|\btariffs?\b|duty-free"
     r"|excluded from importation|collection of duties", re.IGNORECASE)
@@ -127,6 +144,7 @@ def documents(db: Path, since: str) -> list[dict]:
             (date.fromisoformat(p["published"][:10]) - date.fromisoformat(signed)).days) <= 7]
         if near and record["type"] == "Presidential Document":
             near[0]["prints"].append({"url": row["url"], "number": record["document_number"],
+                                      "published": row["published"][:10],
                                       "act": act_name(record)})
             continue
         out.append({"id": f"fr-{record['document_number']}", "source": "federal_register",
@@ -213,11 +231,14 @@ class Blocked(Exception):
 
 
 class Reader:
-    """Fetches full text and annexes from the two official sites, politely and once."""
+    """Fetches full text and annexes from the two official sites, politely and once.
+
+    White House orders come from whitehouse.gov, Federal Register documents from govinfo.gov.
+    """
 
     def __init__(self, folder: Path, client: Client | None = None, offline: bool = False) -> None:
         self.folder, self.offline = folder, offline
-        self.client = client or Client(spacing=1.0)
+        self.client = client or Client(spacing=2.0)
         self.closed: dict[str, str] = {}  # site: why we stopped asking it
 
     def get(self, url: str) -> httpx.Response:
@@ -259,19 +280,54 @@ class Reader:
                 page = self.get(doc["url"]).text
                 for link in annex_links(page, doc["url"]):
                     try:
-                        out["annexes"].append({"url": link, "text": pdf_text(
-                            self.get(link).content)})
+                        out["annexes"].append({"url": link, **annex_pages(
+                            self.get(link).content, every=True)})
                     except Blocked as exc:
                         out["missing"].append(f"The annex {link} could not be read: {exc}.")
+                if not out["annexes"] and re.search(r"\bAnnex\b", doc["text"]):
+                    self.annex_in_print(doc, out)
             else:
-                raw = self.get(doc["record"]["raw_text_url"]).text
-                out["text"] = unwrap(raw)
-                out["annexes"] = [{"url": doc["url"], "text": annex} for annex in [
-                    raw[m.start():] for m in [re.search(r"^\s*Annex\b.*$", raw, re.MULTILINE)] if m]]
+                record = doc["record"]
+                day = (record.get("publication_date") or doc["published"])[:10]
+                raw = self.get(govinfo(day, record["document_number"], "html")).text
+                begins = ANNEX_TITLE.search(raw)
+                out["text"] = unwrap(raw[:begins.start()] if begins else raw)
+                tail = layout(raw[begins.start():]) if begins else ""
+                if extract.codes_in(tail):
+                    out["annexes"].append({"url": doc["url"], "text": tail})
+                if "[GRAPHIC]" in raw:  # the lists are pictures here, and pages of the PDF
+                    self.annex(govinfo(day, record["document_number"], "pdf"), out,
+                               "" if extract.codes_in(tail) else tail.strip()[:3000])
         except Blocked as exc:
             out["missing"].append(f"The full text could not be read: {exc}.")
         write(path, out)
         return out
+
+
+    def annex(self, link: str, out: dict, title: str = "") -> None:
+        """Adds the lists of a PDF. title: words of the text edition that say what a list is for."""
+        try:
+            found = annex_pages(self.get(link).content)
+        except Blocked as exc:
+            out["missing"].append(f"The annex {link} could not be read: {exc}.")
+            return
+        out["missing"] += found.pop("missing", [])
+        if found["text"]:
+            found["text"] = f"{title}\n{found['text']}".lstrip()
+            out["annexes"].append({"url": link, **found})
+
+    def annex_in_print(self, doc: dict, out: dict) -> None:
+        """Some annexes are only in the Federal Register's print of a White House order."""
+        for item in doc["prints"]:
+            self.annex(govinfo(item["published"], item["number"], "pdf"), out)
+        if not out["annexes"]:
+            out["missing"].append("The order names an annex that was not found.")
+
+
+def govinfo(day: str, number: str, form: str) -> str:
+    """The official copy of a Federal Register document. form: "html" or "pdf"."""
+    end = "htm" if form == "html" else form
+    return f"https://www.govinfo.gov/content/pkg/FR-{day}/{form}/{number}.{end}"
 
 
 def annex_links(page: str, base: str) -> list[str]:
@@ -279,6 +335,69 @@ def annex_links(page: str, base: str) -> list[str]:
     found = [urljoin(base, x) for x in re.findall(r'href="([^"]+\.pdf)"', page, re.IGNORECASE)]
     return [x for x in dict.fromkeys(found) if urlsplit(x).hostname == "www.whitehouse.gov"
             and not re.search(r"/(?:eo|proc)-\d+\.pdf$", x)]
+
+
+def annex_pages(content: bytes, every: bool = False) -> dict:
+    """{"text"} of the pages that hold tariff codes, or of all pages.
+
+    Pages that are only a picture are read with tesseract if it is installed, and marked "scanned".
+    """
+    try:
+        pages = pdf_text(content).removesuffix("\f").split("\f")
+    except Blocked:
+        if not shutil.which("pdftotext"):
+            raise
+        pages = [""] * scan_count(content)
+    pictures = [n for n, page in enumerate(pages) if len(page.split()) < 80
+                and not extract.codes_in(page)]
+    out: dict = {"text": ""}
+    images = scans(content, pictures) if pictures else {}
+    if len(images) < len(pictures) and not any(extract.codes_in(p) for p in pages):
+        out["missing"] = [f"{len(pictures) - len(images)} pages are pictures and were not read."]
+    for n, page in images.items():
+        if extract.codes_in(page):
+            pages[n] = page
+            out["scanned"] = True
+    kept = [p for p in pages if every or len(extract.codes_in(p)) >= 3
+            or len(extract.HEADING99.findall(p)) >= 3]
+    out["text"] = "\n\f".join(kept)
+    if every and not out["text"].strip():
+        raise Blocked("the PDF holds no text")
+    if every:
+        out.pop("missing", None)
+    return out
+
+
+def scan_count(content: bytes) -> int:
+    done = subprocess.run(["pdfinfo", "-"], input=content, capture_output=True, timeout=60,
+                          check=False)
+    match = re.search(rb"Pages:\s+(\d+)", done.stdout)
+    return int(match[1]) if match else 0
+
+
+def scans(content: bytes, pages: list[int]) -> dict[int, str]:
+    """Text of page pictures by text recognition. Single characters can be wrong."""
+    if not (shutil.which("tesseract") and shutil.which("pdftoppm")) or len(pages) > MAX_SCANS:
+        return {}
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "a.pdf"
+        path.write_bytes(content)
+
+        def one(n: int) -> tuple[int, str]:
+            image = Path(folder) / f"p{n}"
+            try:
+                subprocess.run(["pdftoppm", "-r", "200", "-gray", "-png", "-singlefile", "-f",
+                                str(n + 1), "-l", str(n + 1), str(path), str(image)],
+                               capture_output=True, timeout=60, check=True)
+                done = subprocess.run(
+                    ["tesseract", f"{image}.png", "-", "--psm", "6"], capture_output=True,
+                    timeout=90, check=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+            except (subprocess.SubprocessError, OSError):
+                return n, ""
+            return n, done.stdout.decode("utf-8", "replace")
+
+        with ThreadPoolExecutor(3) as pool:
+            return {n: text for n, text in pool.map(one, pages) if text.strip()}
 
 
 def pdf_text(content: bytes) -> str:
@@ -291,10 +410,17 @@ def pdf_text(content: bytes) -> str:
     return done.stdout.decode("utf-8", "replace")
 
 
+def layout(text: str) -> str:
+    """A table of the Federal Register's text edition, with blanks for the rows of dots."""
+    text = re.sub(r"<[^>\n]{1,200}>|\[\[Page \d+\]\]|\[GRAPHIC\].*", "", html.unescape(text))
+    text = re.sub(r"^( *)''", r"\1", text.replace("``", "''"), flags=re.MULTILINE)
+    return re.sub(r"\.{3,}", "    ", text)
+
+
 def unwrap(text: str) -> str:
     """Federal Register text: drop markup and page marks, join the lines of a paragraph."""
     text = re.sub(r"<[^>\n]{1,200}>|\[\[Page \d+\]\]", "", text)
-    text = text.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+    text = re.sub(r"\[GRAPHIC\].*", "", html.unescape(text))
     parts = re.split(r"\n\s*\n|\n(?= {4}\S)", text)
     return "\n".join(" ".join(p.split()) for p in parts if p.strip())
 
@@ -335,6 +461,12 @@ def who(rate: float, channels: list[dict]) -> str:
     return f" for {len(codes)} countries"
 
 
+def first_sentence(text: str) -> str:
+    """Up to 300 characters. The stop in "U.S. Trade Representative" ends no sentence."""
+    first = re.split(r"(?<!\bU\.S)\. (?=[A-Z])", text.strip())[0][:300]
+    return first and first.rstrip(".") + "."
+
+
 def percent(value: float) -> str:
     return f"{value * 100:.4g}%"
 
@@ -343,14 +475,31 @@ def make(docs: list[dict], texts: list[dict], kind: str, today: date) -> dict:
     """One draft from one document, or from notices of one measure published on one day."""
     lead, text = docs[0], texts[0]
     whole = " ".join(t["text"] for t in texts)
-    reading = extract.read(text["text"], lead["url"], text["annexes"]) if text["text"] else (
-        extract.Reading())
-    channels, evidence, checks = extract.channels(reading)
+    reading, channels, evidence, checks = extract.Reading(), [], [], []
+    for part, doc in zip(texts, docs, strict=True):  # several notices of one day: one draft
+        if not part["text"]:
+            continue
+        one = extract.read(part["text"], doc["url"], part["annexes"])
+        more, proof, notes = extract.channels(one)
+        for n, channel in enumerate(more):
+            twin = next((c for c in channels if all(c[k] == channel[k] for k in (
+                "rate", "countries", "hs"))), None)
+            if twin:  # the same duty, printed twice
+                twin["exclude_hs"] = sorted({*twin["exclude_hs"], *channel["exclude_hs"]})
+                continue
+            evidence += [{**e, "field": f"channels[{len(channels)}].rate"} for e in proof
+                         if e["field"] == f"channels[{n}].rate"]
+            channels.append(channel)
+        checks += notes
+        reading.add(one)
     if kind != "tariff":
         channels, evidence = [], []
         checks = ["The rules read duty rates only. The size of this measure needs a person."]
     for part in texts:
         checks += part["missing"]
+    if any(a.get("scanned") for t in texts for a in t["annexes"]):
+        checks.append("A list was read from a picture by text recognition. Compare its codes with "
+                      "the source.")
     if lead["source"] == "federal_register" and not text["text"]:
         checks.append("Only the title and the abstract were read.")
         channels = []
@@ -380,10 +529,6 @@ def make(docs: list[dict], texts: list[dict], kind: str, today: date) -> dict:
             r.before is not None or r.ends for r in reading.rates):
         checks.append("It changes an earlier order. The rates are compared with no duty at all. "
                       "Against the day before, the change can be smaller.")
-    for rate in reading.rates:
-        if rate.where == "replacement" and rate.before is not None:
-            checks.append(f"A rate in an earlier order changes from {percent(rate.before)} to "
-                          f"{percent(rate.rate)}. Find its countries and goods in that order.")
     if any(r.ends for r in reading.rates):
         checks.append("It also takes goods off an earlier duty. They are listed in `lifted`.")
     if re.search(r"USMCA|United States-Mexico-Canada Agreement", whole) and any(
@@ -407,7 +552,7 @@ def make(docs: list[dict], texts: list[dict], kind: str, today: date) -> dict:
     said = [percent(rate) + who(rate, channels) for rate in rates]
     summary = (f"{what} extra duties of {', '.join(said[:6])}"
                f"{' and others' if len(rates) > 6 else ''}." if rates else
-               (docs[0].get("abstract") or "").split(". ")[0][:300] or
+               first_sentence(docs[0].get("abstract") or "") or
                "The document changes trade rules. No rate was read from it.")
     if begins:
         summary += f" Start date in the text: {begins}."
@@ -428,6 +573,9 @@ def make(docs: list[dict], texts: list[dict], kind: str, today: date) -> dict:
         "measure": name, "authority": law or authority(lead.get("abstract", "")),
         "compared_with": "no duty", "effective": begins, "evidence": evidence,
         "exemptions": reading.exempt_quotes[:8], "changes": changes,
+        "replaced": [{"from": r.before, "to": r.rate, "countries": r.countries, "quote": r.quote,
+                      "url": r.url, "effective": r.effective} for r in reading.rates
+                     if r.before is not None and r.kind in ("added", "cap")],
         "lifted": [{"rate": r.rate, "countries": r.countries, "hs": r.hs, "quote": r.quote,
                     "url": r.url} for r in reading.rates if r.ends],
         "banned_hs": reading.banned_hs, "partial_codes": round(partial, 3),
@@ -435,6 +583,114 @@ def make(docs: list[dict], texts: list[dict], kind: str, today: date) -> dict:
         "needs_check": list(dict.fromkeys(checks)),
     }
     return draft
+
+
+def act_index(db: Path) -> dict[str, dict]:
+    """Every numbered order in the store: its title, its addresses and its document."""
+    out: dict[str, dict] = {}
+    for row in rows(db, "federal_register", "2000-01-01"):
+        if name := act_name(row["payload"]):
+            out[name] = {"title": extract.tidy(row["title"]), "urls": [row["url"]],
+                         "number": row["payload"]["document_number"], "document": None}
+        elif found := timeline.measure(row["title"]):  # notices have no number of their own
+            entry = out.setdefault(found[1], {"title": found[1], "urls": [], "number": "",
+                                              "document": None})
+            entry["urls"].append(row["url"])
+    for doc in documents(db, "2025-01-20"):
+        for item in doc["prints"]:
+            if item["act"] in out:
+                out[item["act"]]["urls"].insert(0, doc["url"])
+                out[item["act"]]["document"] = doc["id"]
+    return out
+
+
+def event_of(act: dict, events: list[dict]) -> list[dict]:
+    """The events that rest on an order, automatic drafts of that order first."""
+    urls = {address(u) for u in act["urls"]} | {act["number"]}
+    found = [e for e in events if act["document"] in e.get("documents", ())
+             or f"fr-{act['number']}" in e.get("documents", ())
+             or any(address(s["url"]) in urls for s in e["sources"])]
+    return sorted(found, key=lambda e: not e.get("draft"))
+
+
+def link(draft: dict, acts: dict[str, dict], events: list[dict]) -> dict:
+    """Ties a draft that changes earlier orders to them, and states each change.
+
+    A replaced rate gets the goods and countries of the channel it replaces, if an event with that
+    channel is known. A person must confirm that, so the gate stops such a draft.
+    """
+    own = {address(s["url"]) for s in draft["sources"]}
+    events = [e for e in events if e["id"] != draft["id"]
+              and e["first_public"] <= draft["first_public"]
+              and not own & {address(s["url"]) for s in e["sources"]}]
+    if draft["measure"] in acts and CHANGES.search(draft["title"]):
+        draft["changes"].append({"act": draft["measure"], "how": "amends", "quote": draft["title"],
+                                 "url": draft["sources"][0]["url"]})
+    tied, checks, said = {}, [], []
+    for change in draft["changes"]:
+        act = acts.get(change["act"])
+        change["title"] = act and act["title"]
+        change["order"] = act and act["urls"][0]
+        tied[change["act"]] = event_of(act, events) if act else []
+        change["events"] = [e["id"] for e in tied[change["act"]]]
+        if change["events"]:
+            checks.append(f"It {change['how']} {change['act']}, which the event "
+                          f"{change['events'][0]} rests on. That event may need an update.")
+    for item in draft["replaced"]:
+        if any(abs(c.get("rate", -1) - item["to"]) < 1e-9 for c in draft["channels"]):
+            continue
+        cited = [f"{a} {b}" for a, b in extract.ACT.findall(item["quote"])]
+        order = sorted(tied, key=lambda act: act not in cited)
+        words = f"{percent(item['from'])} becomes {percent(item['to'])}"
+        if named := [c for c in item["countries"] if c != "*"]:
+            words += f" for {extract.names(named)}"
+        match = next(((act, event, channels) for act in order for event in tied[act]
+                      if (channels := replaced_channels(item, event))), None)
+        if not match:
+            where = cited or [a for a in order if tied[a]] or order
+            said.append(words + (f" in {where[0]}" if where else ""))
+            checks.append(f"A rate in an earlier order changes: {said[-1]}. No event with the old "
+                          "rate is known, so its countries and goods are missing.")
+            continue
+        act, event, channels = match
+        item |= {"act": act, "event": event["id"]}
+        said.append(f"{words} in {act}")
+        for channel in channels:
+            draft["evidence"].append({
+                "field": f"channels[{len(draft['channels'])}].rate", "value": item["to"],
+                "countries": channel["countries"] if len(channel["countries"]) < 27 else
+                [f"{len(channel['countries'])} countries"], "kind": "added",
+                "quote": item["quote"], "url": item["url"], "effective": item["effective"],
+                "before": item["from"]})
+            draft["channels"].append(channel)
+        checks.append(f"It changes the event {event['id']}: {said[-1]}. Countries and goods were "
+                      "taken from that event. Compare them, and update that event if it is live.")
+    if said:
+        draft["summary"] = re.sub(r"^The document changes trade rules\. No rate was read from it\.",
+                                  "", draft["summary"]).strip()
+        draft["summary"] = (f"It changes an earlier order: {'; '.join(dict.fromkeys(said))}. "
+                            + draft["summary"]).strip()
+    if draft["channels"]:
+        draft["needs_check"] = [c for c in draft["needs_check"]
+                                if c != "No channel could be built from the text."]
+    draft["needs_check"] = list(dict.fromkeys(draft["needs_check"] + checks))
+    return draft
+
+
+def replaced_channels(item: dict, event: dict) -> list[dict]:
+    """The channels of an event at the old rate, with the new rate and the countries it names."""
+    out = []
+    named = [c for c in item["countries"] if c != "*"]
+    for channel in event["channels"]:
+        if channel["type"] != "import_duty" or abs(channel["rate"] - item["from"]) > 1e-9:
+            continue
+        countries = channel["countries"]
+        if named:
+            countries = named if "*" in countries else [c for c in named if c in countries]
+        if countries:
+            out.append({**{k: v for k, v in channel.items() if k not in ("rate_low", "rate_high")},
+                        "countries": countries, "rate": round(item["to"], 6)})
+    return out
 
 
 def sources(docs: list[dict], texts: list[dict]) -> list[tuple[str, str]]:
@@ -460,7 +716,7 @@ def untouched(draft: dict) -> bool:
 
 
 def find(db: Path, data: Path, since: str, reader: Reader | None = None,
-         today: date | None = None) -> dict:
+         today: date | None = None, shocks: Path | None = None) -> dict:
     """Writes drafts and DATA/drafts/found.json, the list of what was looked at and why."""
     folder, today = data / "drafts", today or date.today()
     reader = reader or Reader(folder / "text")
@@ -479,10 +735,14 @@ def find(db: Path, data: Path, since: str, reader: Reader | None = None,
             groups[doc["id"] if alone else (key[0], doc["published"])].append(
                 (doc, kind, why, listed[-1]))
     made = kept = 0
-    for group in groups.values():
+    acts = act_index(db)
+    events = [json.loads(p.read_text()) for p in sorted(shocks.glob("*.json"))] if shocks else []
+    events += [json.loads(p.read_text()) for p in sorted(folder.glob("2*.json"))]
+    # Oldest first, so that a change finds the draft of the order it changes.
+    for group in sorted(groups.values(), key=lambda g: g[0][0]["published"][:10]):
         docs, kind = [g[0] for g in group], group[0][1]
         texts = [reader.read(doc) for doc in docs]
-        draft = stamp(make(docs, texts, kind, today), texts, group[0][2])
+        draft = stamp(link(make(docs, texts, kind, today), acts, events), texts, group[0][2])
         path = folder / f"{draft['id']}.json"
         for *_, line in group:
             line["draft"] = draft["id"]
@@ -499,6 +759,7 @@ def find(db: Path, data: Path, since: str, reader: Reader | None = None,
                 kept += 1  # a person's work, a decision or the same draft: never overwritten
                 continue
         write(path, draft)
+        events = [e for e in events if e["id"] != draft["id"]] + [draft]
         made += 1
     watch = sanctions(db, since)
     result = {"at": utcnow(), "since": since, "new_or_changed": made, "kept": kept,
@@ -547,11 +808,20 @@ def valid(event: dict) -> list[str]:
                 continue
             if isinstance(value, bool) or not isinstance(value, int | float):
                 out.append(f"Channel {n} has no number for “{key}”.")
-        if channel["type"] != "input_price":
-            if not channel.get("countries"):
-                out.append(f"Channel {n} names no country.")
-            if not channel.get("hs") and not channel.get("bea"):
-                out.append(f"Channel {n} names no goods.")
+        for need in NEEDS[channel["type"]]:
+            if need == "goods":
+                if not channel.get("hs") and not channel.get("bea"):
+                    out.append(f"Channel {n} names no goods.")
+            elif need == "buyer":
+                if channel.get("buyer") not in BUYERS:
+                    out.append(f"Channel {n} names no known buyer.")
+            elif need == "months":
+                if isinstance(channel.get("months"), bool) or not isinstance(
+                        channel.get("months"), int | float):
+                    out.append(f"Channel {n} does not say how many months the loss lasts.")
+            elif not channel.get(need):
+                word = {"countries": "country", "users": "user", "bea": "goods"}[need]
+                out.append(f"Channel {n} names no {word}.")
     return out
 
 
@@ -570,14 +840,17 @@ def quoted(event: dict, texts: dict[str, dict]) -> list[str]:
     for n, channel in enumerate(event["channels"]):
         name = NUMBER.get(channel.get("type"), "rate")
         value = channel.get(name)
+        if channel.get("type") == "supply_loss" and not any(
+                e.get("field") == f"channels[{n}].months" for e in event.get("evidence", [])):
+            out.append(f"Channel {n}: no passage is given for the {channel.get('months')} months.")
         proof = [e for e in event.get("evidence", []) if e.get("field") == f"channels[{n}].{name}"]
         if not proof:
             out.append(f"Channel {n}: no passage is given for {value}.")
             continue
         for item in proof:
             quote = flat(item.get("quote", ""))
-            figures = {round(float(m[1]) / 100, 6) for m in extract.PERCENT.finditer(quote)}
-            if round(float(value or 0), 6) not in figures:
+            # A fall is stated as a plain figure, so only the size is compared.
+            if round(abs(float(value or 0)), 6) not in stated(quote):
                 out.append(f"Channel {n}: the passage does not contain {percent(value or 0)}.")
                 break
             found = stored.get(item.get("url", ""), [])
@@ -585,6 +858,16 @@ def quoted(event: dict, texts: dict[str, dict]) -> list[str]:
             if not any(quote in text or heading_match(quote, text) for text in found):
                 out.append(f"Channel {n}: the passage was not found in the stored source.")
                 break
+    return out
+
+
+def stated(quote: str) -> set[float]:
+    """All percent figures of a passage as fractions, also 25 basis points and 1/4 percentage point."""
+    out = {round(float(m[1]) / 100, 6) for m in extract.PERCENT.finditer(quote)}
+    out |= {round(float(m[1]) / 1e4, 6) for m in re.finditer(
+        r"(\d{1,4}(?:\.\d+)?)[ -]basis[ -]points?", quote, re.IGNORECASE)}
+    out |= {round((int(m[1] or 0) + int(m[2]) / int(m[3])) / 100, 6) for m in re.finditer(
+        r"(?:(\d{1,2})[ -])?\b(\d)/([2-9])[ -]percent", quote, re.IGNORECASE)}
     return out
 
 
@@ -605,28 +888,38 @@ def authority_of(event: dict) -> str:
         event.get("title", ""))
 
 
+def address(url: str) -> str:
+    """One name for a Federal Register document, whichever official site a file cites."""
+    match = re.search(r"(?:federalregister|govinfo)\.gov/.*?\b(\d{4}-\d{5})\b", url)
+    return match[1] if match else url.rstrip("/")
+
+
 def same_as(event: dict, others: list[dict], trade) -> list[str]:
     """Existing events that this one may repeat."""
     from .impact import covers
 
-    def mask(item: dict):
+    def mask(item: dict, kind: str = "import_duty"):
         total = None
         for channel in item["channels"]:
-            if channel["type"] == "import_duty":
+            if channel["type"] == kind:
                 hit = covers(trade, channel)
                 total = hit if total is None else total | hit
         return total
 
     mine, out = mask(event), []
+    kinds = sorted({c["type"] for c in event["channels"]} - {"import_duty"})
     value = trade["imports"].to_numpy()
-    own = {s["url"].rstrip("/") for s in event["sources"]
+    own = {address(s["url"]) for s in event["sources"]
            if "/uploads/" not in s["url"]}
     for other in others:
         if other["id"] == event["id"]:
             continue
-        if own & {s["url"].rstrip("/") for s in other["sources"]}:
+        if own & {address(s["url"]) for s in other["sources"]}:
             out.append(f"Its source is already used by the event {other['id']}.")
             continue
+        if other.get("status") not in ("ended", "withdrawn"):
+            out += [f"The event {other['id']} has a channel of the same kind ({kind}) for the same "
+                    "goods or countries." for kind in kinds if repeats(event, other, kind)]
         theirs = mask(other)
         if mine is None or theirs is None or other.get("status") in ("ended", "withdrawn"):
             continue
@@ -639,6 +932,18 @@ def same_as(event: dict, others: list[dict], trade) -> list[str]:
     return out
 
 
+def repeats(event: dict, other: dict, kind: str) -> bool:
+    """Whether two events have a channel of one kind that meets in every field both of them use."""
+    def meet(a: list, b: list) -> bool:
+        return "*" in a or "*" in b or any(
+            str(x).startswith(str(y)) or str(y).startswith(str(x)) for x in a for y in b)
+
+    return any(all(meet(*(v if isinstance(v, list) else [v] for v in (a[k], b[k])))
+                   for k in ("countries", "hs", "bea", "buyer") if a.get(k) and b.get(k))
+               for a in event["channels"] if a["type"] == kind
+               for b in other["channels"] if b["type"] == kind)
+
+
 def judge(event: dict, texts: dict[str, dict], others: list[dict], engine: dict | None) -> dict:
     """The gate. engine: {"tables", "companies"}, or None to skip the calculation (never passes)."""
     faults = valid(event)
@@ -649,9 +954,10 @@ def judge(event: dict, texts: dict[str, dict], others: list[dict], engine: dict 
         for n, channel in enumerate(event["channels"]):
             name = NUMBER[channel["type"]]
             values = [channel[k] for k in (name, f"{name}_low", f"{name}_high") if k in channel]
-            top = MAX_RATE if channel["type"] == "import_duty" else 1.0
-            if not all(0 <= v <= top for v in values):
-                reasons.append(f"Channel {n}: {percent(max(values))} is outside 0 to {top:.0%}.")
+            low, top = RANGE.get(channel["type"], (0.0, 1.0))
+            if wrong := [v for v in values if not low <= v <= top]:
+                reasons.append(f"Channel {n}: {percent(max(wrong, key=abs))} is outside "
+                               f"{low * 100:.0f} to {top:.0%}.")
     if event.get("compared_with") not in ("no duty", "the day before"):
         reasons.append("It does not say what the rates are compared with.")
     reasons += [c.removeprefix("cap: ") for c in event.get("needs_check", [])
@@ -691,9 +997,16 @@ def figures(event: dict, others: list[dict], engine: dict, facts: dict) -> list[
         if lost:
             out.append(f"Channel {n}: {len(lost)} of {len(codes)} product codes are not in the "
                        f"2024 trade data ({', '.join(lost[:5])}).")
+        groups_of = set(tables.c)
+        if lost := [c for c in channel.get("bea", []) if c != "*" and not any(
+                g.startswith(str(c)) for g in groups_of)]:
+            out.append(f"Channel {n}: unknown industry codes {', '.join(map(str, lost[:5]))}.")
     if out:
         facts["unknown"] = True
-    frame, totals = impact.evaluate(tables, event, companies)
+    try:
+        frame, totals = impact.evaluate(tables, event, companies)
+    except (KeyError, ValueError) as exc:  # a part that the engine needs is missing
+        return [*out, f"The engine could not calculate it: {exc}."]
     duty = float(totals["duty_usd"])
     facts["duty_usd"] = round(duty)
     if any(c["type"] == "import_duty" for c in event["channels"]) and not (
@@ -719,7 +1032,8 @@ def figures(event: dict, others: list[dict], engine: dict, facts: dict) -> list[
 
 
 def publishable(event: dict, label: str | None, review: dict | None) -> dict:
-    drop = {"draft", "needs_check", "made", "documents", "partial_codes", "scope_limited", "kind"}
+    drop = {"draft", "needs_check", "made", "documents", "partial_codes", "scope_limited", "kind",
+            "replaced"}
     out = {k: v for k, v in event.items() if k not in drop}
     if label:
         out["label"] = label
@@ -834,6 +1148,8 @@ def main() -> None:
     one = commands.add_parser("find", parents=[shared])
     one.add_argument("--db", type=Path, default=home / "events.db")
     one.add_argument("--offline", action="store_true", help="use only texts already kept")
+    one.add_argument("--shocks", type=Path, default=Path("shocks"),
+                     help="events that a new order may change")
     one.add_argument("--since", default=(date.today() - timedelta(days=14)).isoformat())
     two = commands.add_parser("check", parents=[shared])
     two.add_argument("--shocks", type=Path, default=Path("shocks"))
@@ -848,7 +1164,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "find":
         result = find(args.db, args.data, args.since,
-                      Reader(args.data / "drafts/text", offline=args.offline))
+                      Reader(args.data / "drafts/text", offline=args.offline),
+                      shocks=args.shocks)
         count = Counter(d["decision"] for d in result["documents"])
         print(f"{count['draft']} documents to draft, {count['watch']} to watch; "
               f"{result['new_or_changed']} drafts written, {result['kept']} left as they were")

@@ -20,6 +20,59 @@ LINKS = [link("NVDA", "TSMC", "contract_manufacturer"), link("DELL", "NVDA", "su
          link("FCX", "commodity:copper", "makes_commodity")]
 
 
+STATUS = {"current", "not named again", "older report"}
+
+
+def read(name):
+    with (graph.EVIDENCE / name).open(encoding="utf-8", newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def test_an_ended_link_counts_less():
+    late = [link("AAA", "TSMC", "supplier", status="not named again"), link("BBB", "TSMC", "supplier")]
+    rows = {r["company"]: r["confidence"] for r in graph.Graph(late).walk(graph.stated("TSMC"))}
+    assert rows == {"BBB": "high", "AAA": "medium"}
+    assert graph.trust(link("A", "B", "supplier", status="older report", confidence="low")) == "low"
+    assert graph.late(late[0]) == ", not named again" and graph.late(late[1]) == ""
+
+
+def test_newer_report_supersedes_or_ends_a_link():
+    def held(a, b, **more):
+        return {"from": a, "to": b, "kind": "supplier", "link": "confirmed_direct", "share": "",
+                "confidence": "high", "as_of": "2023-12-31", "quote": "old", "source_url": "u",
+                "publisher": "p", "accession": "1", "published_at": ""} | more
+
+    before = [held("A", "X"), held("A", "Y"), held("B", "Z")]
+    now = [held("A", "X", as_of="2025-12-31", quote="new", accession="2")]
+    reports = {"A": {"accession": "2", "fiscal_year_end": "2025-12-31"}}
+    rows, replaced = graph_links.compare(before, now, reports, {})
+    found = {(r["from"], r["to"]): r for r in rows}
+    assert (found["A", "X"]["status"], found["A", "X"]["quote"]) == ("current", "new")
+    assert found["A", "Y"]["status"] == "not named again" and found["A", "Y"]["quote"] == "old"
+    assert any(r["quote"] == "old" and r["to"] == "X" for r in replaced)
+
+
+def test_stored_sales_and_fuel_files():
+    us = read("us_sales.csv")
+    assert len({r["ticker"] for r in us}) == len(us) == 503
+    for r in us:
+        for k in ("us_share", "us_low", "us_high", "us_share_before"):
+            assert not r[k] or 0 <= float(r[k]) <= 1, r
+        assert not r["us_low"] or float(r["us_low"]) <= float(r["us_high"])
+        assert r["basis"] != "filing" or r["quote"], r
+    share = {r["ticker"]: float(r["us_share"]) for r in us if r["us_share"]}
+    abroad = {}
+    for r in read("country_sales.csv"):
+        assert 0 < float(r["share"]) <= 1 and r["quote"] and len(r["country"]) == 2
+        abroad[r["ticker"]] = abroad.get(r["ticker"], 0) + float(r["share"])
+    assert all(v + share.get(k, 0) < 1.05 for k, v in abroad.items())
+    fuel = {r["ticker"]: r for r in read("fuel_costs.csv")}
+    assert ",".join(sorted(fuel)) == "CCL,CSX,DAL,FDX,JBHT,LUV,NCLH,NSC,ODFL,RCL,UAL,UNP,UPS"
+    assert fuel["ODFL"]["fuel_cost_usd"] == ""  # its report has no separate fuel line
+    for r in fuel.values():
+        assert not r["fuel_cost_usd"] or 0.03 < float(r["fuel_cost_usd"]) / float(r["revenue_usd"]) < 0.25
+
+
 def test_walk_two_steps_and_evidence_class():
     rows = {r["company"]: r for r in graph.Graph(LINKS).walk(graph.stated("TSMC"))}
     assert (rows["NVDA"]["steps"], rows["NVDA"]["link"]) == (1, "confirmed_direct")
@@ -101,6 +154,7 @@ def test_stored_links_are_complete():
         assert r["link"] in graph.MEANING and r["confidence"] in graph.RANK
         assert "www.sec.gov" not in r["source_url"]
         assert not r["share"] or 0 < float(r["share"]) <= 1
+        assert r["status"] in STATUS
 
 
 def test_build_without_private_files(tmp_path):
@@ -114,4 +168,5 @@ def test_build_without_private_files(tmp_path):
     assert counts["companies"] == 1 and site["companies"][0]["ticker"] == "NVDA"
     links = json.loads((tmp_path / "live/site/links.json").read_text())["links"]
     assert all(x["sources"] and x["first_seen"] for x in links)
-    assert counts["bytes"]["links.json"] < 2_000_000
+    assert max(counts["bytes"].values()) < 2_500_000
+    assert counts["by_status"]["current"] > 2000 and {x["status"] for x in links} <= STATUS

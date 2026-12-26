@@ -18,6 +18,9 @@ CREATE TABLE IF NOT EXISTS member (         -- which event a document was put in
     PRIMARY KEY (source, source_key));
 CREATE TABLE IF NOT EXISTS merged (         -- events later found to be one: old id, the id that stays
     old_id TEXT PRIMARY KEY, event_id TEXT NOT NULL, merged_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS split (          -- documents taken out of a mixed event; the newest row counts
+    id INTEGER PRIMARY KEY, source TEXT NOT NULL, source_key TEXT NOT NULL, event_id TEXT NOT NULL,
+    from_id TEXT NOT NULL, split_at TEXT NOT NULL);
 """
 
 

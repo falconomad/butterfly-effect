@@ -1,0 +1,93 @@
+{
+ "id": "section-232-copper",
+ "title": "Section 232 duties on copper products",
+ "summary": "Since 1 August 2025 the US has charged an extra 50% on imported copper pipes, wire, sheets and fittings. Refined copper is free. Since April 2026 the duty is on the full value of the goods.",
+ "status": "in force",
+ "first_public": "2025-07-30",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/",
+   "what it shows": "The proclamation: 50% from 1 August 2025, first on the copper content only."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-05/pdf/2025-14893.pdf",
+   "what it shows": "Official list of August 2025."
+  },
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/04/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states/",
+   "what it shows": "April 2026: duty on the full value."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-A.pdf",
+   "what it shows": "Codes at 50% since June 2026."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-B.pdf",
+   "what it shows": "Codes at 25%."
+  }
+ ],
+ "assumptions": [
+  "Rates are compared with no extra duty.",
+  "The codes are the list in force since 8 June 2026.",
+  "Refined copper, ore and scrap are not on the list. A duty of 15% on refined copper from 2027 was recommended to the President. No decision was found.",
+  "Electric cables that are also on the aluminium list are in the steel and aluminium file.",
+  "The UK gets no lower rate for copper.",
+  "Codes are listed at eight or ten digits and our trade data has six. A group that is only partly listed counts nothing in the low case, its share of the tariff lines in the central case, and everything in the high case.",
+  "Goods made only of US copper pay 10%. That is not counted.",
+  "US copper products may become dearer too when imports pay 50%. That is not counted."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "7406",
+    "7407",
+    "7408",
+    "7409",
+    "7410",
+    "7411",
+    "7412",
+    "7413",
+    "7415",
+    "7418",
+    "741920",
+    "741980"
+   ],
+   "exclude_hs": [],
+   "rate": 0.5
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "854442"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.1,
+   "rate_high": 0.25
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "854449"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.05,
+   "rate_high": 0.25
+  }
+ ]
+}

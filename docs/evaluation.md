@@ -6,12 +6,12 @@ Current values, 26 December 2026. "Not measured" means that nobody has checked i
 
 | Measure | How it is measured | Now |
 | --- | --- | --- |
-| Precision: is it a real event, correctly described | 200 events drawn at random after a fixed date, two readers apart from each other, one of them a person | not measured |
+| Precision: is it a real event, correctly described | 200 events drawn at random after a fixed date, two readers apart from each other, one of them a person | Partly measured, by one AI reader from headlines only. Rules alone, 218 events of a clean test period: 91% on a subject that matters, 80% with a good title. Live list after the editing pass, 240 events, judged by its editor: 98% and 99%. No person has checked it (`docs/news.md`) |
 | Recall: did we miss something | A list of at least 100 official actions made without our tool, compared with `events.json` | not measured |
-| Same event twice | Same 200 events: share that repeats another one | not measured |
-| Grouping of reports into events | 100 pairs of reports, half from the same event by our rule; share judged right | not measured |
+| Same event twice | Same 200 events: share that repeats another one | Rules alone, clean test period: 30% of shown events share their matter with another one, before 35%. 20% could go, before 24%. Live list after editing: 10% and 7%, judged by its editor |
+| Grouping of reports into events | 100 pairs of reports, half from the same event by our rule; share judged right | 154 pairs of reports, one AI reader. Half not used for limits: 88% of joined pairs are right, 88% of pairs that belong together are joined. Other half: 73% and 83%. Same days as the ones the story rules were built on |
 | Names of countries, companies, people | Same 200 events, each name checked against the source | not measured |
-| Category | Same 200 events. For the study list only: two AI readers agreed on direction in 145 of 153 documents (`study/PLAN.md`). That is agreement, not accuracy | not measured for `events.json` |
+| Category | Same 200 events. For the study list only: two AI readers agreed on direction in 145 of 153 documents (`study/PLAN.md`). That is agreement, not accuracy | Rules alone, clean test period: 87% right, before 87%. Live list after editing: 99%, judged by its editor |
 | `verification` label | Same 200 events, sources opened | not measured |
 | Delay | `first_seen` minus `first_public`, median, official documents that were not loaded from an archive | not measured. One run a day makes about a day the limit |
 
@@ -59,6 +59,6 @@ Current values, 26 December 2026. "Not measured" means that nobody has checked i
 
 ## Order of work
 
-1. Precision, repeats and labels of `events.json`: one sample of 200 answers six rows.
+1. A person labels a sample of 200 from `events.json`: names, `verification` and a check of the AI reader on the other rows.
 2. 200 links against their documents.
 3. Let the ledger run. It needs months, and nothing can replace the wait.

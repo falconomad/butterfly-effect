@@ -13,7 +13,7 @@ export PYTHONPATH=src
 .venv/bin/python -m globalintel.drafts reject ID --name NAME --reason "Why" --data /home/user/kgi-data/live
 ```
 
-Without `--since`, `find` looks at the last 14 days. `check --id ID` checks one draft. `find --offline` uses only texts that are already kept. Run the commands from the repository folder. A check takes about two seconds per draft.
+Without `--since`, `find` looks at the last 14 days. `check --id ID` checks one draft. `find --offline` uses only texts that are already kept. `find --shocks DIR` names the folder with hand-written events, which a new order may change. Run the commands from the repository folder. A check takes about two seconds per draft. A list that is a picture takes about a second per page the first time.
 
 ## Files in DATA/drafts/
 
@@ -36,6 +36,17 @@ A draft that a person has edited or decided on is never overwritten.
 - A Federal Register print of a White House order joins that order.
 - Sanctions and export limits get a draft without numbers, because the rules read duty rates only.
 
+## Where the text comes from
+
+| Document | Text | Lists of goods |
+|---|---|---|
+| White House order | whitehouse.gov | its annex PDFs; if there are none, the Federal Register print on govinfo.gov |
+| Federal Register notice | www.govinfo.gov, text edition | text edition, or the PDF where the list is a picture |
+
+- One request every two seconds. A site that refuses is not asked again in that run.
+- `www.federalregister.gov` is not asked for text, because it turns programs away.
+- Many lists are pictures. They are read with `tesseract`, if it is installed (`apt-get install tesseract-ocr`), up to 150 pages per document. Single codes can be wrong, so `needs_check` says so and a person must look. Without `tesseract` the pages are reported as not read.
+
 ## What is read
 
 Rates, countries, tariff codes, start dates, exemptions, and which earlier order is changed. Each rate keeps its passage and address. If a rate, a country or a list of goods is missing, there is no channel, and `needs_check` says what is missing.
@@ -44,14 +55,20 @@ Rates, countries, tariff codes, start dates, exemptions, and which earlier order
 - Rates that hold only under a condition are listed and not counted.
 - Exemptions by use (such as aircraft parts) or for single countries are noted and not counted.
 - Codes are cut to six digits, like the trade data.
+- A proposed rate is read and marked `proposed`. "Up to 18%" is counted as 18%. The alternative rate of a proposal is listed and not counted.
+- Several notices of one measure on one day make one draft.
+
+## Orders that change an earlier order
+
+Each entry in `changes` names the earlier order, its title and address, and the known events that rest on it. If a rate is replaced, `replaced` holds the old and the new rate, and the summary states it: "25% becomes 35% for Canada in Executive Order 14193". If an event with the old rate is known, the draft takes its countries and goods from there. A person must confirm that, so such a draft never passes by itself.
 
 ## The gate
 
 A draft passes only if all of this holds:
 
-1. The form is valid and there is at least one channel.
+1. The form is valid and there is at least one channel. The fields that each kind needs are in the table below.
 2. Every rate stands in its passage, and the passage stands in the kept source.
-3. Rates are between 0 and 200%.
+3. The number is inside the range of its kind.
 4. Countries and codes are known in the 2024 trade data.
 5. The duty on 2024 trade is between $1 million and $500 billion a year.
 6. No existing event uses the same source, or has the same law and covers half of the same trade.
@@ -61,30 +78,53 @@ A draft passes only if all of this holds:
 10. At most a quarter of the codes are finer than six digits.
 11. The document is at most 60 days old. An older measure may have been changed since.
 
+| Kind | Number | Range | Also needed |
+|---|---|---|---|
+| `import_duty` | `rate` | 0 to 200% | countries, goods |
+| `freight` | `rate` | 0 to 100% | countries (no goods named: all goods by sea) |
+| `export_limit`, `foreign_sales_limit` | `share` | 0 to 100% | countries, goods |
+| `supply_loss` | `share` | 0 to 100% | countries, goods, users, months with a passage |
+| `input_price` | `change` | -90 to +200% | goods (`bea`) |
+| `interest_rate` | `change` | -5 to +5 points | |
+| `currency` | `change` | -50 to +50% | countries |
+| `demand` | `change` | -100 to +100% | a known buyer |
+
+The rules only find duties. The other kinds are for drafts that a person fills in. "25 basis points" and "1/4 percentage point" count as passages for 0.0025. A fall is compared by its size.
+
 `passed` publishes with the label "Automatic, not yet reviewed". Everything else is `needs review`. `accept` works only on the exact version that was checked, and never on a draft with a fault of form.
 
 ## How good it is
 
 Measured on 26 December 2026. Files are in `study/drafts/`. The rules were written while reading many of these orders, so this is not a test on unseen orders. Expect worse on a new kind of order.
 
-| Question | Result |
-|---|---|
-| Documents behind our 8 hand-written duty files that are found | 20 of 20 |
-| Of these, drafts with numbers | 13 of 20 |
-| Country rates equal to the hand file, in three large orders | 204 of 265 |
-| The other 61 | the hand file adjusts the stated rate: normal duty 58, USMCA 2, a second order 1 |
-| Product codes of the hand file covered: April 2025, trucks | all |
-| Product codes of the hand file covered: metals | 173 of 291 |
-| Random sample of 60 other documents | 3 drafted, all real measures; 1 real one missed; none published |
-| Gate on the 26 drafts with numbers, as if on the day and without hand files | 2 pass, both right |
+The first version could not read the Federal Register. The second reads it on govinfo.gov. Both ran on the same 1,461 documents since 20 January 2025.
 
-Too much trade is often counted: $554 billion of duty against $417 billion by hand for April 2025, $221 billion against $111 billion for forced labor. The main reasons are goods under Section 232, whose codes are not in these texts, and the normal duty. The gate stops all of these.
+| Question | First version | Now |
+|---|---|---|
+| Documents behind our first 8 duty files that are found | 20 of 20 | 20 of 20 |
+| Of these, drafts with numbers | 13 | 18 |
+| Country rates equal to the hand file, in three large orders | 204 of 265 | 204 of 265 |
+| Drafts whose text could not be read | 48 of 113 | 0 of 113 |
+| Drafts with numbers | 26 of 113 | 39 of 113 |
+| Drafts tied to an earlier event | not done | 55 of 113 |
+| Car and parts codes of the hand file covered | no list read | all 74 |
+| Metal codes of the hand file covered (April 2026 order) | 173 of 291 | 376 of 487, same draft, longer hand list |
+| Random sample of 60 other documents | 3 drafted, all real; 1 real one missed | the same |
+| Gate, as if on the day and without hand files | 2 of 26 pass, both right | 2 of 39 pass, both right |
+
+- The 61 country rates that differ are adjusted by hand: normal duty 58, USMCA 2, a second order 1.
+- The two documents without numbers are the orders for the United Kingdom and Japan. They give a rate but no list.
+- Five later hand files (copper, wood, polysilicon, drones, Brazil) are all found with numbers (3 of 5 before). The drafts cover all product codes of the first four and 3,625 of 3,694 for Brazil. The same author wrote these files and the rules, and one rule was written on the Brazil notice.
+
+Too much trade is often counted. The April 2025 plan gives $554 billion of duty against $417 billion by hand, forced labor $221 billion against $110 billion, cars $126 billion against $53 billion. The reasons are goods under Section 232, whose codes are not in these texts, the normal duty, and parts that pay only when they are for cars. The gate stops all of these. More text gave more numbers, but no more drafts that can go out without a person.
 
 ## Limits
 
-- **Federal Register full text could not be read here.** The site sends programs to a check for human visitors, and we do not go around it. So USTR, BIS and CBP notices give only title and abstract, and no numbers. 48 of 113 drafts are affected. The 2025 lists for cars, steel, aluminium and copper are also only there. The official copy at www.govinfo.gov was not reachable from this environment. Using it needs network access and a small addition to `Reader`.
+- Text recognition can misread a digit. A wrong code that exists is not noticed.
+- An exemption list that frees goods only for one use (medicines, aircraft) is cut to the goods that are always free.
+- Four orders name an annex that was not found, in the post or in its print.
 - When a site refuses or says to slow down, it is not asked again in that run.
-- Orders that replace a rate in an earlier order give a note, not a channel.
+- A replaced rate gets no goods if no event with the old rate is known.
 - Two rates on overlapping lists, as in the April 2026 metals order, are flagged and not solved.
 - Import bans have no channel in the engine.
 - Rates are compared with no duty at all, not with the day before.

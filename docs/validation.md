@@ -38,40 +38,50 @@ A person must choose the events for `outcome`, because companies rarely say whic
 
 Plans were written to the ledger before the runs (entries 12 to 17). The first run stopped with a program error after three result files. They were deleted unread and all tests were run again unchanged.
 
-Rule for the slope tests. Supported: p below 0.05 after Holm's correction for 5 tests, p below 0.05 with exposures exchanged at random inside sectors, and an effect more negative than in every placebo. Rejected: the whole 90% range lies above -0.25. Else inconclusive. Errors are clustered by sub-industry or product heading.
+**Second version of the 2018 to 2019 tests.** The first version used our own product lists. On 26 December 2026 we rebuilt the lists from the official annexes, wrote four new plans to the ledger (entries 18 to 21) and ran them. We had already seen the results of the first version, so these are not blind tests. Only the product lists and rates changed. The questions, companies, periods and rules are the same. The first plans and their results stay in place.
+
+Rule for the slope tests. Supported: p below 0.05 after Holm's correction for all tests with a p-value (5 in the first run, 7 to 8 since), p below 0.05 with exposures exchanged at random inside sectors, and an effect more negative than in every placebo. Rejected: the whole 90% range lies above -0.25. Else inconclusive. Errors are clustered by sub-industry or product heading.
 
 A slope of -1 means that one percent of revenue in estimated cost takes one point off the margin: the company carried it all.
 
 | Test | Sample | Slope (90% range) | Corrected p | Placebo | Status |
 | --- | --- | --- | --- | --- | --- |
-| Gross margin, fiscal 2017 to 2019 | 244 companies | -1.74 (-2.57 to -0.91) | 0.002 | -1.17 to -2.69: fails | inconclusive |
-| Operating margin, 2017 to 2019 | 275 | -0.31 (-1.94 to +1.32) | 0.38 | +1.55 to -3.02: fails | inconclusive |
+| Gross margin, fiscal 2017 to 2019, official lists | 244 companies | -2.00 (-2.91 to -1.09) | 0.001 | -1.26 to -3.01: fails | inconclusive |
+| the same, our first lists | 244 | -1.74 (-2.57 to -0.91) | 0.002 | -1.17 to -2.69: fails | inconclusive |
+| Operating margin, 2017 to 2019, official lists | 275 | -0.36 (-2.13 to +1.42) | 0.74 | +1.70 to -3.36: fails | inconclusive |
+| the same, our first lists | 275 | -0.31 (-1.94 to +1.32) | 0.38 | +1.55 to -3.02: fails | inconclusive |
 | Gross margin, 2024 to 2025 | 234 | -0.10 (-0.26 to +0.06) | 0.30 | +0.13 to -0.42: fails | inconclusive, nearly rejected |
 | Operating margin, 2024 to 2025 | 256 | -0.30 (-0.63 to +0.03) | 0.20 | -0.10 to -1.03: fails | inconclusive |
-| Imports from China, 2017 to 2019 | 2,873 products | -1.42 (-1.82 to -1.01) | below 0.001 | Germany -0.15, Japan +0.38, South Korea +0.97 | **supported** |
+| Imports from China, 2017 to 2019, official lists | 2,873 products | -2.07 (-2.36 to -1.78) | below 0.001 | Germany +0.03, Japan +0.12, South Korea +0.67 | **supported** |
+| the same, our first lists | 2,873 | -1.42 (-1.82 to -1.01) | below 0.001 | Germany -0.15, Japan +0.38, South Korea +0.97 | **supported** |
+
+The rows with our first lists and the 2025 rows show the p-values of the first run. With the four new tests in the family the corrected values are 0.002, 0.74, 0.45 and 0.26. No status changed.
 
 What this says:
 
 - **We have not shown that our cost figure predicts margins.** For 2018 and 2019 the plain test looks strong, but the same companies lost margin just as fast in years without new tariffs. Without the placebo we would have claimed a false success.
 - **Our gross cost is not what reaches the accounts.** In 2025 at most about a quarter of it is visible in gross margins.
-- **Buyers switch.** A duty that is 25 points higher went with about 30% lower imports from China against the same goods from elsewhere. Our figures assume no switching.
+- **Buyers switch.** A duty that is 25 points higher went with about 40% lower imports from China against the same goods from elsewhere (30% with our first lists). Better lists made the link clearer, which is what we would expect if it is real. Our figures assume no switching.
 
 ### Stated costs of 2018 and 2019
 
-| Company | Stated, $m | Ours, $m (low to high) | Ratio |
-| --- | --- | --- | --- |
-| Ford | 1,000 | 497 (304 to 864) | 0.50 |
-| General Motors | over 1,000 | 483 (296 to 746) | 0.48 |
-| Cummins | 250 | 94 (75 to 156) | 0.38 |
-| Caterpillar | 250 to 350 | 179 (150 to 329) | 0.60 |
-| 3M | 10 | 18 (10 to 38) | 1.79 |
-| Lennox | 10 | 34 (27 to 42) | 3.36 |
+| Company | Stated, $m | Ours with official lists, $m (low to high) | Ratio | Ratio with our first lists |
+| --- | --- | --- | --- | --- |
+| Ford | 1,000 | 465 (279 to 814) | 0.46 | 0.50 |
+| General Motors | over 1,000 | 454 (274 to 706) | 0.45 | 0.48 |
+| Cummins | 250 | 85 (68 to 142) | 0.34 | 0.38 |
+| Caterpillar | 250 to 350 | 164 (137 to 302) | 0.55 | 0.60 |
+| 3M | 10 | 14 (8 to 30) | 1.40 | 1.79 |
+| Lennox | 10 | 32 (26 to 40) | 3.16 | 3.36 |
 
-Two of six are within double (Ford is just outside), one inside our range. The rule allowed no better than inconclusive with six companies. The figure for 2025 (22 of 30 within double, `docs/impact.md`) is better, but it was not a blind test.
+Two of six are within double and two inside our range (3M and Caterpillar). The official lists did not close the gap for Ford, General Motors and Cummins. The rule allowed no better than inconclusive with six companies. The figure for 2025 (22 of 30 within double, `docs/impact.md`) is better, but it was not a blind test.
 
 ## Weak points
 
-- **The 2018 product lists are ours, not official.** The Federal Register's text pages ask for a human check and govinfo.gov is blocked here. Rates and dates of the China duties come from the Federal Register's records. The codes are our approximation by heading. On 2017 trade they cover $47bn, $10bn, $209bn and $101bn for lists 1, 2, 3 and 4A. The commonly quoted totals are $34bn, $16bn, $200bn and $112bn. The metal codes, rates and exempt countries are from general knowledge.
+- **The official 2018 lists have eight digits and our trade data has six.** Each six-digit product gets the share of its lines that is on a list. On 2017 trade this gives $41bn, $11bn, $172bn and $110bn for lists 1, 2, 3 and 4A. The notices say $34bn, $16bn, $200bn and $112bn. Our first lists gave $47bn, $10bn, $209bn and $101bn. 70% of the value is in groups where all lines are on one list or none is.
+- The scans have a machine-read text layer. List 1 has 818 lines and list 2 has 279, as the notices say. List 3 has 5,744 of 5,745. One line of list 1 was read by eye.
+- Exclusions that were granted later to single products are not taken out, so the 2019 duty is somewhat too high.
+- The added duty in the 2019 file fell from $66.5bn to $58.6bn with the official lists.
 - Look-ahead: industries, US sales and import shares of companies are today's. Input shares are from 2017. Only today's S&P 500 is covered, so companies that failed or left are missing.
 - For the 2018 tests we used 2017 trade and accounts filed by 30 June 2018. For 2025: accounts filed by 31 March 2025, but trade of 2024.
 - Placebo periods of two years overlap, so they are not five separate checks.
@@ -84,7 +94,10 @@ Put a file in `hypotheses/` with the fields of the others. Without a `test` it i
 ## Running the past tests again
 
 ```
-python study/hypotheses/build_2018.py shocks
+python study/hypotheses/official_2018.py lists   # lists_2018.csv from the annexes in kgi-data/backtest/official
+python study/hypotheses/official_2018.py shocks
+python study/hypotheses/official_2018.py check
+python study/hypotheses/build_2018.py shocks     # the first version
 python study/hypotheses/build_2018.py trade      # US rows of BACI HS17 2017, in kgi-data/backtest/io
 python study/hypotheses/build_2018.py check
 python -m globalintel.hypotheses accounts --cutoff 2018-06-30 --out ACCOUNTS2018

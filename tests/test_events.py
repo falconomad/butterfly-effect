@@ -2,6 +2,7 @@
 
 import io
 import json
+import time
 import zipfile
 from datetime import UTC, datetime, timedelta
 
@@ -245,3 +246,112 @@ def test_an_edit_keeps_the_original(data):
         events.attach_edit(data, old["event_id"], " ", title="x")
     with pytest.raises(ValueError, match="event id"):
         events.attach_edit(data, "../x", "reader", title="x")
+
+
+def test_edits_from_a_file_are_all_or_nothing(data):
+    known = events.build(data, now=NOW)["events"][0]["event_id"]
+    good = {"event_id": known, "author": "reader", "title": "Drone hits a tanker off Iraq"}
+    for wrong, message in [
+        ({"title": "See https://evil.example"}, "link"), ({"title": "x" * 200}, "longer"),
+        ({"summary": "a \u2014 b"}, "em-dash"), ({"category": "weather"}, "category"),
+        ({"impact_id": "../../etc/passwd"}, "shocks"), ({"merge_into": known}, "another event"),
+        ({"note": "x"}, "only these fields"), ({"title": ""}, "needs a title"),
+    ]:
+        with pytest.raises(ValueError, match=message):
+            events.attach_edits(data, [good, {"event_id": known, "author": "reader", **wrong}])
+    assert not (data / "event_edits.json").exists()
+    assert events.attach_edits(data, [good]) == 1
+
+
+@pytest.fixture
+def two(data):
+    """The tanker event and a second one."""
+    Store(data / "engine.db").run("test", [
+        news("Egypt central bank raises key interest rates to 21%", "reuters.com", 9),
+        news("Central bank of Egypt raises interest rates to 21%", "b.com", 8),
+        news("Egypt raises interest rates to 21% as inflation climbs", "c.com", 7)], backfilled=False)
+    rows = events.build(data, now=NOW)["events"]
+    assert len(rows) == 2
+    return data, {e["category"]: e for e in rows}
+
+
+def test_an_editor_merges_and_takes_it_back(two):
+    data, rows = two
+    old, into = rows["central_bank"]["event_id"], rows["shipping"]["event_id"]
+    events.attach_edit(data, old, "reader", merge_into=into)
+    result = events.build(data, now=NOW)
+    (one,) = result["events"]
+    assert not schema.errors(result, "events")
+    assert one["event_id"] == into and result["moved"] == {old: into}
+    assert one["documents"] == sum(e["documents"] for e in rows.values())
+    events.attach_edit(data, old, "reader", merge_into="")
+    assert {e["event_id"] for e in events.build(data, now=NOW)["events"]} == {old, into}
+
+
+def test_merges_in_a_circle_end():
+    final = events.resolver({"a": "b"}, {"b": "c", "c": "b"})
+    assert final("a") == final("b") == final("c")
+
+
+def test_an_editor_hides_with_a_reason(two):
+    data, rows = two
+    noise = rows["central_bank"]
+    events.attach_edit(data, noise["event_id"], "reader", hide="Not about this site.")
+    result = events.build(data, now=NOW)
+    assert [e["category"] for e in result["events"]] == ["shipping"]
+    assert result["coverage"]["events_hidden_by_editor"] == 1
+    (kept,) = events.read_edits(data)[noise["event_id"]]
+    assert kept["original"]["title"] == noise["title"] and kept["hide"]
+
+
+def test_todo_lists_new_and_changed_events_only(two):
+    data, rows = two
+    first = events.todo(data, limit=1)
+    assert first["waiting"] == 2 and len(first["events"]) == 1 and len(first["other_titles"]) == 1
+    for event in rows.values():
+        events.attach_edit(data, event["event_id"], "reader", title="A clear title for the event")
+    events.build(data, now=NOW)
+    assert events.todo(data)["waiting"] == 0
+    time.sleep(1.1)         # times are kept in whole seconds
+    Store(data / "engine.db").run("test", [
+        news(f"Tanker hit by drone near Basrah terminal in Iraq, report {n}", f"s{n}.com", 1)
+        for n in range(9)], backfilled=False)
+    events.build(data, now=NOW)
+    (changed,) = events.todo(data)["events"]
+    assert changed["event_id"] == rows["shipping"]["event_id"]
+    assert changed["why"].startswith("changed")
+
+
+def test_prune_counts_and_deletes_nothing(data):
+    events.build(data, now=NOW)
+    before = Store(data / "engine.db").db.execute("SELECT count(*) FROM document").fetchone()
+    assert events.prune(data, now=NOW)["rows_not_needed"] == 0
+    later = events.prune(data, now=NOW + timedelta(days=90))
+    assert later["rows_not_needed"] == len(FILLER) + 1 and later["deleted"] == 0
+    assert Store(data / "engine.db").db.execute("SELECT count(*) FROM document").fetchone() == before
+
+
+def test_chapters_of_a_story_join_and_a_second_partner_is_split_off():
+    first = [f"Ukraine and Russia agree Christmas ceasefire, {w}" for w in ("Kyiv says", "envoy says")]
+    later = [f"Russia accuses Ukraine of breaking Christmas truce, {w}" for w in ("Moscow says", "army")]
+    other = ["Sudan army and rebels fight in Darfur", "Flood in Peru kills 30 people"]
+    made = grouper([item(t, f"{n}.com", n * 6) for n, t in enumerate([*first, *later, *other])])
+    keep = made.member[made.events[min(made.events)].items[0].id]
+    made.merge()
+    made.merge_stories()
+    where = {i.title: k for i, k in ((i, e.id) for e in made.events.values() for i in e.items)}
+    assert len({where[t] for t in first + later}) == 1
+    assert where[other[0]] != where[first[0]] != where[other[1]]
+    assert keep in made.events
+
+    deals = [f"India and EU sign trade agreement, report {n}" for n in range(9)]
+    deals += [f"India and Canada sign trade agreement, report {n}" for n in range(6)]
+    items = [item(t, f"{n}.com", n) for n, t in enumerate(deals)]
+    made = Grouper(Weights([tokens(i) for i in items]))
+    event = Event("ev-20261224-0000000000", stories=[Story([i], "ev-20261224-0000000000", {})
+                                                     for i in items])
+    event.last = items[-1].seen
+    made.events[event.id] = event
+    ((old, new),) = made.split()
+    assert old == event.id and len(made.events[new].stories) == 6
+    assert frozenset((old, new)) in made.apart

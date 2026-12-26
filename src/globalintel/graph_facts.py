@@ -3,7 +3,8 @@
     python -m globalintel.graph_facts
 
 Segments, assets by country, spending on plant, stocks of goods, and the sentence in the annual
-report about debt with a floating rate. All figures are the companies' own. Method: docs/graph.md.
+report about debt with a floating rate, on its main rules and on hedging. All figures are the
+companies' own. Method: docs/graph.md.
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ import json
 import re
 from pathlib import Path
 
-from globalintel.graph_links import ROOT, Texts, read_csv, source_of
+from globalintel.graph_links import NEWER, ROOT, Texts, read_csv, source_of
 
 COLUMNS = ["ticker", "measure", "label", "value", "unit", "as_of", "source_url", "publisher",
            "accession", "quote"]
@@ -45,7 +46,7 @@ def floating(lines: list[str]) -> str:
             if not 40 < len(s) < 500 or not FLOATING.search(s) or not AMOUNT.search(s):
                 continue
             if re.search(r"investment|receivable|customers|preferred|no (variable|floating)|"
-                         r"fixed-to-floating|not have|repaid|repay|retire|redeem|to exchange|due 202[0-3]",
+                         r"fixed-to-floating|not have|repaid|repay|retire|redeem|to exchange|due 202[0-4]",
                          s, re.IGNORECASE):
                 continue
             score = (2 + 2 * bool(re.search(r"100 basis|one percent|hypothetical|outstanding|1%", s))
@@ -80,9 +81,9 @@ def from_frames(held: dict[int, dict], measure: str, members: list[dict]) -> lis
 
 
 def from_geo(path: Path, members: set[str]) -> list[dict]:
-    """Segments, US share of sales and long-lived assets by country, newest year in the table."""
+    """Segments and long-lived assets by country, newest year in the table."""
     rows = [r for r in read_csv(path) if r["ticker"] in members and r["pct"]
-            and (r["line_type"] in ("segment", "long_lived_assets") or r["iso_codes"] == "US")]
+            and r["line_type"] in ("segment", "long_lived_assets")]
     newest: dict[tuple, str] = {}
     for r in rows:
         key = (r["ticker"], r["line_type"])
@@ -92,8 +93,7 @@ def from_geo(path: Path, members: set[str]) -> list[dict]:
         share = float(r["pct"]) / 100
         if r["fiscal_year"] != newest[r["ticker"], r["line_type"]] or not 0 < share <= 1:
             continue
-        measure = {"segment": "segment", "long_lived_assets": "assets_in"}.get(
-            r["line_type"], "us_sales")
+        measure = "segment" if r["line_type"] == "segment" else "assets_in"
         place = measure != "segment"
         if place and len(r["iso_codes"]) != 2:
             continue
@@ -123,6 +123,20 @@ def energy_inputs(book: Path, names: dict[str, str]) -> list[dict]:
     return out
 
 
+def reviewed_quotes(path: Path, filings: dict[str, dict], texts: Texts) -> list[dict]:
+    """Sentences on regulation, hedging and main plants that were read and chosen by hand."""
+    out = []
+    with path.open(encoding="utf-8", newline="") as file:
+        for r in csv.DictReader(file, delimiter="\t", quoting=csv.QUOTE_NONE):
+            if not texts.holds(r["ticker"], r["quote"]):
+                raise ValueError(f"{r['ticker']}: this sentence is not in the filing: {r['quote']}")
+            source = source_of(filings[r["ticker"]])
+            source.pop("published_at")
+            out.append({"ticker": r["ticker"], "measure": r["measure"], "label": "sentence",
+                        "value": "", "unit": "", **source, "quote": r["quote"]})
+    return out
+
+
 def write(path: Path, rows: list[dict], columns: list[str]) -> None:
     with path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, columns, lineterminator="\n")
@@ -136,8 +150,8 @@ def main() -> None:
     args = parser.parse_args()
     graph = args.data / "graph"
     members = read_csv(args.data / "impact" / "members.csv")
-    filings = {r["ticker"]: r for r in read_csv(graph / "texts.csv")}
-    texts = Texts(graph / "text", filings)
+    filings = {r["ticker"]: r for r in read_csv(graph / "texts_new.csv")}
+    texts = Texts(graph / "text_new", filings)
     rows = from_geo(graph / "inputs" / "geo.csv.gz", {m["Symbol"] for m in members})
     rows += from_frames(framed(graph / "frames", *CAPEX), "capital_spending", members)
     rows += from_frames(framed(graph / "frames", *STOCKS), "stocks_of_goods", members)
@@ -147,6 +161,7 @@ def main() -> None:
             source.pop("published_at")
             rows.append({"ticker": ticker, "measure": "floating_rate_debt", "label": "sentence",
                          "value": "", "unit": "", **source, "quote": quote})
+    rows += reviewed_quotes(NEWER / "quotes.tsv", filings, texts)
     rows.sort(key=lambda r: (r["ticker"], r["measure"], str(r["label"])))
     write(ROOT / "data" / "company_facts.csv", rows, COLUMNS)
     names = json.loads((args.data / "impact" / "names.json").read_text())

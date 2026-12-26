@@ -1,0 +1,50 @@
+SO ~ (?i)subject to.{0,60}(regulat|jurisdiction).{0,80}(PSC|FERC|commission) ~ 2
+EXC ~ (?i)(subject to|regulated by).{0,80}(FERC|ICC|PUC|commission) ~ 2
+XEL ~ (?i)(subject to|regulated by).{0,80}(FERC|PUC|CPUC|commission) ~ 2
+DTE ~ (?i)(subject to|regulated by).{0,80}(FERC|MPSC|commission) ~ 2
+VST ~ (?i)(subject to|regulated by).{0,80}(FERC|NRC|PUCT|commission) ~ 2
+AMGN ~ (?i)subject to.{0,60}regulat ~ 2
+VRTX ~ (?i)highly regulated|subject to.{0,80}(FDA|regulat) ~ 2
+MDT ~ (?i)(FDA|subject to).{0,80}(regulat|authority) ~ 3
+SYK ~ (?i)(FDA|subject to).{0,80}(regulat|authority) ~ 3
+ZBH ~ (?i)(FDA|subject to).{0,80}(regulat|authority) ~ 3
+TMUS ~ FCC.{0,80}(regulat|rules|licens) ~ 2
+EFX ~ (?i)FCRA|CFPB ~ 2
+FICO ~ (?i)FCRA|Fair Credit|CFPB|FHFA ~ 2
+VRSK ~ (?i)FCRA|Fair Credit|subject to.{0,60}regulat ~ 2
+COIN ~ (?i)subject to.{0,80}(extensive|regulat) ~ 2
+XOM ~ (?i)regulat|sanction ~ 4
+FCX ~ (?i)(IUPK|export (license|permit|dut)|Indonesia government) ~ 3
+KLAC ~ (?i)export (control|licen|restrict|regul) ~ 2
+LRCX ~ (?i)export (control|licen|restrict|regul) ~ 2
+MU ~ (?i)export (control|licen|restrict|regul)|CHIPS|Cyberspace ~ 3
+INTC ~ (?i)export (control|licen|restrict|regul)|CHIPS ~ 3
+TXN ~ (?i)export (control|licen|restrict|regul)|CHIPS|tariff ~ 3
+TER ~ (?i)export (control|licen|restrict|regul) ~ 2
+MRVL ~ (?i)export (control|licen|restrict|regul) ~ 2
+SNDK ~ (?i)export (control|licen|restrict|regul) ~ 2
+WDC ~ (?i)export (control|licen|restrict|regul) ~ 1
+CFG ~ (?i)subject to.{0,60}(regulat|supervis) ~ 2
+FISV ~ (?i)subject to.{0,60}(regulat|supervis|examin) ~ 2
+KKR ~ (?i)subject to.{0,80}(regulat|supervis) ~ 2
+BLK ~ (?i)subject to.{0,80}(regulat|supervis) ~ 2
+KO ~ (?i)subject to.{0,60}(regulat|laws)|sweetened.{0,40}tax ~ 2
+PEP ~ (?i)subject to.{0,60}(regulat|laws) ~ 2
+WMT ~ (?i)subject to.{0,60}(regulat|laws) ~ 2
+CSCO ~ (?i)export (control|licen|restrict|regul) ~ 2
+UBER ~ (?i)classif.{0,60}(driver|contractor)|independent contractor ~ 2
+DASH ~ (?i)independent contractor|price control ~ 2
+BKNG ~ (?i)Digital Markets Act|DMA\b|gatekeeper ~ 2
+VRSN ~ (?i)ICANN|Department of Commerce|NTIA ~ 3
+HD ~ (?i)subject to.{0,60}(regulat|laws)|tariff ~ 2
+LDOS ~ (?i)Federal Acquisition|procurement (laws|regul) ~ 2
+FANG ~ (?i)(Railroad Commission|subject to.{0,60}(regulat|laws)) ~ 2
+CF ~ (?i)subject to.{0,60}(regulat|laws) ~ 2
+APA ~ (?i)subject to.{0,60}(regulat|laws) ~ 2
+SPGI ~ (?i)NRSRO|subject to.{0,60}regulat ~ 2
+NDAQ ~ (?i)subject to.{0,60}(SEC|regulat|oversight) ~ 2
+ALL ~ (?i)subject to.{0,60}(regulat|supervis) ~ 2
+AFL ~ (?i)subject to.{0,60}(regulat|supervis) ~ 2
+DIS ~ (?i)FCC|subject to.{0,60}regulat ~ 2
+FOXA ~ FCC ~ 2
+WY ~ x ~ 0

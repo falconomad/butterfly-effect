@@ -1,0 +1,52 @@
+[
+ {
+  "effect": -2.0657325437502343,
+  "se": 0.17636422448091835,
+  "df": 874,
+  "n": 2873,
+  "groups": 875,
+  "se_robust": 0.16161373165738996,
+  "p": 7.744196716466191e-30,
+  "interval_90": [
+   -2.356133687174894,
+   -1.7753314003255745
+  ],
+  "smallest_visible": -0.438905585171295,
+  "p_shuffled": 0.0001999600079984003,
+  "mean_rate": 0.15138391924817265,
+  "placebo": [
+   {
+    "country": "Germany",
+    "effect": 0.030675284773782344,
+    "se": 0.18265978978887598,
+    "n": 2157,
+    "p": 0.5666607691147304
+   },
+   {
+    "country": "Japan",
+    "effect": 0.12368501222251475,
+    "se": 0.20551819944055574,
+    "n": 1632,
+    "p": 0.7262398112476538
+   },
+   {
+    "country": "South Korea",
+    "effect": 0.6713188098888312,
+    "se": 0.2650593260651348,
+    "n": 1248,
+    "p": 0.9941945961501983
+   }
+  ],
+  "sample": "2873 products in 875 headings",
+  "p_corrected": 6.195357373172953e-29,
+  "tests_in_family": 8,
+  "status": "tested-supported",
+  "plan_sha256": "f5e9808909c597a7b61ce1748f5abf8f844b20cdfdeb284fe9882ab9aacc5b47",
+  "inputs": {
+   "backtest/io/us2017.csv": "f189241e4586244722bfa4ce7fffa0695c8934fcd693a20ec985e5928458a3ba",
+   "backtest/io/us2019.csv": "71a9a0c7ea944c5b4afb719b4a9d6bab2bfd18e4d40916d571f624cfafc17734",
+   "study/hypotheses/shocks/official-china-2019.json": "d1b475d9fe4e9c39114c8868e9f5d1899cab396b661d500cba890609a1ae39ca"
+  },
+  "run_at": "2026-12-26T13:35:09Z"
+ }
+]

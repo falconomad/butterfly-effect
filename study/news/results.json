@@ -125,5 +125,164 @@
     "of": 36
    }
   }
+ },
+ "hold_before": {
+  "events": {
+   "events": 223,
+   "relevant": {
+    "share": 0.906,
+    "of": 223
+   },
+   "category_right": {
+    "share": 0.883,
+    "of": 223
+   },
+   "duplicate": {
+    "share": 0.359,
+    "of": 223
+   },
+   "title_ok": {
+    "share": 0.865,
+    "of": 223
+   },
+   "could_go": {
+    "share": 0.233,
+    "of": 223
+   }
+  }
+ },
+ "hold_after": {
+  "events": {
+   "events": 222,
+   "relevant": {
+    "share": 0.91,
+    "of": 222
+   },
+   "category_right": {
+    "share": 0.887,
+    "of": 222
+   },
+   "duplicate": {
+    "share": 0.342,
+    "of": 222
+   },
+   "title_ok": {
+    "share": 0.833,
+    "of": 222
+   },
+   "could_go": {
+    "share": 0.216,
+    "of": 222
+   }
+  }
+ },
+ "hold2_before": {
+  "events": {
+   "events": 214,
+   "relevant": {
+    "share": 0.907,
+    "of": 214
+   },
+   "category_right": {
+    "share": 0.869,
+    "of": 214
+   },
+   "duplicate": {
+    "share": 0.35,
+    "of": 214
+   },
+   "title_ok": {
+    "share": 0.832,
+    "of": 214
+   },
+   "could_go": {
+    "share": 0.238,
+    "of": 214
+   }
+  }
+ },
+ "hold2_after": {
+  "events": {
+   "events": 218,
+   "relevant": {
+    "share": 0.913,
+    "of": 218
+   },
+   "category_right": {
+    "share": 0.867,
+    "of": 218
+   },
+   "duplicate": {
+    "share": 0.303,
+    "of": 218
+   },
+   "title_ok": {
+    "share": 0.803,
+    "of": 218
+   },
+   "could_go": {
+    "share": 0.197,
+    "of": 218
+   }
+  }
+ },
+ "stories": {
+  "pairs": {
+   "dev": {
+    "pairs": 82,
+    "not_kept_any_more": 3,
+    "precision": 0.726,
+    "recall": 0.833,
+    "f1": 0.776,
+    "nearest_story_wrongly_apart": {
+     "share": 0.186,
+     "of": 43
+    },
+    "copies_that_are_one_story": {
+     "share": 0.467,
+     "of": 15
+    }
+   },
+   "test": {
+    "pairs": 72,
+    "not_kept_any_more": 3,
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875,
+    "nearest_story_wrongly_apart": {
+     "share": 0.171,
+     "of": 35
+    },
+    "copies_that_are_one_story": {
+     "share": 0.733,
+     "of": 15
+    }
+   }
+  }
+ },
+ "edited": {
+  "events": {
+   "events": 240,
+   "relevant": {
+    "share": 0.975,
+    "of": 240
+   },
+   "category_right": {
+    "share": 0.992,
+    "of": 240
+   },
+   "duplicate": {
+    "share": 0.104,
+    "of": 240
+   },
+   "title_ok": {
+    "share": 0.992,
+    "of": 240
+   },
+   "could_go": {
+    "share": 0.067,
+    "of": 240
+   }
+  }
  }
 }

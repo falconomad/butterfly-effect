@@ -1,11 +1,11 @@
 {
  "tariffs-2018-gross-margin": {
   "verdict": "Not shown. Margins did fall more where our cost was higher: 1.7 points per 1% of revenue, with p = 0.0004. But the same companies lost as much in years without new tariffs: 1.2 to 2.7 points in all five earlier periods. So this is an older trend and not proof of a tariff effect.",
-  "caveats": ["The estimated costs were small in 2019, 0.27% of revenue on average, which makes them hard to see."]
+  "caveats": ["The estimated costs were small in 2019, 0.27% of revenue on average, which makes them hard to see.", "This first version used our own product lists. The version with the official lists replaces it."]
  },
  "tariffs-2018-operating-margin": {
   "verdict": "Not shown. The slope is -0.3 with a wide margin of error, from -1.9 to +1.3. The test could only have seen an effect of about 2.5, more than the whole cost.",
-  "caveats": []
+  "caveats": ["This first version used our own product lists. The version with the official lists replaces it."]
  },
  "tariffs-2025-gross-margin": {
   "verdict": "Not shown, and close to rejected. Only about 0.10 points of margin were lost per 1% of revenue in estimated cost. The 90% range is -0.26 to +0.06. If our costs were right, companies passed on or avoided about three quarters or more of them, or the cost had not reached the accounts yet.",
@@ -17,10 +17,26 @@
  },
  "tariffs-2018-import-volumes": {
   "verdict": "Supported. Where the average duty was 25 points higher, imports from China fell about 30% against imports of the same goods from elsewhere. Germany, Japan and South Korea show no such fall. Our cost figures assume that buyers change nothing, so they are too high once buyers have had time to switch.",
-  "caveats": []
+  "caveats": ["This first version used our own product lists. The version with the official lists replaces it."]
  },
  "tariffs-2018-reported-costs": {
   "verdict": "Weak. Only 2 of 6 companies are within double, one fewer would have meant rejection. Our figure is about half of what Ford, General Motors and Cummins said, and more than three times what Lennox said. The stated cost is inside our range for Caterpillar only.",
-  "caveats": ["Our metal duty covers metal bought abroad. It leaves out the rise in US metal prices, and Ford said that most of its cost came from metals. This is a possible reason for the low figures, not a tested one."]
+  "caveats": ["Our metal duty covers metal bought abroad. It leaves out the rise in US metal prices, and Ford said that most of its cost came from metals. This is a possible reason for the low figures, not a tested one.", "This first version used our own product lists. The version with the official lists replaces it."]
+ },
+ "tariffs-2018-gross-margin-official": {
+  "verdict": "Not shown, as in the first version. Margins fell 2.0 points per 1% of revenue in estimated cost, with p = 0.0014. But years without new tariffs show 1.3 to 3.0 points, so this is an older trend.",
+  "caveats": ["The first version of this test had been run and read before this plan was written. Only the product lists changed."]
+ },
+ "tariffs-2018-operating-margin-official": {
+  "verdict": "Not shown. The slope is -0.4 with a wide range, from -2.1 to +1.4.",
+  "caveats": ["The first version of this test had been run and read before this plan was written. Only the product lists changed."]
+ },
+ "tariffs-2018-import-volumes-official": {
+  "verdict": "Supported, and stronger than with our own lists. Where the average duty was 25 points higher, imports from China fell about 40% against imports of the same goods from elsewhere. Germany, Japan and South Korea show no such fall. Buyers switch, and our cost figures assume that they do not.",
+  "caveats": ["The first version of this test had been run and read before this plan was written. Only the product lists changed."]
+ },
+ "tariffs-2018-reported-costs-official": {
+  "verdict": "Weak. 2 of 6 companies are within double (Caterpillar and 3M). The official lists did not bring Ford, General Motors and Cummins closer: our figures are a third to a half of what they stated.",
+  "caveats": ["The first version of this test had been run and read before this plan was written. Only the product lists changed.", "Our metal duty covers metal bought abroad and leaves out the rise in US metal prices."]
  }
 }

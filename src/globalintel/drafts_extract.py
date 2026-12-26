@@ -74,6 +74,8 @@ BINDING = re.compile(
     r"\bshall\b|\bwill (?:now )?be\b|\b(?:is|are|am) hereby\b|\bI hereby\b|\b(?:is|are) (?:modified"
     r"|amended|adjusted|increased|reduced|suspended|terminated|revoked)\b|ad valorem duty\. \d"
     r"|^\W*\([a-z]+\)\W*(?:\d|increase|decrease)|deleting|striking", re.IGNORECASE)
+# A notice that proposes a duty binds nothing yet, but it states the rate. The draft says "proposed".
+PROPOSES = re.compile(r"\bproposes to (?:determine|take|impose|apply|consider)\b", re.IGNORECASE)
 UNNAMED = re.compile(  # countries that the passage describes but does not name
     r"\b(?:top|largest) \d+\b|any country that|a country that|countries (?:with|that|whose)\b"
     r"|(?:partners|countries) (?:enumerated|listed)|imports? Venezuelan|all other investigated",
@@ -98,12 +100,12 @@ SHARE_BEFORE = re.compile(
 DUTY_WORDS = re.compile(r"\b(?:dut(?:y|ies)|tariffs?|ad valorem|surcharge)\b", re.IGNORECASE)
 CAP = re.compile(
     r"\bsum of\b|no higher than|not exceed|shall not result in a tariff|including any duty rate"
-    r"|minus (?:the )?Column 1|exceeds?\s*$", re.IGNORECASE)
+    r"|minus (?:the )?Column 1|\bnet of (?:the |a |existing |MFN )|exceeds?\s*$", re.IGNORECASE)
 CONDITIONAL = re.compile(
-    r"^\W*(?:\([a-z]+\) )?If\b|transship|composed entirely|smelted and cast in the United States|onshoring|non-?U(?:\.S\.|nited"
+    r"^\W*(?:\([a-z]+\) )?If\b|\bAlternatively, |transship|composed entirely|smelted and cast in the United States|onshoring|non-?U(?:\.S\.|nited"
     r" States) content|overstate?ment|is invalidated|trading partners with whom|assembled in the"
     r"|if the country knowingly|postal item|low-value|prior to 12:01|further action|any ad valorem"
-    r"|does not maintain normal|(?<!Trade Representative )determines? that|if .{3,80} finds|should impose|whether",
+    r"|does not maintain normal|(?<!Trade Representative )(?<!proposes to )determines? that|if .{3,80} finds|should impose|whether",
     re.IGNORECASE)
 LATER = re.compile(
     rf"^\W*Effective {MONTH} \d+, 20\d\d, the (?:duty )?rate|shall increase to \d+ percent"
@@ -121,7 +123,10 @@ REPLACE = re.compile(
     re.IGNORECASE)
 BAN = re.compile(r"excluded from (?:importation|entry)|importation .{0,60}(?:is|are) prohibited"
                  r"|import ban", re.IGNORECASE)
-ANNEX_REF = re.compile(r"\bAnnex(?:es)?(?: ([IVX]+(?:-[A-C])?))?(?:, Part ([A-D]))?", re.IGNORECASE)
+ANNEX_REF = re.compile(
+    r"\bAnnex(?:es)?(?: ([IVX]+(?:-[A-C])?|(?-i:[A-D])\b))?(?:, Part ([A-D]))?", re.IGNORECASE)
+# Rows of an exemption list that free a good only for one use, or only a part of the code.
+ONLY_SOME = re.compile(r"(?:\bPharma\w*|\bAir[a-z]{4,6}|\bE[xX])[\s|_.\]]*$")
 ALL_GOODS = re.compile(
     r"\ball (?:articles|imports|goods|products|other articles)\b(?! (?:of articles )?(?:specified|of"
     r" [a-z]))|\bon all goods\b|\bgoods (?:of|from)\b|\barticles of [A-Z]|\bproducts of [A-Z]"
@@ -160,6 +165,18 @@ class Reading:
     codes: int = 0
     scope_limited: bool = False       # the annex covers only some goods inside a code
     notes: list[str] = field(default_factory=list)
+
+    def add(self, other: Reading) -> None:
+        """Joins the reading of another notice of the same measure."""
+        for name in ("rates", "exempt_quotes", "effective", "acts", "notes"):
+            mine = getattr(self, name)
+            mine += [x for x in getattr(other, name) if x not in mine]
+        self.exempt_hs = sorted({*self.exempt_hs, *other.exempt_hs})
+        self.banned_hs = sorted({*self.banned_hs, *other.banned_hs})
+        self.ban_quote = self.ban_quote or other.ban_quote
+        self.partial += other.partial
+        self.codes += other.codes
+        self.scope_limited |= other.scope_limited
 
 
 def tidy(text: str) -> str:
@@ -259,6 +276,8 @@ def read_prose(text: str, url: str, out: Reading) -> None:
     context: list[str] = []
     for line in lines:
         position += len(line) + 1
+        if line.startswith("DATES:") and (date := effective_in(line)):  # of a notice
+            out.effective.append({"date": date, "quote": line[:600], "url": url})
         if position < start or not line:
             continue
         for sentence in sentences(line):
@@ -281,7 +300,9 @@ def read_prose(text: str, url: str, out: Reading) -> None:
                     if not any(a["act"] == name for a in out.acts):
                         out.acts.append({"act": name, "how": how, "quote": sentence[:600],
                                          "url": url})
-            if BACKGROUND.search(sentence) or not BINDING.search(sentence):
+            if PROPOSES.search(sentence):
+                pass
+            elif BACKGROUND.search(sentence) or not BINDING.search(sentence):
                 continue
             if BAN.search(sentence) and re.search(r"\bshall\b", sentence) and not out.ban_quote:
                 out.ban_quote = sentence
@@ -326,7 +347,6 @@ def read_rate(piece: str, sentence: str, url: str, out: Reading, context: str) -
         if value in done:
             continue
         done.add(value)
-        whole = f"{context} {piece}"
         kind = ("later" if LATER.search(piece) else "conditional" if CONDITIONAL.search(piece)
                 else "cap" if CAP.search(piece) else "added")
         excluded: list[str] = []
@@ -337,9 +357,13 @@ def read_rate(piece: str, sentence: str, url: str, out: Reading, context: str) -
             excluded = countries_in(piece[hit.end():]) if own or "countries except" in piece else []
             scope = piece[:hit.start()] if excluded or not own else piece
         named = countries_in(scope) or countries_in(context)
+        # "with exemptions for the goods in the Annex": that list is not what pays.
+        paying = re.split(r",? (?:with (?:certain )?exemptions\b|except (?:as|for)\b)", piece)[0]
+        if not PERCENT.search(paying) or not ANNEX_REF.search(piece[len(paying):]):
+            paying = piece
         goods = hs_of(codes_in(piece))
         if not goods and ALL_GOODS.search(re.split(r"\bprovided that\b", piece)[0]) and not (
-                ANNEX_REF.search(piece) or SOME_GOODS.search(piece)):
+                ANNEX_REF.search(paying) or SOME_GOODS.search(piece)):
             goods = ["*"]
         if not named and (REFERENCE.search(piece) or goods == ["*"] and not re.search(
                 r"\ball (?:other )?(?:articles|imports|goods|products)\b|any country", piece,
@@ -348,7 +372,7 @@ def read_rate(piece: str, sentence: str, url: str, out: Reading, context: str) -
         out.rates.append(Rate(
             value, sentence, url,
             [] if named == [""] or UNNAMED.search(piece) else named or ["*"],
-            excluded, goods, lists_cited(whole), kind, before,
+            excluded, goods, lists_cited(f"{context} {paying}"), kind, before,
             effective_in(piece) or effective_in(context),
             ends="no longer be subject" in piece))
 
@@ -365,7 +389,7 @@ def split_annex(text: str) -> list[tuple[str, str]]:
     """Parts of an annex: ("I-A", text), ("I/B", text). One unnamed part if it has no titles."""
     marks = []
     annex = ""
-    for match in re.finditer(r"^[ \f]*(?:ANNEX(?:[ ]+([IVX]+(?:-[A-C])?))?\b[ ]*(?::.*|\(.*)?$"
+    for match in re.finditer(r"^[ \f]*(?:ANNEX(?:[ ]+([IVX]+(?:-[A-C])?|[A-D]))?\b[ ]*(?::.*|\(.*)?$"
                              r"|Part ([A-D])\.)", text, re.MULTILINE | re.IGNORECASE):
         if match[2]:
             marks.append((match.start(), f"{annex or '?'}/{match[2].upper()}"))
@@ -521,12 +545,24 @@ def read_annex(text: str, url: str, out: Reading) -> dict[str, list[str]]:
             effective=effective_in(tidy(text[:1500])), where="heading", heading=row["heading"]))
         count_codes(listed, out)
     table = "\n".join(line for line in text.split("\n") if not HEADING99.search(line))
+    before = ""  # a title and note without codes belong to the list that follows
     for name, body in split_annex(table):
         codes = codes_in(body, table=True)
-        head = tidy(body[:1800])
+        head = tidy(before + body[:1800])
+        before = "" if codes else body[:1800]
+        if not codes:
+            continue
         if codes:
             parts.setdefault(name, []).extend(codes)
-        if re.search(r"not covered by the action|excluded from the action|exempt(?:ed)? from", head):
+        if re.search(r"not covered by the (?:proposed )?action|excluded from the action"
+                     r"|exempt(?:ed)? from", head):
+            rows = body.split("\n")
+            free = [line for line in rows if not ONLY_SOME.search(line)]
+            if len(free) < len(rows):
+                out.notes.append("The exemption list frees some goods only for one use. They are "
+                                 "counted as paying.")
+                codes = codes_in("\n".join(free), table=True)
+                parts[name] = codes
             out.exempt_hs = sorted(set(out.exempt_hs) | set(hs_of(codes)))
             out.exempt_quotes.append({"quote": head[:400], "annex": name, "url": url})
         elif re.search(r"excluded from importation", head):
@@ -548,6 +584,29 @@ def read_annex(text: str, url: str, out: Reading) -> dict[str, list[str]]:
             out.rates.append(Rate(float(match[2]) / 100, tidy(line), url, named, hs=["*"],
                                   where="table"))
     return parts
+
+
+def read_exempt_notes(text: str, url: str, out: Reading) -> None:
+    """"(ii) As provided in heading X, the duty shall not apply to articles classifiable in ..."."""
+    flat = tidy(text)
+    for part in re.split(r"(?=\([ivx]+\) As provided in heading )", flat)[1:]:
+        head = part[:700]
+        if not re.search(r"shall not apply to (?:articles|goods|products)[^:]{0,160} classifiable in "
+                         r"the following", head):
+            continue
+        named = set(countries_in(head.split("classifiable")[0]))
+        if named and named != {c for r in out.rates for c in r.countries}:
+            out.notes.append("Some goods are exempt only for single countries. They are counted as "
+                             "paying.")
+            continue
+        if re.search(r"for use in|civil aircraft", head[:400]):
+            out.notes.append("Some goods are exempt only for one use. They are counted as paying.")
+            continue
+        # The list ends where the next numbered sentence starts.
+        body = re.split(r"\([ivxa-z]+\) (?=[A-Z])", part[5:])[0]
+        if codes := codes_in(body):
+            out.exempt_hs = sorted({*out.exempt_hs, *hs_of(codes)})
+            out.exempt_quotes.append({"quote": head[:400], "annex": "", "url": url})
 
 
 def count_codes(codes: list[str], out: Reading) -> None:
@@ -573,6 +632,8 @@ def read(text: str, url: str, annexes: list[dict]) -> Reading:
                                                    annex["url"].rsplit("/", 1)[-1], re.IGNORECASE)):
                 name = match[1].upper()
             parts.setdefault(name, []).extend(codes)
+    for item in [{"url": url, "text": text}, *annexes]:
+        read_exempt_notes(item["text"], item["url"], out)
     # Lists that the order itself calls exempt.
     for item in out.exempt_quotes:
         if item["annex"] in parts and item["annex"] != "?":

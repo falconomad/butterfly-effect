@@ -1,0 +1,22 @@
+words,pos,effect
+# What a governing word does to the event that depends on it. The nearest word is applied first.
+say|report|confirm|tell|claim|state|note|reveal|show|believe|announce that|declare that|add|insist|acknowledge|admit|assert|allege|find|see|think|suggest|indicate|record,v,say
+announce|carry out|conduct|launch|impose|slap|order|begin|start|commence|expand|extend|continue|step up|intensify|escalate|unleash|stage|mount|issue|implement|enforce|keep|maintain|renew|trigger|spark|cause|suffer|face|hold|hit with|widen|tighten|ramp up|resume attack|enter|accelerate|commit|report|increase|raise|introduce|add|deliver|execute|use|launch|see|bring,v,do
+approve|pass|sign|agree|agree on|agree to|clinch|seal|finalise|finalize|ink|secure|conclude|adopt|ratify|reach|decide|vote to|vote for|greenlight|green-light|clear|back|enact|strike|endorse|win approval,v,decide
+let it become law|become law|allow bill,v,law
+plan|consider|weigh|mull|propose|eye|seek|intend|prepare|aim|want|hope|look to|look at|push for|discuss|explore|debate|draft|review|expect|set|vow|pledge|promise|offer|signal|contemplate|study|ready|commit to|float|advance|near|call for|demand|urge|ask|request|need|try|attempt|negotiate|work on|make case for|move to|tee up|poise|promise to|envision|recommend|advocate|lobby|appeal|schedule|slate|due|aspire|bid|brace|consult|mobilise|rework|get|jump-start,v,plan
+plan|proposal|bid|draft|push|call|bill|demand|prospect|hope|intention|talk of|talk on|talks on|negotiation on|negotiations on|consideration|hope|bet|option|talk|strategy|negotiation|launch of negotiation,n,plan
+threaten|menace,v,threat
+threat,n,threat
+fear|risk|predict|forecast|warn|worry|suspect|anticipate|project|estimate|face threat,v,possible
+fear|risk|possibility|chance|potential|concern|danger|warning|likelihood|speculation|threat|forecast|worry|odds|prospect|expectation|scenario|scare|alert|outlook,n,possible
+possible|potential|likely|feared|looming|imminent|expected|proposed|planned|threatened|projected|would-be|future,a,possible
+deny|reject|refuse|rule out|fail|veto|block|avert|avoid|cancel|turn down|scrap plan|dismiss|call off|abandon|shelve|rebuff|oppose|thwart|foil|decline to|stall|prevent|deter|vote down|collapse in talk|walk back|back off|back away|drop plan,v,deny
+denial|rejection|refusal|no,n,deny
+lift|end|remove|scrap|ease|halt|suspend|stop|cease|reopen|re-open|repeal|roll back|revoke|drop|withdraw|relax|waive|terminate|pause|undo|reverse|restore|resume|recover|expire|contain|unwind|break off|break down|collapse|fall apart|close probe,v,end
+end|lifting|removal|easing|suspension|halt|reversal|resumption|withdrawal|rollback|reopening|expiry|relief,n,end
+delay|postpone|defer|put off,v,delay
+delay|postponement,n,delay
+condemn|denounce|slam|blast|criticise|criticize|decry|deplore|rebuke|welcome|hail|praise|mourn|condole|react to|respond to|protest|protest against|blame|accuse|applaud|laud|regret|express concern|call on|call for end|thank|criticises|defend|rally against|share condolence|back,v,react
+investigate|probe|remember|commemorate|recall|mark|analyse|analyze|examine|explain|recount|review book|study impact|return home|bury|sue|lay to rest|compensate|honour|honor|reflect,v,past
+anniversary|history|inquiry|investigation|probe|trial|lesson|memorial|aftermath|legacy|timeline|analysis|myth|archive|retrospective|documentary|book|victim|survivor|takeaway|outlook,n,past

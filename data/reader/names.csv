@@ -1,0 +1,1866 @@
+name,type,code
+Port-au-Prince,capital,
+Fujairah,city,AE
+Jebel Ali,city,AE
+Ruwais,city,AE
+Sharjah,city,AE
+Badakhshan,city,AF
+Helmand,city,AF
+Herat,city,AF
+Jalalabad,city,AF
+Kandahar,city,AF
+Khost,city,AF
+Kunar,city,AF
+Mazar-i-Sharif,city,AF
+Nangarhar,city,AF
+Paktika,city,AF
+Bahía Blanca,city,AR
+Mendoza,city,AR
+Patagonia,city,AR
+Rosario,city,AR
+Vaca Muerta,city,AR
+Graz,city,AT
+Salzburg,city,AT
+Adelaide,city,AU
+Bondi,city,AU
+Brisbane,city,AU
+Cairns,city,AU
+Darwin,city,AU
+Gold Coast,city,AU
+Hobart,city,AU
+Melbourne,city,AU
+NSW,city,AU
+New South Wales,city,AU
+Newcastle NSW,city,AU
+Northern Territory,city,AU
+Perth,city,AU
+Pilbara,city,AU
+Port Hedland,city,AU
+Queensland,city,AU
+South Australia,city,AU
+Sydney,city,AU
+Tasmania,city,AU
+Townsville,city,AU
+Victoria,city,AU
+Victorian,city,AU
+Western Australia,city,AU
+Karabakh,city,AZ
+Nagorno-Karabakh,city,AZ
+Republika Srpska,city,BA
+Srebrenica,city,BA
+Chattogram,city,BD
+Chittagong,city,BD
+Cox's Bazar,city,BD
+Sylhet,city,BD
+Antwerp,city,BE
+Ghent,city,BE
+Zeebrugge,city,BE
+Ouagadougou,city,BF
+Burgas,city,BG
+Sofia,city,BG
+Varna,city,BG
+Manama,city,BH
+El Alto,city,BO
+La Paz,city,BO
+Santa Cruz de la Sierra,city,BO
+Amazonas,city,BR
+Bahia,city,BR
+Belem,city,BR
+Belém,city,BR
+Minas Gerais,city,BR
+Paraná,city,BR
+Rio,city,BR
+Rio Grande do Sul,city,BR
+Rio de Janeiro,city,BR
+Santos port,city,BR
+Sao Paulo,city,BR
+São Paulo,city,BR
+Alberta,city,CA
+B.C.,city,CA
+British Columbia,city,CA
+Calgary,city,CA
+Edmonton,city,CA
+Halifax,city,CA
+Manitoba,city,CA
+Montreal,city,CA
+New Brunswick,city,CA
+Newfoundland,city,CA
+Nova Scotia,city,CA
+Nunavut,city,CA
+Ontario,city,CA
+Quebec,city,CA
+Saskatchewan,city,CA
+Toronto,city,CA
+Vancouver,city,CA
+Winnipeg,city,CA
+Yukon,city,CA
+Bukavu,city,CD
+Bunia,city,CD
+Goma,city,CD
+Ituri,city,CD
+Katanga,city,CD
+Kivu,city,CD
+Kolwezi,city,CD
+Lubumbashi,city,CD
+North Kivu,city,CD
+South Kivu,city,CD
+Uvira,city,CD
+Basel,city,CH
+Bern,city,CH
+Davos,city,CH
+Geneva,city,CH
+Zurich,city,CH
+Abidjan,city,CI
+Antofagasta,city,CL
+Atacama,city,CL
+Chuquicamata,city,CL
+El Teniente,city,CL
+Escondida,city,CL
+Los Bronces,city,CL
+Santiago,city,CL
+Valparaiso,city,CL
+Ambazonia,city,CM
+Douala,city,CM
+Chengdu,city,CN
+Chongqing,city,CN
+Dalian,city,CN
+Fujian,city,CN
+Gansu,city,CN
+Guangdong,city,CN
+Guangxi,city,CN
+Guangzhou,city,CN
+Guizhou,city,CN
+Hainan,city,CN
+Hebei,city,CN
+Henan,city,CN
+Hubei,city,CN
+Hunan,city,CN
+Inner Mongolia,city,CN
+Jiangsu,city,CN
+Liaoning,city,CN
+Macao,city,CN
+Macau,city,CN
+Nanjing,city,CN
+Ningbo,city,CN
+Qingdao,city,CN
+Shaanxi,city,CN
+Shandong,city,CN
+Shanghai,city,CN
+Shanxi,city,CN
+Shenzhen,city,CN
+Sichuan,city,CN
+Tianjin,city,CN
+Tibet,city,CN
+Wuhan,city,CN
+Xinjiang,city,CN
+Yiwu,city,CN
+Yunnan,city,CN
+Zhejiang,city,CN
+Barranquilla,city,CO
+Cali,city,CO
+Cartagena,city,CO
+Catatumbo,city,CO
+Cauca,city,CO
+Medellin,city,CO
+Medellín,city,CO
+Guantanamo,city,CU
+Guantanamo Bay,city,CU
+Guantánamo,city,CU
+Guantánamo Bay,city,CU
+Holguin,city,CU
+Mariel,city,CU
+Matanzas,city,CU
+Santiago de Cuba,city,CU
+Bavaria,city,DE
+Brandenburg,city,DE
+Cologne,city,DE
+Dresden,city,DE
+Dusseldorf,city,DE
+Düsseldorf,city,DE
+Frankfurt,city,DE
+Hamburg,city,DE
+Leipzig,city,DE
+Magdeburg,city,DE
+Munich,city,DE
+Ramstein,city,DE
+Saxony,city,DE
+Saxony-Anhalt,city,DE
+Schwedt,city,DE
+Stuttgart,city,DE
+Wilhelmshaven,city,DE
+Bornholm,city,DK
+Faroe Islands,city,DK
+Esmeraldas,city,EC
+Guayaquil,city,EC
+Ain Sokhna,city,EG
+Alexandria,city,EG
+Damietta,city,EG
+Giza,city,EG
+Port Said,city,EG
+Sharm el-Sheikh,city,EG
+Sinai,city,EG
+Zohr,city,EG
+Laayoune,city,EH
+Andalusia,city,ES
+Barcelona,city,ES
+Basque,city,ES
+Canary Islands,city,ES
+Catalonia,city,ES
+Ceuta,city,ES
+Galicia,city,ES
+Mallorca,city,ES
+Melilla,city,ES
+Rota,city,ES
+Seville,city,ES
+Tenerife,city,ES
+Valencia,city,ES
+Afar,city,ET
+Amhara,city,ET
+Mekelle,city,ET
+Oromia,city,ET
+Tigray,city,ET
+Lapland,city,FI
+Bordeaux,city,FR
+Brittany,city,FR
+Calais,city,FR
+Corsica,city,FR
+Le Havre,city,FR
+Louvre,city,FR
+Lyon,city,FR
+Marseille,city,FR
+Mayotte,city,FR
+New Caledonia,city,FR
+Normandy,city,FR
+Paris,city,FR
+Strasbourg,city,FR
+Aberdeen,city,GB
+Belfast,city,GB
+Birmingham,city,GB
+Bristol,city,GB
+Cardiff,city,GB
+Chagos,city,GB
+Cornwall,city,GB
+Devon,city,GB
+Diego Garcia,city,GB
+Dover,city,GB
+Edinburgh,city,GB
+Essex,city,GB
+Falkland Islands,city,GB
+Falklands,city,GB
+Felixstowe,city,GB
+Gatwick,city,GB
+Gibraltar,city,GB
+Glasgow,city,GB
+Grangemouth,city,GB
+Hackney,city,GB
+Heathrow,city,GB
+Jersey diplomat,city,GB
+Kent,city,GB
+Lancashire,city,GB
+Leeds,city,GB
+Liverpool,city,GB
+Manchester,city,GB
+Newcastle,city,GB
+Northern Ireland,city,GB
+Nottingham,city,GB
+Salisbury,city,GB
+Scotland,city,GB
+Scottish,city,GB
+Sheffield,city,GB
+Southport,city,GB
+Stansted,city,GB
+Wales,city,GB
+Welsh,city,GB
+Yorkshire,city,GB
+Ashanti,city,GH
+Bawku,city,GH
+Kumasi,city,GH
+Takoradi,city,GH
+Tamale,city,GH
+Tema,city,GH
+Volta Region,city,GH
+Conakry,city,GN
+Simandou,city,GN
+Crete,city,GR
+Evia,city,GR
+Piraeus,city,GR
+Rhodes,city,GR
+Santorini,city,GR
+Thessaloniki,city,GR
+Paks,city,HU
+Aceh,city,ID
+Bali,city,ID
+Batam,city,ID
+Borneo,city,ID
+Grasberg,city,ID
+Kalimantan,city,ID
+Lombok,city,ID
+Maluku,city,ID
+Merapi,city,ID
+Papua,city,ID
+Semeru,city,ID
+Sulawesi,city,ID
+Sumatra,city,ID
+Surabaya,city,ID
+Cork,city,IE
+Galway,city,IE
+Limerick,city,IE
+Ashdod,city,IL
+Ashkelon,city,IL
+Beersheba,city,IL
+Dimona,city,IL
+Eilat,city,IL
+Galilee,city,IL
+Golan,city,IL
+Golan Heights,city,IL
+Haifa,city,IL
+Jerusalem,city,IL
+Negev,city,IL
+Andhra,city,IN
+Andhra Pradesh,city,IN
+Arunachal,city,IN
+Arunachal Pradesh,city,IN
+Assam,city,IN
+Ayodhya,city,IN
+Bangalore,city,IN
+Bengal,city,IN
+Bengaluru,city,IN
+Bihar,city,IN
+Chennai,city,IN
+Chhattisgarh,city,IN
+Delhi,city,IN
+Goa,city,IN
+Gujarat,city,IN
+Haryana,city,IN
+Himachal,city,IN
+Himachal Pradesh,city,IN
+Hyderabad,city,IN
+Indian Kashmir,city,IN
+J&K,city,IN
+Jammu,city,IN
+Jammu and Kashmir,city,IN
+Jamnagar,city,IN
+Jharkhand,city,IN
+Karnataka,city,IN
+Kashmir,city,IN
+Kerala,city,IN
+Kolkata,city,IN
+Kutch,city,IN
+Ladakh,city,IN
+Leh,city,IN
+Madhya Pradesh,city,IN
+Maharashtra,city,IN
+Manipur,city,IN
+Manmad,city,IN
+Meghalaya,city,IN
+Mizoram,city,IN
+Mumbai,city,IN
+Mundra,city,IN
+Nagaland,city,IN
+Odisha,city,IN
+Pahalgam,city,IN
+Punjab,city,IN
+Rajasthan,city,IN
+Ramanathapuram,city,IN
+Sikkim,city,IN
+Srinagar,city,IN
+Tamil Nadu,city,IN
+Telangana,city,IN
+Tripura,city,IN
+Uttar Pradesh,city,IN
+Uttarakhand,city,IN
+Visakhapatnam,city,IN
+Vizag,city,IN
+West Bengal,city,IN
+Basra,city,IQ
+Erbil,city,IQ
+Jurf Al-Sakhar,city,IQ
+Kirkuk,city,IQ
+Kurdistan,city,IQ
+Mosul,city,IQ
+Sulaymaniyah,city,IQ
+Umm Qasr,city,IQ
+Abadan,city,IR
+Ahvaz,city,IR
+Arak,city,IR
+Assaluyeh,city,IR
+Bandar Abbas,city,IR
+Bushehr,city,IR
+Chabahar,city,IR
+Fordow,city,IR
+Hormozgan,city,IR
+Isfahan,city,IR
+Karaj,city,IR
+Kharg,city,IR
+Kharg Island,city,IR
+Mashhad,city,IR
+Natanz,city,IR
+Qeshm,city,IR
+Qom,city,IR
+Shiraz,city,IR
+South Pars,city,IR
+Tabriz,city,IR
+Grindavik,city,IS
+Reykjanes,city,IS
+Reykjavik,city,IS
+Campi Flegrei,city,IT
+Etna,city,IT
+Genoa,city,IT
+Lampedusa,city,IT
+Milan,city,IT
+Mount Etna,city,IT
+Naples,city,IT
+Rome,city,IT
+Sardinia,city,IT
+Sicily,city,IT
+Stromboli,city,IT
+Trieste,city,IT
+Turin,city,IT
+Tuscany,city,IT
+Venice,city,IT
+Aomori,city,JP
+Fukuoka,city,JP
+Fukushima,city,JP
+Hiroshima,city,JP
+Hokkaido,city,JP
+Ishikawa,city,JP
+Kagoshima,city,JP
+Kyoto,city,JP
+Kyushu,city,JP
+Nagasaki,city,JP
+Nagoya,city,JP
+Noto,city,JP
+Okinawa,city,JP
+Osaka,city,JP
+Sapporo,city,JP
+Senkaku,city,JP
+Yokohama,city,JP
+Eldoret,city,KE
+Garissa,city,KE
+Kisumu,city,KE
+Lamu,city,KE
+Machakos,city,KE
+Mandera,city,KE
+Mombasa,city,KE
+Nakuru,city,KE
+Turkana,city,KE
+Wonsan,city,KP
+Yongbyon,city,KP
+Busan,city,KR
+Daegu,city,KR
+Gwangju,city,KR
+Incheon,city,KR
+Jeju,city,KR
+Pohang,city,KR
+Ulsan,city,KR
+Ali Al Salem,city,KW
+Ali Al-Salem,city,KW
+Mina al-Ahmadi,city,KW
+Shuaiba,city,KW
+Aktau,city,KZ
+Almaty,city,KZ
+Kashagan,city,KZ
+Tengiz,city,KZ
+Baalbek,city,LB
+Bekaa,city,LB
+Dahiyeh,city,LB
+Nabatieh,city,LB
+Sidon,city,LB
+Tyre,city,LB
+Benghazi,city,LY
+Es Sider,city,LY
+Misrata,city,LY
+Ras Lanuf,city,LY
+Sharara,city,LY
+Zawiya,city,LY
+Agadir,city,MA
+Casablanca,city,MA
+Marrakech,city,MA
+Tangier,city,MA
+Chisinau,city,MD
+Transnistria,city,MD
+Gao,city,ML
+Kidal,city,ML
+Timbuktu,city,ML
+Kachin,city,MM
+Mandalay,city,MM
+Myawaddy,city,MM
+Naypyidaw,city,MM
+Rakhine,city,MM
+Yangon,city,MM
+Acapulco,city,MX
+Cancun,city,MX
+Chiapas,city,MX
+Ciudad Juarez,city,MX
+Guadalajara,city,MX
+Guerrero,city,MX
+Jalisco,city,MX
+Juarez,city,MX
+Manzanillo,city,MX
+Michoacan,city,MX
+Monterrey,city,MX
+Oaxaca,city,MX
+Sinaloa,city,MX
+Tijuana,city,MX
+Veracruz,city,MX
+Johor,city,MY
+Kedah,city,MY
+Kelantan,city,MY
+Malacca,city,MY
+Pahang,city,MY
+Penang,city,MY
+Perak,city,MY
+Putrajaya,city,MY
+Sabah,city,MY
+Sarawak,city,MY
+Selangor,city,MY
+Terengganu,city,MY
+Beira,city,MZ
+Cabo Delgado,city,MZ
+Maputo,city,MZ
+Palma,city,MZ
+Anambra,city,NG
+Bauchi,city,NG
+Benue,city,NG
+Bonny,city,NG
+Borno,city,NG
+Edo,city,NG
+Ekiti,city,NG
+Enugu,city,NG
+Forcados,city,NG
+Ibadan,city,NG
+Imo,city,NG
+Kaduna,city,NG
+Kano,city,NG
+Katsina,city,NG
+Kebbi,city,NG
+Kwara,city,NG
+Lagos,city,NG
+Maiduguri,city,NG
+Niger Delta,city,NG
+Niger State,city,NG
+Ogun,city,NG
+Ondo,city,NG
+Osun,city,NG
+Oyo,city,NG
+Plateau,city,NG
+Port Harcourt,city,NG
+Rivers State,city,NG
+Sokoto,city,NG
+Yobe,city,NG
+Zamfara,city,NG
+Amsterdam,city,NL
+Eindhoven,city,NL
+Groningen,city,NL
+Hague,city,NL
+Rotterdam,city,NL
+Schiphol,city,NL
+Bergen,city,NO
+Stavanger,city,NO
+Svalbard,city,NO
+Everest,city,NP
+Pokhara,city,NP
+Auckland,city,NZ
+Christchurch,city,NZ
+Dunedin,city,NZ
+Queenstown,city,NZ
+Wellington,city,NZ
+Duqm,city,OM
+Salalah,city,OM
+Sohar,city,OM
+Arequipa,city,PE
+Callao,city,PE
+Chancay,city,PE
+Cusco,city,PE
+Las Bambas,city,PE
+Batanes,city,PH
+Batangas,city,PH
+Bicol,city,PH
+Cebu,city,PH
+Davao,city,PH
+Leyte,city,PH
+Luzon,city,PH
+Mindanao,city,PH
+Palawan,city,PH
+Quezon City,city,PH
+Scarborough Shoal,city,PH
+Visayas,city,PH
+Azad Kashmir,city,PK
+Balochistan,city,PK
+Bannu,city,PK
+Faisalabad,city,PK
+Gilgit-Baltistan,city,PK
+Gwadar,city,PK
+Karachi,city,PK
+Khyber Pakhtunkhwa,city,PK
+Lahore,city,PK
+Multan,city,PK
+North Waziristan,city,PK
+Peshawar,city,PK
+PoK,city,PK
+Quetta,city,PK
+Rawalpindi,city,PK
+Sindh,city,PK
+South Waziristan,city,PK
+Swat,city,PK
+Waziristan,city,PK
+Gdansk,city,PL
+Gdańsk,city,PL
+Krakow,city,PL
+Lublin,city,PL
+Rzeszow,city,PL
+Silesia,city,PL
+Wroclaw,city,PL
+Bethlehem,city,PS
+Gaza City,city,PS
+Gaza Strip,city,PS
+Hebron,city,PS
+Jabalia,city,PS
+Jenin,city,PS
+Khan Younis,city,PS
+Khan Yunis,city,PS
+Nablus,city,PS
+Rafah,city,PS
+Ramallah,city,PS
+Tulkarm,city,PS
+Azores,city,PT
+Madeira,city,PT
+Porto,city,PT
+Asuncion,city,PY
+Asunción,city,PY
+Al Udeid,city,QA
+Ras Laffan,city,QA
+Constanta,city,RO
+Constanța,city,RO
+Galati,city,RO
+Tulcea,city,RO
+Arctic LNG 2,city,RU
+Bashkortostan,city,RU
+Belgorod,city,RU
+Bryansk,city,RU
+Chechnya,city,RU
+Dagestan,city,RU
+Engels,city,RU
+Izhevsk,city,RU
+Kaliningrad,city,RU
+Kamchatka,city,RU
+Krasnodar,city,RU
+Kuril Islands,city,RU
+Kursk,city,RU
+Murmansk,city,RU
+Novorossiysk,city,RU
+Primorsk,city,RU
+Rostov,city,RU
+Ryazan,city,RU
+Saint Petersburg,city,RU
+Sakhalin,city,RU
+Samara,city,RU
+Saratov,city,RU
+Siberia,city,RU
+Sochi,city,RU
+St Petersburg,city,RU
+St. Petersburg,city,RU
+Syzran,city,RU
+Taganrog,city,RU
+Tatarstan,city,RU
+Tuapse,city,RU
+Ust-Luga,city,RU
+Volgograd,city,RU
+Voronezh,city,RU
+Yamal,city,RU
+Abha,city,SA
+Abqaiq,city,SA
+Al Jubail,city,SA
+Dammam,city,SA
+Dhahran,city,SA
+Jazan,city,SA
+Jeddah,city,SA
+Jizan,city,SA
+Jubail,city,SA
+Khurais,city,SA
+Makkah,city,SA
+Mecca,city,SA
+Medina,city,SA
+NEOM,city,SA
+Neom,city,SA
+Ras Tanura,city,SA
+Shaybah,city,SA
+Yanbu,city,SA
+Babanusa,city,SD
+Darfur,city,SD
+El Fasher,city,SD
+El Obeid,city,SD
+El-Fasher,city,SD
+El-Obeid,city,SD
+Gezira,city,SD
+Heglig,city,SD
+Kadugli,city,SD
+Kordofan,city,SD
+North Darfur,city,SD
+North Kordofan,city,SD
+Nyala,city,SD
+Omdurman,city,SD
+Port Sudan,city,SD
+South Kordofan,city,SD
+Gothenburg,city,SE
+Gotland,city,SE
+Kiruna,city,SE
+Malmo,city,SE
+Malmö,city,SE
+Dakar,city,SN
+Jubaland,city,SO
+Kismayo,city,SO
+Puntland,city,SO
+Somaliland,city,SO
+Jonglei,city,SS
+Malakal,city,SS
+S. Sudan,city,SS
+Upper Nile,city,SS
+Aleppo,city,SY
+Daraa,city,SY
+Deir ez-Zor,city,SY
+Hama,city,SY
+Homs,city,SY
+Idlib,city,SY
+Latakia,city,SY
+Raqqa,city,SY
+Suwayda,city,SY
+Sweida,city,SY
+Tartus,city,SY
+Chiang Mai,city,TH
+Hat Yai,city,TH
+Pattani,city,TH
+Pattaya,city,TH
+Phuket,city,TH
+Akkuyu,city,TR
+Antalya,city,TR
+Ceyhan,city,TR
+Diyarbakir,city,TR
+Hatay,city,TR
+Incirlik,city,TR
+Istanbul,city,TR
+Izmir,city,TR
+Mersin,city,TR
+Hsinchu,city,TW
+Hualien,city,TW
+Kaohsiung,city,TW
+Kinmen,city,TW
+Taichung,city,TW
+Tainan,city,TW
+Arusha,city,TZ
+Dar es Salaam,city,TZ
+Dodoma,city,TZ
+Zanzibar,city,TZ
+Bakhmut,city,UA
+Chernihiv,city,UA
+Chernobyl,city,UA
+Chornobyl,city,UA
+Dnipro,city,UA
+Dnipropetrovsk,city,UA
+Donbas,city,UA
+Donbass,city,UA
+Huliaipole,city,UA
+Izmail,city,UA
+Kerch,city,UA
+Kherson,city,UA
+Kostiantynivka,city,UA
+Kramatorsk,city,UA
+Kryvyi Rih,city,UA
+Kupiansk,city,UA
+Luhansk,city,UA
+Lviv,city,UA
+Mykolaiv,city,UA
+Odesa,city,UA
+Odessa,city,UA
+Pokrovsk,city,UA
+Poltava,city,UA
+Rivne,city,UA
+Sevastopol,city,UA
+Simferopol,city,UA
+Sloviansk,city,UA
+Sumy,city,UA
+Ternopil,city,UA
+Zaporizhzhia,city,UA
+Zaporizhzhya,city,UA
+Alabama,city,US
+Alaska,city,US
+Appalachia,city,US
+Arizona,city,US
+Arkansas,city,US
+Atlanta,city,US
+Austin,city,US
+Baltimore,city,US
+Boston,city,US
+Brooklyn,city,US
+California,city,US
+Chicago,city,US
+Colorado,city,US
+Connecticut,city,US
+Dallas,city,US
+Delaware,city,US
+Denver,city,US
+Detroit,city,US
+Doral,city,US
+East Coast,city,US
+El Paso,city,US
+FL,city,US
+Florida,city,US
+Great Lakes,city,US
+Guam,city,US
+Gulf Coast,city,US
+Hawaii,city,US
+Houston,city,US
+Idaho,city,US
+Illinois,city,US
+Indiana,city,US
+Iowa,city,US
+JFK,city,US
+JFK Airport,city,US
+Kansas,city,US
+Kennedy Airport,city,US
+Kentucky,city,US
+Kilauea,city,US
+LAX,city,US
+LaGuardia,city,US
+Las Vegas,city,US
+Long Beach,city,US
+Los Angeles,city,US
+Louisiana,city,US
+Maine,city,US
+Manhattan,city,US
+Mar-a-Lago,city,US
+Maryland,city,US
+Massachusetts,city,US
+Miami,city,US
+Michigan,city,US
+Midwest,city,US
+Minneapolis,city,US
+Minnesota,city,US
+Mississippi,city,US
+Missouri,city,US
+Missourians,city,US
+Montana,city,US
+Myrtle Beach,city,US
+Nebraska,city,US
+Nevada,city,US
+New Hampshire,city,US
+New Jersey,city,US
+New Mexico,city,US
+New Orleans,city,US
+New York,city,US
+Newark,city,US
+North Carolina,city,US
+North Dakota,city,US
+Ohio,city,US
+Oklahoma,city,US
+Oregon,city,US
+Pennsylvania,city,US
+Permian,city,US
+Permian Basin,city,US
+Philadelphia,city,US
+Phoenix,city,US
+Puerto Rico,city,US
+Rhode Island,city,US
+San Antonio,city,US
+San Diego,city,US
+San Francisco,city,US
+Seattle,city,US
+South Carolina,city,US
+South Dakota,city,US
+Tennessee,city,US
+Texas,city,US
+Utah,city,US
+Vermont,city,US
+Virginia,city,US
+West Coast,city,US
+West Virginia,city,US
+Wisconsin,city,US
+Wyoming,city,US
+Montevideo,city,UY
+Jose terminal,city,VE
+La Guaira,city,VE
+Maracaibo,city,VE
+Da Nang,city,VN
+Danang,city,VN
+Haiphong,city,VN
+Ho Chi Minh City,city,VN
+Aden,city,YE
+Hadramout,city,YE
+Hodeida,city,YE
+Hodeidah,city,YE
+Hudaydah,city,YE
+Marib,city,YE
+Ras Isa,city,YE
+Saada,city,YE
+Salif,city,YE
+Sana'a,city,YE
+Sanaa,city,YE
+Socotra,city,YE
+Taiz,city,YE
+Cape Town,city,ZA
+Durban,city,ZA
+Eastern Cape,city,ZA
+Gauteng,city,ZA
+Johannesburg,city,ZA
+KZN,city,ZA
+KwaZulu-Natal,city,ZA
+Limpopo,city,ZA
+Mpumalanga,city,ZA
+Richards Bay,city,ZA
+Western Cape,city,ZA
+Bulawayo,city,ZW
+ADNOC,group,AE
+DP World,group,AE
+Emirates,group,AE
+Etihad,group,AE
+Taliban,group,AF
+YPF,group,AR
+ASX,group,AU
+Aussie,group,AU
+Aussies,group,AU
+BHP,group,AU
+RBA,group,AU
+Reserve Bank of Australia,group,AU
+Rio Tinto,group,AU
+Santos,group,AU
+Woodside,group,AU
+Awami League,group,BD
+BNP,group,BD
+Bangladesh Bank,group,BD
+Copom,group,BR
+Embraer,group,BR
+Ibovespa,group,BR
+Itamaraty,group,BR
+JBS,group,BR
+Petrobras,group,BR
+Air Canada,group,CA
+Bank of Canada,group,CA
+BoC,group,CA
+Bombardier,group,CA
+CN Rail,group,CA
+Conservatives in Canada,group,CA
+RCMP,group,CA
+WestJet,group,CA
+ADF,group,CD
+M23,group,CD
+Credit Suisse,group,CH
+Glencore,group,CH
+Nestle,group,CH
+SNB,group,CH
+Swiss National Bank,group,CH
+UBS,group,CH
+Codelco,group,CL
+SQM,group,CL
+Alibaba,group,CN
+BYD,group,CN
+ByteDance,group,CN
+CATL,group,CN
+CCP,group,CN
+CNOOC,group,CN
+Communist Party,group,CN
+DeepSeek,group,CN
+Huawei,group,CN
+MOFCOM,group,CN
+PBOC,group,CN
+PBoC,group,CN
+PLA,group,CN
+People's Bank of China,group,CN
+PetroChina,group,CN
+Politburo,group,CN
+SMIC,group,CN
+Sinopec,group,CN
+Tencent,group,CN
+TikTok,group,CN
+Xinhua,group,CN
+ELN,group,CO
+Ecopetrol,group,CO
+FARC,group,CO
+AfD,group,DE
+BASF,group,DE
+BMW,group,DE
+Bosch,group,DE
+Bundesbank,group,DE
+Bundestag,group,DE
+Bundeswehr,group,DE
+CDU,group,DE
+DAX,group,DE
+Lufthansa,group,DE
+Mercedes-Benz,group,DE
+Rheinmetall,group,DE
+Siemens,group,DE
+VW,group,DE
+Volkswagen,group,DE
+Maersk,group,DK
+Novo Nordisk,group,DK
+Orsted,group,DK
+Vestas,group,DK
+Iberdrola,group,ES
+Repsol,group,ES
+Telefonica,group,ES
+Brussels,group,EU
+ECB,group,EU
+EU,group,EU
+EU Commission,group,EU
+EU Parliament,group,EU
+European Central Bank,group,EU
+European Commission,group,EU
+European Council,group,EU
+European Parliament,group,EU
+European Union,group,EU
+Eurozone,group,EU
+Frontex,group,EU
+Nokia,group,FI
+Air France,group,FR
+Airbus,group,FR
+CAC 40,group,FR
+EDF,group,FR
+Elysee,group,FR
+Mistral,group,FR
+Renault,group,FR
+TotalEnergies,group,FR
+Élysée,group,FR
+Anglo American,group,GB
+BAE,group,GB
+BAE Systems,group,GB
+BBC,group,GB
+BOE,group,GB
+BP,group,GB
+Bank of England,group,GB
+BoE,group,GB
+Brit,group,GB
+Brits,group,GB
+Commons,group,GB
+Downing Street,group,GB
+GCHQ,group,GB
+HMRC,group,GB
+HMS,group,GB
+House of Commons,group,GB
+House of Lords,group,GB
+Labour,group,GB
+MI5,group,GB
+MI6,group,GB
+MoD,group,GB
+NHS,group,GB
+Ofgem,group,GB
+RAF,group,GB
+Reform UK,group,GB
+Rolls-Royce,group,GB
+Royal Navy,group,GB
+Tories,group,GB
+Tory,group,GB
+UKMTO,group,GB
+Westminster,group,GB
+Georgian Dream,group,GE
+Bank of Ghana,group,GH
+BoG,group,GH
+COCOBOD,group,GH
+Cocobod,group,GH
+ECG,group,GH
+GoldBod,group,GH
+NPP,group,GH
+Bank Indonesia,group,ID
+KPK,group,ID
+Pertamina,group,ID
+Dáil,group,IE
+HSE,group,IE
+Ryanair,group,IE
+Sinn Féin,group,IE
+Tanaiste,group,IE
+Taoiseach,group,IE
+Tánaiste,group,IE
+IAF,group,IL
+IDF,group,IL
+Knesset,group,IL
+Mossad,group,IL
+Shin Bet,group,IL
+AAP,group,IN
+AIADMK,group,IN
+Adani,group,IN
+Air India,group,IN
+BJP,group,IN
+CBI,group,IN
+CPI(M),group,IN
+Centre,group,IN
+Congress party,group,IN
+DGCA,group,IN
+DGFT,group,IN
+DMK,group,IN
+Delhi HC,group,IN
+Hindus,group,IN
+INDIA bloc,group,IN
+ISRO,group,IN
+IndiGo,group,IN
+Lok Sabha,group,IN
+Mahindra,group,IN
+NDA,group,IN
+NITI Aayog,group,IN
+Nifty,group,IN
+ONGC,group,IN
+RBI,group,IN
+Rajya Sabha,group,IN
+Reliance,group,IN
+Reserve Bank of India,group,IN
+SBI,group,IN
+SEBI,group,IN
+Sensex,group,IN
+Shiv Sena,group,IN
+Supreme Court of India,group,IN
+TMC,group,IN
+Tata,group,IN
+Union Cabinet,group,IN
+Kata'ib Hezbollah,group,IQ
+Kataib Hezbollah,group,IQ
+PMF,group,IQ
+Popular Mobilization Forces,group,IQ
+IRGC,group,IR
+Iranian Guards,group,IR
+Quds Force,group,IR
+Revolutionary Guard,group,IR
+Revolutionary Guards,group,IR
+Eni,group,IT
+Leonardo,group,IT
+Stellantis,group,IT
+BOJ,group,JP
+Bank of Japan,group,JP
+BoJ,group,JP
+Honda,group,JP
+LDP,group,JP
+Nikkei,group,JP
+Nissan,group,JP
+SoftBank,group,JP
+Sony,group,JP
+Toyota,group,JP
+CBK,group,KE
+IEBC,group,KE
+KPLC,group,KE
+KRA,group,KE
+BOK,group,KR
+Bank of Korea,group,KR
+Hyundai,group,KR
+KOSPI,group,KR
+Kospi,group,KR
+Posco,group,KR
+SK Hynix,group,KR
+Samsung,group,KR
+KPC,group,KW
+Hezbollah,group,LB
+Hizballah,group,LB
+Hizbullah,group,LB
+Banxico,group,MX
+CJNG,group,MX
+Pemex,group,MX
+Sinaloa Cartel,group,MX
+Bank Negara,group,MY
+Barisan,group,MY
+Bursa Malaysia,group,MY
+PKR,group,MY
+Pakatan,group,MY
+Petronas,group,MY
+S'wak,group,MY
+UMNO,group,MY
+Umno,group,MY
+Boko Haram,group,NG
+Dangote,group,NG
+EFCC,group,NG
+INEC,group,NG
+ISWAP,group,NG
+NNPC,group,NG
+PDP,group,NG
+ASML,group,NL
+DNB,group,NL
+KLM,group,NL
+Nexperia,group,NL
+Equinor,group,NO
+Norges Bank,group,NO
+Wilson ASA,group,NO
+Air New Zealand,group,NZ
+Fonterra,group,NZ
+Kiwi,group,NZ
+KiwiRail,group,NZ
+Kiwis,group,NZ
+RBNZ,group,NZ
+AFP,group,PH
+BSP,group,PH
+Comelec,group,PH
+DOTr,group,PH
+Malacanang,group,PH
+Malacañang,group,PH
+NDRRMC,group,PH
+PAGASA,group,PH
+West Philippine Sea,group,PH
+BLA,group,PK
+Balochistan Liberation Army,group,PK
+FBR,group,PK
+ISI,group,PK
+ISPR,group,PK
+KP,group,PK
+NEPRA,group,PK
+PIA,group,PK
+PML-N,group,PK
+PPP,group,PK
+PSX,group,PK
+PTI,group,PK
+Pakistani Taliban,group,PK
+SBP,group,PK
+State Bank of Pakistan,group,PK
+TTP,group,PK
+Al-Qassam,group,PS
+Fatah,group,PS
+Hamas,group,PS
+Islamic Jihad,group,PS
+Palestinian Authority,group,PS
+Al Jazeera,group,QA
+QatarEnergy,group,QA
+Duma,group,RU
+FSB,group,RU
+Gazprom,group,RU
+Kremlin,group,RU
+Lukoil,group,RU
+Novatek,group,RU
+Rosatom,group,RU
+Rosneft,group,RU
+State Duma,group,RU
+Wagner,group,RU
+Aramco,group,SA
+SABIC,group,SA
+Saudi Aramco,group,SA
+Tadawul,group,SA
+RSF,group,SD
+Rapid Support Forces,group,SD
+SAF,group,SD
+Ericsson,group,SE
+Northvolt,group,SE
+Riksbank,group,SE
+Saab,group,SE
+Volvo,group,SE
+Temasek,group,SG
+Al Shabaab,group,SO
+Al-Shabaab,group,SO
+al-Shabaab,group,SO
+SDF,group,SY
+Syrian Democratic Forces,group,SY
+Bank of Thailand,group,TH
+PKK,group,TR
+TCMB,group,TR
+Port of Spain,group,TT
+Foxconn,group,TW
+TSMC,group,TW
+AFU,group,UA
+Naftogaz,group,UA
+SBU,group,UA
+Verkhovna Rada,group,UA
+Amtrak,group,US
+CDC,group,US
+CENTCOM,group,US
+CIA,group,US
+CISA,group,US
+CNBC,group,US
+CNN,group,US
+Capitol,group,US
+Centcom,group,US
+Coast Guard,group,US
+Commerce Department,group,US
+Congress,group,US
+DHS,group,US
+DOJ,group,US
+Democrat,group,US
+Democratic,group,US
+Democrats,group,US
+EIA,group,US
+EPA,group,US
+FAA,group,US
+FBI,group,US
+FCC,group,US
+FDA,group,US
+FEMA,group,US
+FTC,group,US
+Fannie Mae,group,US
+Fed,group,US
+Federal Communications Commission,group,US
+Federal Reserve,group,US
+Fox News,group,US
+Freddie Mac,group,US
+GOP,group,US
+Gov.,group,US
+Homeland Security,group,US
+House,group,US
+House of Representatives,group,US
+Justice Department,group,US
+MAGA,group,US
+Medicaid,group,US
+Medicare,group,US
+NASA,group,US
+NOAA,group,US
+NSA,group,US
+NTSB,group,US
+NYC,group,US
+New York City,group,US
+OFAC,group,US
+OpenAI,group,US
+Pentagon,group,US
+Republican,group,US
+Republicans,group,US
+SCOTUS,group,US
+SEC,group,US
+Senate,group,US
+State Department,group,US
+Supreme Court,group,US
+Teamsters,group,US
+Treasury,group,US
+US Coast Guard,group,US
+US House,group,US
+US Navy,group,US
+US Senate,group,US
+US Treasury,group,US
+USDA,group,US
+USTR,group,US
+Wall Street,group,US
+White House,group,US
+PDVSA,group,VE
+VinFast,group,VN
+Ansar Allah,group,YE
+Ansarallah,group,YE
+Houthi,group,YE
+Houthis,group,YE
+ANC,group,ZA
+Eskom,group,ZA
+JSE,group,ZA
+SARB,group,ZA
+Sasol,group,ZA
+Transnet,group,ZA
+ZANU-PF,group,ZW
+Zanu-PF,group,ZW
+Haqqani,leader,AF
+Muttaqi,leader,AF
+Javier Milei,leader,AR
+Milei,leader,AR
+Albanese,leader,AU
+Anthony Albanese,leader,AU
+Chalmers,leader,AU
+Jim Chalmers,leader,AU
+Marles,leader,AU
+Penny Wong,leader,AU
+Sussan Ley,leader,AU
+Hasina,leader,BD
+Khaleda Zia,leader,BD
+Muhammad Yunus,leader,BD
+Sheikh Hasina,leader,BD
+Tarique Rahman,leader,BD
+Yunus,leader,BD
+Alckmin,leader,BR
+Bolsonaro,leader,BR
+Haddad,leader,BR
+Jair Bolsonaro,leader,BR
+Lula,leader,BR
+Lula da Silva,leader,BR
+Lukashenko,leader,BY
+Anita Anand,leader,CA
+Carney,leader,CA
+Danielle Smith,leader,CA
+Doug Ford,leader,CA
+Mark Carney,leader,CA
+Poilievre,leader,CA
+Trudeau,leader,CA
+Tshisekedi,leader,CD
+Boric,leader,CL
+José Antonio Kast,leader,CL
+Kast,leader,CL
+He Lifeng,leader,CN
+Li Qiang,leader,CN
+Wang Wentao,leader,CN
+Wang Yi,leader,CN
+Xi,leader,CN
+Xi Jinping,leader,CN
+De la Espriella,leader,CO
+Gustavo Petro,leader,CO
+Petro,leader,CO
+Bruno Rodriguez,leader,CU
+Bruno Rodríguez,leader,CU
+Diaz-Canel,leader,CU
+Díaz-Canel,leader,CU
+Miguel Diaz-Canel,leader,CU
+Miguel Díaz-Canel,leader,CU
+Raul Castro,leader,CU
+Raúl Castro,leader,CU
+Babis,leader,CZ
+Babiš,leader,CZ
+Friedrich Merz,leader,DE
+Klingbeil,leader,DE
+Merz,leader,DE
+Pistorius,leader,DE
+Reiche,leader,DE
+Scholz,leader,DE
+Wadephul,leader,DE
+Weidel,leader,DE
+Frederiksen,leader,DK
+Mette Frederiksen,leader,DK
+Daniel Noboa,leader,EC
+Noboa,leader,EC
+Abdelatty,leader,EG
+Al-Sisi,leader,EG
+El-Sisi,leader,EG
+Sisi,leader,EG
+Albares,leader,ES
+Pedro Sanchez,leader,ES
+Pedro Sánchez,leader,ES
+Sanchez,leader,ES
+Sánchez,leader,ES
+Abiy,leader,ET
+Abiy Ahmed,leader,ET
+Christine Lagarde,leader,EU
+Dombrovskis,leader,EU
+Kaja Kallas,leader,EU
+Kallas,leader,EU
+Lagarde,leader,EU
+Metsola,leader,EU
+Sefcovic,leader,EU
+Ursula von der Leyen,leader,EU
+Von der Leyen,leader,EU
+von der Leyen,leader,EU
+Šefčovič,leader,EU
+Bardella,leader,FR
+Barrot,leader,FR
+Emmanuel Macron,leader,FR
+Le Pen,leader,FR
+Lecornu,leader,FR
+Macron,leader,FR
+Marine Le Pen,leader,FR
+Andy Burnham,leader,GB
+Badenoch,leader,GB
+Burnham,leader,GB
+Farage,leader,GB
+Keir Starmer,leader,GB
+King Charles,leader,GB
+Lammy,leader,GB
+Nigel Farage,leader,GB
+Rachel Reeves,leader,GB
+Starmer,leader,GB
+Wes Streeting,leader,GB
+Yvette Cooper,leader,GB
+Akufo-Addo,leader,GH
+Bawumia,leader,GH
+John Mahama,leader,GH
+Mahama,leader,GH
+Jimmy Lai,leader,HK
+John Lee,leader,HK
+Orban,leader,HU
+Orbán,leader,HU
+Peter Magyar,leader,HU
+Péter Magyar,leader,HU
+Szijjarto,leader,HU
+Szijjártó,leader,HU
+Viktor Orban,leader,HU
+Viktor Orbán,leader,HU
+Jokowi,leader,ID
+Prabowo,leader,ID
+Prabowo Subianto,leader,ID
+Widodo,leader,ID
+Ben-Gvir,leader,IL
+Benjamin Netanyahu,leader,IL
+Bennett,leader,IL
+Eisenkot,leader,IL
+Gadi Eisenkot,leader,IL
+Gantz,leader,IL
+Herzog,leader,IL
+Israel Katz,leader,IL
+Katz,leader,IL
+Netanyahu,leader,IL
+Smotrich,leader,IL
+Amit Shah,leader,IN
+Fadnavis,leader,IN
+Goyal,leader,IN
+Hardeep Puri,leader,IN
+Jaishankar,leader,IN
+Kejriwal,leader,IN
+Kharge,leader,IN
+Mamata,leader,IN
+Mamata Banerjee,leader,IN
+Modi,leader,IN
+Narendra Modi,leader,IN
+Nirmala Sitharaman,leader,IN
+Piyush Goyal,leader,IN
+Rahul Gandhi,leader,IN
+Rajnath,leader,IN
+Rajnath Singh,leader,IN
+Siddaramaiah,leader,IN
+Sitharaman,leader,IN
+Sonowal,leader,IN
+Stalin,leader,IN
+Tharoor,leader,IN
+Yogi,leader,IN
+Yogi Adityanath,leader,IN
+Araghchi,leader,IR
+Baghaei,leader,IR
+Ghalibaf,leader,IR
+Khamenei,leader,IR
+Larijani,leader,IR
+Pezeshkian,leader,IR
+Crosetto,leader,IT
+Giorgetti,leader,IT
+Giorgia Meloni,leader,IT
+Meloni,leader,IT
+Salvini,leader,IT
+Tajani,leader,IT
+Akazawa,leader,JP
+Ishiba,leader,JP
+Katayama,leader,JP
+Kihara,leader,JP
+Motegi,leader,JP
+Sanae Takaichi,leader,JP
+Takaichi,leader,JP
+Ueda,leader,JP
+Gachagua,leader,KE
+Kalonzo,leader,KE
+Odinga,leader,KE
+Ruto,leader,KE
+William Ruto,leader,KE
+Kim Jong Un,leader,KP
+Kim Jong-un,leader,KP
+Kim Yo Jong,leader,KP
+Kim Yo-jong,leader,KP
+Cho Hyun,leader,KR
+Kim Min-seok,leader,KR
+Lee Jae Myung,leader,KR
+Lee Jae-myung,leader,KR
+Yoon,leader,KR
+Yoon Suk Yeol,leader,KR
+Aoun,leader,LB
+Joseph Aoun,leader,LB
+Naim Qassem,leader,LB
+Nasrallah,leader,LB
+Nawaf Salam,leader,LB
+Qassem,leader,LB
+Dissanayake,leader,LK
+Claudia Sheinbaum,leader,MX
+Ebrard,leader,MX
+Sheinbaum,leader,MX
+Anwar,leader,MY
+Anwar Ibrahim,leader,MY
+Mahathir,leader,MY
+Najib,leader,MY
+Najib Razak,leader,MY
+Atiku,leader,NG
+Bola Tinubu,leader,NG
+Kwankwaso,leader,NG
+Obasanjo,leader,NG
+Peter Obi,leader,NG
+Shettima,leader,NG
+Tinubu,leader,NG
+Wike,leader,NG
+Jetten,leader,NL
+Rob Jetten,leader,NL
+Wilders,leader,NL
+Christopher Luxon,leader,NZ
+Hipkins,leader,NZ
+Luxon,leader,NZ
+Winston Peters,leader,NZ
+Boluarte,leader,PE
+Fujimori,leader,PE
+Keiko Fujimori,leader,PE
+Duterte,leader,PH
+Ferdinand Marcos,leader,PH
+Imee Marcos,leader,PH
+Marcos,leader,PH
+Rodrigo Duterte,leader,PH
+Sara Duterte,leader,PH
+Asim Munir,leader,PK
+Bilawal,leader,PK
+Imran Khan,leader,PK
+Ishaq Dar,leader,PK
+Khawaja Asif,leader,PK
+Munir,leader,PK
+Sharif,leader,PK
+Shehbaz Sharif,leader,PK
+Zardari,leader,PK
+Donald Tusk,leader,PL
+Nawrocki,leader,PL
+Sikorski,leader,PL
+Tusk,leader,PL
+Abbas,leader,PS
+Mahmoud Abbas,leader,PS
+Sinwar,leader,PS
+Vucic,leader,RS
+Vučić,leader,RS
+Belousov,leader,RU
+Dmitriev,leader,RU
+Lavrov,leader,RU
+Medvedev,leader,RU
+Peskov,leader,RU
+Putin,leader,RU
+Sergei Lavrov,leader,RU
+Vladimir Putin,leader,RU
+Kagame,leader,RW
+Faisal bin Farhan,leader,SA
+MBS,leader,SA
+Mohammed bin Salman,leader,SA
+Burhan,leader,SD
+Hemedti,leader,SD
+al-Burhan,leader,SD
+Kristersson,leader,SE
+Fico,leader,SK
+Robert Fico,leader,SK
+Bukele,leader,SV
+Nayib Bukele,leader,SV
+Al-Sharaa,leader,SY
+Assad,leader,SY
+Bashar al-Assad,leader,SY
+Sharaa,leader,SY
+al-Sharaa,leader,SY
+Anutin,leader,TH
+Paetongtarn,leader,TH
+Thaksin,leader,TH
+Erdogan,leader,TR
+Erdoğan,leader,TR
+Fidan,leader,TR
+Hakan Fidan,leader,TR
+Imamoglu,leader,TR
+Recep Tayyip Erdogan,leader,TR
+Lai,leader,TW
+Lai Ching-te,leader,TW
+William Lai,leader,TW
+Sybiha,leader,UA
+Syrsky,leader,UA
+Syrskyi,leader,UA
+Umerov,leader,UA
+Volodymyr Zelensky,leader,UA
+Volodymyr Zelenskyy,leader,UA
+Yermak,leader,UA
+Zelenskiy,leader,UA
+Zelensky,leader,UA
+Zelenskyy,leader,UA
+Bobi Wine,leader,UG
+Museveni,leader,UG
+Bessent,leader,US
+Biden,leader,US
+Chris Wright,leader,US
+Donald Trump,leader,US
+Elon Musk,leader,US
+Greer,leader,US
+Hassett,leader,US
+Hegseth,leader,US
+Howard Lutnick,leader,US
+Ivanka,leader,US
+Ivanka Trump,leader,US
+JD Vance,leader,US
+Jamieson Greer,leader,US
+Jared Kushner,leader,US
+Jerome Powell,leader,US
+Joe Biden,leader,US
+Kamala Harris,leader,US
+Kash Patel,leader,US
+Kevin Hassett,leader,US
+Kevin Warsh,leader,US
+Kushner,leader,US
+Lindsey Graham,leader,US
+Lutnick,leader,US
+Mamdani,leader,US
+Marco Rubio,leader,US
+Mike Johnson,leader,US
+Musk,leader,US
+Newsom,leader,US
+Obama,leader,US
+Pam Bondi,leader,US
+Pelosi,leader,US
+Pete Hegseth,leader,US
+Powell,leader,US
+RFK Jr,leader,US
+Rubio,leader,US
+Schumer,leader,US
+Scott Bessent,leader,US
+Steve Witkoff,leader,US
+Thune,leader,US
+Trump,leader,US
+Tulsi Gabbard,leader,US
+Vance,leader,US
+Warsh,leader,US
+Witkoff,leader,US
+Delcy Rodriguez,leader,VE
+Delcy Rodríguez,leader,VE
+Diosdado Cabello,leader,VE
+Machado,leader,VE
+Maduro,leader,VE
+María Corina Machado,leader,VE
+Nicolas Maduro,leader,VE
+Nicolás Maduro,leader,VE
+Pham Minh Chinh,leader,VN
+To Lam,leader,VN
+Cyril Ramaphosa,leader,ZA
+Jacob Zuma,leader,ZA
+Mashatile,leader,ZA
+Ramaphosa,leader,ZA
+Zuma,leader,ZA
+Mnangagwa,leader,ZW
+Africa,none,
+African,none,
+African American,none,
+Air Force,none,
+American Airlines,none,
+American Dream,none,
+American Express,none,
+Arctic,none,
+Asia,none,
+Asian,none,
+Atlantic,none,
+Balkans,none,
+Bank of America,none,
+Bitcoin,none,
+Brent,none,
+Caribbean,none,
+Central America,none,
+Central Asia,none,
+Chinese New Year,none,
+Christian,none,
+Christmas,none,
+Dow,none,
+Dow Jones,none,
+East Asia,none,
+Ebola,none,
+El Nino,none,
+El Niño,none,
+English,none,
+English Channel,none,
+Europe,none,
+European,none,
+FTSE,none,
+Fort Worth,none,
+French toast,none,
+Golden Dome,none,
+Gulf,none,
+Hindu,none,
+Hungary Hearts,none,
+Indian Creek,none,
+Indian Express,none,
+Indian Ocean,none,
+Islamic,none,
+Jew,none,
+Jewish,none,
+La Nina,none,
+La Niña,none,
+Latin,none,
+Latin America,none,
+Lunar New Year,none,
+Mediterranean,none,
+Middle East,none,
+Muslim,none,
+Nasdaq,none,
+Native American,none,
+New England,none,
+New Year,none,
+North America,none,
+Pacific,none,
+Pope,none,
+S&P 500,none,
+Sahel,none,
+South America,none,
+South America's,none,
+South Asia,none,
+Southeast Asia,none,
+Spanish flu,none,
+Strait,none,
+Tea,none,
+Times of India,none,
+Turkey Day,none,
+Vatican,none,
+Vivere San Benedetto,none,
+WTI,none,
+Washington Post,none,
+West Asia,none,
+Western,none,
+ADB,org,
+ASEAN,org,
+Afreximbank,org,
+African Development Bank,org,
+African Union,org,
+Amnesty,org,
+Arab League,org,
+Asean,org,
+Asian Development Bank,org,
+BRICS,org,
+CPTPP,org,
+ECOWAS,org,
+EFTA,org,
+FAO,org,
+G20,org,
+G7,org,
+Gates Foundation,org,
+Human Rights Watch,org,
+IAEA,org,
+ICC,org,
+ICJ,org,
+IEA,org,
+IMF,org,
+International Energy Agency,org,
+Interpol,org,
+Mercosur,org,
+NATO,org,
+Nato,org,
+OECD,org,
+OPEC,org,
+OPEC+,org,
+Oxfam,org,
+RCEP,org,
+Red Cross,org,
+SCO,org,
+Security Council,org,
+U.N.,org,
+UN,org,
+UN Security Council,org,
+UNHCR,org,
+UNICEF,org,
+UNSC,org,
+USMCA,org,
+United Nations,org,
+WFP,org,
+WHO,org,
+WTO,org,
+World Bank,org,
+World Health Organization,org,
+GCC,region,SA AE QA KW BH OM
+Gulf Arab states,region,SA AE QA KW BH OM
+Gulf countries,region,SA AE QA KW BH OM
+Gulf nations,region,SA AE QA KW BH OM
+Gulf states,region,SA AE QA KW BH OM
+Arctic route,route,arctic
+Northern Sea Route,route,arctic
+Bab al-Mandab,route,bab_el_mandeb
+Bab al-Mandeb,route,bab_el_mandeb
+Bab el Mandeb,route,bab_el_mandeb
+Bab el-Mandeb,route,bab_el_mandeb
+Bab-el-Mandeb,route,bab_el_mandeb
+Gulf of Aden,route,bab_el_mandeb
+Red Sea,route,bab_el_mandeb
+Baltic,route,baltic
+Baltic Sea,route,baltic
+Danish Straits,route,baltic
+Azov Sea,route,black_sea
+Black Sea,route,black_sea
+Sea of Azov,route,black_sea
+Bosphorus,route,bosporus
+Bosporus,route,bosporus
+Dardanelles,route,bosporus
+Turkish Straits,route,bosporus
+Cape of Good Hope,route,cape
+Strait of Gibraltar,route,gibraltar
+Gulf of Oman,route,hormuz
+Hormuz,route,hormuz
+Hormuz Strait,route,hormuz
+Strait of Hormuz,route,hormuz
+Crimea Bridge,route,kerch
+Crimea bridge,route,kerch
+Crimean Bridge,route,kerch
+Crimean bridge,route,kerch
+Kerch Bridge,route,kerch
+Kerch Strait,route,kerch
+Kerch bridge,route,kerch
+Malacca Strait,route,malacca
+Singapore Strait,route,malacca
+Strait of Malacca,route,malacca
+Straits of Malacca,route,malacca
+Panama Canal,route,panama
+Arabian Gulf,route,persian_gulf
+Persian Gulf,route,persian_gulf
+South China Sea,route,south_china_sea
+Suez,route,suez
+Suez Canal,route,suez
+Taiwan Strait,route,taiwan_strait
+Taiwan Straits,route,taiwan_strait

@@ -91,6 +91,16 @@ def test_sales_at_risk_prefers_the_filing(t):
     assert row["evidence"] == "no link found"
 
 
+def test_a_stated_share_is_not_spread_over_the_industry(t):
+    shock = {"type": "export_limit", "countries": ["CN"], "hs": ["87"], "stated_share": {"X": 0.02},
+             "share_low": 0.0, "share": 0.5, "share_high": 1.0}
+    row, _ = one(t, shock, company(country_sales={"CN": 0.3}))
+    assert [row[f"sales_at_risk_{n}_pct_revenue"] for n in im.LEVELS] == pytest.approx([0, 1, 2])
+    assert row["evidence"] == "company filing"
+    row, _ = one(t, shock | {"stated_share": {"Y": 0.02}}, company(country_sales={"CN": 0.3}))
+    assert row["sales_at_risk_high_pct_revenue"] == 0 and row["evidence"] == "no link found"
+
+
 def test_price_rise_helps_makers_and_costs_users(t):
     shock = {"type": "input_price", "bea": ["331"], "change": 0.1}
     user, _ = one(t, shock, company())
@@ -166,6 +176,7 @@ def test_every_event_file_is_usable(t):
         event = json.loads(path.read_text())
         assert event["id"] == path.stem and event["sources"] and event["assumptions"]
         evaluate(t, event, [company()])
+        assert ("law_on" in event) == (event["status"] == "becomes law without signature")
 
 
 def test_freight_counts_only_what_comes_by_sea(t):

@@ -580,11 +580,14 @@ def sales_limit(t: Tables, channel: dict) -> dict:
     return {"per_dollar": per_dollar, "servicing": servicing, "not_makers": set(channel.get("not_makers", [])),
             "share": share, "covered": covered, "severity": levels(channel, "share"),
             "limited": channel["type"] == "export_limit" or bool(channel.get("bea")),
-            "countries": channel["countries"]}
+            "countries": channel["countries"], "stated": channel.get("stated_share")}
 
 
 def company_sales(t: Tables, limit: dict, company: Company) -> tuple[np.ndarray, str]:
     """Sales at risk as shares of revenue, and where the figure comes from."""
+    if limit["stated"] is not None:  # a product that only named companies sell there
+        value = limit["stated"].get(company.ticker, 0.0) * limit["severity"]
+        return value, "company filing" if value.any() else "none"
     own = [company.country_sales[k] for k in limit["countries"] if k in company.country_sales]
     touched = average = 0.0
     if company.ticker in limit["not_makers"]:

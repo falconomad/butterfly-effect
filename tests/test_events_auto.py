@@ -111,6 +111,13 @@ def test_a_summary_holds_only_facts_of_the_data(data):  # noqa: F811
     (["Trump imposes 100% tariff on anthracite coal imports"], "section-232-anthracite-coal-2026"),
     (["Four tankers hit mines near Strait of Hormuz"], "hormuz-oil-shock-2026"),
     (["US Senate passes bill to curb chip exports to China"], "match-act-2026"),
+    (["Trump says he won't sign chip export control bill but will let it become law"],
+     "match-act-2026"),
+    (["Trump won't sign AI chip export bill but will let it become law"],
+     "ai-chip-limits-china-2026"),
+    (["Congress passes bill banning Nvidia Blackwell sales to China"], "ai-chip-limits-china-2026"),
+    (["Chipmaking equipment makers face China curbs under US bill"], "match-act-2026"),
+    (["Nvidia shares fall as China demand slows"], None),
     (["India imposes anti-dumping duty on Chinese steel"], None),
     (["Canada slaps tariffs on US steel"], None),
     (["Trump and Xi meet", "Xi visits Miami", "Oil prices rise on Iran war"], None)])

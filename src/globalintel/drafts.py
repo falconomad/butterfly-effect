@@ -40,8 +40,8 @@ from .http import Client
 # The Federal Register's own site turns programs away. govinfo.gov is the official copy.
 HOSTS = {"www.govinfo.gov", "www.whitehouse.gov"}
 MAX_SCANS = 150         # pages of one document that are read from pictures
-STATUSES = {"in force", "signed, not in force yet", "passed, not signed", "proposed", "suspended",
-            "withdrawn", "ended"}
+STATUSES = {"in force", "signed, not in force yet", "becomes law without signature",
+            "passed, not signed", "proposed", "suspended", "withdrawn", "ended"}
 FIELDS = ("id", "title", "summary", "status", "first_public", "as_of", "sources", "assumptions",
           "channels")
 # Channel type: its number, and the lowest and highest value that needs no person.

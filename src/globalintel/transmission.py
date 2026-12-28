@@ -25,7 +25,8 @@ TOP = {"country": 8, "goods": 10, "industry": 12, "company": 15}
 FAN = 3  # edges kept into each node, and out of it
 FLOOR = 0.05  # $m: smaller edges are dropped
 OFFICIAL = (".gov", ".europa.eu", ".gc.ca", ".gov.uk", ".go.jp", ".gov.cn", ".mil")
-NOT_YET = {"proposed", "passed, not signed", "suspended", "withdrawn", "ended"}
+NOT_YET = {"proposed", "passed, not signed", "becomes law without signature", "suspended", "withdrawn",
+           "ended"}
 GUESSES = {  # further steps that we name but do not put a number on
     "cost": [("inflation", "Higher consumer prices"), ("rates", "Interest rates stay higher")],
     "supply": [("scarcity", "Higher prices for what is still for sale"),

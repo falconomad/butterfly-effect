@@ -38,7 +38,7 @@ Product codes that span several industries are split so that industry totals mov
 | `data/links.csv` | Optional. Rows of kind `made_in` or `contract_manufacturer` to a country say where a product is made. Low confidence is ignored |
 | `DATA/debt.csv` | `ticker, total_debt, debt_due_1y, interest_expense, as_of, bank, tags`. Empty means not reported |
 
-Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`, and the five below. Countries are ISO2 codes. `input_price` also accepts `users` (who pays), `makers_share` (part of the makers' sales that is this product) and `not_makers`. Sales limits accept `servicing` and `not_makers`.
+Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`, and the five below. Countries are ISO2 codes. `input_price` also accepts `users` (who pays), `makers_share` (part of the makers' sales that is this product) and `not_makers`. Sales limits accept `servicing`, `not_makers` and `stated_share` (ticker: share of its sales that is covered; all other companies get nothing).
 
 ## Method
 

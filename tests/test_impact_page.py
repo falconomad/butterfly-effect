@@ -99,6 +99,10 @@ def test_page_is_self_contained_and_plain(folder):
 def test_unknown_status_and_broken_file(folder):
     frame = pd.DataFrame([row("AA")])
     assert ip.event_data(frame, {"status": "in court"}, {}, "x")["status"] == "In court"
+    unsigned = {"status": "becomes law without signature", "law_on": "2027-01-01"}
+    told = ip.event_data(frame, unsigned, {}, "x")
+    assert told["status"] == "Becomes law on 1 Jan 2027 without signature"  # so not "In force"
+    assert "not in force yet" in told["meaning"]
     (folder / "results" / "half.csv").write_text("event,ticker\nx,AA\n")
     with pytest.raises(ValueError, match="half.csv"):
         build(folder)

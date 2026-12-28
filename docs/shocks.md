@@ -1,10 +1,11 @@
 # Shocks
 
-Each file in `shocks/` describes one event as numbers the engine can use. Checked 26 December 2026.
+Each file in `shocks/` describes one event as numbers the engine can use. Checked 26 December 2026, the two chip files on 28 December.
 
 | File | Event | Main rate | Status | Confidence |
 |---|---|---|---|---|
-| `match-act-2026` | Chipmaking equipment for China | 35% of sales blocked (0 to 69%) | passed, not signed | low on the share |
+| `match-act-2026` | Chipmaking equipment for China | 35% of sales blocked (0 to 69%) | becomes law on 1 January 2027 without signature | low on the share |
+| `ai-chip-limits-china-2026` | Advanced AI chips for China | nothing further lost (up to 2.1% of Nvidia's and 3.8% of AMD's sales) | becomes law on 1 January 2027 without signature | medium: rests on what the two companies say |
 | `section-301-forced-labor-2026` | Duties on 60 economies | 10% or 12.5% | in force | high |
 | `section-301-excess-capacity-2026` | Further duties on 14 economies | 2.5 to 22.5 points | proposed | medium (all 14 lists read) |
 | `section-301-brazil-2026` | Duties on Brazil | 25%, many goods exempt | in force | high |
@@ -37,6 +38,9 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 - `NA` is Namibia. Read country codes as text, or it turns into a missing value.
 - The trade data puts all refined oil under 271000, so the exempt oil codes are written as 2710.
 
+- Status `becomes law without signature`: the President lets a bill pass unsigned. `law_on` holds the day and the page writes it out. It counts as not in force. On that day the status must be changed by hand: `in force` for the AI chip file, `signed, not in force yet` for the equipment file until its rules apply.
+- `stated_share` in a sales limit: ticker and share of its sales that the measure covers, as the company reported it. Only these companies get a figure. Nothing is spread over the industry.
+
 ## Do not add these files together blindly
 
 - The August 2025 file already contains the metal, car and copper duties. The April 2025 file does not.
@@ -45,6 +49,7 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 - `section-232-polysilicon-2026`: these goods stopped paying the July 2026 duties on 4 December 2026. Do not add it to `section-301-forced-labor-2026`.
 - `section-301-brazil-2026` is paid on top of the July 2026 duties, so the two can be added.
 - The metal, copper, car, truck and wood files can be added. Four six-digit groups (electric cable, springs, mountings) are in two files, each time for other lines.
+- `match-act-2026` and `ai-chip-limits-china-2026` are two parts of one law, for different goods, and can be added. News can link to only one of them: news on AI chips goes to the second, all other news on the law to the first.
 - The November 2026 proposal is counted on top of the July 2026 duties, so those two can be added.
 
 ## Limits
@@ -66,7 +71,8 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 - Mexico (excess capacity): a decision of 11 December 2026 names no rate.
 - Nicaragua: 0% in 2026 and 10% from January 2027, only on goods outside the trade agreement. The share is not known.
 - China's older Section 301 duties of 2018 to 2024: they were already paid before every event here.
-- US AI chip limits on China, and China's stop on Boeing jets: the engine spreads the loss over every company with the same industry code. Qualcomm, First Solar and Lockheed Martin would show losses they do not have.
+- The AI chip limits of 2022 to 2025 on China: those sales are gone from today's accounts. The law of 2026 is in `ai-chip-limits-china-2026`.
+- China's stop on Boeing jets: the engine spreads the loss over every company with the same industry code. Lockheed Martin would show losses it does not have. `stated_share` could solve this once the figures are found.
 - China's stop on US crude oil and LNG in 2025: 2024 exports are divided by 2017 output, which roughly doubles the share for oil, and most cargoes went to other buyers.
 - Companies leaving Russia in 2022: our trade data is for 2024, after they left, so the figures would be close to zero.
 - China's limits on gallium, germanium and antimony: the industry codes cover far more than these metals. Rare earths are in `scenarios/rare-earths.json`.

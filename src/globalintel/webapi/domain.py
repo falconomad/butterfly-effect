@@ -30,7 +30,8 @@ FLOOR_USD, FLOOR_PCT = 500_000.0, 0.005  # below both, an effect is called neutr
 FROM_NEWS = {"events", "channels", "scorecards"}
 PARTS = ("events", "impacts", "channels", "companies", "links", "health", "scorecards")
 STATUS = {"in force": "in_force", "signed, not in force yet": "signed",
-          "passed, not signed": "passed", "proposed": "proposed", "suspended": "suspended",
+          "passed, not signed": "passed", "becomes law without signature": "passed",
+          "proposed": "proposed", "suspended": "suspended",
           "withdrawn": "withdrawn", "ended": "ended"}
 CATEGORY = {"import_duty": "tariff", "export_limit": "export_control",
             "foreign_sales_limit": "export_control", "supply_loss": "resource_disruption",

@@ -29,6 +29,9 @@ STATUS = {  # file wording: (order in the list, words, what it means for the num
     "in force": (0, "In force", "The figures are for one full year."),
     "passed, not signed": (1, "Passed, not signed yet",
                            "It has no effect yet. The figures show a full year if it takes effect."),
+    "becomes law without signature": (1, "Becomes law without signature",
+                                      ("It is not in force yet. The figures show a full year "
+                                       "once it applies.")),
     "proposed": (2, "Proposed",
                  "It has no effect yet. The figures show a full year if it takes effect."),
     "signed, not in force yet": (1, "Signed, not in force yet",
@@ -243,6 +246,8 @@ def event_data(frame: pd.DataFrame, shock: dict, companies: dict[str, list], nam
     order, words, meaning = STATUS.get(
         shock.get("status", ""), (5, str(shock.get("status") or "Status not known").capitalize(),
                                   "The figures are for one full year."))
+    if shock.get("status") == "becomes law without signature" and shock.get("law_on"):
+        words = f"Becomes law on {day(shock['law_on'])} without signature"
     own = {frozenset({"import_duty"}): "Own import costs",
            frozenset({"input_price"}): "Own costs for dearer goods"}
     costs = frozenset(kinds & {"import_duty", "input_price"})

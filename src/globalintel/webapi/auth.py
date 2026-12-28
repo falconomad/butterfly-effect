@@ -67,6 +67,8 @@ def _open(path: Path) -> sqlite3.Connection:
 
 
 class Keys:
+    scopes = SCOPES    # another API with permissions of its own names them in a subclass
+
     def __init__(self, path: Path, environment: str,
                  now: Callable[[], datetime] = utcnow) -> None:
         if environment not in ENVIRONMENTS:
@@ -78,7 +80,7 @@ class Keys:
         """Returns the id and the key itself. The key is shown once and cannot be read again."""
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,40}", service):
             raise ValueError("A service name has lower case letters, digits and hyphens.")
-        if wrong := set(scopes) - set(SCOPES):
+        if wrong := set(scopes) - set(self.scopes):
             raise ValueError(f"unknown permission {', '.join(sorted(wrong))}")
         if not scopes or not 1 <= days <= 366 or not 1 <= per_minute <= 6000:
             raise ValueError("A key needs a permission, 1 to 366 days and 1 to 6000 a minute.")

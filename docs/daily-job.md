@@ -27,6 +27,7 @@ A line for `crontab -e`, every day at 05:30:
 | Update the code with `git pull`, only if `CASCATA_PULL=1` | A warning, and it goes on |
 | Load the newest saved state (`pipeline unpack`) | It stops. It never starts from an empty state |
 | Add saved price answers, only if `CASCATA_PRICES` names a folder with them | A warning, and it goes on |
+| Market sentiment (`scripts/sentiment.sh`), a module of its own | A warning, and it goes on. The exit code does not change |
 | `pipeline daily`: collect, group the news, read new orders, calculate, build the app | The other steps go on. The exit code is 1 |
 | Save the state (`pipeline pack`) | It stops with code 1. The last three saved states are untouched |
 
@@ -69,3 +70,5 @@ prices. Without new answers in `CASCATA_PRICES`, the page keeps the last prices 
 https://cascata-dashboard.vercel.app shows the folder `dashboard/` of this repo. Vercel updates it after every push to `main`. After a good daily run, `scripts/publish_dashboard.sh DATA` copies the network page there and pushes it.
 
 The page and this repo are public. The page holds scores, reasons, headlines and links. It must never hold share prices or keys.
+
+The folder `dashboard/sentiment/` comes from the daily run only. An hourly run has no sentiment files and leaves it as it is.

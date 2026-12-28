@@ -1,0 +1,50 @@
+{
+ "machine": "Linux x86_64, 4 processors",
+ "models": {
+  "model.onnx": {
+   "load_seconds": 1.86,
+   "one_ms_median": 11.7,
+   "one_ms_slowest": 16.6,
+   "seconds_for_100": 0.58,
+   "seconds_for_1000": 4.63,
+   "headlines_a_second": 216,
+   "file_mb": 563,
+   "memory_mb_before": 50,
+   "memory_mb_most": 1140,
+   "runs_on": "CPUExecutionProvider"
+  },
+  "model_fp16.onnx": {
+   "load_seconds": 1.65,
+   "one_ms_median": 12.2,
+   "one_ms_slowest": 17.9,
+   "seconds_for_100": 0.62,
+   "seconds_for_1000": 4.88,
+   "headlines_a_second": 205,
+   "file_mb": 282,
+   "memory_mb_before": 50,
+   "memory_mb_most": 765,
+   "runs_on": "CPUExecutionProvider"
+  },
+  "model_int8.onnx": {
+   "load_seconds": 1.31,
+   "one_ms_median": 6.4,
+   "one_ms_slowest": 9.6,
+   "seconds_for_100": 0.31,
+   "seconds_for_1000": 2.62,
+   "headlines_a_second": 382,
+   "file_mb": 142,
+   "memory_mb_before": 50,
+   "memory_mb_most": 560,
+   "runs_on": "CPUExecutionProvider"
+  }
+ },
+ "a day without the model": {
+  "seconds_to_get_and_read_2_of_192_files": 1.85,
+  "articles_on_the_busiest_day": 12088,
+  "seconds_to_store_a_day": 2.54,
+  "seconds_to_build_the_page_files": 10.14,
+  "page_files_mb": 9.97,
+  "database_mb": 488,
+  "memory_mb_most": 450
+ }
+}

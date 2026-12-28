@@ -47,6 +47,11 @@ if [ -n "${CASCATA_PRICES:-}" ] && compgen -G "$CASCATA_PRICES/*.json" >/dev/nul
         --out "$(dirname "$DATA")/prices_live/daily.parquet" || say "warning: the prices were not added"
 fi
 
+# Market sentiment is a module of its own (docs/sentiment.md). It runs first, so that the page finds its
+# files. Whatever happens in it, the engine's run goes on and its result does not change.
+timeout 3600 scripts/sentiment.sh "$(dirname "$DATA")/sentiment" "${SHARED:+$(dirname "$SHARED")/cascata-sentiment}" ||
+    say "warning: the sentiment run had a problem, see above. The engine's run goes on"
+
 run pipeline daily --data "$DATA"
 code=$?
 say "the daily run ended with code $code"

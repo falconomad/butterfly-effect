@@ -159,7 +159,8 @@ def build(data: Path, out: Path) -> dict:
         "world": world(news, events, now),
         "countries": {c["iso2"]: c["name"] for c in about.get("countries", [])}}),
         encoding="utf-8")
-    shutil.copy(HERE / "index.html", out / "index.html")
+    for file in (HERE / "index.html", *sorted((HERE / "icons").iterdir())):
+        shutil.copy(file, out / file.name)
     return {"companies": len(rows), "events": len(events),
             "bytes": sum(p.stat().st_size for p in out.rglob("*") if p.is_file())}
 

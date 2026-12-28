@@ -4,23 +4,23 @@ version = "0.1.0"
 description = "Official events to measured stock reactions. Research only: no orders, no trading keys."
 requires-python = ">=3.12"
 dependencies = [
-    "en-core-web-sm",
     "httpx>=0.27",
     "lxml>=6.2.1",
     "openpyxl>=3.1.5",
     "pandas>=3.1.2",
     "pyarrow>=27.0.0",
-    "spacy>=3.8,<3.9",
 ]
 
 [project.optional-dependencies]
 api = ["fastapi>=0.115", "uvicorn>=0.30"]
+# The headline reader. Apart from the API, which does not read headlines and stays small.
+reader = ["en-core-web-sm", "numpy>=2", "spacy>=3.8,<3.9"]
 
 [dependency-groups]
 dev = [
     "pytest>=8",
     "ruff>=0.6",
-    "butterfly-effect[api]",
+    "butterfly-effect[api,reader]",
     "scikit-learn>=1.5",
 ]
 

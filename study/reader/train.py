@@ -4,8 +4,8 @@
 
 Two sources: the labelled headlines, and many unlabelled ones from our own collection whose kind the
 rules read clearly and whose category in the event module agrees. The second source only teaches
-which words go together. Scores are cross-validated: headlines on the same story are kept in the same
-part, so no headline is judged by a model that saw it or its twin.
+which words go together. Scores are cross-validated: headlines on the same story are kept in the
+same part, so no headline is judged by a model that saw it or its twin.
 """
 
 from __future__ import annotations
@@ -22,32 +22,46 @@ from sklearn.linear_model import LogisticRegression
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from globalintel.reader.parse import Reader  # noqa: E402
-from globalintel.reader.second import KIND_LIST, SIGNS, Second, features, signs  # noqa: E402
-from globalintel.reader.words import base_forms  # noqa: E402
+from globalintel.reader.parse import Reader
+from globalintel.reader.second import KIND_LIST, SIGNS, Second, features, signs
+from globalintel.reader.words import base_forms
 
 # Which kinds fit the category that the event module gave by its own rules.
 FITS = {
     "conflict": {"attack", "clash", "threat", "military_move", "truce"},
-    "infrastructure_attack": {"attack", "cyber"}, "shipping": {"attack", "route_closed", "accident"},
-    "sanctions": {"sanction"}, "tariff": {"tariff", "trade_limit"}, "trade_agreement": {"trade_deal"},
-    "export_control": {"export_control"}, "central_bank": {"central_bank"},
-    "macro_data": {"other"}, "corporate": {"other"}, "resource_disruption": {"supply", "price"},
-    "disaster": {"disaster", "outbreak", "accident"}, "election": {"politics"},
-    "politics": {"politics", "unrest"}, "diplomacy": {"diplomacy", "truce"},
-    "economic_policy": {"policy", "price", "aid"}, "regulation": {"policy", "trade_limit"},
+    "infrastructure_attack": {"attack", "cyber"},
+    "shipping": {"attack", "route_closed", "accident"},
+    "sanctions": {"sanction"},
+    "tariff": {"tariff", "trade_limit"},
+    "trade_agreement": {"trade_deal"},
+    "export_control": {"export_control"},
+    "central_bank": {"central_bank"},
+    "macro_data": {"other"},
+    "corporate": {"other"},
+    "resource_disruption": {"supply", "price"},
+    "disaster": {"disaster", "outbreak", "accident"},
+    "election": {"politics"},
+    "politics": {"politics", "unrest"},
+    "diplomacy": {"diplomacy", "truce"},
+    "economic_policy": {"policy", "price", "aid"},
+    "regulation": {"policy", "trade_limit"},
 }
 FOLDS, EACH = 5, 350
 
 
 def silver(reader: Reader, db: Path, skip: set[str]) -> list:
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-    rows = [(t, c) for t, c in con.execute(
-        "select title, json_extract(payload,'$.category') from document where source='gdelt'"
-        " and json_extract(payload,'$.language')='en' order by fingerprint") if t not in skip]
+    rows = [
+        (t, c)
+        for t, c in con.execute(
+            "select title, json_extract(payload,'$.category') from document where source='gdelt'"
+            " and json_extract(payload,'$.language')='en' order by fingerprint"
+        )
+        if t not in skip
+    ]
     out, count = [], dict.fromkeys(KIND_LIST, 0)
     for n in range(0, min(len(rows), 14_000), 2000):
-        part = rows[n:n + 2000]
+        part = rows[n : n + 2000]
         for (_, category), draft in zip(part, reader.drafts([t for t, _ in part]), strict=True):
             kind = draft.frames[0].kind
             clear = kind == "other" or (draft.mentions and draft.mentions[0].points >= 7)
@@ -60,8 +74,10 @@ def silver(reader: Reader, db: Path, skip: set[str]) -> list:
 
 def stories(titles: list[str]) -> np.ndarray:
     """A number for each story: headlines that share half of their words are one story."""
-    bags = [{b for w in t.lower().split() if len(w) > 3 for b in base_forms(w.strip(".,:'\"?"))[-1:]}
-            for t in titles]
+    bags = [
+        {b for w in t.lower().split() if len(w) > 3 for b in base_forms(w.strip(".,:'\"?"))[-1:]}
+        for t in titles
+    ]
     group = list(range(len(titles)))
     for i, a in enumerate(bags):
         for j in range(i):
@@ -73,8 +89,8 @@ def stories(titles: list[str]) -> np.ndarray:
 
 def matrix(rows: list[list[str]], index: dict[str, int]) -> csr_matrix:
     where, column, value = [], [], []
-    for r, features in enumerate(rows):
-        known = [index[f] for f in features if f in index]
+    for r, found in enumerate(rows):
+        known = [index[f] for f in found if f in index]
         for c in known:
             where.append(r)
             column.append(c)
@@ -84,8 +100,8 @@ def matrix(rows: list[list[str]], index: dict[str, int]) -> csr_matrix:
 
 def vocabulary(rows: list[list[str]], least: int) -> dict[str, int]:
     count: dict[str, int] = {}
-    for features in rows:
-        for f in features:
+    for found in rows:
+        for f in found:
             count[f] = count.get(f, 0) + 1
     return {f: i for i, f in enumerate(sorted(f for f, n in count.items() if n >= least))}
 
@@ -99,7 +115,10 @@ def word_model(gold: list, cheap: list) -> dict:
     model.fit(matrix(rows, index), kinds, sample_weight=[3.0] * len(gold) + [0.3] * len(cheap))
     weights, bias = np.zeros((len(index), len(KIND_LIST))), np.full(len(KIND_LIST), -6.0)
     for n, kind in enumerate(model.classes_):
-        weights[:, KIND_LIST.index(kind)], bias[KIND_LIST.index(kind)] = model.coef_[n], model.intercept_[n]
+        weights[:, KIND_LIST.index(kind)], bias[KIND_LIST.index(kind)] = (
+            model.coef_[n],
+            model.intercept_[n],
+        )
     return {"words": np.array(list(index)), "weights": weights, "bias": bias}
 
 
@@ -108,8 +127,12 @@ def fit(gold: list, cheap: list, parts: int = 4) -> Second:
     that the word model did not see, or it would trust it too much."""
     xs, ys = [], []
     for k in range(parts):
-        words = Second({**word_model([x for x in gold if x[2] % parts != k], cheap),
-                        "sure": np.zeros(len(SIGNS))})
+        words = Second(
+            {
+                **word_model([x for x in gold if x[2] % parts != k], cheap),
+                "sure": np.zeros(len(SIGNS)),
+            }
+        )
         for d, g, _ in (x for x in gold if x[2] % parts == k):
             xs.append(signs(d, d.frames[0], words.fit(d)))
             ys.append(act_right(d.frames[0], g))
@@ -149,21 +172,30 @@ def main() -> None:
         print(f"\n{path.name}: {len(mine)} headlines, rules")
         for name, value in scores([found[i] for i in mine], [labels[i] for i in mine]).items():
             print(f"  {name:20}{value:.3f}")
-        print(f"  kind by words alone {np.mean([guess[i] == labels[i]['kind'] for i in mine]):.3f}"
-              " (cross-validated)")
+        print(
+            f"  kind by words alone {np.mean([guess[i] == labels[i]['kind'] for i in mine]):.3f}"
+            " (cross-validated)"
+        )
     print("\nconfidence, cross-validated")
     sure = np.array([f[0].confidence for f in found])
     right = np.array([act_right(f[0], g) for f, g in zip(found, labels, strict=True)])
     for low, high in ((0, 0.5), (0.5, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1)):
         inside = (sure >= low) & (sure < high)
         if inside.any():
-            print(f"confidence {low}-{high}: {inside.sum()} headlines, {right[inside].mean():.2f} right")
+            print(
+                f"confidence {low}-{high}: {inside.sum()} headlines, "
+                f"{right[inside].mean():.2f} right"
+            )
     if args.save:
         model = fit(gold, cheap)
         keep = np.abs(model.weights).max(axis=1) > 0.15
         np.savez_compressed(
-            ROOT / "data" / "reader" / "second.npz", words=np.array(list(model.index))[keep],
-            weights=model.weights[keep].astype(np.float16), bias=model.bias, sure=model.sure)
+            ROOT / "data" / "reader" / "second.npz",
+            words=np.array(list(model.index))[keep],
+            weights=model.weights[keep].astype(np.float16),
+            bias=model.bias,
+            sure=model.sure,
+        )
         print("saved.", dict(zip(SIGNS, model.sure.round(2).tolist(), strict=True)))
 
 

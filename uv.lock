@@ -105,13 +105,11 @@ name = "butterfly-effect"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "en-core-web-sm" },
     { name = "httpx" },
     { name = "lxml" },
     { name = "openpyxl" },
     { name = "pandas" },
     { name = "pyarrow" },
-    { name = "spacy" },
 ]
 
 [package.optional-dependencies]
@@ -119,10 +117,15 @@ api = [
     { name = "fastapi" },
     { name = "uvicorn" },
 ]
+reader = [
+    { name = "en-core-web-sm" },
+    { name = "numpy" },
+    { name = "spacy" },
+]
 
 [package.dev-dependencies]
 dev = [
-    { name = "butterfly-effect", extra = ["api"] },
+    { name = "butterfly-effect", extra = ["api", "reader"] },
     { name = "pytest" },
     { name = "ruff" },
     { name = "scikit-learn" },
@@ -130,21 +133,22 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "en-core-web-sm", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" },
+    { name = "en-core-web-sm", marker = "extra == 'reader'", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.115" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "lxml", specifier = ">=6.2.1" },
+    { name = "numpy", marker = "extra == 'reader'", specifier = ">=2" },
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "pyarrow", specifier = ">=27.0.0" },
-    { name = "spacy", specifier = ">=3.8,<3.9" },
+    { name = "spacy", marker = "extra == 'reader'", specifier = ">=3.8,<3.9" },
     { name = "uvicorn", marker = "extra == 'api'", specifier = ">=0.30" },
 ]
-provides-extras = ["api"]
+provides-extras = ["api", "reader"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "butterfly-effect", extras = ["api"] },
+    { name = "butterfly-effect", extras = ["api", "reader"] },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.6" },
     { name = "scikit-learn", specifier = ">=1.5" },

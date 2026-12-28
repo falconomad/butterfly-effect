@@ -17,10 +17,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from globalintel.reader.frame import Frame  # noqa: E402
+from globalintel.reader.frame import Frame
 
 REAL = {"happened", "ongoing", "ended", "decided"}
-IDLE = {"other", "politics"}   # kinds that never reach a company through a country or a good
+IDLE = {"other", "politics"}  # kinds that never reach a company through a country or a good
 
 
 def load(titles: Path, labels: Path) -> list[tuple[str, dict]]:
@@ -30,8 +30,11 @@ def load(titles: Path, labels: Path) -> list[tuple[str, dict]]:
 
 
 def act_right(f: Frame, g: dict) -> bool:
-    return (f.kind == g["kind"] and (f.state in REAL) == (g["state"] in REAL)
-            and (list(f.place) == g["place"] or list(f.target) == g["target"]))
+    return (
+        f.kind == g["kind"]
+        and (f.state in REAL) == (g["state"] in REAL)
+        and (list(f.place) == g["place"] or list(f.target) == g["target"])
+    )
 
 
 def scores(frames: list[list[Frame]], gold: list[dict]) -> dict[str, float]:
@@ -40,20 +43,27 @@ def scores(frames: list[list[Frame]], gold: list[dict]) -> dict[str, float]:
     n = max(1, len(gold))
     first = [f[0] for f in frames]
     pairs = list(zip(first, gold, strict=True))
-    out = {"kind": sum(f.kind == g["kind"] for f, g in pairs) / n,
-           "state": sum(f.state == g["state"] for f, g in pairs) / n,
-           "real": sum((f.state in REAL) == (g["state"] in REAL) for f, g in pairs) / n,
-           **{side: sum(list(getattr(f, side)) == g[side] for f, g in pairs) / n
-              for side in ("actor", "target", "place")},
-           "act": sum(act_right(f, g) for f, g in pairs) / n}
+    out = {
+        "kind": sum(f.kind == g["kind"] for f, g in pairs) / n,
+        "state": sum(f.state == g["state"] for f, g in pairs) / n,
+        "real": sum((f.state in REAL) == (g["state"] in REAL) for f, g in pairs) / n,
+        **{
+            side: sum(list(getattr(f, side)) == g[side] for f, g in pairs) / n
+            for side in ("actor", "target", "place")
+        },
+        "act": sum(act_right(f, g) for f, g in pairs) / n,
+    }
     either = 0
     for found, g in zip(frames, gold, strict=True):
         told = [g, g["also"]] if g.get("also") else [g]
         either += any(act_right(found[0], t) for t in told)
     out["act_also"] = either / n
     weighty = [(f, g) for f, g in pairs if g.get("matters") == 2]
-    told = [(f, g) for f, g in pairs if f.kind not in IDLE and f.state in REAL
-            and (g.get("matters") == 2)]
+    told = [
+        (f, g)
+        for f, g in pairs
+        if f.kind not in IDLE and f.state in REAL and (g.get("matters") == 2)
+    ]
     called = [(f, g) for f, g in pairs if f.kind not in IDLE and f.state in REAL]
     out["matters2_recall"] = sum(act_right(f, g) for f, g in weighty) / max(1, len(weighty))
     out["matters2_precision"] = sum(act_right(f, g) for f, g in told) / max(1, len(told))
@@ -63,8 +73,9 @@ def scores(frames: list[list[Frame]], gold: list[dict]) -> dict[str, float]:
 
 def show(f: Frame | dict) -> str:
     get = f.get if isinstance(f, dict) else lambda key: getattr(f, key)
-    return "{}/{} {}>{}@{}".format(get("kind"), get("state"),
-                                   *(",".join(get(k)) for k in ("actor", "target", "place")))
+    return "{}/{} {}>{}@{}".format(
+        get("kind"), get("state"), *(",".join(get(k)) for k in ("actor", "target", "place"))
+    )
 
 
 def main() -> None:

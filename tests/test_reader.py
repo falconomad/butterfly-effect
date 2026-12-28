@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from globalintel.reader.frame import KINDS, STATES
+from globalintel.reader.frame import KINDS, STATES, Frame
 from globalintel.reader.parse import Reader
 
 REAL = {"happened", "ongoing", "ended", "decided"}
@@ -111,7 +111,9 @@ def test_headline(line: str, frames: dict) -> None:
 
 
 def test_details(reader: Reader) -> None:
-    read = lambda title: reader.read([title])[0][0]  # noqa: E731
+    def read(title: str) -> Frame:
+        return reader.read([title])[0][0]
+
     assert read("One dead, two injured in Houthi attack on Jazan port").dead == 1
     assert read("One dead, two injured in Houthi attack on Jazan port").site == "port"
     assert read("Pakistan says 19 terrorists killed in strikes in Afghanistan").dead == 19
@@ -122,9 +124,15 @@ def test_details(reader: Reader) -> None:
 
 
 def test_form_and_order(reader: Reader) -> None:
-    titles = [line.split(" | ")[0] for line in CASES[:20]] + ["", "?!", "x", "Привет мир", "TRUMP HITS IRAN"]
+    titles = [line.split(" | ")[0] for line in CASES[:20]] + [
+        "",
+        "?!",
+        "x",
+        "Привет мир",
+        "TRUMP HITS IRAN",
+    ]
     once, again = reader.read(titles), reader.read(list(reversed(titles)))[::-1]
-    assert once == again                     # the same answer in any order and company
+    assert once == again  # the same answer in any order and company
     for found in once:
         assert found
         for frame in found:

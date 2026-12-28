@@ -407,6 +407,9 @@ class Sentence:
     question: bool = False
 
 
+BEFORE_TOWN = frozenset({"in", "near", "at", "around", "outside", "off", "across", "from", "hits", "strikes"})
+
+
 class Reading:
     """Loads the tables of names and small words, and turns titles into sentences."""
 
@@ -439,6 +442,8 @@ class Reading:
                 self._add(name, "firm", ("US",), row["ticker"])
         for found in self.names.values():
             found.sort(key=lambda entry: -len(entry[0]))
+
+        self.towns = {tuple(split_words(row["name"])[0]): row["country"] for row in rows("towns.csv")}
 
     def _add(self, name: str, kind: str, codes: tuple[str, ...], extra: str) -> None:
         parts = tuple(split_words(name.translate(QUOTES))[0])
@@ -530,7 +535,7 @@ class Reading:
             if not capital[i] and words[i] not in self.names:
                 i += 1
                 continue
-            name = self.name_from(words, i, titled)
+            name = self.name_from(words, i, titled) or self.town_from(words, i)
             if name:
                 s.names.append(name)
                 for k in range(name.start, name.end):
@@ -592,6 +597,20 @@ class Reading:
             code = country_name(joined[1])
             if code:
                 return Name(i, i + 1, "linked", (code,), words[i], joined[2].lower())
+        return None
+
+    def town_from(self, words: list[str], i: int) -> Name | None:
+        """A small town or a province, only after "in", "near" and the like: many are common words."""
+        if not i or words[i - 1].lower() not in BEFORE_TOWN:
+            return None
+        for size in (3, 2, 1):
+            parts = tuple(words[i : i + size])
+            if len(parts) == size and (code := self.towns.get(parts)):
+                more = words[i + size : i + size + 1]
+                if size == 1 and (words[i].lower() in self.lower or (
+                        more and more[0][0].isupper() and more[0].lower() not in self.lower)):
+                    return None    # "in March", "in Lincoln Riley's team"
+                return Name(i, i + size, "city", (code,), " ".join(parts), "")
         return None
 
     @staticmethod

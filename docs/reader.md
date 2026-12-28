@@ -39,6 +39,7 @@ The fields are described in `src/globalintel/reader/frame.py`. Install with `uv 
 | --- | --- | --- |
 | senses.csv, operators.csv, classes.csv, sites.csv, names.csv | event words, state words, word classes, sites, leaders and groups | written for this project |
 | cities.csv | cities and their country | GeoNames, CC BY 4.0, through the `geonamescache` package |
+| towns.csv | 73,000 smaller towns and provinces, taken only after "in", "near" and the like | GeoNames and Natural Earth, `study/reader/make_towns.py` |
 | firms.csv | company names | our own company list |
 | lower.txt | words seen in lower case | counted in our own news collection |
 | second.npz | weights of the confidence model | `study/reader/train.py` |
@@ -72,6 +73,15 @@ test sets was used to write rules or to fit weights.
 | Reader, rules only | 0.73 | 0.66 | 0.50 | 0.42 |
 | Reader and second check, sureness over 0.4 | 0.74 | 0.63 | 0.75 | 0.42 |
 | The same, vote of the story, level 0.45 (369 stories) | 0.77 | 0.56 | | |
+
+Later on 28 December the reader learned towns, provinces and several misread words (an earthquake that
+"strikes" was an attack, sanctions that "hit" were too). On the two test sets nothing changed beyond
+chance: 0.72 right and 0.65 found for 2026, 0.76 and 0.45 for the older ones. They hold only 102
+effects, too few to see it. On 9,000 other headlines 80 effects of about 900 changed. By our own look
+at them, about two thirds of the 46 new ones are right, and most of the 34 that went away were wrong.
+
+Tried and left out: teaching with whole stories of unlabelled headlines (no gain), and decision trees
+in place of the linear model (a gain within chance, none on older news).
 
 There are 62 true effects in the first set and 40 in the second, so each number can be off by about 0.1. The
 form of the vote was looked at on both the development and the first test set, the check itself was not.

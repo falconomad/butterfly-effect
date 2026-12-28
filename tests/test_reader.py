@@ -20,6 +20,11 @@ UK Says Russia Targeted Its Energy Sector in Cyber Attack in June | cyber | happ
 One dead, two injured in Houthi attack on Jazan port | attack | happened | YE | SA | SA
 Brazil sends humanitarian mission to Paraguay as floods kill more than 25 | aid | happened | BR | PY | *
 Trump says he won't sign chip export control bill but will let it become law | export_control | decided | US | * | *
+Light earthquake, 4.3 mag strikes near Minab in Iran | disaster | happened | * | * | IR
+Homes lost as bushfires rage near Ballarat | disaster | real | * | * | AU
+Chinese electric cars hit with extra tariff by EU | tariff | happened | * | * | *
+EU sanctions target Russia's crypto and military complex | sanction | happened | * | RU | *
+Seventeen hostages arrive in Egypt from Gaza | truce | happened | * | * | *
 US launches military strike against Cuba | attack | happened | US | CU | CU
 Indian family affected by Riyadh airport attack returns home after treatment | attack | past | * | SA | SA
 Colombia announces U.S. trade agreement, ending some tariffs | trade_deal | real | CO | US | *

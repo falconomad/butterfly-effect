@@ -251,7 +251,8 @@ def event_data(frame: pd.DataFrame, shock: dict, companies: dict[str, list], nam
     own = {frozenset({"import_duty"}): "Own import costs",
            frozenset({"input_price"}): "Own costs for dearer goods",
            frozenset({"interest_rate"}): "Interest on its debt, less interest on its cash"}
-    costs = frozenset(kinds & {"import_duty", "input_price"}) or kinds & {"interest_rate"}
+    costs = frozenset(kinds & {"import_duty", "input_price"}) or frozenset(
+        kinds & {"interest_rate"})
     text = " ".join([shock.get("title", ""), shock.get("summary", ""),
                      *shock.get("assumptions", [])])
     return {

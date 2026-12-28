@@ -133,6 +133,12 @@ def test_a_new_wording_of_the_title_changes_nothing():
     assert read_story(*many, odd, title=odd) == read_story(*many, odd, title=many[0]) == []
 
 
+def test_the_shown_headline_tells_what_was_counted():
+    told = story(DEAL, DEAL + " in Geneva", "Colombia announces US deal")
+    assert sc.label(told, sc.reading(told, []), []) == DEAL + " in Geneva"
+    assert sc.label(told | {"title": DEAL}, sc.reading(told, []), []) == DEAL
+
+
 def test_a_real_turn_changes_the_reading():
     floods = [f"Floods kill {n} in Peru" for n in range(20, 26)]
     peace = ["Peru rebels agree ceasefire", "Peru and rebels sign ceasefire deal"]

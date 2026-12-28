@@ -96,8 +96,8 @@ SCORE_METHOD = m.ScoreMethod(
          " tenth of that for local events. The 2% is our judgement, not a measured value.",
     not_a_probability="The score is a size. It does not say how likely anything is, and it says"
                       " nothing about the share price.",
-    limits=["News is read by word rules from headlines. They miss events and can misread one."
-            " All headlines of a story vote, so a new wording alone does not change a score.",
+    limits=["News is read by word rules from headlines. They miss events and can misread one.",
+            "All headlines of a story vote, so a new wording alone does not change a score.",
             "We have not shown that the score predicts profits or share prices.",
             "Costs are before a company raises prices or changes suppliers.", *METHOD.limits[1:2]],
     documentation="docs/scorecard.md")

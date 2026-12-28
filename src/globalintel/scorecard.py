@@ -265,6 +265,16 @@ def reading(event: dict, words: list[tuple[str, re.Pattern]]) -> list[tuple[str,
     return out
 
 
+def label(event: dict, points: list, words: list[tuple[str, re.Pattern]]) -> str:
+    """The title of the story, or its newest headline that tells what was counted."""
+    counted = {(what, which, sign > 0) for what, which, sign, _ in points}
+    for title in [event["title"], *reversed(headlines(event))]:
+        told = meaning(event | {"title": title}, goods_in(title, words))
+        if counted & {(what, which, sign > 0) for what, which, sign, _ in told}:
+            return title
+    return event["title"]
+
+
 def reached(firm: Firm, what: str, which: str, sign: float) -> tuple[float, float, str, bool] | None:
     if what == "place" and which in firm.places:
         share, why, known = firm.places[which]
@@ -322,10 +332,6 @@ def reason(body: dict, row: list) -> str:
     return ". ".join(parts + (["Sales at risk"] if row[4] else [])) or "No clear effect"
 
 
-def news_event(raw: dict) -> dict:
-    return {"id": raw["event_id"], "title": raw["title"]}
-
-
 def build(data: Path, now: datetime | None = None) -> dict:
     now, site = now or utcnow(), data / "site"
     firms_file, links = read(site / "companies.json"), read(site / "links.json").get("links", [])
@@ -381,7 +387,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
             continue  # its figures are counted already, or it is over
         points = reading(raw, words)
         size = weight(raw)
-        event = news_event(raw)
+        event = {"id": raw["event_id"], "title": label(raw, points, words)}
         if not points:
             unclear.append(raw["event_id"])
         for firm in firms.values():

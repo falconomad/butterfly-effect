@@ -16,6 +16,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import geo
+
 LEVELS = ("low", "central", "high")
 SUPPLIER_PASS = (0.0, 0.5, 1.0)  # share of suppliers' extra cost that they pass on
 CUSTOMS_SHARE = (0.5, 0.75, 1.0)  # customs value of goods / cost of sales of importers and shops
@@ -61,7 +63,9 @@ DUE_UNKNOWN = (0.0, 0.07, 0.14)  # share of debt due within a year when not repo
 CASH_EARNS = (1.0, 0.75, 0.5)  # share of cash and short papers whose interest follows the key rate
 IN_LOCAL_MONEY = (0.5, 0.8, 1.0)  # share of sales abroad that is not priced in dollars
 IN_DOLLARS = (0.0, 0.1, 0.3)  # the same for goods that the whole world prices in dollars
-DOLLAR_GOODS = ("11", "21", "324", "3252", "331", "334413", "333242", "3364")
+DOLLAR_GOODS = ("11", "21", "324", "3252", "331", "334112", "334413", "333242", "3364")
+IN_PART = (0.2, 0.5, 0.8)  # the same for software, data, computers and network gear: some of each
+PART_GOODS = ("334111", "3342", "511200", "518", "519", "523", "5415", "5418")
 MARGIN_KEPT = (0.5, 1.0, 2.0)  # profit lost or won per dollar of sales, times the usual margin
 # What a store or wholesaler sells, as BEA commodity prefixes. Others: all consumer goods.
 SHELVES = {
@@ -381,6 +385,7 @@ class Company:
     made_in: dict[str, tuple] = field(default_factory=dict)  # ISO2 -> share of its goods made there
     debt: dict = field(default_factory=dict)  # total, due_1y in dollars; bank: True or False
     fuel: float | None = None  # fuel bill as a share of revenue, from its annual report
+    region_sales: list = field(default_factory=list)  # (share of revenue, its countries), without the US
 
 
 def bundle(t: Tables, code: str) -> np.ndarray:
@@ -451,7 +456,7 @@ def duty_costs(t: Tables, channels: list[dict]) -> dict:
 def price_costs(t: Tables, channels: list[dict]) -> dict:
     """The same for world price changes. Makers of the good gain, users pay."""
     rate, sold = np.zeros((3, len(t.c))), np.zeros((3, len(t.c)))
-    direct, not_makers = np.zeros((3, len(t.j))), set()
+    direct, not_makers, own, passes_on = np.zeros((3, len(t.j))), set(), {}, set()
     for channel in channels:
         hit = starts(pd.Series(t.c), channel["bea"])
         change = levels(channel, "change")[:, None] * hit
@@ -461,11 +466,15 @@ def price_costs(t: Tables, channels: list[dict]) -> dict:
         share = levels(channel, "makers_share") if "makers_share" in channel else np.ones(3)
         sold += change * share[:, None]
         not_makers |= set(channel.get("not_makers", []))
+        passes_on |= set(channel.get("passes_on", []))
+        for ticker, part in channel.get("makers_share_of", {}).items():
+            own[ticker] = own.get(ticker, 0) + change * part @ t.mix.T
     fixed = (rate != 0).any(axis=0)
     full = np.array([t.price(row, fixed) for row in direct])
     return {"rate": rate, "direct": direct, "indirect": full - direct, "duty": np.zeros(3),
             "domestic": np.where(fixed, 0.0, full @ t.market), "gain": sold @ t.mix.T,
-            "set": fixed, "not_makers": not_makers}
+            "set": fixed, "not_makers": not_makers, "own_gain": own,
+            "passes_on": passes_on}
 
 
 def us_part(company: Company) -> np.ndarray:
@@ -528,6 +537,8 @@ def segment_costs(t: Tables, s: dict, company: Company, segment: tuple, world: b
     # A factory's duty follows what it makes in the US, which can exceed what it sells there.
     plants = np.array([us[0], us[1], (1 + us[2]) / 2])
     passed = np.array(SUPPLIER_PASS)
+    if company.ticker in s.get("passes_on", ()):  # its contracts hand the change to its customers
+        return out
     if role in ("producer", "service"):
         n = t.ji.get(code)
         if n is None:
@@ -545,7 +556,8 @@ def segment_costs(t: Tables, s: dict, company: Company, segment: tuple, world: b
         out["direct"] += weight * share * direct
         out["suppliers"] += weight * share * s["indirect"][:, n] * passed
         if company.ticker not in s["not_makers"]:
-            out["gain"] += weight * share * s["gain"][:, n]
+            gain = s.get("own_gain", {}).get(company.ticker, s["gain"])
+            out["gain"] += weight * share * gain[:, n]
     elif role in ("importer", "reseller"):
         rate = s["rate"] * ~s["set"] * cap  # a trader sells a good at its new world price
         goods = imported_goods(t, company, role, code, weight)
@@ -729,16 +741,34 @@ def partner_shares(t: Tables, channel: dict) -> np.ndarray:
     return divide(by_commodity(t, exports * there)[0], by_commodity(t, exports)[0])
 
 
+def region_part(t: Tables, channel: dict, company: Company, shares: np.ndarray) -> float:
+    """Share of sales in the countries of a channel, from the sales in a region that a company reports.
+
+    The region is spread over its countries like US exports of all goods. The smallest region that
+    holds the countries counts."""
+    wanted, best = set(channel["countries"]), None
+    for share, members in company.region_sales:
+        if wanted <= members and (best is None or len(members) < len(best[1])):
+            best = share, members
+    if best is None:
+        return 0.0
+    exports = t.trade.groupby("country")["exports"].sum()
+    region = float(exports[exports.index.isin(best[1])].sum())
+    return best[0] * float(exports[exports.index.isin(wanted)].sum()) / region if region else 0.0
+
+
 def currency_change(t: Tables, channel: dict, company: Company, shares: np.ndarray
                     ) -> tuple[np.ndarray, str]:
     """Change in sales after translation, as shares of revenue. A stronger dollar is a loss."""
     priced = sum((w * np.array(IN_DOLLARS if c.startswith(DOLLAR_GOODS) and r != "service"
-                               and r != "reseller" else IN_LOCAL_MONEY)
+                               and r != "reseller" else IN_PART if c.startswith(PART_GOODS)
+                               else IN_LOCAL_MONEY)
                   for r, c, w in company.segments), np.zeros(3))
     move = (1 / (1 + levels(channel, "change")) - 1) * priced
     known = [company.country_sales[k] for k in channel["countries"] if k in company.country_sales]
-    if known:
-        return min(sum(known), 1.0) * move, "company filing"
+    broad = region_part(t, channel, company, shares)
+    if known or broad:
+        return min(max(sum(known), broad), 1.0) * move, "company filing"
     # The US share is a filing figure or an estimate with its own range.
     abroad = 1 - us_part(company)[::-1]  # low case: least business abroad
     if "*" in channel["countries"]:
@@ -798,6 +828,7 @@ def evaluate(t: Tables, event: dict, companies: list[Company]) -> tuple[pd.DataF
         parts = {k: np.zeros(3) for k in ("direct", "suppliers", "gain", "sales_at_risk")}
         evidence = set()
         sales_change, seen, earns = np.zeros(3), bool(orders or moves), margin(company)
+        translated = np.zeros(3)
         fuel_used = metal_gain = False
         for shock, world in costs:
             found = company_costs(t, shock, company, world, cap)
@@ -842,6 +873,7 @@ def evaluate(t: Tables, event: dict, companies: list[Company]) -> tuple[pd.DataF
         for channel, shares in moves:
             value, source = currency_change(t, channel, company, shares)
             sales_change += value
+            translated += value
             if value.any():
                 evidence.add(source)
         for order in orders:
@@ -857,7 +889,8 @@ def evaluate(t: Tables, event: dict, companies: list[Company]) -> tuple[pd.DataF
                     if value.any():
                         evidence.add("industry estimate")
         if seen:
-            parts["sales_at_risk"] += np.clip(-sales_change, 0, None)
+            # Translated sales are not lost: costs in that country move with them.
+            parts["sales_at_risk"] += np.clip(translated - sales_change, 0, None)
             won = sales_change * earns * np.array(MARGIN_KEPT)
             parts["direct"] += np.clip(-won, 0, None)
             parts["gain"] += np.clip(won, 0, None)
@@ -937,6 +970,22 @@ def read_debt(path: Path | None) -> dict[str, dict]:
                              keep_default_na=False, na_values=[""]).to_dict("records")}
 
 
+def read_regions(path: Path) -> dict[str, list[tuple[float, frozenset]]]:
+    """Sales by region from filings, for regions with a list of members in data/geo and without the US."""
+    held = defaultdict(list)
+    if path.exists():
+        for r in pd.read_csv(path, keep_default_na=False).to_dict("records"):
+            if r["what"] != "sales":
+                continue
+            try:
+                members = frozenset(geo.region_members(r["region"]))
+            except ValueError:
+                continue  # such as "Rest of world"
+            if "US" not in members:
+                held[r["ticker"]].append((float(r["share"]), members))
+    return dict(held)
+
+
 def read_companies(accounts: Path, mapping: Path, us_sales: Path | None, exposures: Path | None,
                    debt: Path | None = None) -> list[Company]:
     held = pd.read_csv(accounts, dtype={"ticker": str}).set_index("ticker")
@@ -982,6 +1031,7 @@ def read_companies(accounts: Path, mapping: Path, us_sales: Path | None, exposur
     if (folder / "fuel_costs.csv").exists():
         for r in pd.read_csv(folder / "fuel_costs.csv").dropna(subset=["fuel_cost_usd"]).to_dict("records"):
             fuel[r["ticker"]] = r["fuel_cost_usd"] / r["revenue_usd"]
+    regions = read_regions(folder / "region_sales.csv")
     made_in, owed = read_links(folder / "links.csv"), read_debt(debt)
     companies = []
     for ticker in sorted(set(held.index) | set(segments)):
@@ -1002,7 +1052,7 @@ def read_companies(accounts: Path, mapping: Path, us_sales: Path | None, exposur
             [(r, c, w / total) for r, c, w in parts], None if found is None or pd.isna(found) else float(found),
             sales.get(ticker, {}), "; ".join(notes),
             rough.get(ticker), imported.get(ticker), made_in.get(ticker, {}), owed.get(ticker, {}),
-            fuel.get(ticker)))
+            fuel.get(ticker), regions.get(ticker, [])))
     return companies
 
 

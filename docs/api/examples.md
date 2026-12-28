@@ -5,8 +5,8 @@ Real answers over the data of 26 December 2026, asked from a test server on one 
 In all of them:
 
 ```
-export BFE_API_KEY=...
-api() { curl -sS -H "Authorization: Bearer $BFE_API_KEY" "http://127.0.0.1:8321/api/v1$1"; }
+export CASCATA_API_KEY=...
+api() { curl -sS -H "Authorization: Bearer $CASCATA_API_KEY" "http://127.0.0.1:8321/api/v1$1"; }
 ```
 
 ## One scorecard
@@ -161,9 +161,9 @@ The figures are for one full year, before the company raises prices. The scoreca
 ## With the Python client
 
 ```python
-from butterfly_effect_client import Client
+from cascata_client import Client
 
-with Client("http://127.0.0.1:8321") as client:  # reads the key from BFE_API_KEY
+with Client("http://127.0.0.1:8321") as client:  # reads the key from CASCATA_API_KEY
     card = client.get_scorecard("DAL")
     print(card.data.score, card.data.confidence, card.meta.freshness.state)
 ```

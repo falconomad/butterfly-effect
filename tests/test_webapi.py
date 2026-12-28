@@ -118,12 +118,12 @@ def test_rotation_leaves_time_to_change_the_key(site):
 
 def test_a_key_works_in_its_own_environment_only(site):
     live = Site(site.folder, "production")  # the same key file
-    assert live.key.startswith("bfe_live_") and site.key.startswith("bfe_dev_")
+    assert live.key.startswith("csc_live_") and site.key.startswith("csc_dev_")
     assert live.get("/events").status_code == 200
     assert code(live.get("/events", key=site.key)) == (401, "invalid_key")
     assert code(site.get("/events", key=live.key)) == (401, "invalid_key")
     # The other prefix in front of a real key does not help.
-    assert code(live.get("/events", key=site.key.replace("bfe_dev", "bfe_live"))) == (
+    assert code(live.get("/events", key=site.key.replace("csc_dev", "csc_live"))) == (
         401, "invalid_key")
 
 
@@ -604,7 +604,7 @@ def test_keys_on_the_command_line(tmp_path, capsys):
         return done, capsys.readouterr()
     done, said = run("create", "--service", "kaibo", "--environment", "production")
     key_id, key = re.search(r"id  (\w+)\nkey (\S+)", said.out).groups()
-    assert done == 0 and key.startswith("bfe_live_")
+    assert done == 0 and key.startswith("csc_live_")
     _, said = run("list", "--environment", "production")
     assert key_id in said.out and key not in said.out and " ".join(sorted(KAIBO)) in said.out
     assert run("revoke", key_id)[0] == 2  # it belongs to production, not to development

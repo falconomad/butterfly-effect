@@ -13,7 +13,7 @@ from pathlib import Path
 import fixture_data as data
 import pytest
 from api_process import CLIENT_PATHS, HERE
-from butterfly_effect_client import Client, PartUnavailable
+from cascata_client import Client, PartUnavailable
 from fault_server import FaultServer, http
 from kaibo_client import trading
 from kaibo_client.reader import Beside
@@ -219,7 +219,7 @@ def test_each_in_its_own_process_and_the_reader_is_killed(tmp_path, alone, api, 
         reader = subprocess.Popen(
             [sys.executable, "-m", "kaibo_client.reader", "--url", url, "--out", str(context),
              "--every", "0.05", *TICKERS],
-            env=clean | {"BFE_API_KEY": key, "PYTHONPATH": ":".join(map(str, CLIENT_PATHS))})
+            env=clean | {"CASCATA_API_KEY": key, "PYTHONPATH": ":".join(map(str, CLIENT_PATHS))})
         try:
             end = time.monotonic() + 20
             ready = (lambda: server.requests) if mode == "hang" else context.exists
@@ -259,7 +259,7 @@ def test_the_trading_module_does_not_import_the_client():
         capture_output=True, text=True,
         env={"PYTHONPATH": ":".join(map(str, CLIENT_PATHS))})
     loaded = {m.split(".")[0] for m in done.stdout.split()}
-    assert not loaded & {"butterfly_effect_client", "globalintel", "httpx", "pydantic"}
+    assert not loaded & {"cascata_client", "globalintel", "httpx", "pydantic"}
     assert "kaibo_client.reader" not in done.stdout
 
 
@@ -270,4 +270,4 @@ def test_the_programs_import_only_the_client():
                 [node.module] if isinstance(node, ast.ImportFrom) and not node.level else [])
             for name in names:
                 top = name.split(".")[0]
-                assert top in sys.stdlib_module_names or top == "butterfly_effect_client", path
+                assert top in sys.stdlib_module_names or top == "cascata_client", path

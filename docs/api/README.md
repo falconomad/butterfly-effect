@@ -1,4 +1,4 @@
-# The Butterfly Effect API
+# The Cascata API
 
 A read-only API. Send a ticker, get back one score with the events behind it.
 
@@ -19,7 +19,7 @@ You need this repository, `uv`, and a data folder that the daily run has made (`
 2. Make a key. It is shown once.
 
    ```
-   uv run python -m globalintel.webapi --state ~/bfe-state keys create --service me
+   uv run python -m globalintel.webapi --state ~/cascata-state keys create --service me
    ```
 
    `--state` is the folder for keys. Keep it out of the repository and out of `DATA`. Without `--state` it is the folder `api` next to `DATA`.
@@ -27,14 +27,14 @@ You need this repository, `uv`, and a data folder that the daily run has made (`
 3. Start the server.
 
    ```
-   uv run python -m globalintel.webapi --state ~/bfe-state serve --data DATA
+   uv run python -m globalintel.webapi --state ~/cascata-state serve --data DATA
    ```
 
 4. Ask for a scorecard, in another terminal.
 
    ```
-   export BFE_API_KEY=...
-   curl -H "Authorization: Bearer $BFE_API_KEY" http://127.0.0.1:8321/api/v1/companies/DAL/scorecard
+   export CASCATA_API_KEY=...
+   curl -H "Authorization: Bearer $CASCATA_API_KEY" http://127.0.0.1:8321/api/v1/companies/DAL/scorecard
    ```
 
 The answer, shortened:

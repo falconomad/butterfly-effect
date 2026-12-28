@@ -46,7 +46,7 @@ class Wire:
                 self._http = self._make()
                 self._loop = asyncio.new_event_loop()
                 threading.Thread(target=self._loop.run_forever, daemon=True,
-                                 name="butterfly-effect-client").start()
+                                 name="cascata-client").start()
             return self._loop
 
     def get(self, url: str, headers: dict[str, str], seconds: float) -> Reply | ApiError:

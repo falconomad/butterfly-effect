@@ -25,7 +25,7 @@ On the server's own machine:
 
 ```
 uv run python -m globalintel.webapi --state STATE webhooks add --service kaibo --environment production \
-  --url https://receiver.example.org/bfe --type event.created --type assessment.changed
+  --url https://receiver.example.org/cascata --type event.created --type assessment.changed
 uv run python -m globalintel.webapi --state STATE webhooks list    --environment production
 uv run python -m globalintel.webapi --state STATE webhooks rotate  HOOK_ID --environment production
 uv run python -m globalintel.webapi --state STATE webhooks disable HOOK_ID --environment production
@@ -46,12 +46,12 @@ This compares the data with the last run, writes notes and sends what is due. St
 ## What you receive
 
 ```
-POST /bfe
-X-BFE-Event-Id: chg_...
-X-BFE-Delivery-Id: dlv_...
-X-BFE-Timestamp: 1798286400
-X-BFE-Schema-Version: 1
-X-BFE-Signature: v1=<hex>,v1=<hex>
+POST /cascata
+X-Cascata-Event-Id: chg_...
+X-Cascata-Delivery-Id: dlv_...
+X-Cascata-Timestamp: 1798286400
+X-Cascata-Schema-Version: 1
+X-Cascata-Signature: v1=<hex>,v1=<hex>
 ```
 
 ```json

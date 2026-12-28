@@ -3,7 +3,7 @@
 Send the key in a header with each request:
 
 ```
-Authorization: Bearer bfe_live_...
+Authorization: Bearer csc_live_...
 ```
 
 A key in the address is not accepted. Addresses end up in logs.
@@ -23,13 +23,13 @@ uv run python -m globalintel.webapi --state STATE keys revoke KEY_ID --environme
 - The key is shown once. Put it into a secret store. We keep only its SHA-256.
 - A key lasts 1 to 366 days, 90 if you say nothing.
 - `--per-minute` sets its limit (`rate-limits.md`).
-- `--environment` is `development` if you say nothing. The variable `BFE_ENVIRONMENT` changes that.
+- `--environment` is `development` if you say nothing. The variable `CASCATA_ENVIRONMENT` changes that.
 
 ## Development and production
 
 | | Development | Production |
 | --- | --- | --- |
-| Key starts with | `bfe_dev_` | `bfe_live_` |
+| Key starts with | `csc_dev_` | `csc_live_` |
 | Works on a server started with | `--environment development` | `--environment production` |
 
 A key of one environment does not work in the other, even if both use the same key file.

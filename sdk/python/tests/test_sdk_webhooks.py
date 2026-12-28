@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from butterfly_effect_client.webhooks import DuplicateEvent, SeenIds, WebhookError, sign, verify
+from cascata_client.webhooks import DuplicateEvent, SeenIds, WebhookError, sign, verify
 
 NOW, SECRET = 1_800_000_000, "test-secret"
 BODY = json.dumps({"event_id": "evt-1", "type": "assessment.changed", "text": "é"},
@@ -12,8 +12,8 @@ BODY = json.dumps({"event_id": "evt-1", "type": "assessment.changed", "text": "�
 
 
 def headers(body=BODY, secret=SECRET, at=NOW, delivery="dlv-1", **change):
-    return {"X-BFE-Event-Id": "evt-1", "X-BFE-Delivery-Id": delivery, "X-BFE-Timestamp": str(at),
-            "X-BFE-Schema-Version": "1", "X-BFE-Signature": sign(secret, at, delivery, body)
+    return {"X-Cascata-Event-Id": "evt-1", "X-Cascata-Delivery-Id": delivery, "X-Cascata-Timestamp": str(at),
+            "X-Cascata-Schema-Version": "1", "X-Cascata-Signature": sign(secret, at, delivery, body)
             } | {k.replace("_", "-"): v for k, v in change.items()}
 
 
@@ -31,17 +31,17 @@ def test_a_good_message_passes():
 
 
 def test_both_secrets_work_during_a_change():
-    both = headers()["X-BFE-Signature"] + ", " + sign("new", NOW, "dlv-1", BODY)
-    assert verify(headers(X_BFE_Signature=both), BODY, "new", NOW)
+    both = headers()["X-Cascata-Signature"] + ", " + sign("new", NOW, "dlv-1", BODY)
+    assert verify(headers(X_Cascata_Signature=both), BODY, "new", NOW)
     assert verify(headers(), BODY, ["new", SECRET], NOW)
 
 
 @pytest.mark.parametrize("change", [
-    {"X_BFE_Signature": "v1=" + "0" * 64}, {"X_BFE_Signature": "é"}, {"X_BFE_Signature": ""},
-    {"X_BFE_Signature": "v2=" + sign(SECRET, NOW, "dlv-1", BODY)[3:]},
-    {"X_BFE_Timestamp": str(NOW + 1)}, {"X_BFE_Timestamp": "now"}, {"X_BFE_Timestamp": "-1"},
-    {"X_BFE_Delivery_Id": "dlv-2"}, {"X_BFE_Delivery_Id": "a.b"}, {"X_BFE_Event_Id": ""},
-    {"X_BFE_Event_Id": "evt-2"}, {"X_BFE_Event_Id": "a.b"}, {"X_BFE_Schema_Version": "2"}])
+    {"X_Cascata_Signature": "v1=" + "0" * 64}, {"X_Cascata_Signature": "é"}, {"X_Cascata_Signature": ""},
+    {"X_Cascata_Signature": "v2=" + sign(SECRET, NOW, "dlv-1", BODY)[3:]},
+    {"X_Cascata_Timestamp": str(NOW + 1)}, {"X_Cascata_Timestamp": "now"}, {"X_Cascata_Timestamp": "-1"},
+    {"X_Cascata_Delivery_Id": "dlv-2"}, {"X_Cascata_Delivery_Id": "a.b"}, {"X_Cascata_Event_Id": ""},
+    {"X_Cascata_Event_Id": "evt-2"}, {"X_Cascata_Event_Id": "a.b"}, {"X_Cascata_Schema_Version": "2"}])
 def test_a_changed_header_is_refused(change):
     with pytest.raises(WebhookError):
         verify(headers(**change), BODY, SECRET, NOW)

@@ -169,10 +169,10 @@ def test_the_signature_can_be_checked(world):
     world.deliver()
     sent = world.got[0]
     head = sent.headers
-    text = f"{head['x-bfe-timestamp']}.{head['x-bfe-delivery-id']}.".encode() + sent.content
+    text = f"{head['x-cascata-timestamp']}.{head['x-cascata-delivery-id']}.".encode() + sent.content
     right = hmac.new(world.secret.encode(), text, hashlib.sha256).hexdigest()
-    assert head["x-bfe-signature"] == f"v1={right}"
-    assert head["x-bfe-event-id"] == json.loads(sent.content)["event_id"]
+    assert head["x-cascata-signature"] == f"v1={right}"
+    assert head["x-cascata-event-id"] == json.loads(sent.content)["event_id"]
     # To the address that was checked, under the name that was given.
     assert sent.url.host == PUBLIC and head["host"] == "hooks.example.org"
     assert sent.extensions["sni_hostname"] == "hooks.example.org"
@@ -190,7 +190,7 @@ def test_tries_get_rarer_and_then_stop(world):
         world.answers = [500 if n % 2 else httpx.ConnectError("no")]
         last = n == len(wh.WAITS) - 1
         assert world.deliver() == {"delivered": 0, "failed": int(not last), "given_up": int(last)}
-        ids.add(world.got[-1].headers["x-bfe-delivery-id"])
+        ids.add(world.got[-1].headers["x-cascata-delivery-id"])
     assert len(ids) == 1 and len(world.got) == len(wh.WAITS)
     world.at += timedelta(days=30)
     assert world.notes() == []
@@ -214,7 +214,7 @@ def test_a_new_secret_and_the_old_one_for_a_day(world):
         world.status(name, "ended")
         world.collect()
         world.deliver()
-        return world.got[-1].headers["x-bfe-signature"].split(",")
+        return world.got[-1].headers["x-cascata-signature"].split(",")
     assert fresh != world.secret and len(signs(EXPORT)) == 2
     world.at += timedelta(hours=25)
     assert len(signs(NEXT)) == 1

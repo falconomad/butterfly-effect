@@ -1,4 +1,4 @@
-"""Read-only client for the Butterfly Effect API. Context for research, never for orders."""
+"""Read-only client for the Cascata API. Context for research, never for orders."""
 
 from .client import VERSION, Client
 from .context import CompanyContext, ContextReader, Status

@@ -1,6 +1,6 @@
 import sys,re,csv,json,collections; sys.path.insert(0,'/tmp/graph_mining'); from find import T,F
 from pathlib import Path
-R=Path('/home/user/butterfly-effect'); OLD=list(csv.DictReader(open('/tmp/data.orig/us_sales.csv')))
+R=Path('/home/user/cascata'); OLD=list(csv.DictReader(open('/tmp/data.orig/us_sales.csv')))
 g=json.load(open('/tmp/graph_mining/us.json')); defs=json.load(open('/tmp/graph_mining/defs.json'))
 geo=[r for r in csv.DictReader(__import__('gzip').open('/home/user/kgi-data/graph/inputs/geo.csv.gz','rt'))]
 acc=collections.defaultdict(dict)

@@ -18,7 +18,7 @@ COPY --from=build /app /app
 COPY schemas ./schemas
 COPY data ./data
 ENV PATH=/app/.venv/bin:$PATH PYTHONPATH=/app/src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
-    BFE_STATE=/state BFE_ENVIRONMENT=production
+    CASCATA_STATE=/state CASCATA_ENVIRONMENT=production
 USER 10001
 VOLUME ["/state"]
 EXPOSE 8321

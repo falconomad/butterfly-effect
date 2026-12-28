@@ -4,18 +4,18 @@
 #   scripts/daily.sh [DATA] [SHARED]
 #
 # DATA: the working folder. SHARED: where the state is saved. Without SHARED nothing is loaded or saved.
-# Settings from the environment: BUTTERFLY_DATA, BUTTERFLY_SHARED, BUTTERFLY_PULL=1 (update the code
-# first), BUTTERFLY_PRICES=DIR (saved price answers to add, see docs/markets.md).
+# Settings from the environment: CASCATA_DATA, CASCATA_SHARED, CASCATA_PULL=1 (update the code
+# first), CASCATA_PRICES=DIR (saved price answers to add, see docs/markets.md).
 set -uo pipefail
 
 cd "$(dirname "$0")/.." || exit 1
-DATA=${1:-${BUTTERFLY_DATA:-/home/user/kgi-data/live}}
-SHARED=${2:-${BUTTERFLY_SHARED:-}}
+DATA=${1:-${CASCATA_DATA:-/home/user/kgi-data/live}}
+SHARED=${2:-${CASCATA_SHARED:-}}
 
 say() { echo "$(date -u +%FT%TZ)  $*"; }
 
 # Optional steps. One that fails is named and does not stop the run.
-if [ "${BUTTERFLY_PULL:-0}" = 1 ]; then
+if [ "${CASCATA_PULL:-0}" = 1 ]; then
     git pull --ff-only || say "warning: the code was not updated"
 fi
 if [ ! -x .venv/bin/python ]; then
@@ -34,8 +34,8 @@ elif [ ! -e "$DATA/engine.db" ]; then
     say "error: there is no state in $DATA"; exit 1
 fi
 
-if [ -n "${BUTTERFLY_PRICES:-}" ] && compgen -G "$BUTTERFLY_PRICES/*.json" >/dev/null; then
-    run prices_daily ingest "$BUTTERFLY_PRICES"/*.json \
+if [ -n "${CASCATA_PRICES:-}" ] && compgen -G "$CASCATA_PRICES/*.json" >/dev/null; then
+    run prices_daily ingest "$CASCATA_PRICES"/*.json \
         --out "$(dirname "$DATA")/prices_live/daily.parquet" || say "warning: the prices were not added"
 fi
 

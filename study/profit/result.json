@@ -1,0 +1,123 @@
+{
+ "main": {
+  "rows": 19952,
+  "companies": 415,
+  "quarters": 64,
+  "makers": {
+   "b": 0.34,
+   "low": 0.24,
+   "high": 0.48,
+   "companies_over_0.1pct": 8
+  },
+  "users": {
+   "b": -0.53,
+   "low": -1.1,
+   "high": 0.19,
+   "companies_over_0.1pct": 341
+  },
+  "currency": {
+   "b": 1.66,
+   "low": 0.99,
+   "high": 2.26,
+   "companies_over_0.1pct": 253
+  }
+ },
+ "check": {
+  "rows": 18922,
+  "companies": 412,
+  "quarters": 60,
+  "makers_next": {
+   "b": -0.09,
+   "low": -0.19,
+   "high": 0.0,
+   "companies_over_0.1pct": 8
+  },
+  "users_next": {
+   "b": 0.79,
+   "low": -0.05,
+   "high": 1.31,
+   "companies_over_0.1pct": 340
+  },
+  "currency_next": {
+   "b": -0.37,
+   "low": -1.31,
+   "high": 0.51,
+   "companies_over_0.1pct": 252
+  }
+ },
+ "sum": {
+  "rows": 19952,
+  "companies": 415,
+  "quarters": 64,
+  "everything": {
+   "b": 0.32,
+   "low": 0.22,
+   "high": 0.46,
+   "companies_over_0.1pct": 379
+  }
+ },
+ "sum_check": {
+  "rows": 18922,
+  "companies": 412,
+  "quarters": 60,
+  "everything_next": {
+   "b": -0.07,
+   "low": -0.17,
+   "high": 0.02,
+   "companies_over_0.1pct": 377
+  }
+ },
+ "each": {
+  "rows": 19952,
+  "companies": 415,
+  "quarters": 64,
+  "copper": {
+   "b": 0.76,
+   "low": 0.49,
+   "high": 1.19,
+   "companies_over_0.1pct": 21
+  },
+  "aluminium": {
+   "b": -0.96,
+   "low": -3.34,
+   "high": 1.2,
+   "companies_over_0.1pct": 47
+  },
+  "gold": {
+   "b": 0.1,
+   "low": -0.63,
+   "high": 0.99,
+   "companies_over_0.1pct": 1
+  },
+  "maize": {
+   "b": 0.3,
+   "low": -0.39,
+   "high": 1.15,
+   "companies_over_0.1pct": 26
+  },
+  "coffee": {
+   "b": 1.23,
+   "low": 0.13,
+   "high": 2.44,
+   "companies_over_0.1pct": 3
+  },
+  "henry_hub": {
+   "b": 0.2,
+   "low": 0.07,
+   "high": 0.36,
+   "companies_over_0.1pct": 15
+  },
+  "oil": {
+   "b": 0.55,
+   "low": 0.42,
+   "high": 0.73,
+   "companies_over_0.1pct": 332
+  },
+  "fertiliser": {
+   "b": 0.31,
+   "low": 0.18,
+   "high": 0.56,
+   "companies_over_0.1pct": 46
+  }
+ }
+}

@@ -61,7 +61,32 @@ The number is the part of a currency's move that shows in sales. The engine assu
 
 - Over all companies the figure fits our assumption, and the check gives nothing, as it should.
 - The small groups are too uncertain to say anything. We did not change the values after seeing them.
-- It tests sales, not profit. The shares by country are those of today, used for all years.
+- It tests sales. Profit is tested below. The shares by country are those of today, used for all years.
+
+## Checked against reported profit
+
+`study/profit` asks whether the effect we work out shows in operating income. For each quarter since 2011 it takes
+the real price moves, works out the effect with the engine, and compares it with the change in operating income as a
+part of sales (SEC, 415 companies, 64 quarters). Sector and quarter are taken out. The rule was fixed before the
+first look. 1 would mean that the engine is right on average, 0 that it says nothing.
+
+| Part | Measured | 95% range | Same with prices of the next year | Verdict |
+| --- | --- | --- | --- | --- |
+| Everything in one number | 0.32 | 0.22 to 0.46 | -0.07 (-0.17 to 0.02) | direction shown, size not |
+| Makers of oil, gas, copper, fertiliser | 0.34 | 0.24 to 0.48 | -0.09 (-0.19 to 0.00) | direction shown, size not |
+| Users of materials | -0.53 | -1.10 to 0.19 | 0.79 (-0.05 to 1.31) | **not shown** |
+| Currencies | 1.66 | 0.99 to 2.26 | -0.37 (-1.31 to 0.51) | supported |
+
+- **Makers.** By our rule the effect is too large. But the rule cuts changes in profit at 30% of sales, and makers
+  often pass that. We saw this afterwards: with a cut at 100% the figure is 0.77, with one at 300% it is 1.14. So the
+  size is open. There are only 8 such companies with quarterly figures. Many oil companies do not report this line.
+- **Users.** Higher material prices do not show as lower profit. In 2020 and 2021 demand and prices fell and rose
+  together, which turns the sign. Without these two years the figure is 0.45, still unproven. Companies may also raise
+  their prices. Read the cost of users as what they must cope with, not as what they will lose.
+- **Currencies.** The sign and rough size hold, with a wide range.
+- We did not change the score after this. The result does not give a better number, only less certainty about users.
+- Industries, shares and margins are those of today. Companies that left the index are missing.
+- This tests prices. It says nothing about the effect of news.
 
 ## Left out, and why
 
@@ -79,7 +104,7 @@ The number is the part of a currency's move that shows in sales. The engine assu
 
 ## Limits
 
-- Checked for sales only. The step from sales to profit, the usual margin, is not tested, and neither are the materials.
+- The cost of those who use a material is not shown in their profits (see above).
 - Hedges, contracts and price rises are not known. They delay or shrink the effect.
 - A company with costs abroad and sales in dollars gains when the dollar rises. That is not counted.
 - The figures say what prices did. They do not say that a news story did it.

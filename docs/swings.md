@@ -44,6 +44,25 @@ that their prices are "substantially U.S. dollar denominated" (annual reports,
 [1](https://investor.wdc.com/static-files/f97228d0-28c2-4360-8fed-f8ddfa15020e),
 [2](https://investor.sandisk.com/static-files/11d54418-0d36-4853-955a-72db293e1da6)).
 
+## Checked against real sales
+
+`study/currency` compares the growth of quarterly sales since 2012 (SEC, 494 companies, 60 quarters) with the move of
+the currencies where each company sells. Sector and quarter are taken out. The rule was fixed before the first look.
+The number is the part of a currency's move that shows in sales. The engine assumes 0.8 for most goods.
+
+| Companies | Measured | 95% range |
+| --- | --- | --- |
+| All | 0.83 | 0.54 to 1.12 |
+| Most goods (we assume 0.8) | 1.02 | 0.63 to 1.46 |
+| Software, computers (0.5) | 0.10 | -0.53 to 0.75 |
+| Oil, metals, chips (0.1) | 0.54 | -0.27 to 1.23 |
+| Only those whose filing gives the euro share | 0.18 | -0.79 to 0.86 |
+| Check: the currency move of the next year | -0.11 | -0.47 to 0.27 |
+
+- Over all companies the figure fits our assumption, and the check gives nothing, as it should.
+- The small groups are too uncertain to say anything. We did not change the values after seeing them.
+- It tests sales, not profit. The shares by country are those of today, used for all years.
+
 ## Left out, and why
 
 | What | Why |
@@ -60,8 +79,7 @@ that their prices are "substantially U.S. dollar denominated" (annual reports,
 
 ## Limits
 
-- **Not compared with company reports yet.** Many companies write how much currencies changed their sales. That
-  would be the best test.
+- Checked for sales only. The step from sales to profit, the usual margin, is not tested, and neither are the materials.
 - Hedges, contracts and price rises are not known. They delay or shrink the effect.
 - A company with costs abroad and sales in dollars gains when the dollar rises. That is not counted.
 - The figures say what prices did. They do not say that a news story did it.

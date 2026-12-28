@@ -14,13 +14,14 @@ import shutil
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from . import scorecard
+from .events import SHOCKS
 from .health import DATA
 
 HERE = Path(__file__).parent / "network"
 PARTS = 24  # files with full cards, so that a phone loads one small file per company
-MOST = 14   # companies shown per event
 WORLD = 12  # world events in the list of the main news
 RECENT, FRESH = timedelta(days=2), timedelta(days=3)    # last report, and first report, not older
 
@@ -49,28 +50,57 @@ def why_none(event: dict, words: list) -> str:
             " example on oil prices or on markets, are not measured by this rule.")
 
 
+def links(event: dict) -> list[list[str]]:
+    """Up to four English sources: publisher, headline, address."""
+    return [[s["publisher"], s["title"], s["url"]] for s in event["sources"]
+            if s.get("language") == "en" and s["url"].startswith(("https://", "http://"))][:4]
+
+
+def describe(events: dict[str, dict], news: list[dict], data: Path, now: datetime) -> None:
+    """Adds to each event what its page shows: a short name, a summary, dates and sources."""
+    names = json.loads((HERE / "names.json").read_text(encoding="utf-8"))
+    found, latest = {e["event_id"]: e for e in news}, {}
+    for event in sorted(news, key=lambda e: (e["independent_sources"], e["event_id"])):
+        if event.get("impact_id") and age(event, "latest_development", now) <= RECENT:
+            latest[event["impact_id"]] = event
+    for key, held in events.items():
+        if key in found:
+            event = found[key]
+            held |= {"since": event["first_seen"][:10], "pub": event["independent_sources"],
+                     "src": links(event)}
+            continue
+        paths = (data / "shocks" / f"{key}.json", SHOCKS / f"{key}.json")
+        path = next((p for p in paths if p.exists()), None)
+        about = json.loads(path.read_text(encoding="utf-8")) if path else {}
+        held |= {"full": held["t"], "t": names.get(key, held["t"]), "sum": about.get("summary"),
+                 "since": about.get("first_public"),
+                 "src": [[urlsplit(s["url"]).netloc.removeprefix("www."), s["what it shows"], s["url"]]
+                         for s in about.get("sources", [])[:4]]}
+        if key in latest:
+            held |= {"head": latest[key]["title"], "pub": latest[key]["independent_sources"]}
+
+
+def age(event: dict, field: str, now: datetime) -> timedelta:
+    when = datetime.fromisoformat(event[field])
+    return now - (when if when.tzinfo else when.replace(tzinfo=now.tzinfo))
+
+
 def world(events: list[dict], reached: dict[str, dict], now: datetime) -> list[dict]:
     """The main world news: what most independent publishers reported on lately, new matters first."""
-    def age(event: dict, field: str) -> timedelta:
-        when = datetime.fromisoformat(event[field])
-        return now - (when if when.tzinfo else when.replace(tzinfo=now.tzinfo))
-
     words = scorecard.goods_words()
-    rows = sorted((e for e in events if age(e, "latest_development") <= RECENT),
+    rows = sorted((e for e in events if age(e, "latest_development", now) <= RECENT),
                   key=lambda e: (-e["independent_sources"], e["event_id"]))[:WORLD]
-    rows.sort(key=lambda e: age(e, "first_seen") > FRESH)
+    rows.sort(key=lambda e: age(e, "first_seen", now) > FRESH)
     out = []
     for event in rows:
         # News on a measure is counted there, with real figures. So the list leads to the measure.
         leads = event["impact_id"] if event.get("impact_id") in reached else event["event_id"]
         n = reached.get(leads, {}).get("n", 0)
-        links = [s for s in event["sources"] if s.get("language") == "en"
-                 and s["url"].startswith(("https://", "http://"))] or []
         out.append({"id": leads, "t": event["title"], "n": n,
-                    "pub": event["independent_sources"], "new": age(event, "first_seen") <= FRESH,
+                    "pub": event["independent_sources"], "new": age(event, "first_seen", now) <= FRESH,
                     "since": event["first_seen"][:10], "at": event["countries"][:4],
                     "why": None if n else why_none(event, words),
-                    "src": [[s["publisher"], s["title"], s["url"]] for s in links[:4]]})
+                    "src": links(event)})
     return out
 
 
@@ -87,6 +117,8 @@ def build(data: Path, out: Path) -> dict:
     for n, card in enumerate(sorted(cards["cards"], key=lambda c: c["ticker"])):
         rows.append([card["ticker"], card["name"], card["sector"], card["score"], n % PARTS])
         drivers = [small(d) for d in card["drivers"]]
+        most = max(drivers, key=lambda d: abs(d["up"] - d["down"]), default=None)
+        rows[-1].append(most["id"] if most else None)
         parts[n % PARTS][card["ticker"]] = {
             k: card[k] for k in ("score", "score_low", "score_high", "score_without_news",
                                  "change", "better_than_pct", "positive", "negative",
@@ -94,17 +126,20 @@ def build(data: Path, out: Path) -> dict:
             "drivers": drivers, "next": [{k: c[k] for k in ("title", "status", "score_if", "why")}
                                          for c in card["could_come_next"]]}
         for d in drivers:
-            held = events.setdefault(d["id"], {"t": d["t"], "n": 0, "hit": []})
+            if d["up"] == d["down"]:
+                continue    # a driver without an effect is on the card only
+            kind = d["path"][0].partition(":")[2] if d["k"] == "measure" and d["path"] else "news"
+            held = events.setdefault(d["id"], {"t": d["t"], "k": kind, "n": 0, "hit": []})
             held["n"] += 1
-            held["hit"].append([card["ticker"], d["up"], d["down"], d["path"]])
-    for event in events.values():
-        event["hit"] = sorted(event["hit"], key=lambda h: (-max(h[1], h[2]), h[0]))[:MOST]
+            held["hit"].append([card["ticker"], round(d["up"] - d["down"], 5)])
+    now = datetime.fromisoformat(cards["generated_at"])
+    describe(events, news, data, now)
     for n, part in parts.items():
         (out / "cards" / f"{n}.json").write_text(tight(part), encoding="utf-8")
     (out / "start.json").write_text(tight({
         "at": cards["generated_at"], "compared_with": cards["compared_with"],
         "coverage": cards["coverage"], "companies": rows, "events": events,
-        "world": world(news, events, datetime.fromisoformat(cards["generated_at"])),
+        "world": world(news, events, now),
         "countries": {c["iso2"]: c["name"] for c in about.get("countries", [])}}),
         encoding="utf-8")
     shutil.copy(HERE / "index.html", out / "index.html")

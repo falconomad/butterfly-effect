@@ -293,7 +293,7 @@ const news = () => [...ranked, ...S.world.filter(w => !S.events[w.id]).map(w => 
 function homeNews() {
   const strip = make("div", "strip");
   for (const w of S.world) { const e = S.events[w.id], n = e ? e.clear : 0;
-    strip.append(tap("", () => openEvent(w.id), make("small", "", `${w.new ? "New today" : "Since " + day(w.since)}, ${w.pub} publishers`), make("b", "", w.t),
+    strip.append(tap("", () => openEvent(w.id), make("small", "", `${w.since === S.at.slice(0, 10) ? "New today" : "Since " + day(w.since)}, ${w.pub} publishers`), make("b", "", w.t),
       make("span", "fx" + (n ? " on" : ""), n ? `Clearly affects ${many(n, "company", "companies")}` : e ? `Tiny effect on ${many(e.hit.length, "company", "companies")}` : "No company effect found"))); }
   const top = make("div", "sea"); top.append(wrap(h(2, "In the headlines"), soft("The most reported world news, whether or not it reaches a company.")), strip);
   const list = make("section"), draw = () => {
@@ -347,7 +347,7 @@ function homeNetwork() {
       side.replaceChildren(h(2, picked), make("p", "soft", "Average effect on a company here, share of a year's sales."), rows(from.map(x => row(S.events[x.e].t, "", signed(x.v), () => openEvent(x.e)))), h(3, "Lowest and highest scores"), rows([...cs.slice(0, 2), ...cs.slice(-2)].map(c => row(c[1], "", make("b", scoreCls(c[3]), String(c[3])), () => openCompany(c[0]))))); }
   }
   main.replaceChildren(make("div", "sea", wrap(h(2, "Everything that reaches the S&P 500 today"), make("div", "key", key2("bad", "Costs companies"), key2("good", "Brings them money"), make("span", "", "One dot is one company")), make("div", "grid3", g, side))),
-    wrap(make("section", "", h(2, "In the headlines, but no clear effect"), short(S.world.filter(w => !(S.events[w.id] || {}).clear).map(w => row(w.t, `${w.new ? "New today" : "Since " + day(w.since)}, ${w.pub} publishers`, "", () => openEvent(w.id))), 4))));
+    wrap(make("section", "", h(2, "In the headlines, but no clear effect"), short(S.world.filter(w => !(S.events[w.id] || {}).clear).map(w => row(w.t, `${w.since === S.at.slice(0, 10) ? "New today" : "Since " + day(w.since)}, ${w.pub} publishers`, "", () => openEvent(w.id))), 4))));
   const ro = new ResizeObserver(lay); ro.observe(g); stop = () => ro.disconnect(); lay(); mark();
 }
 const key2 = (c, t) => { const i = make("i"); i.style.background = `var(--${c})`; return make("span", "", i, t); };

@@ -2,438 +2,391 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Butterfly Effect</title>
-<meta name="claude:search" content="A dashboard of world news and what it does to S&amp;P 500 companies. News and trade measures are cards; each opens a page with the companies it hurts or helps. Search a company for its score from 0 to 100 and the events that reach it, or open the network of all large events. Not a probability and not a price forecast.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cascata</title>
+<meta name="description" content="What world events cost or bring each S&amp;P 500 company, as a share of its yearly sales.">
+<meta name="claude:search" content="A dashboard of world events and what they do to S&amp;P 500 companies. Effects fall like water from the events to one dot per company, in columns by sector. Every event and every company has its own page, with a score from 0 to 100. Not a probability and not a price forecast.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..750&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
 <style>
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fff, #0f181b); --panel: light-dark(#edf4f3, #17252a);
-  --ink: light-dark(#10211f, #e9f1f0); --soft: light-dark(#48605e, #a5bab8);
-  --hair: light-dark(#d3dfdd, #2b3d42); --link: light-dark(#0b5a63, #7fd3da); --edge: light-dark(#6f8784, #75908e);
-  --cost: light-dark(#c2410c, #f0803f); --gain: light-dark(#1d6fd8, #63a7f6);
-  --sea: light-dark(#0c4049, #0b2f36); --sea-2: light-dark(#15535d, #12414a); --sea-soft: #c3dcdc; --bad: #ef7a3c; --good: #63a7f6;
+  --bg: light-dark(#fff, #101216); --ink: light-dark(#14161a, #f1f2f4); --soft: light-dark(#5a606b, #a4abb7);
+  --hair: light-dark(#e3e5e9, #2a2e36); --fill: light-dark(#f3f4f6, #1b1e25); --rest: light-dark(#d3d7dd, #3a404b);
+  --cost: light-dark(#ee5a0b, #ff7f36); --gain: light-dark(#1763e6, #579dff);
+  --cost-ink: light-dark(#b93f00, #ff9a5f); --gain-ink: light-dark(#1254c9, #7db3ff);
 }
 :root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
 * { box-sizing: border-box; min-width: 0 } [hidden] { display: none !important }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Hanken Grotesk", system-ui, -apple-system, sans-serif; overflow-wrap: break-word; overflow-x: clip }
-h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -.012em; text-wrap: balance }
-h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 700 } h2 { font-size: 1.375rem; font-weight: 700 } h3 { font-size: 1.0625rem; font-weight: 650 }
-p { margin: 6px 0; max-width: 66ch }
-button, input { font: inherit; color: inherit } button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left }
-a { color: var(--link) } :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 6px }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px } .soft { color: var(--soft); font-size: .9375rem }
-.bad { color: var(--cost); font-weight: 650 } .good { color: var(--gain); font-weight: 650 } .num { font-variant-numeric: tabular-nums }
-section { padding: 26px 0 6px }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Schibsted Grotesk", system-ui, -apple-system, sans-serif; overflow-wrap: break-word; overflow-x: clip }
+h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; font-weight: 700 }
+h1 { font-size: clamp(2rem, 4.4vw, 3.25rem) } h2 { font-size: 1.5rem } h3 { font-size: 1.0625rem; letter-spacing: -.01em; line-height: 1.25 }
+p { margin: 0; max-width: 64ch } ul { list-style: none; margin: 0; padding: 0 }
+button, input { font: inherit; color: inherit } button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; -webkit-tap-highlight-color: transparent }
+a { color: inherit; text-underline-offset: 3px } :focus-visible { outline: 3px solid var(--gain); outline-offset: 2px; border-radius: 6px }
+.wrap { max-width: 1320px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) } .soft { color: var(--soft) } .small { font-size: .875rem }
+.cost { color: var(--cost-ink) } .gain { color: var(--gain-ink) } .num { white-space: nowrap }
+main { min-height: 80vh } section { padding-top: clamp(44px, 6vw, 80px) } section > h2 + p { margin-top: 8px }
 
-.tabs { display: flex; gap: 4px } .tabs button { min-height: 44px; padding: 0 12px; font-weight: 600; border-radius: 22px } .tabs button[aria-current=page] { background: var(--ink); color: var(--bg) }
+/* top bar, and on a phone a bar at the thumb */
+header { position: sticky; top: 0; z-index: 10; background: var(--bg) }
+header .wrap { display: flex; align-items: center; gap: 28px; height: 68px }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 1.125rem; letter-spacing: -.02em } .brand img { width: 30px; height: 30px; border-radius: 7px }
+nav { display: flex; gap: 24px } nav button { min-height: 44px; color: var(--soft); font-weight: 600 } nav button[aria-current=page], nav button:hover { color: var(--ink) } nav svg { display: none }
+.ask { margin-left: auto; width: 300px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--fill); color: var(--soft); display: flex; align-items: center; gap: 10px } .ask:hover { color: var(--ink) }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
 
-header .wrap { display: flex; align-items: center; gap: 14px; padding-block: 12px }
-.brand { flex: none; min-height: 44px; font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; line-height: 1.05 }
-.find { position: relative; flex: 1; max-width: 460px; margin-left: auto }
-.find input { width: 100%; height: 46px; padding: 0 14px; font-size: 1rem; background: var(--bg); border: 1px solid var(--edge); border-radius: 23px }
-.hits { position: absolute; z-index: 20; inset: calc(100% + 6px) 0 auto; max-height: 380px; overflow: auto; background: var(--bg); border: 1px solid var(--edge); border-radius: 14px; box-shadow: 0 10px 30px #0004 }
-.hits button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 14px; line-height: 1.25 }
-.hits button + button { border-top: 1px solid var(--hair) } .hits button.on, .hits button:hover { background: var(--panel) } .hits small { flex: none; color: var(--soft); font-size: .875rem } .hits p { padding: 6px 14px }
+/* today: the events on the left, the cascade on the right */
+.today { display: grid; grid-template-columns: minmax(340px, 5fr) 8fr; gap: 0 56px; align-items: start; padding-top: 20px }
+.today .lead { grid-column: 1 } .lead p { margin-top: 14px; font-size: 1.0625rem }
+.stage { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 76px }
+.fall { position: relative } .fall canvas { display: block; width: 100%; cursor: pointer; touch-action: pan-y }
+.fall .tag { position: absolute; font-size: .8125rem; line-height: 1.2; color: var(--soft); white-space: nowrap; padding: 4px } .fall .tag:hover { color: var(--ink); text-decoration: underline } .fall.tiny .tag { writing-mode: vertical-rl; padding: 6px 2px }
+.tip { position: absolute; z-index: 4; padding: 8px 12px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .875rem; line-height: 1.3; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none } .tip.on { pointer-events: auto } .tip b { display: block; font-weight: 650 }
+.cap { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: center; min-height: 74px } .cap h2 { font-size: 1.25rem; line-height: 1.2 } .cap p { grid-column: 1 }
+.step { display: flex; gap: 8px; grid-row: 1 / 3; grid-column: 2 } .round { width: 44px; height: 44px; border-radius: 50%; background: var(--fill); display: grid; place-items: center } .round:hover { background: var(--hair) }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .875rem; color: var(--soft); margin-top: 10px } .key i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; background: var(--rest); vertical-align: -1px }
 
-.sea { background: var(--sea); color: #fff; padding: 20px 0 } .sea .soft { color: var(--sea-soft) } .sea a { color: #fff } .sea :focus-visible { outline-color: #fff }
-.strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 max(16px, calc((100vw - 1128px) / 2)); padding: 12px max(16px, calc((100vw - 1128px) / 2)) 6px; scrollbar-width: thin; scrollbar-color: var(--sea-soft) transparent }
-.strip button { flex: 0 0 min(78vw, 290px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; min-height: 158px; padding: 14px; background: var(--sea-2); border-radius: 14px }
-.strip b { font-size: 1.0625rem; line-height: 1.22; font-weight: 650 } .strip small { font-size: .875rem; color: var(--sea-soft) } .strip .fx { margin-top: auto; font-size: .9375rem } .strip .fx.on { font-weight: 650 }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px }
-.chips button { min-height: 44px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 22px; font-size: .9375rem } .chips button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px }
-.card { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--panel); border-radius: 16px } .card:hover h3 { text-decoration: underline; text-underline-offset: 3px }
-.card h3 { font-size: 1.1875rem } .card .soft { margin: 0 } .card .kind { font-size: .875rem; color: var(--soft); display: flex; justify-content: space-between; gap: 10px }
-.card dl { display: grid; gap: 4px; margin: auto 0 0; font-size: .9375rem } .card dl div { display: flex; justify-content: space-between; gap: 10px } .card dt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .card dd { margin: 0; flex: none }
-.split { display: flex; height: 10px; gap: 2px } .split i { border-radius: 3px } .split .b { background: var(--cost) } .split .g { background: var(--gain) } .split .n { background: var(--hair) }
-.rows { list-style: none; margin: 8px 0; padding: 0 } .rows li { border-top: 1px solid var(--hair) }
-.rows button, .rows .row { display: grid; grid-template-columns: 1fr auto; gap: 1px 14px; align-items: center; width: 100%; min-height: 50px; padding: 8px 0 } .rows b { font-weight: 650; line-height: 1.3 } .rows small { grid-column: 1; font-size: .875rem; color: var(--soft) } .rows .v { grid-column: 2; grid-row: 1 / 3; text-align: right; font-variant-numeric: tabular-nums } .rows button:hover b { text-decoration: underline; text-underline-offset: 3px }
-.mood { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--hair) } .mood small { font-size: .875rem; color: var(--soft) } .swing { position: relative; height: 6px; margin: 8px 6px 4px; border-radius: 3px; background: var(--hair) } .swing i { position: absolute; top: -4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--edge) }
-.two { display: grid; gap: 8px 44px }
-.btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 22px; font-weight: 600; font-size: .9375rem } .sea .btn { border-color: var(--sea-soft) } .back { min-height: 44px; color: var(--link); font-weight: 600 }
-details { border-top: 1px solid var(--hair); padding: 10px 0 } summary { cursor: pointer; font-weight: 650; min-height: 32px }
-.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; margin: 14px 0 } .facts dt { font-size: .875rem; color: var(--soft) } .facts dd { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2 }
-.sect button { display: grid; grid-template-columns: minmax(0, 11em) 1fr 4.4em; gap: 10px; align-items: center; width: 100%; min-height: 44px; border-radius: 8px; font-size: .9375rem; line-height: 1.2 } .sect button[aria-pressed=true] { background: var(--panel); font-weight: 650 }
-.sect .bar { position: relative; height: 14px } .sect .bar::before { content: ""; position: absolute; inset: -6px auto -6px var(--zero); width: 1px; background: var(--edge) } .sect .bar i { position: absolute; top: 0; height: 14px; border-radius: 3px } .sect .v { text-align: right; font-variant-numeric: tabular-nums }
+.ends { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 22px } .ends h3 { padding-bottom: 6px } .ends button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; align-items: center; line-height: 1.2; border-top: 1px solid var(--hair) } .ends button > :last-child { font-weight: 650 } .ends button:hover > :first-child { text-decoration: underline; text-underline-offset: 3px }
+.rows { margin-top: 18px; border-top: 1px solid var(--hair) } .rows > li { border-bottom: 1px solid var(--hair) }
+.rows button, .rows .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; align-items: baseline; width: 100%; padding: 13px 0; min-height: 52px } .rows b { font-weight: 650; line-height: 1.3 } .rows small { grid-column: 1 / -1; font-size: .875rem; line-height: 1.4; color: var(--soft) } .rows .v { font-weight: 650 }
+.rows button:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px }
+.events button { position: relative; padding-left: 0; transition: padding .2s } .events button.on { padding-left: 16px } .events button.on::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 2px; background: var(--ink) }
+.pair { display: flex; gap: 10px } .more { min-height: 48px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px }
 
-.who { display: grid; gap: 6px 48px; padding: 6px 0 22px } .score { display: flex; align-items: baseline; gap: 12px; margin: 4px 0 } .score b { font-size: 4.5rem; line-height: 1; letter-spacing: -.03em } .score span { font-weight: 650; font-size: 1.125rem }
-.scale { position: relative; height: 12px; border-radius: 6px; margin: 12px 0 40px; background: linear-gradient(90deg, var(--cost), light-dark(#e3e9e8, #33464b) 50%, var(--gain)) }
-.scale i { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; border-radius: 3px; background: var(--ink); box-shadow: 0 0 0 2px var(--bg) } .scale u { position: absolute; top: 15px; height: 3px; background: var(--ink); opacity: .55 } .scale span { position: absolute; top: 20px; font-size: .8125rem; color: var(--soft) }
+.news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 22px } .news li { border-top: 1px solid var(--hair) }
+.news button { display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%; padding: 16px 0 24px } .news h3 { font-size: 1.1875rem; line-height: 1.22 } .news button:hover h3 { text-decoration: underline; text-underline-offset: 3px } .news .out { margin-top: 4px; font-weight: 650 } .news .none { font-weight: 400; color: var(--soft) }
+.new { display: inline-block; background: var(--ink); color: var(--bg); font-weight: 650; border-radius: 5px; padding: 0 6px; margin-right: 6px }
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; margin-top: 22px } .how p { margin-top: 6px; color: var(--soft) }
 
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 6px 0 10px -4px; color: var(--soft); font-weight: 600 } .back:hover { color: var(--ink) }
+.meta { margin-top: 12px; color: var(--soft) } .top { display: grid; grid-template-columns: minmax(320px, 5fr) 8fr; gap: 24px 56px; align-items: start } .top .sum { margin-top: 18px; font-size: 1.0625rem }
+.big { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 26px 0 } .big div { display: grid } .big b { font-size: 2.75rem; line-height: 1; letter-spacing: -.03em; font-weight: 700 } .big div > span { font-size: .875rem; color: var(--soft); margin-top: 6px }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px } .two > section:only-child { grid-column: 1 / -1 }
+.bars { margin-top: 18px } .bars button { display: grid; grid-template-columns: 12.5em 1fr 6.6em; gap: 14px; align-items: center; width: 100%; min-height: 40px; padding-inline: 8px; margin-inline: -8px; border-radius: 8px } .bars button:hover, .bars button[aria-pressed=true] { background: var(--fill) } .bars button[aria-pressed=true] { font-weight: 650 }
+.bar { position: relative; height: 14px } .bar::before { content: ""; position: absolute; inset: -4px auto -4px var(--zero); width: 1px; background: var(--soft) } .bar i { position: absolute; top: 0; height: 14px; border-radius: 3px } .bars .v { text-align: right }
+.src { margin-top: 14px } .src li { padding: 8px 0; line-height: 1.35 } .src small { color: var(--soft) }
 
-/* everything at once: events, sectors, and one dot for each company */
-.all { position: relative; display: grid; grid-template-columns: 43% 39%; justify-content: space-between; margin-top: 14px } .all svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
-.all .c { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; position: relative; z-index: 1 }
-.all button { background: var(--sea-2); border-radius: 10px; padding: 8px 10px; min-height: 48px; font-size: .875rem; line-height: 1.2; width: 100%; transition: opacity .15s } .all button[aria-pressed=true] { background: #fff; color: #10211f }
-.dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px } .dots i { width: 7px; height: 7px; border-radius: 50%; background: #6f9396 }
-.grid3 { display: grid; gap: 16px } .pick { background: #fff; color: #10211f; border-radius: 14px; padding: 16px; align-self: start; --hair: #d3dfdd; --soft: #48605e; --cost: #c2410c; --gain: #1d6fd8; --edge: #6f8784 } .sea .pick .soft { color: #48605e } .pick .rows { margin-bottom: 0 } .sea .pick .btn { border-color: var(--edge) } .pick :focus-visible { outline-color: #0b5a63 }
+/* score */
+.score { display: grid; grid-template-columns: auto 1fr; gap: 4px 22px; align-items: end; margin-top: 26px } .score > b { font-size: clamp(6rem, 11vw, 9rem); line-height: .8; letter-spacing: -.055em; font-weight: 700 } .score h2 { line-height: 1.15 } .score p { color: var(--soft) }
+.spread svg { display: block; width: 100%; height: 190px; overflow: visible } .spread text { font: 600 14px "Schibsted Grotesk", system-ui, sans-serif; fill: var(--ink) } .spread text.s { fill: var(--soft); font-weight: 400 }
+.flow { position: relative; margin-top: 24px } .flow svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none } .flow .c { position: absolute; display: flex; flex-direction: column; justify-content: center; line-height: 1.25; transition: opacity .15s } .flow .c small { color: var(--soft); font-size: .875rem } .flow .c b { font-weight: 650 } .flow path { fill: none; opacity: .85; transition: opacity .15s } .flow .end b { font-size: 1.5rem; letter-spacing: -.02em }
+.route { margin-top: 26px } .route h3 { display: flex; justify-content: space-between; gap: 14px; font-size: 1.1875rem } .route .rows { margin-top: 8px }
+.swing { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--hair) } .swing div { position: relative; height: 4px; border-radius: 2px; background: var(--hair); margin: 10px 7px 6px } .swing i { position: absolute; top: -5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--ink) } .swing b { font-weight: 650 }
+.note { background: var(--fill); border-radius: 16px; padding: 22px 24px; margin-top: 18px }
 
-.two h3 { margin-top: 12px }
+/* all companies */
+.note h2 + p { margin-top: 8px }
+.head { padding-top: 20px }
+.tools { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin: 24px 0 8px } .seg { display: flex; background: var(--fill); border-radius: 12px; padding: 4px } .seg button { min-height: 40px; padding: 0 14px; border-radius: 9px; font-weight: 600; color: var(--soft); white-space: nowrap } .seg button[aria-pressed=true] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px #0003 }
+.picks { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 4px 20px 10px } .picks button { flex: none; min-height: 44px; padding: 0 14px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--hair); font-size: .9375rem } .picks button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600 }
+.firms { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; border: 0 } .firms button { grid-template-columns: 1fr 34% 2.2em; align-items: center } .firms small { grid-column: 1; grid-row: 2 } .firms .m { grid-row: 1 / 3; grid-column: 2; position: relative; height: 10px } .firms .v { grid-row: 1 / 3; grid-column: 3; text-align: right; font-size: 1.25rem }
+.m::before { content: ""; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 1px; background: var(--soft) } .m i { position: absolute; top: 0; height: 10px; border-radius: 3px }
 
-/* network drawing, as on the live dashboard */
-.key { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--sea-soft); font-size: .875rem; margin: 6px 0 12px } .key i { display: inline-block; width: 20px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle }
-.graph { position: relative; display: grid; grid-template-columns: 40% 22% auto; column-gap: 11%; align-items: center } .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
-.col { display: grid; gap: 8px; position: relative; z-index: 1 } .col.mid, .col.end { gap: 14px }
-.node { width: 100%; min-height: 44px; padding: 6px 9px; line-height: 1.25; font-size: .9375rem; color: #fff; background: var(--sea-2); border: 1px solid transparent; border-radius: 10px } .node small { display: block; color: var(--sea-soft); font-size: .8125rem }
-.mid .node { border-radius: 22px; text-align: center } .end .node { text-align: center; font-weight: 650 } .end .node.big { padding: 14px 2px }
-.node[aria-pressed=true] { background: #fff; color: #10211f } .node[aria-pressed=true] small { color: #48605e } .dim { opacity: .28 }
-.graph.tree { display: block } .tree .dim { opacity: .5 } .tree .node { position: relative; z-index: 1; padding: 8px 12px }
-.tree .root { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; font-weight: 650; font-size: 1.0625rem; border-color: var(--sea-soft) } .tree .root small { font-size: .9375rem; flex: none } .tree .group { margin: 12px 0 0 36px }
-.tree .hub { border-radius: 22px; padding-inline: 16px; font-weight: 650 } .tree .hub small { font-weight: 400 } .tree .hub[aria-expanded] { padding-right: 40px }
-.tree .hub[aria-expanded]::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg) } .tree .hub[aria-expanded=true]::after { margin-top: -2px; transform: rotate(225deg) }
-.tree .leaves { display: grid; gap: 8px; margin: 8px 0 0 36px } .tree .pairs { grid-template-columns: 1fr 1fr; gap: 8px 44px; margin: 10px 0 0 } .tree .pairs .node { font-weight: 650 } .tree .pairs small { font-weight: 400 }
-.tree.wide .group { margin-left: 0 } .tree.wide .hub { display: block; width: auto; min-width: 50%; margin-inline: auto; text-align: center }
-.say { min-height: 5.2em; margin: 14px 0 0; padding: 10px 12px; background: var(--sea-2); border-radius: 10px; font-size: .9375rem } .say p { margin: 0; max-width: 80ch } .say p + p { color: var(--sea-soft); margin-top: 3px } .say .btn { margin-top: 8px }
-.tree .say { position: relative; z-index: 1; min-height: 0; margin: 0; background: #fff; color: #10211f } .tree .say p + p { color: #48605e } .tree .say .btn { border-color: #6f8784 } .tree .group > .say { margin-top: 8px }
-path { fill: none; stroke-linecap: round; transition: opacity .15s }
-footer { padding: 26px 0 44px }
-@media (min-width: 760px) {
-  .two { grid-template-columns: 1fr 1fr } .who { grid-template-columns: 1.1fr 1fr; align-items: center } .facts { grid-template-columns: repeat(4, 1fr) }
-  .all button { font-size: .9375rem } .dots i { width: 9px; height: 9px }
+dialog { width: min(620px, calc(100vw - 24px)); max-height: min(600px, 80dvh); margin: 72px auto auto; padding: 0; border: 0; border-radius: 18px; background: var(--bg); color: var(--ink); box-shadow: 0 20px 70px #0006; overflow: hidden } dialog[open] { display: flex; flex-direction: column } dialog::backdrop { background: #0007 }
+.box { display: flex; align-items: center; gap: 12px; padding: 0 8px 0 18px; border-bottom: 1px solid var(--hair) } .box input { flex: 1; height: 60px; border: 0; background: none; outline: none; font-size: 1.125rem } .box input::-webkit-search-cancel-button { display: none } .box button { min-height: 44px; padding: 0 12px; font-weight: 600; color: var(--soft) }
+#hits { overflow: auto; padding: 6px } #hits button { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 52px; padding: 8px 12px; border-radius: 10px; line-height: 1.25 } #hits button.on, #hits button:hover { background: var(--fill) } #hits small { color: var(--soft); flex: none; font-size: .875rem } #hits p { padding: 14px 12px; color: var(--soft) }
+footer { margin-top: 72px; border-top: 1px solid var(--hair); padding: 24px 0 48px; color: var(--soft); font-size: .875rem }
+
+@media (max-width: 899px) {
+  .today, .top { display: flex; flex-direction: column; align-items: stretch; gap: 18px } .today .lead { order: 0 } .stage { position: static; order: 1 } .today .list { order: 2 }
+  .news, .how { grid-template-columns: 1fr 1fr } .two, .firms { grid-template-columns: 1fr }
 }
-@media (min-width: 1000px) { .grid3 { grid-template-columns: 1fr 330px; gap: 28px } .pick { position: sticky; top: 16px } }
-@media (max-width: 640px) { header .wrap { flex-wrap: wrap; gap: 8px } .tabs { margin-left: auto } .find { flex: 1 0 100%; max-width: none } }
-@media (prefers-reduced-motion: no-preference) { .flow { stroke-dasharray: 2 14; animation: run 1.6s linear infinite } @keyframes run { to { stroke-dashoffset: -16 } } }
-@media (max-width: 999px) { .pick { position: sticky; bottom: 8px; z-index: 5; max-height: 30vh; overflow: auto; padding: 12px 14px; box-shadow: 0 6px 24px #0007 } .pick h2 { font-size: 1.125rem } .pick p { margin: 2px 0 8px } }
-.rows b + .v { grid-row: 1 }
+@media (max-width: 640px) {
+  header { position: static } header .wrap { height: 58px } .ask { display: none }
+  nav { position: fixed; z-index: 20; inset: auto 0 0; justify-content: space-around; gap: 0; background: var(--bg); border-top: 1px solid var(--hair); padding: 4px 12px calc(4px + env(safe-area-inset-bottom)) } nav button { flex: 1; display: grid; justify-items: center; gap: 1px; padding: 5px 0; font-size: .8125rem } nav svg.i { display: block; width: 23px; height: 23px }
+  footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)) }
+  .news, .how { grid-template-columns: 1fr } .news button { padding: 14px 0 18px }
+  .ends { gap: 0 20px } .ends button { min-height: 48px; font-size: .9375rem }
+  .bars button { grid-template-columns: 8.2em 1fr 6.2em; gap: 10px; font-size: .9375rem; line-height: 1.2; min-height: 44px } .seg { width: 100% } .seg button { flex: 1; padding: 0 6px; text-align: center; font-size: .9375rem }
+  .firms button { grid-template-columns: 1fr 26% 2em } .note { margin-inline: -8px; padding: 18px } dialog { margin-top: 12px; max-height: 62dvh } .spread svg { height: 150px }
+}
+@media (min-width: 641px) { nav .find { display: none } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <button type="button" class="brand" id="home">Butterfly Effect</button>
-  <nav class="tabs" aria-label="Views"><button type="button" data-view="news">News</button><button type="button" data-view="network">Network</button></nav>
-  <div class="find" id="find"><input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-label="Search a company or an event" placeholder="Company or event"><div id="hits" class="hits" role="listbox" hidden></div></div>
+  <button type="button" class="brand" id="home"><img src="icon.svg" alt="">Cascata</button>
+  <nav aria-label="Pages">
+    <button type="button" data-view="today"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v12M15 4v7M20 4v2"/></svg>Today</button>
+    <button type="button" data-view="companies"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>Companies</button>
+    <button type="button" class="find" data-find><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search</button>
+  </nav>
+  <button type="button" class="ask" data-find><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search company or event</button>
 </div></header>
 <main id="main"><div class="wrap"><p class="soft">Loading.</p></div></main>
-<footer><div class="wrap soft" id="foot"></div></footer>
-<template id="how"><section><h2>How the score is made</h2>
-  <details><summary>The rule</summary><p>Each event is turned into a share of the company's yearly sales, good or bad. Duties, oil and freight have figures from trade tables and company reports. News has a rough rule. The good and the bad side are added up and put on a scale from 0 to 100. 50 is neutral.</p></details>
-  <details><summary>When events overlap</summary><p>Duties in force leave each other's goods out, so they can be added. News of the same kind in the same place counts in full once, then half, then a quarter. News on something that already has figures is not counted again.</p></details>
-  <details><summary>What it is not</summary><p>Not a probability and not a forecast of the share price. We have not yet shown that it predicts profits. Word rules read the news, without AI. They miss most news and can misread some.</p></details>
-</section></template>
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="find" aria-label="Search">
+  <div class="box"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Company, ticker or event" placeholder="Company or event"><button type="button" id="shut">Close</button></div>
+  <div id="hits" role="listbox"></div>
+</dialog>
 <script>
 "use strict";
-const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
-/* el(tag, class, ...children): children are text or nodes, never markup. */
-const make = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null && k !== "")); return e; };
-const el = (tag, text, cls) => make(tag, cls, text);   // the form that net.js uses
-const tap = (cls, go, ...kids) => { const b = make("button", cls, ...kids); b.type = "button"; b.onclick = go; return b; };
-const pct = v => !v ? "none" : (v >= 1 ? v.toFixed(1) : v >= .1 ? v.toFixed(2) : v >= .001 ? v.toFixed(3) : "under 0.001") + "%";
-const signed = v => make("span", "num " + (v < 0 ? "bad" : "good"), (v < 0 ? "−" : "+") + pct(Math.abs(v)));
-
-/* The network: columns of buttons, with curves drawn between their edges. */
-const phone = matchMedia("(max-width: 719px)");
-let again = null, open = null;
-phone.onchange = () => again && again();
-function draw(cols, edges, say, root) {
-  again = () => draw(cols, edges, say, root);
-  $("say").hidden = phone.matches; $("hint").textContent = !phone.matches ? "" : root === "end" ? "Tap a box to see why" : "Tap a company to open it";
-  if (phone.matches) return tree(cols, edges, say, root);
-  const g = $("graph"); g.className = "graph"; g.replaceChildren();
-  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true"); g.append(svg);
-  const made = {}; let chosen = null;
-  cols.forEach((nodes, i) => {
-    const c = el("div", null, "col " + ["", "mid", "end"][i]);
-    for (const n of nodes) {
-      const b = el("button", n.name, "node" + (n.big ? " big" : "")); b.type = "button";
-      if (n.note) b.append(el("small", n.note));
-      b.setAttribute("aria-pressed", "false");
-      b.onclick = () => { if (n.go) return n.go(); chosen = chosen === n.id ? null : n.id; mark(); };
-      made[n.id] = b; c.append(b);
-    }
-    g.append(c);
-  });
-  const top = Math.max(...edges.map(e => Math.max(e.up, e.down)), 1e-9);
-  const lines = [];
-  function lay() {
-    svg.replaceChildren(); lines.length = 0;
-    const box = g.getBoundingClientRect();
-    for (const e of edges) {
-      const a = made[e.from].getBoundingClientRect(), b = made[e.to].getBoundingClientRect();
-      const x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top, x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top, m = (x1 + x2) / 2;
-      const both = e.up && e.down;
-      for (const [v, color, off] of [[e.down, "var(--bad)", both ? 3 : 0], [e.up, "var(--good)", both ? -3 : 0]]) {
-        if (!v) continue;
-        const w = 1.5 + 8 * Math.sqrt(v / top), d = `M${x1} ${y1 + off} C${m} ${y1 + off} ${m} ${y2 + off} ${x2} ${y2 + off}`;
-        const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.style.stroke = color; p.style.strokeWidth = w; p.style.opacity = .8;
-        const f = document.createElementNS(NS, "path"); f.setAttribute("d", d); f.setAttribute("class", "flow"); f.style.stroke = "#fff"; f.style.strokeWidth = Math.min(2, w); f.style.opacity = .55;
-        svg.append(p, f); lines.push([p, e, .8], [f, e, .55]);
-      }
-    }
-    mark();
-  }
-  function mark() {
-    const on = new Set(), keep = e => !chosen || e.ids.some(i => ids.has(i));
-    const ids = new Set(edges.filter(e => e.from === chosen || e.to === chosen).flatMap(e => e.ids));
-    for (const e of edges) if (keep(e)) on.add(e.from).add(e.to);
-    for (const [id, b] of Object.entries(made)) { b.classList.toggle("dim", !!chosen && !on.has(id)); b.setAttribute("aria-pressed", String(id === chosen)); }
-    for (const [p, e, o] of lines) p.style.opacity = keep(e) ? o : .08;
-    $("say").replaceChildren(...say(chosen).map(t => t.nodeType ? t : el("p", t)));
-  }
-  watch(g, lay);
-}
-let watcher = null;
-function watch(g, lay) { if (watcher) watcher.disconnect(); watcher = new ResizeObserver(lay); watcher.observe(g); lay(); }
-
-/* The same network for a phone. The root is the company, or the event. Below it are the steps, and below
-   each step what goes through it. A company opens with its largest steps unfolded. */
-function tree(cols, edges, say, root) {
-  const wide = root === "start", g = $("graph"); g.className = "graph tree" + (wide ? " wide" : ""); g.replaceChildren();
-  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true"); g.append(svg);
-  const top = (wide ? cols[0] : cols[2])[0], leaves = new Map((wide ? cols[2] : cols[0]).map(n => [n.id, n]));
-  const size = e => e.up + e.down, made = {}, holds = {}; let chosen = null, lines = [];
-  const groups = cols[1].map(n => ({ ...n, stem: edges.find(e => (wide ? e.to : e.from) === n.id && (wide ? e.from : e.to) === top.id),
-    kids: edges.filter(e => (wide ? e.from : e.to) === n.id && leaves.has(wide ? e.to : e.from)).sort((a, b) => size(b) - size(a)) })).sort((a, b) => size(b.stem) - size(a.stem));
-  if (!open || open.root !== top.id) {
-    open = new Set(); open.root = top.id; let shown = 0;
-    for (const h of groups) { if (shown && shown + h.kids.length > 5) break; open.add(h.id); shown += h.kids.length; }
-  }
-  const box = el("div", null, "say"); box.setAttribute("aria-live", "polite");
-  const node = (n, cls, note) => {
-    const b = el("button", null, "node " + cls); b.type = "button"; b.append(el("span", n.name)); if (note) b.append(el("small", note));
-    b.setAttribute("aria-pressed", "false"); made[n.id] = b; return b;
-  };
-  const amount = e => [e.down && "bad " + pct(e.down), e.up && "good " + pct(e.up)].filter(Boolean).join(", ");
-  const pick = id => { chosen = chosen === id ? null : id; mark(); };
-  const first = node(top, "root", top.note); first.onclick = () => { chosen = null; mark(); }; g.append(first);
-  for (const h of groups) {
-    const d = el("div", null, "group"), n = h.kids.length;
-    const b = node(h, "hub", wide ? null : `${n > 1 ? n + " events meet here, " : ""}${amount(h.stem)}`), k = el("div", null, "leaves" + (wide ? " pairs" : ""));
-    d.append(b, k); g.append(d); holds[h.id] = d;
-    for (const e of h.kids) { const leaf = leaves.get(wide ? e.to : e.from), c = node(leaf, "leaf", leaf.note); c.onclick = () => leaf.go ? leaf.go() : pick(leaf.id); k.append(c); }
-    if (wide) { b.onclick = () => pick(h.id); continue; }
-    const fold = () => { k.hidden = !open.has(h.id); b.setAttribute("aria-expanded", String(!k.hidden)); };
-    b.onclick = () => { if (open.has(h.id)) { open.delete(h.id); chosen = null; } else { open.add(h.id); chosen = h.id; } fold(); lay(); };
-    fold();
-  }
-  const most = Math.max(...edges.map(e => Math.max(e.up, e.down)), 1e-9), mixed = edges.some(e => e.up) && edges.some(e => e.down);
-  function lay() {
-    svg.replaceChildren(); lines = [];
-    const o = g.getBoundingClientRect(), at = id => { const r = made[id].getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, y: (r.top + r.bottom) / 2 - o.top }; };
-    const curve = (e, up, down, child) => {   // from the lower box up to the one above it, or the other way
-      const a = at(up), c = at(child);
-      for (const [v, color, side] of [[e.down, "var(--bad)", -1], [e.up, "var(--good)", 1]]) {
-        if (!v) continue;
-        const w = 1.5 + 7 * Math.sqrt(v / most), off = mixed ? side * 5 : 0;
-        const x = wide ? o.width / 2 + off : a.l + 18 + off, end = wide && !down ? null : c.l < x ? c.r : c.l, y = c.y + off, turn = Math.min(14, Math.abs((end ?? x) - x));
-        const d = end == null ? [[x, a.b], [x, c.t]] : [[x, a.b], [x, y - turn], [x, y], [x + Math.sign(end - x) * turn, y], [end, y]];
-        const q = wide ? d : d.slice().reverse();
-        const path = q.length === 2 ? `M${q[0]}L${q[1]}` : `M${q[0]}L${q[1]}Q${q[2]} ${q[3]}L${q[4]}`;
-        for (const [cls, stroke, width, see] of [["", color, w, 1], ["flow", "#fff", Math.min(2, w), .55]]) {
-          const p = document.createElementNS(NS, "path"); p.setAttribute("d", path); p.setAttribute("class", cls); p.style.stroke = stroke; p.style.strokeWidth = width;
-          svg.append(p); lines.push([p, e, see]);
-        }
-      }
-    };
-    for (const h of [...groups].reverse()) { curve(h.stem, top.id, false, h.id); if (wide || open.has(h.id)) for (const e of h.kids) curve(e, h.id, true, wide ? e.to : e.from); }
-    mark(true);
-  }
-  function mark(still) {
-    const ids = new Set(edges.filter(e => e.from === chosen || e.to === chosen).flatMap(e => e.ids)), keep = e => !chosen || e.ids.some(i => ids.has(i)), on = new Set();
-    for (const e of edges) if (keep(e)) on.add(e.from).add(e.to);
-    for (const [id, b] of Object.entries(made)) { b.classList.toggle("dim", !!chosen && !on.has(id)); b.setAttribute("aria-pressed", String(id === chosen)); }
-    for (const [p, e, o] of lines) p.style.opacity = keep(e) ? o : .12;
-    if (still && box.isConnected && box.of === chosen) return;
-    box.of = chosen; box.replaceChildren(...say(chosen).map(t => t.nodeType ? t : el("p", t)));
-    if (chosen && !wide) made[chosen].after(box); else box.remove();
-  }
-  watch(g, lay);
-}
-function join(list) {
-  const out = {};
-  for (const e of list) { const k = e.from + ">" + e.to, h = out[k] ||= { from: e.from, to: e.to, up: 0, down: 0, ids: [] }; h.up += e.up; h.down += e.down; h.ids.push(e.id); }
-  return Object.values(out);
-}
-
-
 {
 const CLEAR = .1;   // an effect of at least 0.1% of a year's sales counts as clear
-const STEP = { import_duty: "Import duties", input_price: "Dearer raw materials", freight: "Dearer sea freight", export_limit: "Fewer sales abroad", foreign_sales_limit: "Fewer sales abroad", supply_loss: "Lost supply", interest_rate: "Interest rates", currency: "The dollar", demand: "Changed orders" };
-const KIND = { import_duty: "Tariffs", input_price: "Oil and fertiliser", freight: "Shipping", export_limit: "Trade bans", foreign_sales_limit: "Trade bans", supply_loss: "Lost supply", interest_rate: "Interest rates", currency: "The dollar", demand: "Orders" };
-let S, by = {}, sectors = [], ranked = [], view = "news", inside = 0, filter = "All";
-const parts = {}, main = $("main");
-const wrap = (...k) => make("div", "wrap", ...k), h = (n, t) => make("h" + n, "", t), soft = t => make("p", "soft", t);
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id), main = $("main");
+const VIA = { import_duty: "Import duties", input_price: "Dearer raw materials", freight: "Dearer sea freight", export_limit: "Fewer sales abroad", foreign_sales_limit: "Fewer sales abroad", supply_loss: "Lost supply", interest_rate: "Interest rates", currency: "The dollar", demand: "Changed orders" };
+const KIND = { import_duty: "Tariff", input_price: "Raw materials", freight: "Shipping", export_limit: "Trade ban", foreign_sales_limit: "Trade ban", supply_loss: "Lost supply", interest_rate: "Interest rates", currency: "Currency", demand: "Orders", news: "News" };
+const PROOF = ["", "Confirmed by an official source", "Reported by several independent publishers", "Reported by one publisher only", "Claimed or disputed, not confirmed"];
+const MOOD = { market: ["When the whole market moves", "Swings more than most", "Swings less than most"], calm: ["When money turns to safety", "Holds up better than most", "Suffers more than most"], travel: ["When travel shares move", "Moves with them", "Moves little, or against them"], long_rates: ["When long interest rates rise", "Does better than most", "Does worse than most"] };
+const BRIEF = { "Information Technology": "Technology", "Consumer Discretionary": "Discretionary", "Consumer Staples": "Staples", "Communication Services": "Media" };
+let S, by = {}, sectors = [], ranked = [], view = "today", inside = 0, turn = 0, undo = [];
+const parts = {};
+
+/* make(tag, class, ...children): children are text or nodes, never markup. */
+const make = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null && k !== "")); return e; };
+const tap = (cls, go, ...kids) => { const b = make("button", cls, ...kids); b.type = "button"; b.onclick = go; return b; };
+const draw = (tag, at) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) e.setAttribute(k, v); return e; };
+const icon = d => { const s = draw("svg", { class: "i", viewBox: "0 0 24 24", "aria-hidden": "true" }); s.append(draw("path", { d })); return s; };
+const wrap = (...k) => make("div", "wrap", ...k), h = (n, t) => make("h" + n, "", t), p = (cls, ...t) => make("p", cls, ...t);
 const get = async f => { const r = await fetch(f); if (!r.ok) throw Error(f); return r.json(); };
+const pct = v => (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v >= .1 ? v.toFixed(2) : v >= .001 ? v.toFixed(3) : "0.001") + "%", tinyV = v => Math.abs(v) < .001;
+const lands = (() => { try { return new Intl.DisplayNames("en", { type: "region" }); } catch { return null; } })(), land = c => { try { return S.countries[c] || lands.of(c); } catch { return c; } };
+const signed = v => make("span", "num " + (v < 0 ? "cost" : "gain"), (tinyV(v) ? "under " : v < 0 ? "−" : "+") + pct(Math.abs(v)));
 const day = d => !d ? "an unknown day" : new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: d.slice(0, 4) === S.at.slice(0, 4) ? undefined : "numeric" });
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + "s"}`;
 const key = t => t.replace(".", "-"), go = to => { if (location.hash === "#" + to) route(); else location.hash = to; };
 const openEvent = id => go("e-" + id), openCompany = t => go("c-" + key(t));
-const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
-const verdict = s => s == null ? "We know too little for a score" : s < 25 ? "Heavy pressure" : s < 42 ? "Under pressure" : s <= 58 ? "Close to neutral" : s <= 75 ? "Supported" : "Strongly supported";
-const scoreCls = s => s == null ? "num" : "num " + (s < 42 ? "bad" : s > 58 ? "good" : "");
-const MOOD = { market: ["The whole market", "Swings more than most when the market moves", "Swings less than most when the market moves"], calm: ["A turn to safety", "Holds up better than most when money turns to safe shares", "Suffers more than most when money turns to safe shares"], travel: ["Travel shares", "Moves with travel shares", "Moves little or against travel shares"], long_rates: ["Long interest rates", "Does better than most when rates rise", "Does worse than most when rates rise"] };
-const rows = items => { const u = make("ul", "rows"); u.append(...items.map(i => make("li", "", i))); return u; };
-const row = (title, note, value, act) => tap("", act, make("b", "", title), note ? make("small", "", note) : null, make("span", "v", value));
-const name = id => { const [k, n] = [id.slice(0, id.indexOf(":")), id.slice(id.indexOf(":") + 1)]; return k === "country" ? S.countries[n] || n : STEP[n] || (n[0].toUpperCase() + n.slice(1)).replace(/_/g, " "); };
+const verdict = s => s == null ? "Too little known for a score" : s < 25 ? "Heavy pressure" : s < 42 ? "Under pressure" : s <= 58 ? "Close to neutral" : s <= 75 ? "Supported" : "Strongly supported";
+const via = id => { const i = id.indexOf(":"), k = id.slice(0, i), n = id.slice(i + 1); return k === "country" ? "Business in " + land(n) : VIA[n] || (n[0].toUpperCase() + n.slice(1)).replace(/_/g, " "); };
+const rows = (items, cls = "") => { const u = make("ul", "rows " + cls); u.append(...items.map(i => make("li", "", i))); return u; };
+const back = () => tap("back", () => inside > 1 ? history.back() : go(view), icon("M15 5l-7 7 7 7"), "Back");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
 /* A long list that starts short. */
-function short(items, n, more) { const box = make("div"), draw = all => { box.replaceChildren(rows(all ? items : items.slice(0, n))); if (items.length > n && !all) box.append(tap("btn", () => draw(true), more || `Show all ${items.length}`)); }; draw(false); return box; }
+function short(items, n, cls) { const box = make("div"), fill = all => { box.replaceChildren(rows(all ? items : items.slice(0, n), cls)); if (items.length > n && !all) box.append(tap("more", () => fill(true), `Show all ${items.length}`)); }; fill(false); return box; }
 
-/* ---- search ---- */
-function search() {
-  const f = $("find"), q = $("q"), box = $("hits"); 
-  let at = 0, found = [];
-  const close = () => { box.hidden = true; q.setAttribute("aria-expanded", "false"); };
-  const mark = () => [...box.children].forEach((b, i) => b.classList.toggle("on", i === at));
-  q.oninput = () => {
-    const v = q.value.trim().toLowerCase(); if (!v) return close();
-    const rank = c => c[0].toLowerCase() === v ? 0 : c[1].toLowerCase().startsWith(v) ? 1 : c[0].toLowerCase().startsWith(v) ? 2 : c[1].toLowerCase().includes(" " + v) ? 3 : 9;
-    found = S.companies.map(c => [rank(c), c]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 6).map(([, c]) => [c[1], c[0] + (c[3] == null ? "" : ", score " + c[3]), () => openCompany(c[0])]);
-    if (v.length > 2) found.push(...news().filter(e => (e.t + " " + (e.head || "") + " " + (e.full || "")).toLowerCase().includes(v)).slice(0, 5).map(e => [e.t, "event", () => openEvent(e.id)]));
-    at = 0; box.replaceChildren(...found.map(([t, s, act]) => { const b = tap("", () => { close(); q.blur(); act(); }, make("span", "", t), make("small", "", s)); b.setAttribute("role", "option"); return b; }));
-    if (!found.length) box.append(make("p", "soft", "Nothing found among the S&P 500 companies and today's events.")); 
-    box.hidden = false; q.setAttribute("aria-expanded", "true"); mark();
+/* ---- the cascade: events at the brink, one drop per company below, one column per sector ---- */
+/* fall(sources) lets the effects run down. sources: [name, [[ticker, strength from -1 to 1], ...]]. dots: ticker to [strength, text]. */
+function cascade() {
+  const box = make("div", "fall"), c = make("canvas"), g = c.getContext("2d"), tip = tap("tip", () => {}); tip.hidden = true;
+  c.setAttribute("role", "img"); box.append(c, tip);
+  const cols = sectors.map(n => ({ n, firms: S.companies.filter(x => x[2] === n).sort((a, b) => (a[3] ?? 50) - (b[3] ?? 50) || a[0].localeCompare(b[0])) })).sort((a, b) => b.firms.length - a.firms.length || a.n.localeCompare(b.n));
+  for (const k of cols) { k.tag = tap("tag", () => go("companies-" + encodeURIComponent(k.n)), BRIEF[k.n] || k.n); k.tag.title = `All companies in ${k.n}`; box.append(k.tag); }
+  const TOP = 14; let w = 0, hh = 0, pool = 0, s = 1, end = 0, spots = [], place = new Map(), sources = [], now = new Map(), lines = [], brink = [], begun = 0, frame = 0, over = null, ink = {};
+  function size() {
+    const width = box.clientWidth; if (!width) return; w = width; const tiny = w < 560, n = cols.length, gap = tiny ? 7 : 16, across = tiny ? 3 : 4; s = Math.min(18, (w - gap * (n - 1)) / n / across); pool = TOP + (tiny ? 150 : 190); spots = []; place = new Map();
+    const wide = s * across, step = (w - wide) / (n - 1); box.classList.toggle("tiny", tiny);
+    cols.forEach((k, i) => { k.x = i * step; k.firms.forEach((f, j) => { const d = { t: f[0], x: k.x + (j % across + .5) * s, y: pool + (Math.floor(j / across) + .5) * s }; spots.push(d); place.set(d.t, d); }); k.y = pool + Math.ceil(k.firms.length / across) * s; });
+    hh = 0; cols.forEach((k, i) => { const b = k.tag, bw = b.offsetWidth; b.style.top = k.y + 4 + "px"; b.style.left = (tiny ? k.x + wide / 2 - bw / 2 : i === n - 1 ? w - bw + 4 : k.x - 4) + "px"; hh = Math.max(hh, k.y + 8 + b.offsetHeight); }); end = Math.max(...cols.map(k => k.y));
+    const z = Math.min(devicePixelRatio || 1, 3); c.width = w * z; c.height = hh * z; c.style.height = hh + "px"; g.setTransform(z, 0, 0, z, 0, 0);
+    const probe = make("i"); box.append(probe); for (const k of ["rest", "cost", "gain", "ink"]) { probe.style.color = `var(--${k})`; ink[k] = getComputedStyle(probe).color; } probe.remove(); lay(); show();
+  }
+  function lay() {   // each event gets a stretch of the brink as wide as the number of companies it reaches
+    lines = []; brink = []; const all = sources.reduce((a, x) => a + x[1].length, 0) || 1, one = sources.length === 1, room = one ? w * Math.min(.62, .1 + all / 300) : w - 6 * (sources.length - 1) - sources.length * 8; let x = one ? (w - room) / 2 : 0;
+    for (const [name, hits] of sources) {
+      const wide = (one ? 0 : 8) + room * hits.length / all, sorted = hits.map(h => [place.get(h[0]), h[1]]).filter(h => h[0]).sort((a, b) => a[0].x - b[0].x || b[0].y - a[0].y); brink.push([x, wide, name]);
+      sorted.forEach(([d, v], i) => lines.push([x + wide * (i + .5) / sorted.length, d, v])); x += wide + 6;
+    }
+    lines.sort((a, b) => Math.abs(a[2]) - Math.abs(b[2]));
+  }
+  function show() {
+    const age = still.matches ? 1 : Math.min(1, (performance.now() - begun) / 1100), front = TOP + (hh - TOP) * (1 - (1 - age) ** 2), many = lines.length > 300; g.clearRect(0, 0, w, hh); g.lineCap = "butt";
+    g.save(); g.beginPath(); g.rect(0, 0, w, front); g.clip();
+    for (const [x, d, v] of lines) {
+      const k = Math.abs(v), y = pool - s * .3; g.globalAlpha = (many ? .13 : .2) + k * (many ? .35 : .5); g.strokeStyle = v < 0 ? ink.cost : ink.gain; g.lineWidth = .7 + k * s * .16;
+      g.beginPath(); g.moveTo(x, TOP); g.bezierCurveTo(x, TOP + (y - TOP) * .62, d.x, TOP + (y - TOP) * .38, d.x, y); g.lineTo(d.x, d.y); g.stroke();
+    }
+    g.restore(); g.globalAlpha = 1;
+    for (const d of spots) { const v = d.y < front ? now.get(d.t)?.[0] || 0 : 0, k = Math.abs(v); g.fillStyle = k < .02 ? ink.rest : v < 0 ? ink.cost : ink.gain; g.beginPath(); g.arc(d.x, d.y, s * (k < .02 ? .2 : .25 + .21 * k), 0, 7); g.fill(); }
+    g.fillStyle = ink.ink; for (const [x, wide] of brink) { g.beginPath(); g.roundRect ? g.roundRect(x, TOP - 7, wide, 7, 3) : g.rect(x, TOP - 7, wide, 7); g.fill(); }
+    if (over) { g.strokeStyle = ink.ink; g.lineWidth = 2; g.beginPath(); g.arc(over.x, over.y, s * .62, 0, 7); g.stroke(); }
+    if (age < 1) frame = requestAnimationFrame(show);
+  }
+  const near = e => { const o = c.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top; let hit = null, least = Math.max(14, s) ** 2; for (const d of spots) { const q = (d.x - x) ** 2 + (d.y - y) ** 2; if (q < least) { least = q; hit = d; } } return hit; };
+  const point = (d, hold) => {
+    over = d; tip.hidden = !d; tip.classList.toggle("on", !!hold); if (d) { tip.replaceChildren(make("b", "", by[d.t][1]), by[d.t][2], make("br"), now.get(d.t)?.[1] || "No effect found", hold ? make("b", "", "Tap to open") : ""); tip.onclick = () => openCompany(d.t); const half = tip.offsetWidth / 2; tip.style.left = Math.max(half, Math.min(w - half, d.x)) + "px"; tip.style.top = d.y + "px"; }
+    cancelAnimationFrame(frame); show();
   };
-  q.onkeydown = e => { if (e.key === "Escape") close(); if (box.hidden || !found.length) return; if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + found.length) % found.length; mark(); } if (e.key === "Enter") box.children[at].click(); };
-  document.addEventListener("pointerdown", e => { if (!f.contains(e.target)) close(); });
+  c.onpointermove = e => { if (e.pointerType === "mouse") { const d = near(e); if (d !== over) point(d); } }; c.onpointerleave = e => { if (e.pointerType === "mouse") point(null); };
+  c.onclick = e => { const d = near(e); if (e.pointerType === "touch" || matchMedia("(hover: none)").matches) point(d, true); else if (d) openCompany(d.t); };
+  const ro = new ResizeObserver(size), dark = matchMedia("(prefers-color-scheme: dark)"); ro.observe(box); dark.addEventListener("change", size); document.fonts?.ready.then(size); undo.push(() => { ro.disconnect(); dark.removeEventListener("change", size); cancelAnimationFrame(frame); });
+  return { box, fall(from, dots, text) { sources = from; now = dots; begun = performance.now(); over = null; tip.hidden = true; c.setAttribute("aria-label", text); cancelAnimationFrame(frame); if (w) { lay(); show(); } } };
 }
-/* every event: the ones with figures, then headlines that reach nobody */
-const news = () => [...ranked, ...S.world.filter(w => !S.events[w.id]).map(w => ({ id: w.id, t: w.t }))];
+const strength = v => Math.sign(v) * Math.min(1, Math.sqrt(Math.abs(v) / 4)), oneSource = (e, least) => [[e.t, e.hit.filter(x => Math.abs(x[1]) >= least).map(([t, v]) => [t, least ? strength(v) : Math.sign(v) * .15])]];
+const eventDots = e => new Map(e.hit.map(([t, v]) => [t, [Math.abs(v) < CLEAR ? 0 : Math.sign(v) * Math.min(1, Math.sqrt(Math.abs(v) / 4)), `${v < 0 ? "Costs" : "Brings"} it ${tinyV(v) ? "under " : ""}${pct(Math.abs(v))} of a year's sales`]]));
+const scoreDots = () => new Map(S.companies.map(c => [c[0], [c[3] == null || Math.abs(c[3] - 50) <= 8 ? 0 : Math.max(-1, Math.min(1, ((c[3] - 50) / 33) ** 3)), c[3] == null ? "No score" : `Score ${c[3]}, ${verdict(c[3]).toLowerCase()}`]]));
+const legend = all => { const k = (c, t) => { const i = make("i"); if (c) i.style.background = `var(--${c})`; return make("span", "", i, t); }; return make("div", "key", k("cost", all ? "Under pressure" : "Costs the company"), k("gain", all ? "Supported" : "Brings it money"), k("", all ? "Close to neutral" : "No clear effect"), make("span", "", "Each dot is a company, each column a sector.")); };
 
-/* ---- first view: the news ---- */
-function homeNews() {
-  const strip = make("div", "strip");
-  for (const w of S.world) { const e = S.events[w.id], n = e ? e.clear : 0;
-    strip.append(tap("", () => openEvent(w.id), make("small", "", `${w.since === S.at.slice(0, 10) ? "New today" : "Since " + day(w.since)}, ${w.pub} publishers`), make("b", "", w.t),
-      make("span", "fx" + (n ? " on" : ""), n ? `Clearly affects ${many(n, "company", "companies")}` : e ? `Tiny effect on ${many(e.hit.length, "company", "companies")}` : "No company effect found"))); }
-  const top = make("div", "sea"); top.append(wrap(h(2, "In the headlines"), soft("The most reported world news, whether or not it reaches a company.")), strip);
-  const list = make("section"), draw = () => {
-    const big = ranked.filter(e => e.clear), kinds = ["All", ...new Set(big.map(e => e.k))], chips = make("div", "chips"), cards = make("div", "cards");
-    for (const k of kinds) { const b = tap("", () => { filter = k; draw(); }, k); b.setAttribute("aria-pressed", filter === k); chips.append(b); }
-    cards.append(...big.filter(e => filter === "All" || e.k === filter).map(card));
-    list.replaceChildren(h(2, "What reaches companies most"), soft(`Events that cost or bring a company at least ${CLEAR}% of a year's sales.`), chips, cards);
-  }; draw();
-  const small = ranked.filter(e => !e.clear), low = make("section", "", h(2, "Small signals"), soft(`Every effect here is under ${CLEAR}% of sales. Simple word rules match this news, so some of it is misread.`),
-    short(small.map(e => row(e.t, `${e.k}, since ${day(e.since)}`, many(e.hit.length, "company", "companies"), () => openEvent(e.id))), 4, `Show all ${small.length} small signals`));
-  const known = S.companies.filter(c => c[3] != null).sort((a, b) => a[3] - b[3] || (a[0] < b[0] ? -1 : 1)), line = c => row(c[1], c[5] && S.events[c[5]] ? "Mostly: " + S.events[c[5]].t : c[2], make("b", scoreCls(c[3]), String(c[3])), () => openCompany(c[0]));
-  const two = make("div", "two", make("section", "", h(2, "Under most pressure"), short(known.map(line).slice(0, 25), 6, "Show 25")), make("section", "", h(2, "Most supported"), short(known.slice(-25).reverse().map(line), 6, "Show 25")));
-  main.replaceChildren(top, wrap(list, low, two, $("how").content.cloneNode(true)));
+/* ---- today ---- */
+const pressure = () => S.companies.filter(c => c[3] != null && c[3] < 42).length, support = () => S.companies.filter(c => c[3] > 58).length, counts = e => make("span", "v pair num", e.hurt ? make("span", "cost", String(e.hurt)) : "", e.help ? make("span", "gain", "+" + e.help) : "");
+const kindOf = e => `${e.k} since ${day(e.since)}`;
+function todayPage() {
+  const pic = cascade(), cap = make("div", "cap"), clear = ranked.filter(e => e.clear), tiny = ranked.filter(e => !e.clear), scored = S.companies.filter(c => c[3] != null).length, n = pressure(), up = support();
+  const list = [null, ...clear], line = []; let at = 0; const key = make("div"), ends = make("div", "ends");
+  const pick = i => {
+    at = (i + list.length) % list.length; const e = list[at]; line.forEach((b, j) => b.classList.toggle("on", j === at)); key.replaceChildren(legend(!e));
+    const text = e ? `Costs ${many(e.hurt, "company", "companies")}` + (e.help ? `, brings money to ${e.help}` : "") : `${n} under pressure, ${up} supported, ${scored - n - up} close to neutral`;
+    pic.fall(e ? oneSource(e, CLEAR) : clear.map(x => oneSource(x, CLEAR)[0]), e ? eventDots(e) : scoreDots(), (e ? e.t : "All events together") + ". " + text);
+    const sorted = e ? e.hit.map(([t, v]) => [t, v, signed(v)]) : S.companies.filter(c => c[3] != null).map(c => [c[0], c[3] - 50, make("span", "num " + (c[3] < 50 ? "cost" : "gain"), String(c[3]))]).sort((a, b) => a[1] - b[1]);
+    ends.replaceChildren(...[[e ? "Pays the most" : "Most pressure", sorted.filter(x => x[1] < 0).slice(0, 3)], [e ? "Gains the most" : "Most support", sorted.filter(x => x[1] > 0).slice(-3).reverse()]].filter(x => x[1].length).map(([t, l]) => make("div", "", h(3, t), ...l.map(([k, , v]) => tap("", () => openCompany(k), make("span", "", by[k][1]), v)))));
+    cap.replaceChildren(h(2, e ? e.t : "All events together"), p("soft", text), make("div", "step", ...[[-1, "Event before", "M15 5l-7 7 7 7"], [1, "Next event", "M9 5l7 7-7 7"]].map(([d, l, s]) => { const b = tap("round", () => pick(at + d), icon(s)); b.setAttribute("aria-label", l); return b; })));
+  };
+  list.forEach((e, i) => {
+    const b = e ? tap("", () => openEvent(e.id), make("b", "", e.t), counts(e), make("small", "", kindOf(e))) : tap("", () => { pick(0); if (matchMedia("(max-width: 899px)").matches) cap.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }, make("b", "", "All events together"), make("span", "v pair num", make("span", "cost", String(n)), make("span", "gain", "+" + up)), make("small", "", "The score of every company"));
+    b.onpointerenter = ev => { if (ev.pointerType === "mouse" && at !== i) pick(i); }; b.onfocus = () => { if (b.matches(":focus-visible")) pick(i); }; line.push(b);
+  });
+  const more = make("div"); if (tiny.length) more.append(tap("more", () => more.replaceChildren(rows(tiny.map(e => tap("", () => openEvent(e.id), make("b", "", e.t), make("span", "soft small", `${e.hit.length} touched`), make("small", "", kindOf(e)))))), `${tiny.length} more with tiny effects`));
+  main.replaceChildren(wrap(make("div", "today",
+    make("div", "lead", h(1, `World events weigh on ${n} of ${scored} companies`), ranked[0] ? p("soft", `${ranked[0].t} reaches the most. ${up} companies come out ahead.`) : ""),
+    make("div", "stage", cap, pic.box, key, ends),
+    make("div", "list", rows(line, "events"), p("soft small", `Companies that pay or gain at least ${CLEAR}% of a year's sales.`), more)),
+    newsPart(), howPart()));
+  pick(0);
 }
-function split(e) { const s = make("div", "split"), n = S.companies.length; for (const [c, v] of [["b", e.hurt], ["g", e.help], ["n", n - e.clear]]) if (v) { const i = make("i", c); i.style.width = `max(3px, ${100 * v / n}%)`; s.append(i); } return s; }
-function card(e) {
-  const dl = make("dl"), down = e.hit[0], up = e.hit[e.hit.length - 1], pick = up[1] >= CLEAR ? [down, up] : e.hit.slice(0, 2);
-  for (const [t, v] of pick) if (Math.abs(v) >= CLEAR) dl.append(make("div", "", make("dt", "", by[t][1]), make("dd", "", signed(v))));
-  return tap("card", () => openEvent(e.id), make("span", "kind", make("span", "", e.k), make("span", "", "Since " + day(e.since))), h(3, e.t), e.head ? soft("Latest: " + e.head) : null,
-    split(e), make("span", "", e.hurt ? make("span", "bad", e.hurt + " hurt") : "", e.hurt && e.help ? ", " : "", e.help ? make("span", "good", e.help + " helped") : "", ` of ${S.companies.length}`), dl);
+function newsPart() {
+  const u = make("ul", "news");
+  for (const w of S.world) {
+    const e = S.events[w.id], pace = w.press && w.press.speed != null ? (w.press.speed >= 60 ? ", growing" : w.press.speed <= 40 ? ", slowing" : "") : "", where = w.at.map(land).slice(0, 2).join(", ");
+    const out = e && e.clear ? p("out", `${many(e.clear, "company", "companies")} clearly affected`) : e ? p("out none", `Tiny effect on ${many(e.hit.length, "company", "companies")}`) : p("out none", "No company effect found");
+    u.append(make("li", "", tap("", () => openEvent(w.id), make("span", "soft small", w.new ? make("span", "new", "New") : "", where || "World"), h(3, w.t), make("span", "soft small", `${many(w.pub, "publisher")}${pace}`), out)));
+  }
+  return S.world.length ? make("section", "", h(2, "What the world is reporting"), p("soft", "The most covered news right now, also when it reaches no company."), u) : "";
 }
+const howPart = () => { const d = make("div", "how"); for (const [t, x] of [["What the score says", "Every event becomes a share of a company's yearly sales, good or bad. All of them together give a score from 0 to 100. 50 is neutral."], ["What it does not say", "It is not a probability and not a forecast of the share price. We have not yet shown that it predicts profits."], ["Where it comes from", "Duties, oil and freight use trade tables and company reports. News is read by our own rules, without AI. They miss much of the news and misread some."]]) d.append(make("div", "", h(3, t), p("", x))); return make("section", "", h(2, "How to read this"), d); };
 
-/* ---- second view: everything at once ---- */
-let picked = null, stop = null;
-function homeNetwork() {
-  const evs = ranked.filter(e => e.clear); if (!evs.length) return homeNews();
-  const g = make("div", "all"), a = make("div", "c"), b = make("div", "c"), svg = document.createElementNS(NS, "svg"), side = make("div", "pick"), btn = {}, lines = [], dots = {};
-  if (!S.events[picked] && !sectors.includes(picked)) picked = evs[0].id; svg.setAttribute("aria-hidden", "true");
-  const edges = evs.flatMap(e => sectors.map(s => { const v = e.hit.filter(x => by[x[0]][2] === s).reduce((t, x) => t + x[1], 0) / S.companies.filter(c => c[2] === s).length; return { e: e.id, s, v }; })).filter(x => Math.abs(x.v) >= .02);
-  const press = id => () => { picked = id; mark(); side.scrollTop = 0; };
-  for (const e of evs) a.append(btn[e.id] = tap("", press(e.id), e.t));
-  for (const s of sectors) { const d = make("span", "dots"); for (const c of S.companies.filter(c => c[2] === s)) d.append(dots[c[0]] = make("i")); b.append(btn[s] = tap("", press(s), s, d)); }
-  g.append(svg, a, b);
-  const max = Math.max(...edges.map(x => Math.abs(x.v)));
-  const lay = () => { svg.replaceChildren(); lines.length = 0; const o = g.getBoundingClientRect();
-    for (const x of edges) { const p = btn[x.e].getBoundingClientRect(), q = btn[x.s].getBoundingClientRect(), x1 = p.right - o.left, y1 = p.top + p.height / 2 - o.top, x2 = q.left - o.left, y2 = q.top + q.height / 2 - o.top, m = (x1 + x2) / 2;
-      const l = document.createElementNS(NS, "path"); l.setAttribute("d", `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`); l.style.stroke = x.v < 0 ? "var(--bad)" : "var(--good)"; l.style.strokeWidth = 1.2 + 9 * Math.sqrt(Math.abs(x.v) / max); svg.append(l); lines.push([l, x]); }
-    paint(); };
-  const on = x => x.e === picked || x.s === picked;
-  function paint() {
-    for (const [l, x] of lines) l.style.opacity = on(x) ? .95 : .12;
-    const lit = new Set(edges.filter(on).flatMap(x => [x.e, x.s])); lit.add(picked);
-    for (const [id, n] of Object.entries(btn)) { n.setAttribute("aria-pressed", id === picked); n.style.opacity = lit.has(id) ? 1 : .75; }
-    const e = S.events[picked], eff = e && new Map(e.hit.map(x => [x[0], x[1]]));
-    for (const [t, d] of Object.entries(dots)) { const v = e ? eff.get(t) || 0 : by[t][3] == null ? 0 : by[t][3] - 50, lim = e ? CLEAR : 8; d.style.background = v <= -lim ? "var(--bad)" : v >= lim ? "var(--good)" : ""; }
-  }
-  function mark() {
-    paint(); const e = S.events[picked];
-    if (e) side.replaceChildren(h(2, e.t), make("p", "soft", `Clearly affects ${many(e.clear, "company", "companies")}.`), tap("btn", () => openEvent(e.id), "Open this event"), rows([...e.hit.slice(0, 3), ...e.hit.slice(-2).filter(x => x[1] >= CLEAR).reverse()].map(([t, v]) => row(by[t][1], "", signed(v), () => openCompany(t)))));
-    else { const cs = S.companies.filter(c => c[2] === picked && c[3] != null).sort((x, y) => x[3] - y[3]), from = edges.filter(x => x.s === picked).sort((x, y) => Math.abs(y.v) - Math.abs(x.v)).slice(0, 3);
-      side.replaceChildren(h(2, picked), make("p", "soft", "Average effect on a company here, share of a year's sales."), rows(from.map(x => row(S.events[x.e].t, "", signed(x.v), () => openEvent(x.e)))), h(3, "Lowest and highest scores"), rows([...cs.slice(0, 2), ...cs.slice(-2)].map(c => row(c[1], "", make("b", scoreCls(c[3]), String(c[3])), () => openCompany(c[0]))))); }
-  }
-  main.replaceChildren(make("div", "sea", wrap(h(2, "Everything that reaches the S&P 500 today"), make("div", "key", key2("bad", "Costs companies"), key2("good", "Brings them money"), make("span", "", "One dot is one company")), make("div", "grid3", g, side))),
-    wrap(make("section", "", h(2, "In the headlines, but no clear effect"), short(S.world.filter(w => !(S.events[w.id] || {}).clear).map(w => row(w.t, `${w.since === S.at.slice(0, 10) ? "New today" : "Since " + day(w.since)}, ${w.pub} publishers`, "", () => openEvent(w.id))), 4))));
-  const ro = new ResizeObserver(lay); ro.observe(g); stop = () => ro.disconnect(); lay(); mark();
+/* ---- companies ---- */
+let order = "low", chosen = "";
+function firmsPage(sector) {
+  chosen = sector; const box = make("div"), picks = make("div", "picks"), seg = make("div", "seg"), sub = p("soft");
+  const list = () => {
+    let cs = S.companies.filter(c => !chosen || c[2] === chosen); const val = c => c[3] ?? 50;
+    cs = order === "az" ? cs.sort((a, b) => a[1].localeCompare(b[1])) : cs.sort((a, b) => (a[3] == null) - (b[3] == null) || (order === "low" ? val(a) - val(b) : val(b) - val(a)) || a[1].localeCompare(b[1]));
+    sub.textContent = `${chosen || "The S&P 500"}: ${many(cs.length, "company", "companies")}, ${cs.filter(c => c[3] != null && c[3] < 42).length} under pressure, ${cs.filter(c => c[3] > 58).length} supported. 50 is neutral.`;
+    let n = 40; const more = () => { box.replaceChildren(rows(cs.slice(0, n).map(c => { const m = make("span", "m"), i = make("i"), v = val(c); i.style.cssText = `left:${Math.min(v, 50)}%;width:${Math.abs(v - 50)}%;background:var(--${v < 50 ? "cost" : "gain"})`; m.append(i); return tap("", () => openCompany(c[0]), make("b", "", c[1]), make("small", "", chosen ? c[0] : `${c[0]}, ${c[2]}`), m, make("span", "v num", String(c[3] ?? "?"))); }), "firms")); if (cs.length > n) box.append(tap("more", () => { n += 80; more(); }, `Show more of ${cs.length}`)); }; more();
+    [...seg.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.o === order)); [...picks.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.s === chosen));
+  };
+  for (const [o, t] of [["low", "Most pressure"], ["high", "Most support"], ["az", "A to Z"]]) { const b = tap("", () => { order = o; list(); }, t); b.dataset.o = o; seg.append(b); }
+  for (const s of ["", ...sectors]) { const b = tap("", () => { chosen = s; history.replaceState(null, "", s ? "#companies-" + encodeURIComponent(s) : "#companies"); list(); }, s || "All"); b.dataset.s = s; picks.append(b); }
+  main.replaceChildren(wrap(make("div", "head", h(1, "Companies")), make("div", "tools", seg, sub), picks, box)); list(); picks.querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "center" });
 }
-const key2 = (c, t) => { const i = make("i"); i.style.background = `var(--${c})`; return make("span", "", i, t); };
-const netBox = title => make("div", "sea", wrap(h(2, title), make("div", "key", key2("bad", "Bad for the company"), key2("good", "Good for it"), make("span", "", "Thicker means larger"), id("span", "hint")), id("div", "graph"), id("div", "say", "say")));
-const id = (tag, i, cls) => { const e = make(tag, cls); e.id = i; return e; };
-const back = () => tap("back", () => inside > 1 ? history.back() : go(view), "‹ Back");
 
 /* ---- one event ---- */
-const PROOF = ["", "Confirmed by an official source", "Reported by several independent publishers", "Reported by one publisher only", "Claimed or disputed, not confirmed"];
-function pressBox(x) {   // attention only: it never changes a score
-  if (!x || !x.press) return "";
-  const p = x.press, dl = make("dl", "facts"), many = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-  const pace = p.speed === null ? "Too few reports to tell" : p.speed >= 60 ? "Growing" : p.speed <= 40 ? "Slowing" : "Steady";
-  for (const [k, v] of [["Coverage", pace], ["News sites, last 24 hours", `${p.now} (day before: ${p.before})`], ["News sites come from", p.lands === 1 ? "1 country" : p.lands ? `${p.lands} countries` : "unknown"], ["In the news", `${many(p.days, "day")} of ${p.of}`]]) dl.append(make("div", "", make("dt", "", k), make("dd", "", v)));
-  return make("section", "", h(2, "How the press follows it"), soft("This is attention, not damage. It does not change any score."), dl);
+function eventPage(id) {
+  const w = S.world.find(w => w.id === id), e = S.events[id], src = (e && e.src) || (w && w.src) || [], x = [e, w].find(o => o && o.press), proof = PROOF[(e && e.lvl) || (w && w.lvl) || 0] || "";
+  const left = make("div", "", h(1, e ? e.t : w.t), p("meta", e ? kindOf(e) : `News since ${day(w.since)}`)), sources = make("ul", "src");
+  for (const [who, t, url] of src) { const a = make("a", "", t); if (/^https?:/.test(url)) a.href = url; a.target = "_blank"; a.rel = "noopener"; sources.append(make("li", "", a, " ", make("small", "", who))); }
+  if (e && e.head && e.head !== e.t) left.append(p("sum", make("b", "", "Latest: "), e.head)); if (e && e.sum) left.append(p("sum", e.sum));
+  const known = make("section", "", h(2, "How well it is known"), proof ? p("", proof + "." + (x && x.texts ? " The text of articles says the same as the headlines." : "")) : (w || e).pub ? p("", `${many((w || e).pub, "independent publisher")} reported it.`) : "", sources);
+  if (x && x.press) {   // attention only: it never changes a score
+    const a = x.press, pace = a.speed == null ? "" : a.speed >= 60 ? "Coverage is growing: " : a.speed <= 40 ? "Coverage is slowing: " : "Coverage is steady: ";
+    sources.before(p("soft", `${pace}${many(a.now, "news site")} in the last 24 hours, ${a.before} the day before${a.lands ? `, from ${many(a.lands, "country", "countries")}` : ""}. In the news on ${a.days} of ${many(a.of, "day")}. This is attention, not damage, and changes no score.`));
+  }
+  if (!e) return main.replaceChildren(wrap(back(), make("div", "top", left, make("div", "note", h(2, "No company effect found"), p("", w.why || ""))), known));
+  const big = make("div", "big"), low = e.hit[0], high = e.hit.at(-1), fact = (v, t) => big.append(make("div", "", make("b", "", v), make("span", "", t)));
+  if (e.clear) { if (e.hurt) fact(make("span", "cost", String(e.hurt)), e.hurt === 1 ? "company pays" : "companies pay"); if (e.help) fact(make("span", "gain", String(e.help)), e.help === 1 ? "company gains" : "companies gain"); }
+  if (low[1] < 0) fact(signed(low[1]), "largest cost, " + by[low[0]][1]); if (high[1] > 0) fact(signed(high[1]), "largest gain, " + by[high[0]][1]);
+  left.append(big, p("soft small", e.clear ? `Share of a year's sales. Counted from ${CLEAR}%.` : `It touches ${many(e.hit.length, "company", "companies")}, but none by ${CLEAR}% of a year's sales.`));
+  const pic = cascade(), dots = eventDots(e); if (!e.clear) for (const [t, v] of e.hit) dots.get(t)[0] = v < 0 ? -.12 : .12;
+  const secs = sectors.map(s => [s, e.hit.filter(x => by[x[0]][2] === s).reduce((a, x) => a + x[1], 0) / S.companies.filter(c => c[2] === s).length]).filter(x => x[1]).sort((a, b) => a[1] - b[1]);
+  const lo = Math.min(0, ...secs.map(x => x[1])), hi = Math.max(0, ...secs.map(x => x[1])), span = hi - lo || 1, bars = make("div", "bars"), firms = make("div"); let only = null; bars.style.setProperty("--zero", 100 * -lo / span + "%");
+  const fill = () => {
+    bars.replaceChildren(...secs.map(([s, v]) => { const i = make("i"); i.style.cssText = `left:${100 * (Math.min(v, 0) - lo) / span}%;width:max(2px,${100 * Math.abs(v) / span}%);background:var(--${v < 0 ? "cost" : "gain"})`; const b = tap("", () => { only = only === s ? null : s; fill(); }, make("span", "", s), make("span", "bar", i), make("span", "v", signed(v))); b.setAttribute("aria-pressed", s === only); return b; }));
+    const hit = e.hit.filter(x => !only || by[x[0]][2] === only), two = make("div", "two"), line = ([t, v]) => tap("", () => openCompany(t), make("b", "", by[t][1]), make("span", "v", signed(v)), make("small", "", `${t}, ${by[t][2]}`));
+    for (const [t, l] of [["Who pays", hit.filter(x => x[1] < 0)], ["Who gains", hit.filter(x => x[1] > 0).reverse()]]) if (l.length) two.append(make("section", "", h(2, t), p("soft", `${many(l.length, "company", "companies")}${only ? " in " + only : ""}, largest first.`), short(l.map(line), 8)));
+    firms.replaceChildren(two);
+  }; fill();
+  main.replaceChildren(wrap(back(), make("div", "top", left, make("div", "", pic.box, legend())), make("div", "two", make("section", "", h(2, "By sector"), p("soft", "Average effect. Tap one to filter the companies below."), bars), known), firms));
+  pic.fall(oneSource(e, e.clear ? CLEAR : 0), dots, `${e.t}: costs ${e.hurt} companies, brings money to ${e.help}.`);
 }
-function eventPage(eid) {
-  const w = S.world.find(w => w.id === eid), e = S.events[eid], src = (e && e.src) || (w && w.src) || [], links = () => { const d = make("details", "", make("summary", "", "Sources")); d.append(...src.map(([who, t, url]) => { const a = make("a", "", t); if (/^https:/.test(url)) a.href = url; a.target = "_blank"; a.rel = "noopener"; return make("p", "", a, ` (${who})`); })); return src.length ? d : ""; };
-  const meta = `${e ? e.k : "News"}, since ${day(e ? e.since : w.since)}` + (w ? `, ${w.pub} publishers` : ""), x = [e, w].find(o => o && o.press), proof = PROOF[(e && e.lvl) || (w && w.lvl) || 0] || "", known = proof ? soft(proof + "." + (x && x.texts ? " The text of articles says the same as the headlines." : "")) : "";
-  if (!e) return main.replaceChildren(wrap(back(), h(1, w.t), soft(meta), known, make("section", "", h(2, "No company effect found"), make("p", "", w.why || "")), pressBox(x), links()));
-  const n = e.hit.length, dl = make("dl", "facts");
-  for (const [k, v, c] of [["Clearly hurt", e.hurt, "bad"], ["Clearly helped", e.help, "good"], ["Largest cost", e.hit[0][1] < 0 ? signed(e.hit[0][1]) : "none"], ["Largest gain", e.hit[n - 1][1] > 0 ? signed(e.hit[n - 1][1]) : "none"]]) dl.append(make("div", "", make("dt", "", k), make("dd", c || "", v instanceof Node ? v : String(v))));
-  const strong = [...e.hit].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])), gains = strong.filter(x => x[1] > 0).slice(0, 5), show = [...strong.filter(x => x[1] < 0).slice(0, 10 - gains.length), ...gains], root = "event", mids = [...new Set(show.map(x => by[x[0]][2]))], eds = [];
-  for (const [t, v] of show) { const o = { up: Math.max(v, 0), down: Math.max(-v, 0), id: t }; eds.push({ from: root, to: "s:" + by[t][2], ...o }, { from: "s:" + by[t][2], to: "company:" + t, ...o }); }
-  const list = make("section"), secs = sectors.map(s => { const all = S.companies.filter(c => c[2] === s).length; return [s, e.hit.filter(x => by[x[0]][2] === s).reduce((a, x) => a + x[1], 0) / all]; }).filter(x => x[1]).sort((a, b) => a[1] - b[1]);
-  let sector = null; const lo = Math.min(0, ...secs.map(x => x[1])), hi = Math.max(0, ...secs.map(x => x[1])), span = hi - lo || 1, bars = make("div", "sect");
-  bars.style.setProperty("--zero", 100 * -lo / span + "%");
-  const draw = () => {
-    bars.replaceChildren(...secs.map(([s, v]) => { const i = make("i"); i.style.cssText = `left:${100 * (Math.min(v, 0) - lo) / span}%;width:max(2px,${100 * Math.abs(v) / span}%);background:var(--${v < 0 ? "cost" : "gain"})`; const b = tap("", () => { sector = sector === s ? null : s; draw(); }, make("span", "", s), make("span", "bar", i), make("span", "v", signed(v))); b.setAttribute("aria-pressed", s === sector); return b; }));
-    const hit = e.hit.filter(x => !sector || by[x[0]][2] === sector), line = ([t, v]) => row(by[t][1], t + ", " + by[t][2], signed(v), () => openCompany(t)), bad = hit.filter(x => x[1] < 0), good = hit.filter(x => x[1] > 0).reverse(), two = make("div", "two");
-    for (const [t, l] of [["Hurt", bad], ["Helped", good]]) if (l.length) two.append(make("div", "", h(3, `${t}, ${l.length}`), short(l.map(line), 8)));
-    list.replaceChildren(h(2, sector ? "Companies in " + sector : "All companies it reaches"), two);
-  }; draw();
-  main.replaceChildren(wrap(back(), h(1, e.t), soft(meta), known, e.head && e.head !== e.t ? make("p", "", make("b", "", "Latest: "), e.head) : "", e.sum ? make("p", "", e.sum) : "", dl, soft(`Clearly means at least ${CLEAR}% of a year's sales.`), links()),
-    netBox("How it spreads"), wrap(make("section", "", h(2, "Average effect by sector"), soft("Tap a sector to filter the companies below."), bars), list, pressBox(x)));
-  draw2([[{ id: root, name: e.t, big: true }], mids.map(s => ({ id: "s:" + s, name: s })), show.map(([t, v]) => ({ id: "company:" + t, name: t, note: (v > 0 ? "good " : "bad ") + pct(Math.abs(v)), go: () => openCompany(t) }))], eds,
-    c => c && c.startsWith("s:") ? [`${show.filter(x => "s:" + by[x[0]][2] === c).map(x => by[x[0]][1]).join(", ")}.`] : [`The ${show.length} largest effects. Tap a company to open it.`], "start");
-}
-const draw2 = (cols, eds, say, root) => draw(cols, join(eds), say, root);
 
 /* ---- one company ---- */
-let turn = 0;
+function spread(c, t) {   // where it stands among all companies
+  const box = make("div", "spread"), svg = draw("svg", { role: "img", "aria-label": `Score ${c.score}, likely range ${c.score_low} to ${c.score_high}. Better placed than ${c.better_than_pct}% of companies.` }), tally = Array(101).fill(0); for (const x of S.companies) if (x[3] != null) tally[x[3]]++;
+  const size = () => {
+    const w = svg.clientWidth, hh = svg.clientHeight; if (!w) return; const base = hh - 28, high = base - 46, most = Math.max(...tally), step = w / 101, text = (s, x, y, a, cls = "") => { const e = draw("text", { x, y, "text-anchor": a, class: cls }); e.textContent = s; return e; }; svg.replaceChildren();
+    svg.append(draw("rect", { x: c.score_low * step, y: 26, width: (c.score_high - c.score_low + 1) * step, height: base - 26, fill: "var(--fill)", rx: 4 }));
+    tally.forEach((n, i) => { if (n || i === c.score) svg.append(draw("rect", { x: i * step + .5, y: base - Math.max(3, high * n / most), width: Math.max(1.5, step - 1), height: Math.max(3, high * n / most), rx: 1, fill: i === c.score ? "var(--ink)" : i < 42 ? "var(--cost)" : i > 58 ? "var(--gain)" : "var(--rest)", opacity: i === c.score ? 1 : .55 })); });
+    svg.append(draw("line", { x1: 0, x2: w, y1: base, y2: base, stroke: "var(--soft)" }), draw("line", { x1: (c.score + .5) * step, x2: (c.score + .5) * step, y1: 20, y2: base, stroke: "var(--ink)", "stroke-width": 2 }));
+    const x = (c.score + .5) * step; svg.append(text(`${t} ${c.score}`, Math.max(30, Math.min(w - 30, x)), 13, "middle"), text("0", 0, base + 20, "start", "s"), text("50 neutral", 50.5 * step, base + 20, "middle", "s"), text("100", w, base + 20, "end", "s"));
+  };
+  const ro = new ResizeObserver(size); ro.observe(svg); undo.push(() => ro.disconnect()); box.append(svg); return box;
+}
+/* The network of a company: events on the left, how they reach it in the middle. Width is the size of the effect. */
+function flow(ds, t, c) {
+  const box = make("div", "flow"), svg = draw("svg", { "aria-hidden": "true" }), groups = new Map(), total = ds.reduce((a, d) => a + Math.abs(d.v), 0) || 1; box.append(svg);
+  for (const d of ds) { if (!groups.has(d.m)) groups.set(d.m, []); groups.get(d.m).push(d); }
+  for (const l of groups.values()) l.sort((a, b) => Math.sign(a.v) - Math.sign(b.v) || Math.abs(b.v) - Math.abs(a.v));
+  const sets = [...groups].map(([m, l]) => ({ m, l, size: l.reduce((a, d) => a + Math.abs(d.v), 0), v: l.reduce((a, d) => a + d.v, 0) })).sort((a, b) => b.size - a.size), THICK = 100, wide = v => Math.max(1.5, THICK * Math.abs(v) / total), ROW = 58; let y = 0; const lines = [], cells = [];
+  for (const s of sets) { s.top = y; for (const d of s.l) { d.y = y + Math.max(ROW, wide(d.v) + 12) / 2; y += Math.max(ROW, wide(d.v) + 12); } s.y = (s.l[0].y + s.l.at(-1).y) / 2; y += 14; }
+  const tall = Math.max(y - 14, 150), mid = tall / 2; box.style.height = tall + "px";
+  const cell = (cls, yy, act, ...kids) => { const b = act ? tap("c " + cls, act, ...kids) : make("div", "c " + cls, ...kids); b.style.top = yy + "px"; b.style.transform = "translateY(-50%)"; box.append(b); return b; };
+  const dim = keep => { for (const [e, id, m] of lines) e.style.opacity = !keep || keep(id, m) ? "" : .12; for (const [e, id, m] of cells) e.style.opacity = !keep || keep(id, m) ? "" : .3; };
+  const listen = (b, keep) => { b.onpointerenter = b.onfocus = () => dim(keep); b.onpointerleave = b.onblur = () => dim(); };
+  for (const s of sets) { for (const d of s.l) { const b = cell("", d.y, () => openEvent(d.id), make("b", "", d.n), make("small", "", signed(d.v))); b.style.left = 0; b.style.width = "31%"; cells.push([b, d.id, s.m]); listen(b, id => [].concat(id).includes(d.id)); } const b = cell("", s.y, null, make("b", "", via(s.m)), make("small", "", signed(s.v), s.l.length > 1 ? ` from ${s.l.length} events` : "")); b.style.left = "56%"; b.style.width = "19%"; cells.push([b, null, s.m]); listen(b, (id, m) => m === s.m); }
+  const end = cell("end", mid, null, make("b", "", t), make("small", "", c.score == null ? "no score" : `score ${c.score}`)); end.style.left = "calc(100% - 92px)"; end.style.width = "92px";
+  const size = () => {
+    const w = box.clientWidth; if (!w) return; svg.replaceChildren(); lines.length = 0; const x0 = w * .32, x1 = w * .55, x2 = w * .75, x3 = w - 104, sum = sets.reduce((a, s) => a + s.l.reduce((q, d) => q + wide(d.v), 0), 0); let out = mid - sum / 2;
+    const line = (a, b, d, e, v, id, m, k = wide(v)) => { const q = (a + d) / 2, path = draw("path", { d: `M${a} ${b}C${q} ${b} ${q} ${e} ${d} ${e}`, stroke: `var(--${v < 0 ? "cost" : "gain"})`, "stroke-width": k }); svg.append(path); lines.push([path, id, m]); };
+    for (const s of sets) { let into = s.y - s.l.reduce((q, d) => q + wide(d.v), 0) / 2; for (const d of s.l) { const k = wide(d.v); line(x0, d.y, x1, into + k / 2, d.v, d.id, s.m); into += k; }
+      let from = s.y - s.l.reduce((q, d) => q + wide(d.v), 0) / 2; for (const side of [-1, 1]) { const part = s.l.filter(d => Math.sign(d.v) === side), k = part.reduce((q, d) => q + wide(d.v), 0); if (k) { line(x2, from + k / 2, x3, out + k / 2, side, part.map(d => d.id), s.m, k); from += k; out += k; } } }
+  };
+  const ro = new ResizeObserver(size); ro.observe(box); undo.push(() => ro.disconnect()); return box;
+}
+function routes(ds) {   // the same for a phone: grouped by how it reaches the company
+  const box = make("div"), groups = new Map(); for (const d of ds) { if (!groups.has(d.m)) groups.set(d.m, []); groups.get(d.m).push(d); }
+  for (const [m, l] of groups) box.append(make("div", "route", make("h3", "", make("span", "", via(m)), signed(l.reduce((a, d) => a + d.v, 0))), rows(l.map(d => tap("", () => openEvent(d.id), make("b", "", d.n), make("span", "v", signed(d.v)), make("small", "", d.why))))));
+  return box;
+}
 async function companyPage(t) {
   const r = by[t], mine = ++turn; if (!parts[r[4]]) parts[r[4]] = await get(`cards/${r[4]}.json`); if (mine !== turn) return;
-  const c = parts[r[4]][t], ds = c.drivers.filter(d => d.up || d.down).map(d => ({ ...d, v: d.up - d.down, n: S.events[d.id].t })), left = make("div", "", h(1, r[1]), soft(`${t}, ${r[2]}`)), right = make("div");
-  left.append(make("p", "score", make("b", "num", String(c.score ?? "?")), make("span", "", verdict(c.score))));
-  if (ds.length) left.append(make("p", "", `${many(ds.length, "event reaches", "events reach")} this company. The largest is "${ds[0].n}", which ${ds[0].v < 0 ? "costs" : "brings"} it about `, make("b", "", pct(Math.abs(ds[0].v))), " of a year's sales."));
-  if (c.score != null) {
-    const bar = make("div", "scale"), u = make("u"), i = make("i"), m = make("span", "", "50 neutral"), z = make("span", "", "100 support"); bar.setAttribute("role", "img"); bar.setAttribute("aria-label", `Score ${c.score} of 100, range ${c.score_low} to ${c.score_high}`);
-    u.style.cssText = `left:${c.score_low}%;width:${c.score_high - c.score_low}%`; i.style.left = c.score + "%"; m.style.cssText = "left:50%;transform:translateX(-50%)"; z.style.right = 0; bar.append(u, i, make("span", "", "0 pressure"), m, z);
-    right.append(bar, soft(`Likely range ${c.score_low} to ${c.score_high}. ${c.confidence === "medium" ? "Medium" : "Low"} confidence. Better placed than ${c.better_than_pct}% of companies.` + (c.change ? ` ${c.change > 0 ? "Up" : "Down"} ${Math.abs(c.change)} since the last run.` : "")));
-  }
-  const shown = ds.slice(0, 8), end = "company:" + t, mids = new Map(), eds = [];
-  for (const d of shown) { const m = d.path[0]; mids.set(m, (mids.get(m) || 0) + 1); eds.push({ from: d.id, to: m, up: d.up, down: d.down, id: d.id }, { from: m, to: end, up: d.up, down: d.down, id: d.id }); }
-  const next = c.next.length ? make("section", "", h(2, "What could come next"), soft("Not in the score. We do not say how likely it is."), rows(c.next.map(n => make("div", "row", make("b", "", n.title), make("small", "", n.status), make("span", "v", n.score_if == null ? "" : `score would be ${n.score_if}`))))) : "";
-  const only = (c.only || []).length ? make("section", "", h(2, "Touched, size unknown"), soft("Sources say in which direction this goes. They do not say how much, so it is not in the score."), rows(c.only.map(o => make("div", "row", make("b", "", o.why), make("small", "", `${many(o.stories, "story", "stories")} now, such as "${o.title}"`), make("span", o.sign < 0 ? "v bad" : "v good", o.sign < 0 ? "bad for it" : "good for it"))))) : "";
-  const mood = c.mood ? make("section", "", h(2, "How it swings with the mood"), soft("The score above is the direct impact. This is the other side: how strongly its share price has moved with these things over the last year, against the other companies. It is not in the score, and it is no forecast."), ...[["market", c.mood.rank], ...Object.entries(c.mood.others || {})].filter(([k]) => MOOD[k]).map(([k, v]) => { const b = make("div", "swing"), i = make("i"); i.style.left = v + "%"; b.setAttribute("role", "img"); b.setAttribute("aria-label", `${MOOD[k][0]}: more than ${v}% of companies`); b.append(i); return make("div", "mood", make("b", "", MOOD[k][0]), make("small", "", v >= 67 ? MOOD[k][1] : v >= 34 ? "About like most companies" : MOOD[k][2]), b); }), soft(`From prices until ${c.mood.as_of}.`)) : "";
-  main.replaceChildren(wrap(back(), make("div", "who", left, right)), shown.length ? netBox("What reaches it, and how") : "", wrap(make("div", "two", make("section", "", h(2, "Its events"), short(ds.map(d => row(d.n, d.why.replace(/\.$/, ""), signed(d.v), () => openEvent(d.id))), 6)), mood || next, only, mood ? next : "")));
-  if (shown.length) draw2([shown.map(d => ({ id: d.id, name: d.n, note: (d.v > 0 ? "good " : "bad ") + pct(Math.abs(d.v)) })), [...mids].map(([m, n]) => ({ id: m, name: name(m), note: n > 1 ? n + " events meet here" : null })), [{ id: end, name: t, note: c.score == null ? "" : "score " + c.score, big: true }]], eds, x => {
-    const d = shown.find(d => d.id === x); if (d) return [d.why.replace(/\.?$/, "."), `${d.basis}. ${d.sure === "medium" ? "Medium" : "Low"} confidence.`, tap("btn", () => openEvent(d.id), "Open this event")];
-    const hs = shown.filter(d => d.path[0] === x); if (hs.length) return [`${many(hs.length, "event reaches", "events reach")} ${r[1]} through this. Together:`, signed(hs.reduce((a, d) => a + d.v, 0))];
-    return ["Tap an event or a step to see how it reaches the company."]; }, "end");
+  const c = parts[r[4]][t], ds = c.drivers.filter(d => d.up !== d.down).map(d => ({ ...d, v: d.up - d.down, n: S.events[d.id].t, m: d.path[0] || "other:direct" })).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)), sum = ds.reduce((a, d) => a + d.v, 0);
+  const left = make("div", "", h(1, r[1]), p("meta", `${t}, ${r[2]}`), make("div", "score", make("b", "", String(c.score ?? "?")), make("div", "", h(2, verdict(c.score)), c.score == null ? "" : p("", `${c.confidence === "medium" ? "Medium" : "Low"} confidence, likely ${c.score_low} to ${c.score_high}` + (c.change ? `. ${c.change > 0 ? "Up" : "Down"} ${Math.abs(c.change)} since the last run` : "")))));
+  if (ds.length) left.append(p("sum", `${many(ds.length, "event reaches", "events reach")} it. The largest is "${ds[0].n}", which ${ds[0].v < 0 ? "costs" : "brings"} it about ${pct(Math.abs(ds[0].v))} of a year's sales.`));
+  const right = c.score == null ? "" : make("div", "", h(3, `Better placed than ${c.better_than_pct}% of the S&P 500`), p("soft small", "All companies by score. The shaded band is the likely range."), spread(c, t));
+  const net = make("section", "", h(2, "How events reach it"), p("soft", "Share of a year's sales. A wider line is a larger effect.")), body = make("div"), narrow = matchMedia("(max-width: 760px)");
+  const fit = () => { const top = ds.slice(0, 9); body.replaceChildren(narrow.matches ? routes(ds) : flow(top, t, c)); if (!narrow.matches) { const why = make("details", "more", make("summary", "", `Why, for all ${ds.length}`)); why.style.cssText = "margin-top:20px;font-weight:400;text-decoration:none"; why.append(routes(ds)); body.append(why); } }; fit(); narrow.addEventListener("change", fit); undo.push(() => narrow.removeEventListener("change", fit)); net.append(body);
+  const next = c.next.length ? make("section", "", h(2, "What could come next"), p("soft", "Not in the score. We do not say how likely it is."), rows(c.next.map(n => make("div", "row", make("b", "", n.title), n.score_if == null ? "" : make("span", "v num", `score ${n.score_if}`), make("small", "", n.status))))) : "";
+  const only = (c.only || []).length ? make("section", "", h(2, "Touched, size unknown"), p("soft", "The direction is known, the amount is not. So it is not in the score."), rows(c.only.map(o => make("div", "row", make("b", "", o.why), make("span", o.sign < 0 ? "v cost" : "v gain", o.sign < 0 ? "bad" : "good"), make("small", "", `${many(o.stories, "story", "stories")} now, such as "${o.title}"`))))) : "";
+  let mood = "";
+  if (c.mood) { mood = make("section", "", h(2, "How its share usually swings"), p("soft", "Separate from the score. Past price moves over a year, compared with other companies. No forecast.")); for (const [k, v] of [["market", c.mood.rank], ...Object.entries(c.mood.others || {})]) if (MOOD[k]) { const i = make("i"), bar = make("div", "", i); i.style.left = v + "%"; mood.append(make("div", "swing", make("b", "", MOOD[k][0]), bar, make("span", "soft small", v >= 67 ? MOOD[k][1] : v >= 34 ? "About like most companies" : MOOD[k][2]))); } }
+  main.replaceChildren(wrap(back(), make("div", "top", left, right), ds.length ? net : "", make("div", "two", ...[make("div", "", next, only), mood].filter(x => x && x.childNodes.length))));
 }
 
-/* ---- routes: #news, #network, #c-AAPL, #e-event; #AAPL and #event-id are links from before ---- */
+/* ---- search ---- */
+{
+  const box = $("find"), q = $("q"), hits = $("hits"); let at = 0;
+  const mark = () => [...hits.querySelectorAll("button")].forEach((b, i) => { b.classList.toggle("on", i === at); b.setAttribute("aria-selected", i === at); });
+  const look = () => {
+    const v = q.value.trim().toLowerCase(), rank = c => c[0].toLowerCase() === v ? 0 : c[1].toLowerCase().startsWith(v) ? 1 : c[0].toLowerCase().startsWith(v) ? 2 : c[1].toLowerCase().includes(" " + v) ? 3 : 9;
+    const firm = c => [c[1], c[0] + (c[3] == null ? "" : `, score ${c[3]}`), () => openCompany(c[0])], event = e => [e.t, "Event", () => openEvent(e.id)];
+    const list = !v ? [...ranked.slice(0, 5).map(event), ...["AAPL", "NVDA", "XOM"].filter(t => by[t]).map(t => firm(by[t]))] : [...S.companies.map(c => [rank(c), c]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 7).map(x => firm(x[1])), ...(v.length > 2 ? [...ranked, ...S.world.filter(w => !S.events[w.id])].filter(e => `${e.t} ${e.head || ""} ${e.full || ""}`.toLowerCase().includes(v)).slice(0, 6).map(event) : [])];
+    at = 0; hits.replaceChildren(...list.map(([t, s, act]) => { const b = tap("", () => { box.close(); act(); }, make("span", "", t), make("small", "", s)); b.setAttribute("role", "option"); return b; })); if (!list.length) hits.append(p("", "Nothing found among the S&P 500 companies and today's events.")); mark();
+  };
+  const open = () => { if (!S || box.open) return; q.value = ""; look(); box.showModal(); q.focus(); };
+  for (const b of document.querySelectorAll("[data-find]")) b.onclick = open;
+  $("shut").onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); }; q.oninput = look;
+  q.onkeydown = e => { const n = hits.querySelectorAll("button"); if (!n.length) return; if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + n.length) % n.length; mark(); n[at].scrollIntoView({ block: "nearest" }); } if (e.key === "Enter") n[at].click(); };
+  addEventListener("keydown", e => { if (e.key === "/" && !/INPUT/.test(document.activeElement.tagName)) { e.preventDefault(); open(); } });
+}
+
+/* ---- routes: #today, #companies, #companies-SECTOR, #c-AAPL, #e-event. #news, #network, #AAPL and #event-id are links from before ---- */
 function route() {
-  const at = decodeURIComponent(location.hash.slice(1)); if (stop) { stop(); stop = null; } turn++; inside++; again = null; if (watcher) watcher.disconnect();
-  const t = at.startsWith("c-") ? S.companies.find(c => key(c[0]) === at.slice(2)) : by[at], id = at.replace(/^(event-|e-)/, ""), e = id !== at && (S.events[id] || S.world.some(w => w.id === id));
-  if (at === "news" || at === "network") view = at;
+  let at = location.hash.slice(1); try { at = decodeURIComponent(at); } catch { at = ""; } for (const f of undo.splice(0)) f(); turn++; inside++;
+  const t = at.startsWith("c-") ? S.companies.find(c => key(c[0]) === at.slice(2)) : by[at], id = at.replace(/^(event-|e-)/, ""), e = id !== at && (S.events[id] || S.world.some(w => w.id === id)), firms = at.startsWith("companies");
+  if (!t && !e) view = firms ? "companies" : "today";
   for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-current", !t && !e && b.dataset.view === view ? "page" : "false");
-  $("q").value = "";
-  if (t) companyPage(t[0]).catch(() => main.replaceChildren(wrap(back(), make("p", "", "This company could not be loaded. Please try again.")))); else if (e) eventPage(id); else if (view === "network") homeNetwork(); else homeNews();
+  document.title = (t ? `${t[1]} ${t[3] ?? ""} · ` : e ? `${(S.events[id] || S.world.find(w => w.id === id)).t} · ` : firms ? "Companies · " : "") + "Cascata";
+  if (t) companyPage(t[0]).catch(() => main.replaceChildren(wrap(back(), p("", "This company could not be loaded. Please try again.")))); else if (e) eventPage(id); else if (firms) { const s = at.slice(10); firmsPage(sectors.includes(s) ? s : ""); } else todayPage();
   scrollTo(0, 0);
 }
 (async () => {
-  try { S = await get("start.json"); } catch { main.replaceChildren(wrap(make("p", "", "The data could not be loaded. Please try again later."))); return; }
+  try { S = await get("start.json"); } catch { main.replaceChildren(wrap(p("", "The data could not be loaded. Please try again later."))); return; }
   for (const c of S.companies) by[c[0]] = c; sectors = [...new Set(S.companies.map(c => c[2]))].sort();
   for (const [i, e] of Object.entries(S.events)) { e.id = i; e.k = KIND[e.k] || "News"; e.hit.sort((a, b) => a[1] - b[1]); e.hurt = e.hit.filter(x => x[1] <= -CLEAR).length; e.help = e.hit.filter(x => x[1] >= CLEAR).length; e.clear = e.hurt + e.help; }
   ranked = Object.values(S.events).sort((a, b) => b.clear - a.clear || b.hit.length - a.hit.length);
   const at = new Date(S.at), v = S.coverage;
-  $("foot").textContent = `Made ${at.toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Berlin" })}, Berlin time. ${v.news_read} news events read, ${v.news_that_reach_a_company} of them reach a company by our rules, and ${v.measures_counted} measures in force are counted. Percentages are estimates of a year's sales. News: GDELT Project (gdeltproject.org) and official sites.`;
+  $("foot").textContent = `Updated ${at.toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Berlin" })}, Berlin time. ${v.news_read} news events read, ${v.news_that_reach_a_company} reach a company, ${v.measures_counted} measures in force. All percentages are estimates. News: GDELT Project (gdeltproject.org) and official sites.`;
   if (Date.now() - at > 36 * 36e5) $("foot").prepend(make("b", "", "This data is old. "));
-  for (const b of document.querySelectorAll("[data-view]")) b.onclick = () => go(b.dataset.view); $("home").onclick = () => go("news");
-  search(); addEventListener("hashchange", route); route();
+  for (const b of document.querySelectorAll("[data-view]")) b.onclick = () => go(b.dataset.view); $("home").onclick = () => go("today");
+  addEventListener("hashchange", route); route();
 })();
 }
 </script>

@@ -1061,7 +1061,10 @@ class Reader:
             actor, target = actor[:1], target[:1]
             place = target
         elif kind in ("disaster", "accident", "outbreak", "price"):
-            place = self.where(s, clause, m, list(s.context) + everyone)
+            help_ = next((o for o in draft.mentions if o.sense.kind == "aid" and o.clause != m.clause), None)
+            helped = self.codes(s, help_.end, len(s.words)) if help_ else []
+            # "Brazil sends aid to Paraguay as floods kill 25": the floods are in Paraguay.
+            place = self.where(s, clause, m, helped or list(s.context) + everyone)
             if kind == "price" and {
                 "oil",
                 "crude",

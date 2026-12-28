@@ -107,6 +107,7 @@ All of it is in `events_auto.py`: word lists, counts and dates. Nothing is learn
   Copies with a rewritten headline can escape this, so read a large number as an upper limit.
 - **Verification.** `official`: an official document is in the event. `disputed`: a headline denies it.
   `corroborated`: two or more independent publishers. `single_source`: one. Those are not shown.
+- **What a story tells** (`reading` in each event) comes from the reader, see `docs/reader.md`.
 - **History kinds.** `new_event`, `official_confirmation`, `contradiction` and `reversal` by words of
   the headline, `material_change` when the number of dead rises by a fifth, `new_evidence` for a
   second publisher or another official document, `new_development` when 45% of the words are new.

@@ -154,7 +154,8 @@ def test_a_story_without_an_english_headline():
     def made(title, kind):
         return sc.reading(story(title=title, kind=kind, title_from="data"), [])
     assert made("News on sanctions: United States, China", "sanctions") == []
-    assert len(made("Attack on energy sites reported: China", "infrastructure_attack")) == 1
+    # The list of countries is ours. It does not say in which of them it happened.
+    assert made("Attack on energy sites reported: Ukraine, Moldova, Russia", "infrastructure_attack") == []
     assert read_story(BAN, kind="sanctions") == [("CN", -1)]
 
 

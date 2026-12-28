@@ -155,6 +155,7 @@ STEPS = [
     Step("health", "health", lambda c: ["--data", c.data, "--db", c.db], 5,
          makes=("health.json",)),
     # Last, so that the app also shows the state of this run.
+    Step("market view", "market_view", _plain("build"), 5, makes=("market_view.json",)),
     Step("network page", "network_page", _plain(), 5),
     Step("app", "app_build", lambda c: ["--data", c.data, "--results", c.impact / "results",
                                         "--out", c.data / "out" / "app"], 10),

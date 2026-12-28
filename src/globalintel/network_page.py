@@ -44,9 +44,9 @@ def why_none(event: dict, words: list) -> str:
     if event["status"] in ("reversed", "resolved"):
         return "It is over or was taken back, so it does not count."
     if not scorecard.reading(event, words):
-        return ("Our word rules found no clear effect on business in its headlines. That does not mean"
-                " that there is none.")
-    return ("No company in our data reports enough sales, assets or suppliers there. Wider effects, for"
+        return ("Our reader found no clear effect on business in its headlines. That does not mean that"
+                " there is none.")
+    return ("No company in our data reports enough business there. Wider effects, for"
             " example on oil prices or on markets, are not measured by this rule.")
 
 
@@ -108,6 +108,8 @@ def build(data: Path, out: Path) -> dict:
     cards = json.loads((data / "site" / "scorecards.json").read_text(encoding="utf-8"))
     about = json.loads((data / "site" / "relations.json").read_text(encoding="utf-8")
                        ) if (data / "site" / "relations.json").exists() else {}
+    view = data / "site" / "market_view.json"  # words and ranks only. Never percents: see docs
+    mood = json.loads(view.read_text(encoding="utf-8"))["companies"] if view.exists() else {}
     news = data / "site" / "events.json"
     news = json.loads(news.read_text(encoding="utf-8"))["events"] if news.exists() else []
     if out.exists():
@@ -124,7 +126,10 @@ def build(data: Path, out: Path) -> dict:
                                  "change", "better_than_pct", "positive", "negative",
                                  "part_from_figures", "confidence", "drivers_total")} | {
             "drivers": drivers, "next": [{k: c[k] for k in ("title", "status", "score_if", "why")}
-                                         for c in card["could_come_next"]]}
+                                         for c in card["could_come_next"]],
+            "only": [{k: t[k] for k in ("title", "why", "sign", "stories")}
+                     for t in card.get("direction_only", [])],
+            "mood": mood.get(card["ticker"], {}).get("reaction")}
         for d in drivers:
             if d["up"] == d["down"]:
                 continue    # a driver without an effect is on the card only

@@ -22,13 +22,13 @@ from datetime import datetime
 from pathlib import Path
 
 from . import chains as chain_rules
-from . import places
+from . import geo, industry_paths, places
 from .health import DATA, stamp, utcnow
+from .readings import FEW, LOCAL, WIDE
 
-VERSION = "2"      # 2: all headlines of a story vote, not only the one in its title
+VERSION = "3"      # 3: the reader (docs/reader.md) says what a story tells, with regions and industries
 TABLES = Path(__file__).resolve().parents[2] / "data"
 STAKE = 2.0        # percent of the reached business that news of full weight puts at stake: our guess
-LOCAL = 0.1        # part of that for news about one site or town, not a whole country or strait
 FADE = 0.5         # the next event of the same kind at the same place counts half of the one before
 STATED = 0.05      # a material that a filing names, when no share is known
 MAKER = 0.5        # part of a maker's sales that is the material, when no share is known
@@ -81,10 +81,6 @@ NOT_SO = _c(r"to (?:sign|impose|ban|raise|hike|agree|begin|start|close|halt)|cou
             r"|analysis|opinion|study|anniversary|history|remembers?|genocid\w*|movie|film|book"
             r"|foil\w*|no|not|never|denies|denied|despite|avoid\w*|veto\w*|reject\w*|turns? down"
             r"|refund\w*|exempt\w*|delay\w*|unexplained|1[89]\d\d")
-WIDE = _c(r"nationwide|national (?:grid|emergency)|countrywide|war on|invasion|invades?|blockades?|strait"
-          r"|hormuz|red sea|suez|state of emergency|martial law|coup|all exports|export ban|lowest since"
-          r"|record low|across the country|(?:death )?toll")
-FEW = _c(r"firms?|compan(?:y|ies)|network|individuals?|vessels?|ships?|officials?|persons?|people|bank")
 # Goods and costs that a rule of chains.py leads to.
 LEADS_TO = {"effect:fuel_prices": ("crude_oil", "diesel_and_fuel"),
             "effect:airline_costs": (), "effect:lng_prices": ("natural_gas",),
@@ -247,10 +243,20 @@ def headlines(event: dict) -> list[str]:
 
 def reading(event: dict, words: list[tuple[str, re.Pattern]]) -> list[tuple[str, str, float, str]]:
     """What the story means, in the form of meaning(). All its headlines vote, so that a new wording
-    of the title alone changes nothing. A real turn counts as soon as TURN headlines tell it."""
+    of the title alone changes nothing. A real turn counts as soon as TURN headlines tell it.
+
+    Where the reader (readings.py) has read the story, it decides about places, and it must agree
+    that something happened to the goods. The word rules are the fallback for stories without it."""
+    if told := event.get("reading"):
+        found = [("place", t["country"], t["sign"] * t["size"] * t["part"], t["why"])
+                 for t in told["touches"] if t["part"]]
+        if told["loss"]:
+            old = reading({k: v for k, v in event.items() if k != "reading"}, words)
+            found += [p for p in old if p[0] == "goods" and p[1] in told["loss"]]
+        return found
     titles = headlines(event)
     if not titles:
-        if event.get("title_from") == "data" and event["category"] in {*WITH_US, *EASED}:
+        if event.get("title_from") == "data":
             return []  # "News on sanctions: ..." is a title of ours. It does not say what happened.
         titles = [event["title"]]
     votes: dict[tuple[str, str, bool], list[tuple[int, float, str]]] = defaultdict(list)
@@ -272,6 +278,10 @@ def reading(event: dict, words: list[tuple[str, re.Pattern]]) -> list[tuple[str,
 
 def label(event: dict, points: list, words: list[tuple[str, re.Pattern]]) -> str:
     """The title of the story, or its newest headline that tells what was counted."""
+    if told := event.get("reading"):
+        said = [t["headline"] for t in told["touches"] if t["part"]] + [
+            title for goods, title in told["loss"].items() if ("goods", goods) in {p[:2] for p in points}]
+        return said[0] if said else event["title"]
     counted = {(what, which, sign > 0) for what, which, sign, _ in points}
     for title in [event["title"], *reversed(headlines(event))]:
         told = meaning(event | {"title": title}, goods_in(title, words))
@@ -291,6 +301,51 @@ def reached(firm: Firm, what: str, which: str, sign: float) -> tuple[float, floa
         share, why, known = firm.uses[which]
         return share, sign, why, known
     return None
+
+
+def regional(event: dict, tickers: set[str]) -> tuple[dict, list[dict]]:
+    """What a story means for industries that live from a region, such as cruise lines.
+
+    First: ticker -> (share of the company, strength in the region, rule), where a filing gives the
+    share of a region that the event reaches (geo.near). Second: the companies for which a source
+    tells only the direction, or whose share is not known. Those never count in the score."""
+    told = event.get("reading")
+    if not told:
+        return {}, []
+    sized, only = {}, {}
+    for touch in told["touches"]:
+        kind, where = touch["kind"], touch["country"]
+        if not touch["part"] or touch["sign"] > 0:
+            continue
+        reach = {n.what: n for n in geo.near(where, kind if kind in ("attack", "disaster") else "attack")
+                 if n.kind == "region"}
+        for hit in industry_paths.paths(kind, (where,), tuple(told["actor"]), (where,),
+                                        tuple(told["goods"]), told["route"], told["site"],
+                                        touch["headline"], unknown=True):
+            if hit.ticker not in tickers:
+                continue
+            region = _region_of(hit.share, where, reach)
+            if region:
+                strength, name = region
+                size = hit.share.high * strength * touch["size"] * touch["part"]
+                if size > sized.get(hit.ticker, (0,))[0]:
+                    sized[hit.ticker] = size, hit, name, touch
+            else:
+                only.setdefault((hit.ticker, hit.sign), {
+                    "ticker": hit.ticker, "sign": hit.sign, "rule": hit.rule["id"],
+                    "why": hit.rule["finding"], "source": hit.rule["source_url"],
+                    "speed": hit.rule["speed"], "evidence": hit.rule["evidence"]})
+    return sized, [o for (ticker, _), o in only.items() if ticker not in sized]
+
+
+def _region_of(share, where: str, reach: dict) -> tuple[float, str] | None:
+    """How strongly the event reaches the region that the filing gives a share for, or None."""
+    if not share or not share.tight:
+        return None
+    if share.fit == "exact":
+        return 1.0, share.region
+    held = [(n.strength, name) for name, n in reach.items() if name in share.region]
+    return min(held) if held else None
 
 
 # ---------------------------------------------------------------- one company
@@ -355,6 +410,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
     found: dict[str, list[dict]] = {t: [] for t in firms}
     coming: dict[str, list[dict]] = {t: [] for t in firms}
     linked: dict[str, int] = {t: 0 for t in firms}
+    direction: dict[str, list[dict]] = {t: [] for t in firms}
 
     for entry in listed:
         body = read(site / "impacts" / f"{entry['impact_id']}.json")
@@ -394,12 +450,30 @@ def build(data: Path, now: datetime | None = None) -> dict:
         event = {"id": raw["event_id"], "title": label(raw, points, words)}
         if not points:
             unclear.append(raw["event_id"])
+        by_region, only = regional(raw, set(firms))
+        for touch in only:
+            direction[touch["ticker"]].append(touch | {"event_id": event["id"], "title": event["title"]})
         for firm in firms.values():
             best = None
             for what, which, sign, why in points:
                 hit = reached(firm, what, which, sign)
                 if hit and (best is None or hit[0] * abs(hit[1]) > best[0][0] * abs(best[0][1])):
                     best = hit, what, which, why
+            part, hit, region, touch = by_region.get(firm.ticker, (0, None, "", None))
+            if hit and (best is None or part > best[0][0] * abs(best[0][1])):
+                pct = part * size * STAKE
+                if pct >= FLOOR:
+                    placed.add(raw["event_id"])
+                    side, none = [pct / 3, pct, pct * 3], [0.0] * 3
+                    found[firm.ticker].append(driver(
+                        event | {"title": touch["headline"]}, "news", side if hit.sign > 0 else none,
+                        side if hit.sign < 0 else none,
+                        [raw["event_id"], f"region:{region}", f"company:{firm.ticker}"],
+                        f"{hit.rule['finding']}. {hit.share.high:.0%} of its {hit.share.what} is in"
+                        f" {hit.share.region}.",
+                        basis="Rule for its industry, share of the region from a filing",
+                        group=f"{hit.rule['id']}:{region}", sure="low"))
+                continue
             if best:
                 (share, sign, how, known), what, which, why = best
                 pct = share * size * abs(sign) * STAKE
@@ -448,7 +522,8 @@ def build(data: Path, now: datetime | None = None) -> dict:
     cards = []
     for ticker, firm in firms.items():
         cards.append(card(firm, found[ticker], coming[ticker], next_steps(firm, steps),
-                          linked[ticker], history.get(before, {}).get(ticker)))
+                          linked[ticker], history.get(before, {}).get(ticker))
+                     | {"direction_only": one_each(direction[ticker])})
     known = sorted(c["score"] for c in cards if c["score"] is not None)
     for c in cards:
         if c["score"] is not None:
@@ -467,6 +542,16 @@ def build(data: Path, now: datetime | None = None) -> dict:
            "cards": cards}
     write(site / "scorecards.json", out)
     return out
+
+
+def one_each(touches: list[dict]) -> list[dict]:
+    """One entry per rule, with the first story, and how many stories say the same."""
+    out: dict[str, dict] = {}
+    for touch in touches:
+        held = out.setdefault(touch["rule"], {k: v for k, v in touch.items() if k != "ticker"}
+                              | {"stories": 0})
+        held["stories"] += 1
+    return sorted(out.values(), key=lambda t: (-t["stories"], t["rule"]))[:MOST_NEXT]
 
 
 def next_steps(firm: Firm, steps: list[dict]) -> list[dict]:

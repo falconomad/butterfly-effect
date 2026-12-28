@@ -46,6 +46,7 @@ from .events_group import (
     words,
 )
 from .events_official import ofac_items, register_items
+from .readings import Stories
 from .sources.feeds import BY_SOURCE
 from .store import Store, utcnow
 
@@ -305,8 +306,10 @@ def _mean(values: list[float]) -> float | None:
     return sum(values) / len(values) if values else None
 
 
-def history(event: Event, now: datetime) -> tuple[list[dict], int]:
-    """What each story added, by comparing its headline with everything that came before it."""
+def history(event: Event, now: datetime, stories_read: Stories | None = None) -> tuple[list[dict], int]:
+    """What each story added, by comparing its headline with everything that came before it.
+
+    With stories_read, the reader must agree that a headline tells of a reversal."""
     entries: list[dict] = []
     known: set[str] = set()
     numbers: set[str] = set()
@@ -332,7 +335,8 @@ def history(event: Event, now: datetime) -> tuple[list[dict], int]:
             pass
         elif item.language == "en" and rules.CONTRADICTION.search(item.title):
             kind, why = "contradiction", "the headline denies or disputes"
-        elif item.language == "en" and rules.REVERSAL.search(item.title) and share >= 0.3:
+        elif (item.language == "en" and rules.REVERSAL.search(item.title) and share >= 0.3
+              and (stories_read is None or stories_read.lifted(item.title))):
             kind, why = "reversal", "the headline says that something is lifted, dropped or resumed"
         elif count and dead and count >= 1.2 * dead:
             kind, why = "material_change", f"the number of dead rises from {dead} to {count}"
@@ -463,7 +467,7 @@ def company_names(data: Path) -> dict[str, str]:
 
 
 def describe(event: Event, weights: Weights, now: datetime, companies: re.Pattern | None,
-             tickers: dict[str, str]) -> dict:
+             tickers: dict[str, str], stories_read: Stories | None = None) -> dict:
     items = sorted(event.items, key=lambda i: (i.published, i.order))
     voices = independent(event.stories)
     english = [s.first.title for s in event.stories if s.first.language == "en"]
@@ -477,7 +481,7 @@ def describe(event: Event, weights: Weights, now: datetime, companies: re.Patter
     own_title = chosen.language != "en"
     title = auto.plain_title(event.stories, category, countries) if own_title else auto.tidy(chosen.title)
     official = any(i.official for i in items)
-    entries, repeats = history(event, now)
+    entries, repeats = history(event, now, stories_read)
     denies = sum(e["kind"] == "contradiction" for e in entries) >= max(1, len(event.stories) / 10)
     verification = ("official" if official else "disputed" if denies and voices > 1
                     else "corroborated" if voices >= 2 else "single_source")
@@ -986,10 +990,23 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
     tickers = company_names(data)
     pattern = re.compile(rf"\b(?:{'|'.join(re.escape(n) for n in sorted(tickers, key=len)[::-1])})\b"
                          ) if tickers else None
-    every = [describe(e, grouper.weights, now, pattern, tickers) for e in grouper.events.values()]
+    stories_read = Stories() if Stories.ready() else None
+    if stories_read:    # all at once is much faster than one by one
+        stories_read.learn(i.title for e in grouper.events.values() for i in (s.first for s in e.stories)
+                           if i.language == "en" and rules.REVERSAL.search(i.title))
+    every = [describe(e, grouper.weights, now, pattern, tickers, stories_read)
+             for e in grouper.events.values()]
     present = {old: final(old) for old in edits if final(old) != old}
     every = [apply_edits(e, edits, present) for e in every]
     kept = choose(every, grouper)
+    if stories_read:
+        told = {e["event_id"]: [i.title for i in sorted(grouper.events[e["event_id"]].items,
+                                                        key=lambda i: (i.published, i.order))
+                                if i.language == "en"] for e in kept}
+        stories_read.learn(title for titles in told.values() for title in titles)
+        for event in kept:
+            if reading := stories_read.story(told[event["event_id"]], event["title"]):
+                event["reading"] = reading
     for event in kept:
         if edited := event.get("edited"):
             edited["documents_since"] = sum(

@@ -22,7 +22,8 @@ Three kinds of events go in:
 | Kind | Where the percent comes from |
 | --- | --- |
 | Measure in force | The figures of the engine (`docs/impact.md`). A gain and a cost of the same event are netted. Lost sales count with the gross margin of the company |
-| News | A rough rule, because news has no figures: part of the business that is reached x severity x credibility x freshness x 2%. A tenth of that for an event at one site or town |
+| News | A rough rule, because news has no figures: part of the business that is reached x severity x credibility x freshness x 2%. Three tenths of that for an attack by another state, a tenth for an event at one site or town |
+| News, by region | For industries that live from a region, such as cruise lines: share of the region in a filing x how strongly the event reaches the region (`docs/geography.md`). Only if a source says that this industry is touched (`docs/exposure-regions.md`) |
 | Chain | News that costs a direct supplier or customer at least 0.1% of sales. A part of it is passed on, one step and no further. Gains are not passed on |
 
 Rules that keep it honest:
@@ -30,9 +31,9 @@ Rules that keep it honest:
 - A measure that is only proposed, passed, signed or suspended is not in the score. It is in `could_come_next`, with the score that it would give.
 - News that belongs to a measure is not counted again.
 - News of the same kind at the same place counts 1, then 1/2, 1/4 and so on. A loud story cannot grow without end.
-- A headline counts only if it says that something happened. With words such as "could", "threatens", "talks" or "denies" it is left out.
-- All English headlines of a story vote, not only the one in its title. A reading counts if at least a third of them say it. So a new wording of the title changes nothing. If the two newest or more say the opposite, the story has turned and the new reading counts.
-- A story without an English headline gets a title from us. "News on sanctions: ..." does not say what happened, so it is not counted. "Attack on energy sites reported: ..." is.
+- The reader decides what a story tells, from all its English headlines together (`docs/reader.md`). It must have happened. Plans, threats, talk and history do not count.
+- A story without an English headline gets a title from us. That title lists countries and does not say in which of them something happened, so it is not counted.
+- If a source tells only the direction for an industry, or the company does not report its share of the region, it is in `direction_only`. That never changes the score.
 - The rules of `docs/chains.md` are named as possible next steps. They never change the score.
 
 The range: `score_low` takes the small end of all good parts and the large end of all bad parts, `score_high` the other way round. For news the ends are a third and three times the central value.
@@ -63,15 +64,16 @@ It is also not a price forecast, not a rating of the company and not advice. A g
 
 ## Assumptions
 
-These values are judgement. They are at the top of `scorecard.py`.
+These values are judgement. They are at the top of `scorecard.py` and `readings.py`.
 
 | Name | Value | Meaning |
 | --- | --- | --- |
 | `STAKE` | 2% | What news of full weight costs or brings, as a part of the business that it reaches. **Our guess. Nothing measures it** |
 | `LOCAL` | 0.1 | Part of that for an event at one site, or for limits on a few firms |
 | `FADE` | 0.5 | How fast repeated news loses weight |
-| `AGREE` | 1/3 | Part of the headlines of a story that must say the same |
-| `TURN` | 2 | So many newer headlines that say the opposite turn a story around |
+| `STATE` | 0.3 | Part of that for an attack by another state |
+| `LEAST`, `FULL` | 0.3, 0.6 | Mean sureness of the reader from which an effect begins to count, and counts in full |
+| `AGREE`, `TURN` | 1/3, 2 | Votes for goods, and for all news where the reader is not installed |
 | `STATED` | 5% | Share of a material that a filing names without a number |
 | `MAKER` | 50% | Share of sales of a material that a company makes, if no number is known |
 | `PARTNER` | 30% | Share for the country of a named supplier |
@@ -128,8 +130,9 @@ Three days are few. The scores of rule 1 and rule 2 should not be compared with 
 
 - **Most scores are below 50.** Duties and dear oil cost nearly everyone something, and we know few gains. Compare companies with each other (`better_than_pct`), not only with 50.
 - **Small effects look large.** The scale is steep near zero: 0.1% of sales already moves the score by 13 points. Read `pct_sales` as well.
-- **Most news is not used.** The rules cannot read 185 of 224 events. Something important can be among them.
-- **Headlines are misread.** The first country in a headline is taken as the place. "Canada says Russian drone strike hit a building in Kyiv" counts for Russia.
+- **Most news is not used.** About 200 of 230 events reach no company. Something important can be among them.
+- **Headlines are misread.** About one stated effect in four is wrong, and about four in ten are missed (`docs/reader.md`).
+- **The reach into a region is a rule of thumb.** Nobody measured how much a strike on Cuba takes from the Caribbean business of a cruise line.
 - **The same cause can count twice.** The oil price measure already holds the world price. A headline about less Russian oil adds to it.
 - **News on a measure that is not in force is left out**, also when the news itself is real.
 - **Averages hide the company.** Most figures come from the average of an industry, with tables from 2017.

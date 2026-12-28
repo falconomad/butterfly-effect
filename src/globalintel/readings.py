@@ -1,0 +1,174 @@
+"""What a story tells, from all its English headlines together. No single headline decides.
+
+The reader (reader/) reads each headline. Here its answers are joined: the mean sureness of an effect
+over the headlines of the story decides if it counts, and how much. See docs/reader.md.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from collections.abc import Iterable
+from functools import cached_property
+
+LEAST = 0.3    # mean sureness of an effect: up to here it does not count at all
+FULL = 0.6     # from here it counts in full. Between them it grows, so one headline changes little
+SAME = 1 / 3   # part of the headlines that must name a good, a route or a site
+STATE = 0.3    # the size of an attack by another state, of 1 for a whole country: our judgement
+LOCAL = 0.1    # the size of news about one site, one town or a few firms: our judgement
+MOST = 300     # headlines read per story, spread over its whole time
+
+
+def _c(words: str) -> re.Pattern[str]:
+    return re.compile(rf"\b(?:{words})\b", re.IGNORECASE)
+
+
+WIDE = _c(r"nationwide|national (?:grid|emergency)|countrywide|war on|invasion|invades?|blockades?|strait"
+          r"|hormuz|red sea|suez|state of emergency|martial law|coup|all exports|export ban|lowest since"
+          r"|record low|across the country|(?:death )?toll")
+FEW = _c(r"firms?|compan(?:y|ies)|network|individuals?|vessels?|ships?|officials?|persons?|people|bank")
+# What stays as it was changes nothing, and a peaceful march breaks nothing.
+KEPT = _c(r"extend\w*|extension|prolong\w*|renew(?:s|ed|al)?")
+VIOLENT = _c(r"coups?|state of emergency|martial law|riot\w*|clash\w*|kill\w*|dead|deadly|violen\w+"
+             r"|burn\w*|torch\w*|loot\w*|curfew|general strike|nationwide|shut\w*|block\w*|storm\w*")
+
+WHY = {
+    ("force", "attack"): "War or unrest where it does business",
+    ("force", "clash"): "War or unrest where it does business",
+    ("force", "unrest"): "War or unrest where it does business",
+    ("force", "cyber"): "Attacks on plants or networks where it does business",
+    ("force", "route_closed"): "A port, border or route is closed where it does business",
+    ("disaster", "disaster"): "A disaster where it does business",
+    ("truce", "truce"): "Fighting stops where it does business",
+    ("trade_bad", "sanction"): "Sanctions limit trade with a market or source",
+    ("trade_bad", "tariff"): "Duties make trade with a market or source dearer",
+    ("trade_bad", "export_control"): "Export limits cut trade with a market or source",
+    ("trade_bad", "trade_limit"): "Trade limits cut trade with a market or source",
+    ("trade_good", ""): "Easier trade with a market or source",
+}
+LACK = frozenset({"supply", "route_closed", "attack", "disaster", "accident", "unrest", "cyber",
+                  "export_control"})  # kinds of events that can take a good from the market
+
+
+def grown(sure: float) -> float:
+    """How much of an effect counts, from 0 to 1, for its mean sureness."""
+    return round(min(1.0, max(0.0, (sure - LEAST) / (FULL - LEAST))), 3)
+
+
+class Stories:
+    """Reads headlines once and joins them by story."""
+
+    def __init__(self) -> None:
+        self.read: dict[str, tuple] = {}
+
+    @cached_property
+    def reader(self):
+        from .reader.parse import Reader
+        return Reader()
+
+    @cached_property
+    def effects(self):
+        from .reader.effects import Effects
+        return Effects.load()
+
+    @staticmethod
+    def ready() -> bool:
+        """False where the part "reader" of the program is not installed."""
+        try:
+            import en_core_web_sm  # noqa: F401
+        except ImportError:
+            return False
+        return True
+
+    def learn(self, titles: Iterable[str]) -> None:
+        new = sorted(set(titles) - self.read.keys())
+        for title, draft in zip(new, self.reader.drafts(new), strict=True):
+            frames = self.reader.second.judge(draft)
+            self.read[title] = frames, self.effects.judge(draft, frames)
+
+    def lifted(self, title: str) -> bool:
+        """Does the headline say that a measure is lifted, dropped or refused?"""
+        self.learn([title])
+        return self.read[title][0][0].state in ("ended", "denied")
+
+    def story(self, titles: list[str], title: str = "") -> dict | None:
+        """titles: English headlines, oldest first. The same text twice is one headline. title: the
+        one that the story is shown with. It stands for an effect if it clearly tells of it."""
+        titles = list(dict.fromkeys(titles))
+        if len(titles) > MOST:
+            titles = titles[::len(titles) // MOST + 1]
+        if not titles:
+            return None
+        self.learn(titles)
+        frames = [self.read[t][0][0] for t in titles]
+        touches = [t for e in self._effects(titles) if (t := self._touch(e, titles, title))]
+        most = Counter()
+        for f in frames:
+            most[f.kind, f.state] += f.confidence
+        kind, state = most.most_common(1)[0][0]
+        if touches:  # the event that has the effect, and not the talk about it
+            kind, state = touches[0]["kind"], touches[0]["state"]
+        like = [f for f in frames if f.kind == kind] or frames
+
+        def often(values: Iterable, of: int) -> list[str]:
+            return [v for v, n in Counter(values).most_common(4) if v and n >= SAME * of]
+
+        return {
+            "kind": kind, "state": state, "headlines": len(titles),
+            "actor": often((c for f in like for c in f.actor), len(like)),
+            "target": often((c for f in like for c in f.target), len(like)),
+            "place": often((c for f in like for c in f.place), len(like)),
+            "goods": often((g for f in frames for g in f.goods), len(frames)),
+            "route": next(iter(often((f.route for f in like), len(like))), ""),
+            "site": next(iter(often((f.site for f in like), len(like))), ""),
+            "touches": touches,
+            "loss": self._loss(titles)}
+
+    def _loss(self, titles: list[str]) -> dict[str, str]:
+        """Goods that an event of this story takes from the market or brings back, with the newest
+        headline that says so. At least half of the headlines must tell of it as done."""
+        said: dict[str, list[str]] = defaultdict(list)
+        for title in titles:
+            for f in self.read[title][0][:1]:
+                if f.kind in LACK and f.state in ("happened", "ongoing", "ended"):
+                    for goods in f.goods:
+                        said[goods].append(title)
+        return {g: told[-1] for g, told in sorted(said.items()) if len(told) >= len(titles) / 2}
+
+    def _effects(self, titles: list[str]) -> list[tuple[str, str, float]]:
+        sums: dict[tuple[str, str], float] = defaultdict(float)
+        for title in titles:
+            for effect, sure in self.read[title][1].items():
+                sums[effect] += sure
+        found = [(country, name, value / len(titles)) for (country, name), value in sums.items()]
+        return sorted((e for e in found if e[2] > LEAST), key=lambda e: (-e[2], e[0], e[1]))
+
+    def _touch(self, effect: tuple[str, str, float], titles: list[str], own: str) -> dict | None:
+        from .reader.effects import CARRIES, of_frame
+        country, name, sure = effect
+        tell = [(t, f) for t in titles for f in self.read[t][0]
+                if f.kind in CARRIES[name] and (country, name) in of_frame(f)]
+        if not tell:
+            return None
+        kind, state = Counter((f.kind, f.state) for _, f in tell).most_common(1)[0][0]
+        part = len(tell)
+        empty = KEPT if name in ("truce", "trade_good") else None
+        if (empty and sum(bool(empty.search(t)) for t, _ in tell) >= part / 2) or (
+                kind == "unrest" and sum(bool(VIOLENT.search(t)) for t, _ in tell) < part / 2):
+            return None
+        if name in ("trade_bad", "trade_good"):
+            size = LOCAL if sum(bool(FEW.search(t)) for t, _ in tell) >= part / 2 else 1.0
+        elif name == "truce" or sum(bool(WIDE.search(t)) for t, _ in tell) >= SAME * part:
+            size = 1.0
+        elif kind == "attack" and sum(bool(f.actor) and country not in f.actor for _, f in tell
+                                      ) >= part / 2:
+            size = STATE
+        else:
+            size = LOCAL
+        why = WHY.get((name, kind)) or WHY[name, ""]
+        clear = {t: self.read[t][1].get((country, name), 0) for t, _ in tell}
+        best = own if clear.get(own, 0) >= FULL else max(clear, key=lambda t: (clear[t], t))
+        good = name in ("truce", "trade_good")
+        return {"country": country, "effect": name, "kind": kind, "state": state,
+                "sign": 1 if good else -1, "sure": round(sure, 2), "part": grown(sure),
+                "size": size, "why": why, "headline": best}

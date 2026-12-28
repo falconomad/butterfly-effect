@@ -5,7 +5,7 @@ strike,n,unrest,,,labour,,,6
 strike,n,unrest,,,,labour,war|weapon,5
 strike|general strike|hunger strike|walkout|industrial action|work stoppage|rail strike|port strike|bus strike|pilots strike|doctors strike,n,unrest,,,,general|walkout|stoppage|industrial|hunger|labour,weapon|air,5
 go on strike|down tool|walk out|walk off job|stage walkout,v,unrest,,,,,,6
-lightning strike,n,disaster,,,,,,6
+lightning strike|earthquake strike|quake strike|mag strike|magnitude strike,n,disaster,,,,,,6
 strike,v,trade_deal,decided,country,deal|agreement|pact|accord,,peace|ceasefire|nuclear|defence|military,6
 strike,v,other,,,deal|agreement|pact|accord|balance|chord|tone|gold|partnership,,,6
 strike|hit|clip|ram|collide with|crash into|plough into|slam into,v,accident,,vehicle|ship,vehicle|people|bridge|building|tree|wall|crowd|house|pole|iceberg,,drone|missile|houthi|terror|israeli|mine,6
@@ -24,13 +24,13 @@ hit|reach|touch,v,other,,measure,level,,,4
 hit back|hit out|lash out|strike back at critic,v,diplomacy,,,,,,3
 hit,v,tariff,,,tariff|duty,,,6
 hit,v,sanction,,,sanction,,,6
-hit,v,attack,,force|weapon|country,site|people|ship|force|country|vehicle|target,,market|stock|sport|record|high|low|milestone|demand|price,5
-hit,v,attack,,,ship,,nature|reef|iceberg|bridge|vehicle|sport|finance|berg|record,5
-hit,v,attack,,,site|ship,projectile|missile|drone|strike|rocket|shell|torpedo|naval mine|mine,,5
+hit,v,attack,,force|weapon|country,site|people|ship|force|country|vehicle|target,,market|stock|sport|record|high|low|milestone|demand|price|tariff|duty|sanction|tax|levy|fine|deal|agreement|pact|growth|emission,5
+hit,v,attack,,,ship,,nature|reef|iceberg|bridge|vehicle|sport|finance|berg|record|tariff|duty|sanction|tax|levy|fine|deal|agreement|pact|growth|emission,5
+hit,v,attack,,,site|ship,projectile|missile|drone|strike|rocket|shell|torpedo|naval mine|mine,tariff|duty|sanction|tax|levy|fine|deal|agreement|pact|growth|emission,5
 hit|strike,v,attack,,ship,mine|naval mine,,,6
-strike,v,attack,,force|weapon|country,,,deal|gold|balance|chord|tone|sport|culture|oil,5
+strike,v,attack,,force|weapon|country,,,deal|gold|balance|chord|tone|sport|culture|oil|earthquake|quake|mag|magnitude,5
 strike,v,attack,,,site|ship|target|people,,deal|sport|culture|nature,4
-strike|airstrike|air strike|missile strike|drone strike|military strike|rocket strike|artillery strike|double-tap strike|precision strike|retaliatory strike,n,attack,,,,,labour|union|walkout|sport,5
+strike|airstrike|air strike|missile strike|drone strike|military strike|rocket strike|artillery strike|double-tap strike|precision strike|retaliatory strike,n,attack,,,,,labour|union|walkout|sport|earthquake|quake|mag|magnitude,5
 airstrike|air strike|missile strike|drone strike|military strike|bombing raid|air raid|bombing campaign|military operation|military action|ground operation|ground offensive|military offensive|air campaign|special forces raid|land grab|incursion|cross-border raid|airstrikes|drone barrage|missile barrage|barrage|bombardment|shelling|shellfire|artillery fire|rocket fire,n,attack,,,,,sport,6
 military intervention|military invasion|invasion|full-scale invasion|ground invasion|armed intervention|military assault|military attack,n,attack,,,,,sport|home invasion|pitch,6
 # attack
@@ -44,8 +44,8 @@ attack,v,attack,,,,,sport|heart|critic,5
 attack,n,attack,,,,,heart|sport|shark|dog|critic,5
 terror attack|terrorist attack|suicide bombing|suicide attack|car bombing|car bomb|roadside bomb|missile attack|drone attack|rocket attack|bomb attack|ambush|massacre|bombing|mass shooting|raid|suicide blast|suicide bomber|bomb blast|assassination|assassination attempt|gun attack|arson|sabotage|artillery attack|air attack|armed attack|militant attack|twin blast|mass abduction|abduction|kidnapping,n,attack,,,,,police raid|tax|ed raid|cbi|drug|sport,5
 raid|storm,v,attack,,force|country,site|people|country,,,5
-bomb|shell|bombard|invade|assassinate|ambush|torpedo|blow up|open fire on|gun down|target|pound|pummel|obliterate|massacre|carpet-bomb,v,attack,,,,,inflation|growth|market|sport|goal|consumer|fraud|debt|customer|voter,5
-target,v,attack,,force|weapon|country,site|ship|people|country|force,war|weapon|force,law|tax|tariff|sanction|duty|investment|budget,5
+bomb|shell|bombard|invade|assassinate|ambush|torpedo|blow up|open fire on|gun down|target|pound|pummel|obliterate|massacre|carpet-bomb,v,attack,,,,,inflation|growth|market|sport|goal|consumer|fraud|debt|customer|voter|tariff|duty|sanction|tax|levy|fine|deal|agreement|pact|emission,5
+target,v,attack,,force|weapon|country,site|ship|people|country|force,war|weapon|force,law|tax|tariff|sanction|duty|investment|budget|levy|fine|deal|agreement|pact|growth|emission,5
 kill|wound|maim|slay,v,attack,,force|weapon|country,,,sport|culture|bill|deal|nature|disease|crash|fire|collapse|explosion|blast|heat,5
 kill|wound|injure|die|dead|death|missing|hospitalise|displace,x,attack,,,,strike|airstrike|air strike|shelling|bombing|bomb|missile|drone|militant|gunman|insurgent|jihadist|terrorist|troop|rebel|israeli|houthi|airstrikes|raid|ambush|terror|attack|soldier|firing,sport|culture|heart|nature|domestic|shark|dog,4
 kill|injure|claim|leave|die|dead|death|death toll|drown|missing|strand|displace,x,disaster,,,,nature,war|weapon|labour|sport|avalanche game,4
@@ -86,7 +86,11 @@ hold|conduct|stage|kick off|begin|start|launch,v,military_move,,,drill|military 
 air defence|air defense,n,military_move,,,,,,2
 military buildup|military build-up|troop buildup|tanker buildup|buildup|build-up|naval buildup,n,military_move,ongoing,,,,ice|lactic,5
 aircraft carrier|warship|military base|fleet|troop|warplane|fighter jet,n,military_move,,,,,culture|sport,1
+push into|roll into|thrust into|advance|reach|enter|storm,v,attack,ongoing,tank|ground force,,,sport|market|parade|aid,6
+advance|push,v,attack,ongoing,troop|army|soldier|force,,,sport|market|parade,5
+lose,v,attack,ongoing,country|force,troop|soldier|tank|personnel,,sport|election|job,5
 # truce
+return|arrive|reunite|walk free|free|release|head home|cross into,v,truce,,hostage|captive|prisoner of war|pow,,,police|sport|robbery|bank,6
 violate|breach|break,v,attack,,,ceasefire|truce|cease-fire,,,6
 ceasefire violation|truce violation,n,attack,,,,,,7
 ceasefire talk|truce talk|ceasefire negotiation|peace talk|peace negotiation|peace plan|peace proposal|peace process|ceasefire proposal|truce proposal|peace effort|peace push|peace summit|ceasefire plan|peace initiative|peace framework|truce plan|peace roadmap,n,truce,planned,,,,sport|nobel,6
@@ -94,6 +98,7 @@ ceasefire|cease-fire|truce|armistice|peace deal|peace agreement|peace accord|pea
 free|release|hand over|swap|exchange|return|repatriate,v,truce,,force|country,hostage|prisoner|captive|prisoner of war|pow|body of|detainee|abductee,,police|sport|parole,5
 end war|end the war|stop war|halt fighting|lay down arm|disarm|cease fire|de-escalate,v,truce,,,,,trade|sport,5
 # unrest
+block|storm|occupy|torch|besiege|surround|clash|barricade,v,unrest,,protester|demonstrator|rioter|crowd,,,sport,6
 protest|demonstration|mass protest|riot|march|uprising|civil unrest|unrest|coup|coup attempt|attempted coup|military coup|mutiny|state of emergency|martial law|curfew|rally|sit-in|street protest|anti-government protest|anti-government rally|insurrection|looting|revolt|blockade by farmer|crackdown on protest|vigil|national strike|demo|encampment|disorder,n,unrest,,,,,sport|market|stock|share|bitcoin|gold|bond|price|weather|cyber|flood|storm|quake|earthquake|car rally|wildfire|hurricane|ebola|energy|outbreak|dollar|rupee|santa|yields|wall street|relief rally|election rally|campaign|christmas,5
 protest|demonstrate|riot|march|rally|take to street|storm parliament|seize power|stage protest|stage demonstration|stage rally|overthrow|topple|oust|clash with police|mutiny|chant|gather|block road,v,unrest,,people|thousand|protester|labour|student|crowd|hundred|supporter|farmer|activist|teacher|resident|army|force|ten,,,sport|market|stock|share|finance|gold|price|yield,5
 rally|protest|demonstrate|march,v,unrest,,,,against|thousand|street|protester|demonstrator|activist|parliament|embassy,sport|finance|stock|share,4
@@ -156,10 +161,11 @@ gas price|oil price|gold price|food price|fuel price|petrol price|crude price|st
 gold|silver|bitcoin|sensex|nifty|dow|nasdaq|s&p 500|kospi|nikkei|ftse|brent|wti|rupee|yen|naira|cedi|ruble|rouble|lira|yuan|dollar|peso|ringgit|rupiah|baht|rand|ethereum|xrp|crypto,n,price,,,,rate|price|today|outlook|forecast|record|vs|against|market|trader|investor|weaken|strengthen,medal|globe|sport|mine|coin|miner|smuggling|theft|jewellery|exchange program|standard|culture|bn|billion|million|fraud|scam|store,4
 weigh on|pressure|buoy|boost|dent|lift|rattle|drag down|support|spook|derail|drive,v,price,,,finance|bull market|investor|risk asset,,,5
 # disasters
+rage|burn|spread,x,disaster,ongoing,wildfire|bushfire|forest fire,,,sport|market,5
 flood|flooding|earthquake|quake|storm|hurricane|typhoon|cyclone|tornado|wildfire|bushfire|landslide|avalanche|drought|tsunami|volcano|eruption|volcanic eruption|heatwave|heat wave|blizzard|mudslide|el niño|el nino|monsoon|snowstorm|winter storm|flash flood|forest fire|famine|heavy rain|heavy snow|rainfall|snowfall|cold wave|cold snap|natural disaster|tropical storm|aftershock|severe weather|storm damage|extreme weather|sandstorm|hailstorm|tidal wave|ice storm|thunderstorm|heavy rainfall|extreme heat|storm surge|flood warning|flood alert|weather warning|tsunami warning|torrential rain|sinkhole|cyclone warning|polar vortex|nor'easter|weather|snow|rain|flood victim|river level|magnitude|disaster|travel weather|storm system|dry spell|high tide|gale|tremor|supercell|dense fog|lava,n,disaster,,,,,sport|war|market|political|desert storm|media storm|perfect storm|financial|brainstorm|nuclear disaster|rate hike|avalanche game|colorado avalanche|culture|landslide victory|landslide win|vote|poll|peace,4
 erupt,v,disaster,,volcano|mount|mt|kilauea|etna,,,,6
 flood|inundate|swamp|submerge,v,disaster,,,,river|rain|road|town|village|city|home|house|water,market|fake|product|goods|tourist|mail|warship|ship|import,4
-overflow|burst bank|swell|overtop,v,disaster,,river|dam|lake|water,,,,5
+overflow|burst bank|swell|overtop,v,disaster,,river|dam|lake|water,,,storm overflow|sewage,5
 blackout|power outage|power cut|outage|nationwide blackout|grid collapse|grid failure|power failure,n,accident,,,,,storm|hurricane|attack|strike|snow|drone|russia|missile|cyclone|typhoon|media blackout|news blackout|wind|winter,5
 power outage|blackout|power cut|outage|without power,x,disaster,,,,storm|hurricane|snow|cyclone|typhoon|wind|winter,attack|strike,4
 collapse,v,accident,,grid|national grid|power grid|building|bridge|mine|crane|roof|wall|dam|tunnel|structure|tower|scaffolding|stage|ceiling|school|factory|platform|house,,,,6

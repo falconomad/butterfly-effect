@@ -58,6 +58,7 @@ MADE_THERE = (0.5, 0.75, 1.0)  # a link says that a product is made there, witho
 REPRICED = (0.5, 1.0, 1.0)  # share of the year that debt due within 12 months pays the new rate
 FLOATING = (0.0, 0.05, 0.15)  # share of the later debt that floats
 DUE_UNKNOWN = (0.0, 0.07, 0.14)  # share of debt due within a year when not reported
+CASH_EARNS = (1.0, 0.75, 0.5)  # share of cash and short papers whose interest follows the key rate
 IN_LOCAL_MONEY = (0.5, 0.8, 1.0)  # share of sales abroad that is not priced in dollars
 IN_DOLLARS = (0.0, 0.1, 0.3)  # the same for goods that the whole world prices in dollars
 DOLLAR_GOODS = ("11", "21", "324", "3252", "331", "334413", "333242", "3364")
@@ -709,13 +710,15 @@ def segment_supply(t: Tables, s: dict, company: Company, segment: tuple
 
 
 def interest_cost(company: Company, channel: dict) -> np.ndarray | None:
-    """Extra interest in a full year, dollars. None if the debt is not known or it is a bank."""
+    """Extra interest paid less extra interest earned on cash in a full year, dollars. Best case for
+    a rise first. None if the debt is not known or it is a bank."""
     total, due = company.debt.get("total", np.nan), company.debt.get("due_1y", np.nan)
     if company.debt.get("bank") or not np.isfinite(total):
         return None
     soon = np.array(DUE_UNKNOWN) * total if not np.isfinite(due) else np.full(3, min(due, total))
     later = np.clip(total - soon, 0, None)
-    return levels(channel, "change") * (soon * REPRICED + later * FLOATING)
+    cash = company.debt.get("cash", 0.0) * np.array(CASH_EARNS)
+    return levels(channel, "change") * (soon * REPRICED + later * FLOATING - cash)
 
 
 def partner_shares(t: Tables, channel: dict) -> np.ndarray:
@@ -928,7 +931,8 @@ def read_debt(path: Path | None) -> dict[str, dict]:
     if not path or not path.exists():
         return {}
     return {r["ticker"]: {"total": float(first(r, "total_debt")), "due_1y": float(
-        first(r, "debt_due_1y")), "bank": r.get("bank") == "yes"}
+        first(r, "debt_due_1y")), "bank": r.get("bank") == "yes",
+        "cash": float(first(r, "cash", default=0.0))}
         for r in pd.read_csv(path, dtype={"ticker": str, "bank": str},
                              keep_default_na=False, na_values=[""]).to_dict("records")}
 

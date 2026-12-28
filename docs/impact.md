@@ -36,7 +36,7 @@ Product codes that span several industries are split so that industry totals mov
 | `shocks/*.json` | The events. Format: `docs/shocks.md` |
 
 | `data/links.csv` | Optional. Rows of kind `made_in` or `contract_manufacturer` to a country say where a product is made. Low confidence is ignored |
-| `DATA/debt.csv` | `ticker, total_debt, debt_due_1y, interest_expense, as_of, bank, tags`. Empty means not reported |
+| `DATA/debt.csv` | `ticker, total_debt, debt_due_1y, cash, interest_expense, as_of, bank, tags`. Empty means not reported |
 
 Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`, and the five below. Countries are ISO2 codes. `input_price` also accepts `users` (who pays), `makers_share` (part of the makers' sales that is this product) and `not_makers`. Sales limits accept `servicing`, `not_makers` and `stated_share` (ticker: share of its sales that is covered; all other companies get nothing).
 
@@ -81,7 +81,7 @@ All results of these channels are inference. The assumed numbers are constants a
 - `made_there` in the file, or a row in `data/links.csv`, says how much of a company's product is made there. This replaces the trade share.
 - `world_share` is used for products put together abroad. `reliance` is used for small goods that the tables do not show, such as magnets.
 
-**Interest.** Extra interest = change x (debt due within a year + a small floating part of the rest). Banks and lenders get no figure: we do not estimate what they earn on loans. Interest earned on cash is left out, so companies with much cash look worse than they are. Lending arms such as those of car makers pass part of it on.
+**Interest.** Extra interest = change x (debt due within a year + a small floating part of the rest). Banks and lenders get no figure: we do not estimate what they earn on loans. Interest earned on cash and short-term investments is taken off: 75% of it follows the key rate (50 to 100%), which is our judgement. A company with more cash than debt due gains from a rise. Lending arms such as those of car makers pass part of it on.
 
 **Currency.** Sales abroad x the part priced in local money x the change in value. Known country shares are used. If not, the company's industry is spread like US exports, from zero to twice that. A stronger dollar lowers sales. Profit changes with the usual margin.
 

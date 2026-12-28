@@ -24,7 +24,7 @@ A case holds: title (starts with "If"), horizon, what must happen, evidence for 
 | `container-freight` | $109,000 of goods in a container |
 | `rare-earths` | Which industries cannot do without magnets. In 2025 the real stops were short, so the last case may be too high |
 | `us-defence-spending` | Half of the new money becomes sales within a year |
-| `us-interest-rates` | Only debt due within a year and 5% of the rest reprices |
+| `us-interest-rates` | Only debt due within a year and 5% of the rest reprices. Interest on 75% of the cash is taken off |
 
 Checked on 26 December 2026. Cases go out of date quickly: check `as_of`.
 

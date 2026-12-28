@@ -8,7 +8,7 @@ import pytest
 from test_events import FILLER, NOW, data, grouper, item, news, story, two  # noqa: F401
 
 from globalintel import event_rules as rules
-from globalintel import events
+from globalintel import events, rates
 from globalintel import events_auto as auto
 from globalintel.health import ROOT
 from globalintel.store import Store
@@ -137,5 +137,7 @@ def test_every_link_rule_names_a_file_and_says_why():
     with auto.MEASURES.open(encoding="utf-8", newline="") as file:
         rows = list(csv.DictReader(file))
     for row in rows:
+        if row["impact_id"] == rates.NAME:    # the daily run writes this file
+            continue
         shock = json.loads((ROOT / "shocks" / f"{row['impact_id']}.json").read_text())
         assert shock["status"] not in ("ended", "withdrawn") and row["words"] and row["why"]

@@ -29,6 +29,12 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 | `china-us-beef-lockout-2025` | China shuts out US beef | 75% of sales blocked (69 to 95%) | in force | medium |
 | `canada-us-alcohol-ban-2025` | Canadian provinces drop US wine and spirits | wine 87%, spirits 69% of sales lost | in force | medium |
 
+One more file is not in this folder: `us-interest-rates`. The daily run writes it from the table of the
+Federal Reserve (`src/globalintel/rates.py`). It compares the key rate with a year ago, so it changes or
+goes away by itself. On 28 December 2026 it is 0.5 points higher. The largest costs fall on cell tower owners,
+malls and utilities (up to 0.66% of a year's sales), and firms with much cash gain. Rates of other central
+banks reach no company, because filings do not say how much debt is in euros, pounds or yen.
+
 ## How to read them
 
 - Rates are the added duty, as a fraction. Each file says which day it is compared with.

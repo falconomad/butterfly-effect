@@ -1,4 +1,4 @@
-import re,sys; sys.path.insert(0,'/home/user/butterfly-effect/src'); from pathlib import Path
+import re,sys; sys.path.insert(0,'/home/user/cascata/src'); from pathlib import Path
 from globalintel import graph_links as L
 G=Path('/home/user/kgi-data/graph'); F={r['ticker']:r for r in L.read_csv(G/'texts_new.csv')}; T=L.Texts(G/'text_new',F)
 def f(t,p,n=6,w=330,b=120):

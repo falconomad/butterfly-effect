@@ -304,10 +304,10 @@ class Hooks:
             with client.stream("POST", to.copy_with(host=ip), content=body, extensions={
                     "sni_hostname": host}, headers={
                     "Host": to.netloc.decode(), "Content-Type": "application/json",
-                    "User-Agent": "butterfly-effect-webhooks/1",
-                    "X-BFE-Event-Id": row["event_id"], "X-BFE-Delivery-Id": row["delivery_id"],
-                    "X-BFE-Timestamp": str(sent), "X-BFE-Schema-Version": SCHEMA_VERSION,
-                    "X-BFE-Signature": ",".join(signs)}) as answer:
+                    "User-Agent": "cascata-webhooks/1",
+                    "X-Cascata-Event-Id": row["event_id"], "X-Cascata-Delivery-Id": row["delivery_id"],
+                    "X-Cascata-Timestamp": str(sent), "X-Cascata-Schema-Version": SCHEMA_VERSION,
+                    "X-Cascata-Signature": ",".join(signs)}) as answer:
                 return 200 <= answer.status_code < 300, f"status {answer.status_code}"
         except (httpx.HTTPError, ValueError) as exc:
             return False, type(exc).__name__

@@ -1,6 +1,6 @@
 """Runs beside the trading loop and keeps what the API says in its own file. For research only.
 
-    BFE_API_KEY=... python -m kaibo_client.reader --url https://HOST --out context.jsonl TICKER ...
+    CASCATA_API_KEY=... python -m kaibo_client.reader --url https://HOST --out context.jsonl TICKER ...
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from butterfly_effect_client import Client, CompanyContext, ContextReader
+from cascata_client import Client, CompanyContext, ContextReader
 
 
 class Beside:

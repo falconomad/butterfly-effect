@@ -164,7 +164,7 @@ class ContextReader:
             done = threading.Event()
             try:
                 threading.Thread(target=self._work, args=(names, end - MARGIN, found, done),
-                                 daemon=True, name="butterfly-effect-context").start()
+                                 daemon=True, name="cascata-context").start()
             except BaseException:
                 self._busy.release()
                 raise

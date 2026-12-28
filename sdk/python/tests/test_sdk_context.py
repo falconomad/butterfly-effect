@@ -19,8 +19,8 @@ from sample_answers import (
     scorecard,
 )
 
-from butterfly_effect_client import Client, ContextReader, Status
-from butterfly_effect_client import context as c
+from cascata_client import Client, ContextReader, Status
+from cascata_client import context as c
 
 BOTH = [exposure("negative", -5e6), exposure("positive", 2e6, "gain")]
 

@@ -31,8 +31,8 @@ SCOPES = {
 }
 KAIBO = ("events:read", "companies:read", "impacts:read", "graph:read")
 ENVIRONMENTS = ("development", "production")
-PREFIX = {"development": "bfe_dev", "production": "bfe_live"}
-KEY = re.compile(r"(bfe_dev|bfe_live)_([a-z0-9]{12})_([A-Za-z0-9_-]{43})")
+PREFIX = {"development": "csc_dev", "production": "csc_live"}
+KEY = re.compile(r"(csc_dev|csc_live)_([a-z0-9]{12})_([A-Za-z0-9_-]{43})")
 TABLE = """
 CREATE TABLE IF NOT EXISTS api_key (
   key_id TEXT PRIMARY KEY, service TEXT NOT NULL, environment TEXT NOT NULL,

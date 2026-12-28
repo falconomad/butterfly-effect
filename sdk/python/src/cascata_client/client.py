@@ -65,7 +65,7 @@ class _Key:
 
     def __init__(self, key: str | None) -> None:
         if not key:
-            raise ValueError("There is no key. Give api_key or set BFE_API_KEY.")
+            raise ValueError("There is no key. Give api_key or set CASCATA_API_KEY.")
         if not re.fullmatch(r"[\x21-\x7e]+", key):
             raise ValueError("The key has a space or another character that no key can have.")
         self.header = f"Bearer {key}"
@@ -134,7 +134,7 @@ def _in_path(value: str, rule: re.Pattern, name: str) -> str:
 
 
 class Client:
-    """Reads the Butterfly Effect API. It can be used from several threads.
+    """Reads the Cascata API. It can be used from several threads.
 
     `deadline` is the time for a whole call in seconds, with all tries and waits. Every method also
     takes its own `deadline`. `require_fresh=True` gives `StaleData` instead of old data.
@@ -147,7 +147,7 @@ class Client:
                  trace: Callable[[], str | None] | None = None,
                  ssl_context: ssl.SSLContext | None = None,
                  transport: httpx.AsyncBaseTransport | None = None) -> None:
-        self._key = _Key(api_key if api_key is not None else os.environ.get("BFE_API_KEY"))
+        self._key = _Key(api_key if api_key is not None else os.environ.get("CASCATA_API_KEY"))
         self.base_url, here = _base(base_url)
         self._deadline, self._retries, self._backoff = deadline, retries, backoff
         self._trace = trace
@@ -210,7 +210,7 @@ class Client:
             attempt += 1
             span = f"00-{trace_id}-{secrets.token_hex(8)}-{flags}"
             headers = {"Accept": "application/json", "Accept-Encoding": "identity",
-                       "User-Agent": f"butterfly-effect-client/{VERSION}",
+                       "User-Agent": f"cascata-client/{VERSION}",
                        "X-Request-Id": request_id, "traceparent": span}
             if key:
                 headers["Authorization"] = self._key.header

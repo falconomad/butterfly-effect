@@ -1,4 +1,4 @@
-import json,csv,gzip,re,sys; sys.path.insert(0,'/home/user/butterfly-effect/src'); from pathlib import Path
+import json,csv,gzip,re,sys; sys.path.insert(0,'/home/user/cascata/src'); from pathlib import Path
 from globalintel import graph_links as L
 O=L.STUDY/'round2'; O.mkdir(exist_ok=True); R=Path('/tmp/graph_mining/r2'); c=json.load(open('/tmp/graph_mining/cand.json'))
 def rd(f): return {int(re.match(r'\d+',l)[0]):re.match(r'\d+(.*)',l)[1].rstrip() for l in open(f) if re.match(r'\d',l)}

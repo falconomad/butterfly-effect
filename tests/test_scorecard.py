@@ -308,3 +308,11 @@ def test_world_news_that_reaches_nobody_is_still_listed():
     assert rows[0]["n"] == 0 and "No company in our data" in rows[0]["why"]
     assert rows[1]["n"] == 7 and rows[1]["why"] is None
     assert "no clear effect" in rows[2]["why"]
+
+
+def test_a_war_weighs_more_than_a_disaster_or_a_truce_as_past_trade_shows():
+    def size(kind):
+        touch = {"country": "UA", "effect": "x", "kind": kind, "sign": -1, "size": 1.0, "part": 1.0, "why": "w"}
+        return abs(sc.reading({"reading": {"touches": [touch], "loss": {}}}, [])[0][2])
+    assert size("attack") == size("clash") == 3 * size("cyber") == 12 * size("disaster")
+    assert size("truce") == size("disaster") < size("sanction") == 1

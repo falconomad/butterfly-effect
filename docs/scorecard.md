@@ -68,7 +68,8 @@ These values are judgement. They are at the top of `scorecard.py` and `readings.
 
 | Name | Value | Meaning |
 | --- | --- | --- |
-| `STAKE` | 2% | What news of full weight costs or brings, as a part of the business that it reaches. **Our guess. Nothing measures it** |
+| `STAKE` | 2% | What news of full weight costs or brings, as a part of the business that it reaches. **Our guess. Nothing measures it**, except for the next row |
+| `MEASURED` | 3 for war, 1/4 for a disaster or a truce | Times `STAKE`. From US trade after 47 wars and 14 earthquakes (`docs/event-sizes.md`) |
 | `LOCAL` | 0.1 | Part of that for an event at one site, or for limits on a few firms |
 | `FADE` | 0.5 | How fast repeated news loses weight |
 | `STATE` | 0.3 | Part of that for an attack by another state |

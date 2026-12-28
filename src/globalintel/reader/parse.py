@@ -984,13 +984,9 @@ class Reader:
             state = "planned"  # one house alone does not make a law
         elif kind == "clash" and state == "possible":
             kind = "threat"
-        if (s.musing or s.opinion) and state in REAL and kind not in ("sanction",):
-            state = "past"
-        elif (
-            state in REAL
-            and kind in ("attack", "clash", "truce", "disaster")
-            and OLD_YEAR.search(s.text)
-        ):
+        comment = (s.musing or s.opinion) and kind != "sanction"
+        old = kind in ("attack", "clash", "truce", "disaster") and OLD_YEAR.search(s.text)
+        if state in REAL and (comment or old):
             state = "past"
         return kind, state
 

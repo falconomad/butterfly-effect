@@ -87,7 +87,7 @@ METHOD = m.Method(
 WHY_NO_TOTAL = ("This list can hold events that are not in force or that count the same goods. The"
                 " scorecard of the company combines only what is in force.")
 SCORE_METHOD = m.ScoreMethod(
-    version="1", score="50 + (positive magnitude - negative magnitude) / 2",
+    version="2", score="50 + (positive magnitude - negative magnitude) / 2",
     combination="Every event is put into percent of a year's sales. Measures in force are added:"
                 " their goods lists leave each other out. A gain and a cost from the same event are"
                 " netted first; /companies/TICKER/impact shows them apart. Lost sales count with the"
@@ -96,7 +96,8 @@ SCORE_METHOD = m.ScoreMethod(
          " tenth of that for local events. The 2% is our judgement, not a measured value.",
     not_a_probability="The score is a size. It does not say how likely anything is, and it says"
                       " nothing about the share price.",
-    limits=["News is read by word rules from headlines. They miss events and can misread one.",
+    limits=["News is read by word rules from headlines. They miss events and can misread one."
+            " All headlines of a story vote, so a new wording alone does not change a score.",
             "We have not shown that the score predicts profits or share prices.",
             "Costs are before a company raises prices or changes suppliers.", *METHOD.limits[1:2]],
     documentation="docs/scorecard.md")

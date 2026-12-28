@@ -109,6 +109,49 @@ def test_direction_of_news():
     assert meaning("Crimea bridge re-opens after strikes", "infrastructure_attack", ["UA"]) == []
 
 
+def story(*titles, title=None, kind="trade_agreement", countries=("US", "CN"), **more):
+    """A story with these English headlines, one a day, and the title that was picked for it."""
+    sources = [{"title": t, "language": "en", "published_at": f"2026-12-{n + 1:02}T00:00:00+00:00"}
+               for n, t in enumerate(titles)]
+    return news("ev", title or titles[-1], kind, countries, history=[], sources=sources, **more)
+
+
+def read_story(*titles, **more):
+    return [(which, round(sign, 2)) for _, which, sign, _ in sc.reading(story(*titles, **more), [])]
+
+
+DEAL, SAME = "US and China sign trade deal", "US-China trade deal is done, minister says"
+BAN = "US imposes sanctions on China"
+
+
+def test_a_new_wording_of_the_title_changes_nothing():
+    for title in (DEAL, SAME):
+        assert read_story(DEAL, DEAL + " in Geneva", SAME, title=title) == [("CN", 1)]
+    # The case of 27 December 2026: one headline of many said "agree", and that was the title.
+    many = [f"US-China trade truce extended by six months, report {n}" for n in range(12)]
+    odd = "US, China agree to extend trade truce for 6 months"
+    assert read_story(*many, odd, title=odd) == read_story(*many, odd, title=many[0]) == []
+
+
+def test_a_real_turn_changes_the_reading():
+    floods = [f"Floods kill {n} in Peru" for n in range(20, 26)]
+    peace = ["Peru rebels agree ceasefire", "Peru and rebels sign ceasefire deal"]
+    def told(*titles):
+        return read_story(*titles, kind="conflict", countries=["PE"])
+    assert told(*floods) == [("PE", -0.1)]
+    assert told(*floods, peace[0]) == [("PE", -0.1)]  # one headline is not enough
+    assert told(*floods, *peace) == [("PE", 1)]
+    assert told(*floods, *peace, "Peru: 9 killed in attack", "Peru: blast kills 4") == [("PE", -0.1)]
+
+
+def test_a_story_without_an_english_headline():
+    def made(title, kind):
+        return sc.reading(story(title=title, kind=kind, title_from="data"), [])
+    assert made("News on sanctions: United States, China", "sanctions") == []
+    assert len(made("Attack on energy sites reported: China", "infrastructure_attack")) == 1
+    assert read_story(BAN, kind="sanctions") == [("CN", -1)]
+
+
 def test_a_maker_gains_from_what_hurts_a_buyer(tmp_path):
     event = news("ev-1", "All oil exports halted as fuel depots are struck, blockade goes on",
                  "resource_disruption", [], 1)

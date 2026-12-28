@@ -35,9 +35,9 @@ def news(name, title, category="conflict", countries=(), severity=0.5, **more):
             "dimensions": {"severity": severity, "novelty": None, "escalation": None,
                            "credibility": 1, "uncertainty": 0.2, "economic_significance": severity},
             "history": [{"at": "2026-12-24", "kind": "new_event", "title": title,
-                         "sources": [source(name)]}],
+                         "sources": [source(name) | {"title": title}]}],
             "independent_sources": 3, "languages": ["en"], "related": [], "impact_id": None,
-            "sources": [source(name)]} | more
+            "sources": [source(name) | {"title": title}]} | more
 
 
 def effect(net_m, revenue_m, split):

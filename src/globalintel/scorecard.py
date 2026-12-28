@@ -25,7 +25,7 @@ from . import chains as chain_rules
 from . import places
 from .health import DATA, stamp, utcnow
 
-VERSION = "1"
+VERSION = "2"      # 2: all headlines of a story vote, not only the one in its title
 TABLES = Path(__file__).resolve().parents[2] / "data"
 STAKE = 2.0        # percent of the reached business that news of full weight puts at stake: our guess
 LOCAL = 0.1        # part of that for news about one site or town, not a whole country or strait
@@ -36,6 +36,8 @@ PARTNER = 0.3      # a named supplier in the country
 SECOND = 0.3       # what is passed on to a direct customer or supplier, when no share is known
 SECOND_FROM = 0.1  # percent of sales: smaller effects are not followed further
 MARGIN = 0.4       # part of lost sales that is lost profit, when the accounts do not say
+AGREE = 1 / 3      # part of the headlines on a story that must say the same before it counts
+TURN = 2           # so many newer headlines that say the opposite turn the story around
 FLOOR = 0.0005     # percent of sales: less is not listed
 MOST_DRIVERS, MOST_NEXT = 25, 8
 LIVE = {"new": 1.0, "escalating": 1.0, "developing": 0.8, "de-escalating": 0.5, "dormant": 0.3}
@@ -228,6 +230,41 @@ def meaning(event: dict, goods: list[str]) -> list[tuple[str, str, float, str]]:
     return out
 
 
+def headlines(event: dict) -> list[str]:
+    """The English headlines that we have on the story, oldest first."""
+    seen = {}
+    for entry in [*(event.get("history") or []), event]:
+        for source in entry.get("sources") or []:
+            if source.get("language") == "en" and source.get("title"):
+                seen.setdefault(source["title"], source.get("published_at") or "")
+    return sorted(seen, key=lambda title: (seen[title], title))
+
+
+def reading(event: dict, words: list[tuple[str, re.Pattern]]) -> list[tuple[str, str, float, str]]:
+    """What the story means, in the form of meaning(). All its headlines vote, so that a new wording
+    of the title alone changes nothing. A real turn counts as soon as TURN headlines tell it."""
+    titles = headlines(event)
+    if not titles:
+        if event.get("title_from") == "data" and event["category"] in {*WITH_US, *EASED}:
+            return []  # "News on sanctions: ..." is a title of ours. It does not say what happened.
+        titles = [event["title"]]
+    votes: dict[tuple[str, str, bool], list[tuple[int, float, str]]] = defaultdict(list)
+    for n, title in enumerate(titles):
+        for what, which, sign, why in meaning(event | {"title": title}, goods_in(title, words)):
+            votes[what, which, sign > 0].append((n, sign, why))
+    out = []
+    for (what, which, good), said in votes.items():
+        against = votes.get((what, which, not good), [])
+        turned = len(said) >= TURN and against and said[-TURN][0] > against[-1][0]
+        overtaken = len(against) >= TURN and against[-TURN][0] > said[-1][0]
+        enough = len(said) >= AGREE * len(titles) and len(said) > len(against)
+        if turned or (enough and not overtaken):
+            sizes = sorted(said, key=lambda vote: abs(vote[1]))
+            _, sign, why = sizes[(len(sizes) - 1) // 2]  # the middle one, the smaller of two
+            out.append((what, which, sign, why))
+    return out
+
+
 def reached(firm: Firm, what: str, which: str, sign: float) -> tuple[float, float, str, bool] | None:
     if what == "place" and which in firm.places:
         share, why, known = firm.places[which]
@@ -342,8 +379,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
     for raw in news:
         if raw.get("impact_id") or raw["status"] in ("reversed", "resolved"):
             continue  # its figures are counted already, or it is over
-        goods = goods_in(raw["title"], words)
-        points = meaning(raw, goods)
+        points = reading(raw, words)
         size = weight(raw)
         event = news_event(raw)
         if not points:

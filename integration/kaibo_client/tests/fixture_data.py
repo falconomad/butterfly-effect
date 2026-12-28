@@ -152,7 +152,7 @@ def graph(at: str) -> dict:
 def news(name: str, title: str, at: str, *, checked: str, severity: float,
          companies: list[str], figures: str | None,
          category: str = "resource_disruption") -> dict:
-    found = [source(name, checked == "official", at)]
+    found = [source(name, checked == "official", at) | {"title": title}]
     return {"event_id": name, "title": title, "category": category,
             "summary": f"{LABEL} {title}.", "evidence_class": "reported", "countries": ["QA"],
             "actors": [], "organisations": [], "companies": companies, "location": None,

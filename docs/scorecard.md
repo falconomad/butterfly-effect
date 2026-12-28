@@ -31,6 +31,8 @@ Rules that keep it honest:
 - News that belongs to a measure is not counted again.
 - News of the same kind at the same place counts 1, then 1/2, 1/4 and so on. A loud story cannot grow without end.
 - A headline counts only if it says that something happened. With words such as "could", "threatens", "talks" or "denies" it is left out.
+- All English headlines of a story vote, not only the one in its title. A reading counts if at least a third of them say it. So a new wording of the title changes nothing. If the two newest or more say the opposite, the story has turned and the new reading counts.
+- A story without an English headline gets a title from us. "News on sanctions: ..." does not say what happened, so it is not counted. "Attack on energy sites reported: ..." is.
 - The rules of `docs/chains.md` are named as possible next steps. They never change the score.
 
 The range: `score_low` takes the small end of all good parts and the large end of all bad parts, `score_high` the other way round. For news the ends are a third and three times the central value.
@@ -68,6 +70,8 @@ These values are judgement. They are at the top of `scorecard.py`.
 | `STAKE` | 2% | What news of full weight costs or brings, as a part of the business that it reaches. **Our guess. Nothing measures it** |
 | `LOCAL` | 0.1 | Part of that for an event at one site, or for limits on a few firms |
 | `FADE` | 0.5 | How fast repeated news loses weight |
+| `AGREE` | 1/3 | Part of the headlines of a story that must say the same |
+| `TURN` | 2 | So many newer headlines that say the opposite turn a story around |
 | `STATED` | 5% | Share of a material that a filing names without a number |
 | `MAKER` | 50% | Share of sales of a material that a company makes, if no number is known |
 | `PARTNER` | 30% | Share for the country of a named supplier |
@@ -95,6 +99,17 @@ Measured on the data of 26 December 2026 with `scripts/score_sensitivity.py`: 50
 - 9 companies get more than half of their total from news rules. Their scores are the least certain. Compare `score` with `score_without_news`.
 
 This says how steady the score is. It does not say that the score is right.
+
+## How steady the score is from day to day
+
+Until 28 December 2026 only the title of a story was read. On 27 December the title of one story was "US, China agree to extend trade truce" and it lifted many companies. A day later the title said "extended" and they fell back. Nothing had happened in between. Both rules on the same three days:
+
+| Rule | 26 to 27 December: moved by 5 or more | Largest move | 27 to 28 December: moved by 5 or more | Largest move |
+| --- | --- | --- | --- | --- |
+| 1, the title only | 123 companies | 17 | 128 companies | 17 |
+| 2, all headlines vote | 3 companies | 7 | 0 companies | 2 |
+
+Three days are few. The scores of rule 1 and rule 2 should not be compared with each other. The figures in the sections above and below were measured with rule 1.
 
 ## State on 26 December 2026
 

@@ -375,11 +375,13 @@ def test_two_runs_at_once_are_refused(home):
 # ---------------------------------------------------------------- saving
 
 
-def test_save_and_load_and_a_damaged_copy(home, tmp_path):
+def test_save_and_load_and_a_damaged_copy(home, tmp_path, monkeypatch):
+    monkeypatch.setattr(keep, "PART", 20_000)
     shared, other = tmp_path / "shared", tmp_path / "other"
     about = keep.save(home, shared)
     assert keep.load(other, shared)["articles"] == about["articles"]
-    (shared / about["file"]).write_bytes(b"damaged")
+    assert len(about["files"]) > 1
+    (shared / list(about["files"])[1]).write_bytes(b"damaged")
     with pytest.raises(SystemExit, match="damaged"):
         keep.load(tmp_path / "third", shared)
 

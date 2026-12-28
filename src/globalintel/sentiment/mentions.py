@@ -5,7 +5,8 @@ The model only hears a tone. This file decides, by fixed rules, whose tone it is
 about      the headline tells something about the firm: it counts
 unsure     several firms are named and the tone cannot be given to one: stored, never counted
 the rest   the firm is only a place, a platform, a broker with an opinion on others, a seller of
-           an offer, the maker of a film or show, or the text is an automatic notice: never counted
+           an offer, the maker of a film or show, or the text is an automatic notice, or
+           it is about a rival: never counted
 """
 
 from __future__ import annotations
@@ -25,11 +26,11 @@ def _r(pattern: str) -> re.Pattern[str]:
 
 NOTICE = _r(r"""class action|(?:securities|investor) (?:lawsuit|fraud) alert|investors may contact|upcoming deadline|shareholder alert|investor alert|(?:investors?|shareholders?) (?:with|who) (?:losses|lost|suffered)
 |securities fraud (?:lawsuit|investigation)|law (?:firm|offices)|lead plaintiff|encourages .{0,40}investors|reminds .{0,40}(?:investors|shareholders)
-|\bLLP\b|Rosen |Pomerantz|Levi & Korsinsky|Hagens Berman|Bronstein|Faruqi|Schall |Kessler Topaz|D I S R E G A R D""")
+|\bLLP\b|Rosen |Pomerantz|Levi & Korsinsky|Hagens Berman|Bronstein|Faruqi|Schall |Kessler Topaz|D I S R E G A R D|online[- ]casinos?|casinos? (?:online|en ligne)|\bslots? (?:machine|iron|online)|jeux d'argent""")
 HOLDING = _r(r"""\b(?:shares?|stake|position|holdings?|stock) (?:of|in|held by)\b.*\b(?:LLC|L\.L\.C|LP|Inc\.?|Ltd\.?|Advisors?|Advisers|Management|Partners|Trust|Wealth|Capital|Group|Bank|Co\.|Fund|Associates)\b
 |\b(?:LLC|LP|Inc\.?|Ltd\.?|Advisors?|Advisers|Management|Partners|Trust|Wealth|Capital|Group|Bank|Co\.|Fund|Associates|Corp)\b.{0,30}\b(?:sells?|sold|buys?|bought|acquires?|purchases?|trims?|cuts?|lowers?|raises?|boosts?|increases?|decreases?|reduces?|grows?|has|takes?|makes?|invests?)\b.{0,50}\b(?:shares?|stake|position|holdings?|stock)\b
 |\b(?:director|insider|CEO|CFO|EVP|SVP|VP|COO|president|officer|chairman)\b.{0,40}\b(?:sells?|sold|unloads|buys)\b.{0,40}\b(?:shares|stock)\b
-|\bshares (?:sold|bought|acquired|purchased) by\b|\$[\d.,]+ ?(?:million|m|k|bn)?\b.{0,20}\b(?:stake|position|holdings) in|Form (?:4|144|13[FDG])|Director/PDMR""")
+|\b(?:shares?|stock|position|holdings?|stake) (?:(?:position|holdings?|stake) )?(?:sold|bought|acquired|purchased|raised|lifted|boosted|increased|decreased|lowered|reduced|trimmed|cut|grown|sells|up|down) by\b|\$[\d.,]+ ?(?:million|m|k|bn)?\b.{0,20}\b(?:stake|position|holdings) in|Form (?:4|144|13[FDG])|Director/PDMR""")
 SHOPPING = _r(r"""\b(?:black friday|cyber monday|prime day|prime deals?|gift (?:guide|ideas|cards?)|coupons?|promo codes?|discount(?:ed)? (?:to|at|on)|\d+ ?% off|refurbished|used but|new in box|\(m/w/d\)|\(h/f\)|usado|nuevo en caja|nueva? sellad\w+|módulo|repuesto|blitzangebote|unter \d+ euro|für (?:nur )?\d+ euro|prezzo|best deals?|deals? (?:on|of the day|under)|save (?:up to )?(?:[$€£]|\d+ ?%)
 |lowest price|lifetime (?:of|access)|super s(?:unday|aturday)|\d+ ?€ (?:su|bei|chez|en) amazon|su amazon a |geschenke\b|all-time low price|on sale (?:for|at|now)|for (?:just|only|under) [$€£]|under \$\d+|cheaper than ever|now [$€£]\d+|buying guide|we tested|hands-on
 |im angebot|angebote?|günstiger|zum bestpreis|schnäppchen(?! ?\?)|rabatt|reduziert|statt \d+(?! ?(?:prozent|%))|gratis|sparen|oferta\w*|rebaja\w*|descuento\w*|al mejor precio|chollo|en promotion|promo|bon plan|soldes|à prix|moins cher|en réduction
@@ -42,7 +43,7 @@ SCREEN = {"NFLX", "DIS", "SKYD", "AAPL", "AMZN", "GOOGL", "CMCSA", "FOXA", "TKO"
 HOURS = _r(r"""\b(?:what(?:'s| is| stores?| restaurants?)? (?:are )?open|(?:holiday|store|opening|diner|christmas) hours|open (?:on )?(?:christmas|new year|thanksgiving)|horarios?|cerrarán|öffnungszeiten|orari|horaires)\b""")
 HOWTO = _r(r"""^(?:how to|how do i|here's how to|\d+ (?:tips|tricks|ways|hidden|things you|best|iphone|android|features)|tips|tutorial|so (?:richten|nutzen|geht|funktioniert|aktivieren|schalten)|wie (?:man|sie)|comment (?:faire|activer|utiliser|désactiver)|cómo (?:activar|usar|saber|hacer|descargar|instalar|desactivar|recuperar)|come (?:fare|attivare|usare|disattivare|scaricare)|como (?:usar|ativar|fazer|saber|baixar))
 |\b(?:wordle|horoscope|crossword|recipes?|easter eggs?|wallpapers?|gameplay|walkthrough|cheats|ringtone)\b|\bvs\.? (?:the )?(?:samsung|galaxy|pixel)\b""")
-CRIME = _r(r"""\b(?:man|woman|teen(?:ager)?s?|suspects?|driver|passenger|police|cops?|deput(?:y|ies)|sheriff|robber\w*|shoplift\w*|stabb\w+|shooting|shot|kill\w*|murder\w*|homicide|assault\w*|theft|thie(?:f|ves)|stole|stolen|arrest\w*|burglar\w*|carjack\w*|crash(?:es|ed)? (?:into|on|in|kills?)|pedestrian|parking lot|hospitali[sz]ed|dies|polizei|unfall|festgenommen|raub|überfall|policía|robo|asalto|detenid\w+|accidente|carabinieri|rapina|incidente|arrestat\w+|gendarmes|braquage|vol|polícia|assalto|preso)\b""")
+CRIME = _r(r"""\b(?:man|woman|teen(?:ager)?s?|suspects?|driver|passenger|police|cops?|deput(?:y|ies)|sheriff|robber\w*|shoplift\w*|stabb\w+|shooting|shot|kill\w*|murder\w*|homicide|assault\w*|theft|thie(?:f|ves)|stole|stolen|arrest\w*|burglar\w*|carjack\w*|crash(?:es|ed)? (?:into|on|in|kills?)|pedestrian|parking lot|hospitali[sz]ed|dies|polizei|unfall|festgenommen|raub|überfall|diebstahl|dieb\w*|täter|messer\w*|vole|volée?s?|drogue|agress\w+|couteau|cambriol\w+|ladr[oó]n\w*|rob[óa]\w*|policía|robo|asalto|detenid\w+|accidente|carabinieri|rapina|incidente|arrestat\w+|gendarmes|braquage|vol|polícia|assalto|preso)\b""")
 PLACE_FIRMS = {"WMT", "COST", "KR", "MCD", "SBUX", "TGT", "UBER", "AMZN", "TSLA", "CVS", "BBY", "LOW", "HD", "DG", "DLTR", "CMG", "YUM", "DPZ",
                "UPS", "FDX", "ABNB", "DASH", "MAR", "HLT", "F", "GM", "BAC", "WFC", "C", "JPM", "TFC", "PNC", "USB", "RCL", "CCL", "NCLH", "META", "GOOGL"}
 PLATFORM = _r(r"""\b(?:on|via|through|over|in|auf|bei|über|per|sur|dans|en|por|sul?|nel|tramite|no|pelo|op|een|une|a|un|ein|eine|her|his|their|une|son|seu|sua|private|viral|deleted|fake|deepfake|the|this|a)\s+(?:\w+\s)?$""")
@@ -56,7 +57,9 @@ BUSINESS = _r(r"""\b(?:shares?|stocks?|aktien?|acciones|azioni|ações|bourse|bo
 
 VOICES = {"GS", "MS", "JPM", "C", "BAC", "WFC", "RJF", "BLK", "KKR", "BX", "APO", "MCO", "SPGI", "MSCI", "IT", "STT", "SCHW", "BNY", "TROW", "IVZ", "BEN", "USB", "PNC", "NTRS", "MRSH", "NDAQ", "ICE", "FDS", "CBOE", "CME", "CBRE", "TFC"}
 OPINION = _r(r"""\b(?:price targets?|upgrades?d?|downgrades?d?|initiat\w+|reiterat\w+|overweight|underweight|equal[- ]weight|outperform|buy rating|rating|ratings|sees?|says?|said|expects?|forecasts?|predicts?|warns?|according to|analysts?|strategists?|economists?|note|survey|report|recommends?|picks?|favou?rs?|bullish|bearish|cuts|raises|lifts|lowers|maintains?|affirms?|assigns?
-|kursziel|analyse|stuft|belässt|hebt|senkt|sieht|erwartet|rät|warnt|laut|recommand\w+|relève|abaisse|objectif de cours|selon|prévoit|según|prevé|ve|recorta|eleva|advierte|recomienda|secondo|alza|taglia|vede|prevede|mantém|vê|segundo|recomenda|corta|volgens|verhoogt|verlaagt|neutral|hold|halten|kaufen|verkaufen|buy|sell)\b""")
+|kursziel|analyse|stuft|belässt|hebt|senkt|sieht|erwartet|rät|warnt|laut|recommand\w+|relève|abaisse|objectif de cours|selon|prévoit|según|prevé|ve|recorta|eleva|advierte|recomienda|secondo|alza|taglia|vede|prevede|mantém|vê|segundo|recomenda|corta|volgens|verhoogt|verlaagt|neutral|hold|halten|kaufen|verkaufen|buy|sell|projec\w+|proyecta\w*|study|studie|étude|estudio|studio|onderzoek|index)\b""")
+RESEARCH = {"IT"}    # a firm whose work is to speak about others: only its own shares and results count
+RIVAL = _r(r"""^(?:['’]s)?(?:[- ]\w+)?[- ](?:rivals?|challengers?|killers?|competitors?|konkurrent\w*|rivale?n?|concurrente?s?)\b""")
 OWN_NEWS = _r(r"""\b(?:earnings|profits?|revenue|net income|quarter\w*|q[1-4]|results|dividend|buyback|layoffs?|job cuts|fined?|sued|lawsuit|settle\w*|probe|gewinn|quartal\w*|bénéfice|beneficio|ganancias|utile|utili|lucro|(?:its|own) (?:stock|shares))\b""")
 
 # ---------------------------------------------------------------- several firms in one headline
@@ -86,7 +89,10 @@ def role(title: str, found: Found) -> str:
         return "notice"
     if HOLDING.search(title):
         return "holding"
-    if found.ticker in VOICES and OPINION.search(title) and not OWN_NEWS.search(title):
+    if RIVAL.search(after):
+        return "rival"
+    speaks = OPINION.search(title) or after.startswith(":") or found.ticker in RESEARCH
+    if found.ticker in VOICES and speaks and not OWN_NEWS.search(title):
         aktie = re.match(r"[- ](?:aktien?|stock|shares?)\b|\s?\((?:NYSE|NASDAQ)", after, re.IGNORECASE)
         if not aktie:
             return "voice"

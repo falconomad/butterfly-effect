@@ -13,7 +13,7 @@ from datetime import UTC, datetime, timedelta
 from functools import cache
 
 from . import RULES, TABLES
-from .collect import Article
+from .collect import SKIP, Article
 from .db import Count, job, utcnow
 from .mentions import assign
 from .names import LANGUAGES, Names
@@ -79,6 +79,8 @@ def store(db: sqlite3.Connection, names: Names, copies: Copies, slot: str, artic
         kept = 0
         for a in articles:
             count.seen += 1
+            if a.domain in SKIP:
+                continue
             found = names.find(a.title, a.language, a.organisations)
             if not found or db.execute("SELECT 1 FROM article WHERE url=?", (a.url,)).fetchone():
                 continue

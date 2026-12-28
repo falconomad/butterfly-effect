@@ -34,6 +34,7 @@ FEW = {  # the English stream also holds pages in other languages. Two of these 
     "ita": "il lo gli di e per con una della nel che alla dal sul",
     "por": "o os as do da e para com uma no na em ao que dos",
     "nld": "de het een en van voor met op is niet bij naar uit"}
+SKIP = {"digg.com", "motorward.com"}    # link lists and offers of machine parts, thousands of them
 FEW = {k: set(v.split()) for k, v in FEW.items()}
 
 

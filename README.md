@@ -29,6 +29,7 @@ Rules that the code enforces:
 | One score per company | `scorecard.py`, `chains.py` | `docs/scorecard.md`, `docs/chains.md` |
 | The network page | `network_page.py`, `network/` | `docs/app.md` |
 | The API: send a ticker, get a scorecard | `webapi/`, `openapi/`, `sdk/python` | `docs/api/README.md` |
+| Market sentiment: how news about a company is worded. Apart from the score | `sentiment/`, `network/sentiment.js` | `docs/sentiment.md` |
 | Daily run, health | `pipeline.py`, `health.py` | `docs/operations.md`, `docs/daily-job.md` |
 | Hourly news run on GitHub | `seed.py`, `scripts/hourly.sh` | `docs/hourly.md` |
 

@@ -21,8 +21,12 @@ fi
 # The model of tone is too large for the repo. study/sentiment/prepare_model.py makes it again.
 export CASCATA_TONE=${CASCATA_TONE:-$(dirname "$PLACE")/models/tone}
 KEPT=$(dirname "${SHARED:-/none}")/cascata-data/models/tone
-if [ ! -s "$CASCATA_TONE/model.onnx" ] && [ -s "$KEPT/model.onnx" ]; then
-    mkdir -p "$CASCATA_TONE" && cp "$KEPT"/{model.onnx,tokenizer.json,about.json} "$CASCATA_TONE/" || rm -f "$CASCATA_TONE/model.onnx"
+if [ ! -s "$CASCATA_TONE/model.onnx" ] && [ -s "$KEPT/model.onnx.part-0" ]; then
+    # In parts, because the shared folder takes no file over 500 MB.
+    mkdir -p "$CASCATA_TONE" && cp "$KEPT"/{tokenizer,about}.json "$CASCATA_TONE/" &&
+        cat "$KEPT"/model.onnx.part-? > "$CASCATA_TONE/model.onnx.new" &&
+        grep -q "$(sha256sum "$CASCATA_TONE/model.onnx.new" | cut -d' ' -f1)" "$CASCATA_TONE/about.json" &&
+        mv "$CASCATA_TONE/model.onnx.new" "$CASCATA_TONE/model.onnx" || say "warning: the saved model of tone is damaged"
 fi
 [ -s "$CASCATA_TONE/model.onnx" ] || say "note: no model of tone, so new headlines wait and the old figures stay"
 

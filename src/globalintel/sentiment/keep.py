@@ -15,6 +15,7 @@ from pathlib import Path
 from .db import FILE
 
 KEEP = 2
+PART = 400 << 20      # the shared folder takes no file over 500 MB
 
 
 def _hash(path: Path) -> str:
@@ -25,7 +26,7 @@ def _hash(path: Path) -> str:
 def _versions(shared: Path) -> list[dict]:
     """Newest first. The description is written last, so a version without it is not complete."""
     found = [json.loads(p.read_text(encoding="utf-8")) for p in shared.glob("sentiment-*.json")]
-    return sorted((f for f in found if (shared / f["file"]).exists()), key=lambda f: f["version"], reverse=True)
+    return sorted((f for f in found if all((shared / name).exists() for name in f["files"])), key=lambda f: f["version"], reverse=True)
 
 
 def _articles(path: Path) -> int:
@@ -48,15 +49,22 @@ def save(home: Path, shared: Path) -> dict:
         zipped = Path(folder) / f"sentiment-{version}.db.gz"
         with copy.open("rb") as raw, gzip.open(zipped, "wb", compresslevel=6) as out:
             shutil.copyfileobj(raw, out, 1 << 20)
-        shutil.copyfile(zipped, shared / zipped.name)
-        if (total := _hash(zipped)) != _hash(shared / zipped.name):
-            (shared / zipped.name).unlink()
+        files = {}
+        with zipped.open("rb") as raw:
+            while piece := raw.read(PART):
+                name = f"{zipped.name}.{len(files)}"
+                files[name] = hashlib.sha256(piece).hexdigest()
+                (shared / name).write_bytes(piece)
+        if any(_hash(shared / name) != total for name, total in files.items()):
+            for name in files:
+                (shared / name).unlink()
             raise SystemExit("The copy in the shared folder differs from the original. Nothing was saved.")
-    about = {"version": version, "file": zipped.name, "sha256": total, "articles": count}
+    about = {"version": version, "files": files, "articles": count}
     (shared / f"sentiment-{version}.json").write_text(json.dumps(about), encoding="utf-8")
     for old in _versions(shared)[KEEP:]:
         (shared / f"sentiment-{old['version']}.json").unlink()
-        (shared / old["file"]).unlink()
+        for name in old["files"]:
+            (shared / name).unlink()
     return about
 
 
@@ -69,11 +77,15 @@ def load(home: Path, shared: Path) -> dict:
     if (home / FILE).exists() and _articles(home / FILE) >= found[0]["articles"]:
         return found[0] | {"already_here": True}
     for about in found:
-        if _hash(shared / about["file"]) != about["sha256"]:
+        if any(_hash(shared / name) != total for name, total in about["files"].items()):
             continue
-        part = home / f"{FILE}.part"
-        with gzip.open(shared / about["file"], "rb") as raw, part.open("wb") as out:
+        part, zipped = home / f"{FILE}.part", home / f"{FILE}.gz.part"
+        with zipped.open("wb") as out:
+            for name in about["files"]:
+                out.write((shared / name).read_bytes())
+        with gzip.open(zipped, "rb") as raw, part.open("wb") as out:
             shutil.copyfileobj(raw, out, 1 << 20)
+        zipped.unlink()
         for ending in ("-wal", "-shm"):
             (home / f"{FILE}{ending}").unlink(missing_ok=True)
         part.replace(home / FILE)

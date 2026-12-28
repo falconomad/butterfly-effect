@@ -116,7 +116,7 @@ footer { margin-top: 72px; border-top: 1px solid var(--hair); padding: 24px 0 48
 <header><div class="wrap">
   <button type="button" class="brand" id="home"><img src="icon.svg" alt="">Cascata</button>
   <nav aria-label="Pages">
-    <button type="button" data-view="today"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h10a6 6 0 0 1 6 6v9M3 10h8a3 3 0 0 1 3 3v7M3 15h4a2 2 0 0 1 2 2v3"/></svg>Today</button>
+    <button type="button" data-view="today"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v12M15 4v7M20 4v2"/></svg>Today</button>
     <button type="button" data-view="companies"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>Companies</button>
     <button type="button" class="find" data-find><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search</button>
   </nav>
@@ -137,7 +137,7 @@ const VIA = { import_duty: "Import duties", input_price: "Dearer raw materials",
 const KIND = { import_duty: "Tariff", input_price: "Raw materials", freight: "Shipping", export_limit: "Trade ban", foreign_sales_limit: "Trade ban", supply_loss: "Lost supply", interest_rate: "Interest rates", currency: "Currency", demand: "Orders", news: "News" };
 const PROOF = ["", "Confirmed by an official source", "Reported by several independent publishers", "Reported by one publisher only", "Claimed or disputed, not confirmed"];
 const MOOD = { market: ["When the whole market moves", "Swings more than most", "Swings less than most"], calm: ["When money turns to safety", "Holds up better than most", "Suffers more than most"], travel: ["When travel shares move", "Moves with them", "Moves little, or against them"], long_rates: ["When long interest rates rise", "Does better than most", "Does worse than most"] };
-const BRIEF = { "Information Technology": "Technology", "Consumer Discretionary": "Discretionary", "Consumer Staples": "Staples", "Communication Services": "Media, telecom" };
+const BRIEF = { "Information Technology": "Technology", "Consumer Discretionary": "Discretionary", "Consumer Staples": "Staples", "Communication Services": "Media" };
 let S, by = {}, sectors = [], ranked = [], view = "today", inside = 0, turn = 0, undo = [];
 const parts = {};
 

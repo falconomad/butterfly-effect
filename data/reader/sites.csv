@@ -1,0 +1,18 @@
+site,words
+port,port|harbour|harbor|seaport|container terminal
+refinery,refinery|refineries|oil refinery
+oil_field,oil field|oilfield|gas field|oil well|oil platform|offshore platform
+oil_depot,oil depot|fuel depot|oil terminal|oil storage|fuel storage|oil hub
+gas_plant,lng plant|lng terminal|gas plant|gas facility|gas storage
+pipeline,pipeline|oil pipeline|gas pipeline
+power,power plant|power station|substation|power grid|power line|national grid|energy facility|energy infrastructure|energy sector|energy site|power facility|nuclear plant|nuclear power plant|energy target|power infrastructure|electricity grid|hydropower plant|energy system
+nuclear,nuclear site|nuclear facility|enrichment site|nuclear complex
+ship,tanker|vessel|ship|boat|freighter|bulker|oiler|cargo ship|container ship|bulk carrier|ferry|supertanker|warship
+airport,airport|airfield|runway|taxiway
+base,air base|airbase|military base|naval base|military site|missile site|barracks
+bridge,bridge|railway|railway line|rail link
+mine,mine|coal mine|gold mine|copper mine|lithium mine|uranium mine
+factory,factory|plant|chemical plant|steel plant|arms factory|missile plant|industrial complex|shipyard|smelter|garment factory
+cable,undersea cable|subsea cable|submarine cable|data cable
+data_centre,data center|data centre
+city,school|hospital|city|village|town|residential|apartment|market|mosque|church|building

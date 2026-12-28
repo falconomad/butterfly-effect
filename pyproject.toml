@@ -13,9 +13,16 @@ dependencies = [
 
 [project.optional-dependencies]
 api = ["fastapi>=0.115", "uvicorn>=0.30"]
+# The headline reader. Apart from the API, which does not read headlines and stays small.
+reader = ["en-core-web-sm", "numpy>=2", "spacy>=3.8,<3.9"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6", "butterfly-effect[api]"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "butterfly-effect[api,reader]",
+    "scikit-learn>=1.5",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -26,3 +33,6 @@ packages = ["src/globalintel"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }

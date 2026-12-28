@@ -99,7 +99,7 @@ LU LUX LU Luxembourg
 MG MDG MA Madagascar|Malagasy
 MW MWI MI Malawi\\w*
 MY MYS MY Malaysia\\w*|Kuala Lumpur
-ML MLI ML Malian?|Bamako
+ML MLI ML Mali(?:an|ans)?|Bamako
 MR MRT MR Mauritania\\w*
 MX MEX MX Mexic(?:o|an|ans)(?<!New Mexico)|Sheinbaum
 MD MDA MD Moldova\\w*

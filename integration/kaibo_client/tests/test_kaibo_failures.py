@@ -44,17 +44,27 @@ class Trial:
         """Trades, checks the decisions, and returns all readings."""
         decisions, context = self.folder / "decisions.jsonl", self.folder / "context.jsonl"
         context.unlink(missing_ok=True)
-        change = threading.Timer(DAYS * PACE / 3, meanwhile or (lambda: None))
         with Client(url, key, retries=1, backoff=0.01, read_timeout=30) as client:
             beside = Beside(client, TICKERS, context, every=every, deadline=deadline)
+
+            def after_a_reading():  # so the first reading is always from before the change
+                end = time.monotonic() + 10
+                while not beside.readings and time.monotonic() < end:
+                    time.sleep(0.01)
+                time.sleep(DAYS * PACE / 3)
+                meanwhile()
+
+            change = threading.Thread(target=after_a_reading) if meanwhile else None
             beside.start()
-            change.start()
+            if change:
+                change.start()
             longest = trading.run(TICKERS, DAYS, decisions, PACE)
             if still_reading:  # the loop is done while the first reading still hangs
                 assert beside.readings == []
             assert decisions.read_bytes() == self.alone
             assert longest < SLOWEST_DAY
-            change.join()
+            if change:
+                change.join()
             # One reading may have begun before the change. The one after it has seen it.
             wanted = len(beside.readings) + (2 if meanwhile else 1)
             end = time.monotonic() + 10

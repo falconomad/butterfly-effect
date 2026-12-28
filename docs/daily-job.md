@@ -9,11 +9,11 @@ state is saved. On a server that keeps its disk, leave `SHARED` out: then nothin
 
 A line for `crontab -e`, every day at 05:30:
 
-    30 5 * * * /home/user/butterfly-effect/scripts/daily.sh /home/user/kgi-data/live /backup/state >> /var/log/butterfly.log 2>&1
+    30 5 * * * /home/user/cascata/scripts/daily.sh /home/user/kgi-data/live /backup/state >> /var/log/cascata.log 2>&1
 
 ## Once, on a new machine
 
-1. `git clone https://github.com/falconomad/butterfly-effect`, then `uv sync` in that folder. If a
+1. `git clone https://github.com/falconomad/cascata`, then `uv sync` in that folder. If a
    certificate fails: `export UV_SYSTEM_CERTS=1; unset UV_NATIVE_TLS`.
 2. `apt-get install -y poppler-utils tesseract-ocr`. They read lists in PDF files and lists that are
    pictures. Without them these lists are reported as unread, and the run goes on.
@@ -22,9 +22,9 @@ A line for `crontab -e`, every day at 05:30:
 
 | Step | If it fails |
 | --- | --- |
-| Update the code with `git pull`, only if `BUTTERFLY_PULL=1` | A warning, and it goes on |
+| Update the code with `git pull`, only if `CASCATA_PULL=1` | A warning, and it goes on |
 | Load the newest saved state (`pipeline unpack`) | It stops. It never starts from an empty state |
-| Add saved price answers, only if `BUTTERFLY_PRICES` names a folder with them | A warning, and it goes on |
+| Add saved price answers, only if `CASCATA_PRICES` names a folder with them | A warning, and it goes on |
 | `pipeline daily`: collect, group the news, read new orders, calculate, build the app | The other steps go on. The exit code is 1 |
 | Save the state (`pipeline pack`) | It stops with code 1. The last three saved states are untouched |
 
@@ -51,7 +51,7 @@ in the news but has no figures per company.
 ## Prices
 
 There is no free price source that a program may ask without an account. So the script does not fetch
-prices. Without new answers in `BUTTERFLY_PRICES`, the page keeps the last prices and says their date.
+prices. Without new answers in `CASCATA_PRICES`, the page keeps the last prices and says their date.
 `docs/markets.md` describes the format. The duties, scores and events do not need them.
 
 ## Rules
@@ -64,6 +64,6 @@ prices. Without new answers in `BUTTERFLY_PRICES`, the page keeps the last price
 
 ## The public page
 
-https://butterfly-effect-dashboard.vercel.app shows the folder `dashboard/` of this repo. Vercel updates it after every push to `main`. After a good daily run, `scripts/publish_dashboard.sh DATA` copies the network page there and pushes it.
+https://cascata-dashboard.vercel.app shows the folder `dashboard/` of this repo. Vercel updates it after every push to `main`. After a good daily run, `scripts/publish_dashboard.sh DATA` copies the network page there and pushes it.
 
 The page and this repo are public. The page holds scores, reasons, headlines and links. It must never hold share prices or keys.

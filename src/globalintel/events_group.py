@@ -14,6 +14,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 
+import numpy as np
+
 from . import event_rules as rules
 from . import places
 
@@ -359,6 +361,9 @@ def _tells_attack(item: Item) -> bool:
             and not rules.ATTACK_NOT_DONE.search(item.title))
 
 
+Posting = tuple[list[Story], dict[str, tuple[np.ndarray, np.ndarray]]]
+
+
 class Grouper:
     """Takes documents in the order in which they were seen, and puts each one in an event."""
 
@@ -488,29 +493,40 @@ class Grouper:
         self._place(item, event, None)
         return event.id
 
-    def neighbours(self, story: Story, posting: dict[str, list[Story]], limit: int
-                   ) -> list[tuple[float, Story]]:
+    def neighbours(self, story: Story, posting: Posting, limit: int) -> list[tuple[float, Story]]:
         """The closest stories of other events within the time window, best first."""
-        rough: Counter = Counter()
-        where = {}
-        for token, value in story.vector.items():
-            for other in posting.get(token, ()):
-                if other.event_id != story.event_id:
-                    rough[id(other)] += value * other.vector[token]
-                    where[id(other)] = other
-        found = [(similarity(story, where[key]), where[key]) for key, _ in rough.most_common(limit)
-                 if abs(story.first.seen - where[key].first.seen) <= WINDOW]
+        where, held = posting
+        hits = [(held[token], value) for token, value in story.vector.items() if token in held]
+        if not hits:
+            return []
+        rough = np.bincount(np.concatenate([index for (index, _), _ in hits]),
+                            np.concatenate([weight * value for (_, weight), value in hits]))
+        near = np.flatnonzero(rough)
+        near = near[np.argsort(-rough[near], kind="stable")]
+        found, seen = [], 0
+        for n in near:
+            other = where[n]
+            if other.event_id == story.event_id:
+                continue
+            if abs(story.first.seen - other.first.seen) <= WINDOW:
+                found.append((similarity(story, other), other))
+            seen += 1
+            if seen == limit:
+                break
         return sorted(found, key=lambda p: -p[0])
 
-    def postings(self) -> dict[str, list[Story]]:
-        """Which stories hold each word that is rare enough to find something."""
-        posting: dict[str, list[Story]] = defaultdict(list)
-        for event in self.events.values():
-            for story in event.stories:
-                for token in story.vector:
-                    if self.weights.df[token] <= self._common:
-                        posting[token].append(story)
-        return posting
+    def postings(self) -> Posting:
+        """All stories, and for each word that is rare enough to find something: which of them hold
+        it, and how much it weighs there."""
+        where = [story for event in self.events.values() for story in event.stories]
+        held: dict[str, tuple[list[int], list[float]]] = defaultdict(lambda: ([], []))
+        for n, story in enumerate(where):
+            for token, value in story.vector.items():
+                if self.weights.df[token] <= self._common:
+                    held[token][0].append(n)
+                    held[token][1].append(value)
+        return where, {token: (np.array(index), np.array(weight))
+                       for token, (index, weight) in held.items()}
 
     def merge(self) -> list[tuple[str, str]]:
         """Join events that turn out to be one. The older id stays. Returns (old id, kept id)."""

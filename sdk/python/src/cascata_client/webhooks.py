@@ -69,9 +69,9 @@ def verify(headers: Mapping[str, str], body: bytes, secrets: str | bytes | Itera
 
     if len(body) > MAX_BODY:
         raise WebhookError("The body is too large.")
-    event_id, delivery_id = header("X-BFE-Event-Id"), header("X-BFE-Delivery-Id")
-    sent, version = header("X-BFE-Timestamp"), header("X-BFE-Schema-Version")
-    signatures = [s.strip() for s in header("X-BFE-Signature").split(",")][:10]
+    event_id, delivery_id = header("X-Cascata-Event-Id"), header("X-Cascata-Delivery-Id")
+    sent, version = header("X-Cascata-Timestamp"), header("X-Cascata-Schema-Version")
+    signatures = [s.strip() for s in header("X-Cascata-Signature").split(",")][:10]
     if not re.fullmatch(r"[0-9]{1,12}", sent) or not IDS.fullmatch(delivery_id):
         raise WebhookError("The time or the delivery id is not valid.")
     right = False

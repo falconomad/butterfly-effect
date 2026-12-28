@@ -7,7 +7,7 @@ import sys
 import fixture_data as data
 import pytest
 from api_process import CLIENT_PATHS
-from butterfly_effect_client import (
+from cascata_client import (
     Client,
     ContextReader,
     DataChanged,
@@ -225,7 +225,7 @@ def test_the_program_prints_all_answers(api, key):
     done = subprocess.run(
         [sys.executable, "-m", "kaibo_client", "--url", api.url, "--ticker", "TSTA", "--event",
          data.FUEL], check=False, capture_output=True, text=True, timeout=30,
-        env={"BFE_API_KEY": key, "PYTHONPATH": ":".join(map(str, CLIENT_PATHS))})
+        env={"CASCATA_API_KEY": key, "PYTHONPATH": ":".join(map(str, CLIENT_PATHS))})
     assert done.returncode == 0, done.stderr
     assert done.stdout.count("\n# ") == 13
     assert key not in done.stdout + done.stderr

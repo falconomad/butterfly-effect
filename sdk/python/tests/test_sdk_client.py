@@ -13,11 +13,11 @@ import pytest
 from fault_server import FaultServer, http
 from sample_answers import age, aggregate, company, health, meta, pages, refusal, reply
 
-import butterfly_effect_client as sdk
-from butterfly_effect_client import Client
-from butterfly_effect_client import models as m
+import cascata_client as sdk
+from cascata_client import Client
+from cascata_client import models as m
 
-KEY = "bfe_dev_abcdefghijkl_this-is-the-secret-part"
+KEY = "csc_dev_abcdefghijkl_this-is-the-secret-part"
 EVENT = {"event_id": "e1", "type": "news", "title": "T", "category": "tariff", "summary": "S",
          "status": "new", "evidence_class": "fact", "verification": "official",
          "confidence": "high", "countries": ["US"], "regions": ["europe"], "dimensions": {},
@@ -60,10 +60,10 @@ def test_https_and_this_machine_are_allowed(url):
 
 
 def test_key_comes_from_the_parameter_or_the_environment(monkeypatch):
-    monkeypatch.delenv("BFE_API_KEY", raising=False)
-    with pytest.raises(ValueError, match="BFE_API_KEY"):
+    monkeypatch.delenv("CASCATA_API_KEY", raising=False)
+    with pytest.raises(ValueError, match="CASCATA_API_KEY"):
         Client("https://example.test")
-    monkeypatch.setenv("BFE_API_KEY", KEY)
+    monkeypatch.setenv("CASCATA_API_KEY", KEY)
     client = Client("https://example.test", transport=httpx.MockTransport(
         lambda r: reply(aggregate([])) if r.headers["authorization"] == f"Bearer {KEY}" else None))
     assert client.get_company_impact("TSTA").data.impacts == []

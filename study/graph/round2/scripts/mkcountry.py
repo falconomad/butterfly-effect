@@ -74,7 +74,7 @@ for k in out:
     if out[k][6].startswith('Two measures'): out[k][6]='customer headquarters'
 R=sorted(out.values(),key=lambda x:(x[0],-x[2]))
 R=[r for r in R if 0<r[2]<=1]
-with open('/home/user/butterfly-effect/data/country_sales.csv','w',newline='') as f:
+with open('/home/user/cascata/data/country_sales.csv','w',newline='') as f:
     w=csv.writer(f,lineterminator='\n'); w.writerow('ticker country share fiscal_year source quote measured_by'.split()); w.writerows(R)
 import collections; print(len(R),len({r[0] for r in R}),collections.Counter(r[1] for r in R).most_common(12))
 for r in R:

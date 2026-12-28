@@ -38,7 +38,7 @@ from .domain import RELEASE_STAGE, Problem, Snapshot, Store, digest
 BASE = "/api/v1"
 VERSION = "1.0.0-preview.1"  # of the contract; see docs/api/changelog.md
 TRACE = re.compile(r"00-([0-9a-f]{32})-([0-9a-f]{16})-[0-9a-f]{2}")
-REQUEST_ID = re.compile(r"(?!.*bfe_(?:dev|live)_)[A-Za-z0-9._-]{8,64}")  # never one of our keys
+REQUEST_ID = re.compile(r"(?!.*csc_(?:dev|live)_)[A-Za-z0-9._-]{8,64}")  # never one of our keys
 UNKNOWN_CALLERS_PER_MINUTE = 60
 KEPT_ANSWERS, KEPT_BYTES = 256, 2_000_000
 ABOUT = """Economic impact of world events and trade measures on S&P 500 companies. Read-only.
@@ -140,7 +140,7 @@ def create_app(data: Path, keys: Keys, audit: Audit | None = None,
     store, counts = Store(data, now), Counts()
     limiter, audit = limiter or Limiter(), audit or Audit(None)
     kept: OrderedDict[tuple, tuple[bytes, str]] = OrderedDict()
-    app = FastAPI(title="Butterfly Effect API", version=VERSION, description=ABOUT,
+    app = FastAPI(title="Cascata API", version=VERSION, description=ABOUT,
                   docs_url="/docs", redoc_url=None, openapi_url=f"{BASE}/openapi.json")
 
     # ------------------------------------------------------------ every request

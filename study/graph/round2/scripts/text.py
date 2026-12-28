@@ -1,6 +1,6 @@
 import sys,csv
 from pathlib import Path
-sys.path.insert(0,'/home/user/butterfly-effect/src')
+sys.path.insert(0,'/home/user/cascata/src')
 from globalintel import exposures as X
 G0=Path('/home/user/kgi-data/graph'); D=X.DATA
 class _G(type(G0)):

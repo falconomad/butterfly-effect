@@ -29,9 +29,9 @@ Test of the separation: run the same days with the reader on, off and broken. Th
 3. Read:
 
 ```python
-from butterfly_effect_client import Client, ContextReader
+from cascata_client import Client, ContextReader
 
-with Client("https://HOST") as client:  # reads the key from BFE_API_KEY
+with Client("https://HOST") as client:  # reads the key from CASCATA_API_KEY
     found = ContextReader(client).read(["DAL", "XOM"], deadline_seconds=5)
 for ticker, context in found.items():
     print(ticker, context.status, context.score, context.reasons)

@@ -7,7 +7,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-DATA=${1:-${BUTTERFLY_DATA:-/home/user/kgi-data/live}}
+DATA=${1:-${CASCATA_DATA:-/home/user/kgi-data/live}}
 FROM="$DATA/out/network"
 
 [ -s "$FROM/index.html" ] && [ -s "$FROM/start.json" ] && [ -d "$FROM/cards" ] || {

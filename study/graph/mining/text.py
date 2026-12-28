@@ -4,7 +4,7 @@ import sys,gzip,re,csv,json
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from lxml import html
-sys.path.insert(0,'/home/user/butterfly-effect/src')
+sys.path.insert(0,'/home/user/cascata/src')
 from globalintel import exposures as X
 G=Path('/home/user/kgi-data/graph'); D=X.DATA
 BLOCK={'p','div','tr','li','h1','h2','h3','h4','h5','h6','table','title','br','hr','td','th'}

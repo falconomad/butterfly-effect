@@ -13,7 +13,9 @@ A line for `crontab -e`, every day at 05:30:
 
 ## Once, on a new machine
 
-1. `git clone https://github.com/falconomad/cascata`, then `uv sync` in that folder. If a
+1. `git clone https://github.com/falconomad/cascata` (the old address
+   `falconomad/butterfly-effect` is forwarded, and is the one to use where access was
+   given under that name), then `uv sync` in that folder. If a
    certificate fails: `export UV_SYSTEM_CERTS=1; unset UV_NATIVE_TLS`.
 2. `apt-get install -y poppler-utils tesseract-ocr`. They read lists in PDF files and lists that are
    pictures. Without them these lists are reported as unread, and the run goes on.

@@ -29,7 +29,7 @@ Israel strikes Iran's Natanz nuclear site | attack | happened | IL | IR | IR
 Iran could strike Israel within days, officials warn | threat | possible | IR | IL | *
 Iran threatens to attack US bases if sanctions stay | threat | happened | IR | US | *
 Russia denies striking hospital in Kharkiv | attack | denied | RU | UA | UA
-Dockworkers strike shuts port of Montreal | unrest | happened | * | * | CA
+Dockworkers strike shuts port of Montreal | route_closed | happened | * | * | CA
 German rail workers go on strike over pay | unrest | happened | DE | * | DE
 Teachers strike in Nairobi enters second week | unrest | real | KE | | KE
 Lightning strike kills three farmers in Kenya | disaster | happened | | | KE
@@ -62,7 +62,7 @@ Egypt reopens Rafah border crossing | route_closed | ended | EG | * | *
 Poland shuts border with Belarus | route_closed | happened | PL | BY | *
 OPEC+ agrees to raise oil output in February | supply | real | * | * | *
 Chile's Escondida copper mine halts output after accident | supply | happened | * | * | CL
-Libya resumes oil production at Sharara field | supply | * | LY | | *
+Libya resumes oil production at Sharara field | supply | ended | * | | LY
 Oil prices jump after attack on Saudi pipeline | price | happened | | | *
 Turkish lira falls to record low | price | happened | | | TR
 Bank of Japan raises interest rates to 1% | central_bank | happened | JP | | *

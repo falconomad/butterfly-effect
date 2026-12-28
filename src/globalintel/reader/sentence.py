@@ -303,7 +303,15 @@ class Reading:
                         and s.low[i - 1] not in AUX)):
                 s.tags[i] = "A"
         maybe = [i for i in range(n) if self.two_faced(s, i, verbs, nouns)]
+        settled = set()
+        for i in maybe:             # "Workers strike shuts port": the first is a noun, then a verb
+            if i + 1 in maybe and s.low[i + 1].endswith("s") and not s.low[i].endswith(("s", "ed")) \
+                    and i + 2 < n and s.tags[i + 2] in ("N", "A", "D", "P"):
+                s.tags[i], s.tags[i + 1] = "N", "V"
+                settled |= {i, i + 1}
         for i in maybe:
+            if i in settled:
+                continue
             if any(e - k > 1 and e > i for k in range(max(0, i - 2), i + 1)
                    for e, _ in nouns.at(s.forms, k)[:1]) and s.tags[i] == "N" \
                     and not (i and s.low[i - 1].endswith("s") and s.name_at[i - 1] is None and i + 1 < n
@@ -441,7 +449,7 @@ class Reading:
             if tags[k] == "V" and s.fine[k] in ("VBZ", "VBD", "VBP", "MD") and s.low[k] != "'s":
                 later = True
         if (others or later) and not past:
-            score -= 1.3
+            score -= 2.2 if later else 1.3
         elif not others and not later and not past and i > 0 and starts_np:
             score += 1.0
         return score

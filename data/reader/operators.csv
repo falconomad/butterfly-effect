@@ -1,7 +1,7 @@
 words,pos,effect
 # What a governing word does to the event that depends on it. The nearest word is applied first.
 say|report|confirm|tell|claim|state|note|reveal|show|believe|announce that|declare that|add|insist|acknowledge|admit|assert|allege|find|see|think|suggest|indicate|record,v,say
-announce|carry out|conduct|launch|impose|slap|order|begin|start|commence|expand|extend|continue|step up|intensify|escalate|unleash|stage|mount|issue|implement|enforce|keep|maintain|renew|trigger|spark|cause|suffer|face|hold|hit with|widen|tighten|ramp up|resume attack|enter|accelerate|commit|report|increase|raise|introduce|add|deliver|execute|use|launch|see|bring,v,do
+announce|carry out|conduct|launch|impose|slap|order|begin|start|commence|expand|extend|continue|step up|intensify|escalate|unleash|stage|mount|issue|implement|enforce|keep|maintain|renew|trigger|spark|cause|suffer|face|hold|hit with|widen|tighten|ramp up|resume attack|enter|accelerate|commit|report|increase|raise|introduce|add|deliver|execute|use|launch|see|bring|force|prompt|lead to,v,do
 approve|pass|sign|agree|agree on|agree to|clinch|seal|finalise|finalize|ink|secure|conclude|adopt|ratify|reach|decide|vote to|vote for|greenlight|green-light|clear|back|enact|strike|endorse|win approval,v,decide
 let it become law|become law|allow bill,v,law
 plan|consider|weigh|mull|propose|eye|seek|intend|prepare|aim|want|hope|look to|look at|push for|discuss|explore|debate|draft|review|expect|set|vow|pledge|promise|offer|signal|contemplate|study|ready|commit to|float|advance|near|call for|demand|urge|ask|request|need|try|attempt|negotiate|work on|make case for|move to|tee up|poise|promise to|envision|recommend|advocate|lobby|appeal|schedule|slate|due|aspire|bid|brace|consult|mobilise|rework|get|jump-start,v,plan

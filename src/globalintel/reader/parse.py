@@ -158,6 +158,13 @@ class Reader:
         mentions = self.mentions(s, clauses)
         for m in mentions:
             self.weigh(s, clauses, m, mentions)
+        for m in mentions:          # "rejects ceasefire plan" is about the ceasefire
+            if m.verb and m.sense.kind == "diplomacy":
+                own = self.operators["v"].at(s.forms, m.start)
+                if own and own[0][1] in ("deny", "plan", "decide", "end") and any(
+                        o.clause == m.clause and m.obj[0] <= o.start < m.obj[1] and o.sense.weight >= 5
+                        and o.sense.kind != "diplomacy" for o in mentions):
+                    m.points -= 2.5
         if any(m.sense.kind == "cyber" and m.sense.weight >= 5 for m in mentions):
             for m in mentions:      # "targeted its energy sector in a cyber attack"
                 if m.sense.kind in ("attack", "threat"):
@@ -277,6 +284,9 @@ class Reader:
             has_verb = any(s.tags[i] == "V" for i in range(c.start, c.end))
             says = [i for i in range(c.start, c.end) if self.is_say(s, i)]
             last = n == len(clauses) - 1
+            if last and n and size <= 6 and s.tags[c.end - 1] == "V" \
+                    and {"warn", "fear", "hint", "hear", "suggest"} & set(s.forms[c.end - 1]):
+                says = [c.end - 1]      # "..., officials warn"
             if last and n and says and size <= 9 and c.end - says[-1] <= 2 and c.role in ("next", "coord"):
                 c.role = "source"           # "..., Kuwait Foreign Ministry says"
             elif last and n and says and says[0] == c.start and size <= 8:
@@ -601,6 +611,8 @@ class Reader:
                 own = self.operators["v"].at(s.forms, m.start)
                 if own and own[0][1] in ("plan", "decide", "deny", "delay"):
                     state = self.apply("happened", own[0][1], state, m)
+                elif m.sense.kind == "supply" and BACK & set(s.forms[m.start]) and state in REAL:
+                    state = "ended"         # what ends is the loss of output
         for i, effect, kind in chain:
             if effect == "not":
                 if m.verb and i >= m.group:
@@ -806,7 +818,7 @@ class Reader:
         by = [c for p, a, b in m.parts if p == "by" for c in self.codes(s, a, b)]
         objects = self.codes(s, *m.obj) if m.verb else []
         toward = [c for p, a, b in m.parts if p in TOWARD for c in self.codes(s, a, b)]
-        spots = [c for p, a, b in m.parts if p in LOCATIVE for c in self.codes(s, a, b)]
+        spots = self.spots(s, draft, m)
         ruler = self.governor(s, draft, m)
         everyone = self.codes(s, 0, len(s.words)) + [c for c in s.context]
         speaker = set(self.speaking(s, draft))
@@ -827,7 +839,7 @@ class Reader:
             defender = own if not m.passive else by     # "Kuwait shoots down drones"
             others = [c for c in everyone if c not in defender]
             actor = [c for c in self.codes(s, *(m.subj if m.passive else m.obj)) if c in others][:1]
-            return actor or others[:0], defender[:1], (spots or defender)[:1]
+            return actor or [c for c in others if c not in speaker][:1], defender[:1], (spots or defender)[:1]
         if accused:
             target = [c for c in target if c not in accused] or [c for c in everyone if c not in accused]
             actor = accused
@@ -879,7 +891,7 @@ class Reader:
             if not target:
                 place = place or actor
         elif kind == "supply":
-            place = spots[:1]
+            place = spots[:1] or (own[:1] if self.has(s, ("goods_site",), [m.subj]) else [])
             actor = (own or ruler or everyone)[:1]
             target = [] if m.verb else target
             if place:
@@ -899,6 +911,8 @@ class Reader:
                 actor, target = target[:1], target[1:]
             if not target and kind in TWO_SIDED | {"sanction", "tariff", "trade_limit", "aid"}:
                 target = [c for c in everyone if c not in actor][:1]
+            if kind == "military_move" and not target:
+                target = [c for c in [*spots, *everyone] if c not in actor][:1]
             if kind in ("policy", "politics", "central_bank", "export_control"):
                 target = []
             if kind == "diplomacy":
@@ -906,6 +920,16 @@ class Reader:
             if kind in ("military_move", "aid"):
                 place = [c for c in spots if c not in actor][:1]
         return actor, target, place
+
+    def spots(self, s: Sentence, draft: Draft, m: Mention) -> list[str]:
+        """Countries behind "in", "near" and so on. "In a Houthi attack" is not a place."""
+        out: list[str] = []
+        for p, a, b in m.parts:
+            if p in LOCATIVE and p != "from" and not any(
+                    not o.verb and o is not m and a <= o.start < b and o.sense.kind in FORCE
+                    for o in draft.mentions):
+                out += [c for c in self.codes(s, a, b) if c not in out]
+        return out
 
     def accused(self, s: Sentence, m: Mention) -> list[str]:
         """In "Romania accuses Russia of attacking ships" the one who attacks is Russia."""
@@ -997,7 +1021,12 @@ class Reader:
                 a, t = self.noun_sides(s, o, "attack", [])
             actor = actor or a
             target = target or [c for c in t if c not in actor]
-            spots = spots or [c for p, x, y in o.parts if p in LOCATIVE for c in self.codes(s, x, y)]
+            spots = spots or self.spots(s, draft, o)
+        source = [c for o in draft.mentions if o.sense.kind == "attack" for p, x, y in o.parts
+                  if p == "from" for c in self.codes(s, x, y)]
+        actor = actor or [c for c in source if c not in target]     # "launched from Iraq"
+        if not actor and speaker and self.has(s, ("force",), [m.subj, m.obj]):
+            actor = [c for c in speaker if c not in target and c not in spots]
         actor = actor[:1]
         target = list(dict.fromkeys(target))
         claims = actor and actor[0] in speaker
@@ -1107,6 +1136,7 @@ ONE_HOUSE = re.compile(r"^(?!.*\b(?:Congress|both houses|into law)\b).*\b(?:US H
 PRONOUNS = (["it"], ["he"], ["she"], ["they"], ["we"], ["i"])
 DEFENDS = {"respond", "intercept", "repel", "down", "foil", "thwart", "counter", "neutralise",
            "neutralize"}
+BACK = {"resume", "restart", "recover", "restore", "reopen", "rebound"}
 LINKS = {"of", "over", "about", "for", "on", "to", "against", "from", "at"}
 PER_CENT = re.compile(r"(\d+(?:\.\d+)?)\s*(?:%|per ?cent|pct|pc\b)", re.I)
 

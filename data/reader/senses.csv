@@ -1,5 +1,6 @@
 words,pos,kind,state,subj,obj,any,none,weight
 # strike and its many senses
+strike,v,unrest,,labour,,,deal|gold,8
 strike,n,unrest,,,labour,,,6
 strike,n,unrest,,,,labour,war|weapon,5
 strike|general strike|hunger strike|walkout|industrial action|work stoppage|rail strike|port strike|bus strike|pilots strike|doctors strike,n,unrest,,,,general|walkout|stoppage|industrial|hunger|labour,weapon|air,5
@@ -11,6 +12,7 @@ strike|hit|clip|ram|collide with|crash into|plough into|slam into,v,accident,,ve
 strike|hit,v,accident,,plane|jet|aircraft|train|car|bus|truck|each other,vehicle|people|each other,,drone|missile|terror|fighter,7
 bird strike,n,accident,,,,,,7
 strike|hit|batter|lash|rock|jolt|shake|pummel|slam|pound|sweep|devastate|ravage|rattle|wreak,v,disaster,,nature,,,,6
+force|prompt|trigger|cause|leave|disrupt|close|shut|displace|delay|cancel|destroy|damage|cut,v,disaster,,nature,,,,5
 strike|hit|batter|lash|rock|jolt|shake|pummel|slam|pound|sweep|devastate|ravage|rattle|wreak,v,disaster,,,,nature,war|weapon|market|finance|computer,4
 hit|strike,v,outbreak,,disease,,,,5
 hit|strike,v,cyber,,computer,,,,6

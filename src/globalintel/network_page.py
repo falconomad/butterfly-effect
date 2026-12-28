@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 from collections import defaultdict
 from datetime import datetime, timedelta
@@ -48,6 +49,8 @@ def why_none(event: dict, words: list) -> str:
                 " there is none.")
     return ("No company in our data reports enough business there. Wider effects, for"
             " example on oil prices or on markets, are not measured by this rule.")
+
+OFFICIAL = re.compile(r"(?:\.gov|\.gov\.\w\w|\.mil|\.europa\.eu|\.gc\.ca)$")
 
 
 def links(event: dict) -> list[list[str]]:
@@ -90,6 +93,8 @@ def describe(events: dict[str, dict], news: list[dict], data: Path, now: datetim
         if key in latest:
             held |= {"head": latest[key]["title"], "pub": latest[key]["independent_sources"]
                      } | press(latest[key])
+        if any(OFFICIAL.search(urlsplit(s["url"]).netloc) for s in about.get("sources", [])):
+            held["lvl"] = 1    # the measure itself has official papers, whatever the news says
 
 
 def age(event: dict, field: str, now: datetime) -> timedelta:

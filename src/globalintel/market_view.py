@@ -63,8 +63,8 @@ OPEN, CLOSE, EARLY = time(9, 30), time(16, 0), time(13, 0)
 EARLY_MINUTES = 30  # less trading than this after the news is too early
 ROOM = pd.Timedelta(hours=2)  # the window ends at the first close with this much trading before it
 FRESH = pd.Timedelta(minutes=60)  # how old a price may be and still count as "just before"
-NOTE = ("Other news can be the cause. This is what prices did, not proof of a link. On about 4 of 10 "
-        "ordinary days at least one group looks clear by chance.")  # results.json, size_words
+NOTE = ("Other news can be the cause. This is what prices did, not proof of a link. On about 4 of "
+        "10 ordinary days at least one group looks clear by chance.")  # results.json, size_words
 
 
 # ---------------------------------------------------------------- sensitivity
@@ -191,8 +191,9 @@ def window(news: pd.Timestamp) -> dict:
     before = c[c["close"] <= news].iloc[-1]
     after = c[c["close"] > news]
     long = after[after["close"] - after["open"].clip(lower=news) >= ROOM]
+    end = long.iloc[0]["close"]
     return {"last_close": before["close"], "last_open": before["open"], "first": after.iloc[0],
-            "end": long.iloc[0]["close"], "sessions": after[after["close"] <= long.iloc[0]["close"]],
+            "end": end, "sessions": after[after["close"] <= end],
             "in_session": bool(after.iloc[0]["open"] <= news)}
 
 

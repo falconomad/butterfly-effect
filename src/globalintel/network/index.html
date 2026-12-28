@@ -363,7 +363,7 @@ function pressBox(x) {   // attention only: it never changes a score
   if (!x || !x.press) return "";
   const p = x.press, dl = make("dl", "facts"), many = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   const pace = p.speed === null ? "Too few reports to tell" : p.speed >= 60 ? "Growing" : p.speed <= 40 ? "Slowing" : "Steady";
-  for (const [k, v] of [["Coverage", pace], ["Publishers, last 24 hours", `${p.now}, before that ${p.before}`], ["Publishers come from", p.lands === 1 ? "1 country" : p.lands ? `${p.lands} countries` : "unknown"], ["In the news", `${many(p.days, "day")} of ${p.of}`]]) dl.append(make("div", "", make("dt", "", k), make("dd", "", v)));
+  for (const [k, v] of [["Coverage", pace], ["News sites, last 24 hours", `${p.now} (day before: ${p.before})`], ["News sites come from", p.lands === 1 ? "1 country" : p.lands ? `${p.lands} countries` : "unknown"], ["In the news", `${many(p.days, "day")} of ${p.of}`]]) dl.append(make("div", "", make("dt", "", k), make("dd", "", v)));
   return make("section", "", h(2, "How the press follows it"), soft("This is attention, not damage. It does not change any score."), dl);
 }
 function eventPage(eid) {

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Butterfly Effect network</title>
+<meta name="claude:search" content="A simple dashboard that gives each S&amp;P 500 company one score from 0 to 100 for current world events, and draws a network of the events that reach it through duties, countries and raw materials. Pick a company or an event. Not a probability and not a price forecast.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..750&amp;display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0f181b); --panel: light-dark(#eef4f3, #17252a);
+  --ink: light-dark(#10211f, #e9f1f0); --soft: light-dark(#48605e, #a5bab8);
+  --hair: light-dark(#d3dfdd, #2b3d42); --link: light-dark(#0b5a63, #7fd3da);
+  --edge: light-dark(#6f8784, #75908e);
+  --cost: light-dark(#c2410c, #e0682a); --gain: light-dark(#1d6fd8, #3f8be8);
+  --sea: light-dark(#0c4049, #0b2f36); --sea-2: light-dark(#15535d, #12414a);
+  --sea-soft: #c3dcdc; --bad: #ef7a3c; --good: #63a7f6;
+}
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--ink); overflow-wrap: break-word;
+  font: 16px/1.5 "Hanken Grotesk", system-ui, -apple-system, sans-serif }
+h1, h2 { line-height: 1.15; letter-spacing: -.012em; margin: 0; text-wrap: balance }
+h1 { font-size: 1.125rem; font-weight: 650 } h2 { font-size: 1.25rem; font-weight: 700 }
+p { margin: 6px 0; max-width: 66ch }
+button, input, select { font: inherit; color: inherit } button { cursor: pointer }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 6px }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px }
+.soft { color: var(--soft); font-size: .9375rem } .num { font-variant-numeric: tabular-nums }
+header { padding: 14px 0 10px }
+.pick { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; margin-top: 10px }
+.pick label { display: grid; gap: 3px; font-size: .875rem; color: var(--soft) }
+.pick input, .pick select { height: 46px; width: 100%; padding: 0 12px; font-size: 1rem; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--edge); border-radius: 10px }
+.top { padding-block: 14px 18px; display: grid; gap: 12px }
+.who { font-size: 1.5rem }
+.score { display: flex; align-items: baseline; gap: 10px }
+.score b { font-size: 3.75rem; line-height: 1; font-weight: 700; letter-spacing: -.03em }
+.scale { position: relative; height: 12px; border-radius: 6px; margin: 8px 0 44px;
+  background: linear-gradient(90deg, var(--cost), light-dark(#e3e9e8, #33464b) 50%, var(--gain)) }
+.scale i { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; border-radius: 3px;
+  background: var(--ink); box-shadow: 0 0 0 2px var(--bg) }
+.scale u { position: absolute; top: 15px; height: 3px; background: var(--ink); opacity: .55; border-radius: 2px }
+.scale span { position: absolute; top: 20px; font-size: .8125rem; color: var(--soft) }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin: 0 }
+.facts dt { font-size: .875rem; color: var(--soft) } .facts dd { margin: 0; font-weight: 650 }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px }
+.net { background: var(--sea); color: #fff; padding: 18px 0 16px }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--sea-soft); font-size: .875rem; margin: 6px 0 12px }
+.key i { display: inline-block; width: 20px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle }
+.graph { position: relative; display: grid; grid-template-columns: 41% 26% auto; column-gap: 8%; align-items: center }
+.graph svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
+.col { display: grid; gap: 8px; position: relative; z-index: 1 }
+.col.mid, .col.end { gap: 18px }
+.node { text-align: left; width: 100%; min-height: 44px; padding: 6px 9px; line-height: 1.25; font-size: .875rem;
+  color: #fff; background: var(--sea-2); border: 1px solid transparent; border-radius: 10px }
+.node small { display: block; color: var(--sea-soft); font-size: .8125rem }
+.mid .node { border-radius: 22px; text-align: center; padding: 6px 8px }
+.end .node { text-align: center; font-weight: 650 } .end .node.big { padding: 14px 2px; font-size: 1rem }
+.end .node { white-space: nowrap; padding-inline: 2px }
+.node[aria-pressed=true] { background: #fff; color: #10211f } .node[aria-pressed=true] small { color: #48605e }
+.dim { opacity: .28 }
+/* On a phone: a tree from top to bottom, so every name has the full width. */
+.graph.tree { display: block } .tree .dim { opacity: .5 }
+.tree .node { position: relative; z-index: 1; font-size: .9375rem; padding: 8px 12px }
+.tree .root { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; font-weight: 650; font-size: 1.0625rem; border-color: var(--sea-soft) }
+.tree .root small { font-size: .9375rem; flex: none } .tree .group { margin: 12px 0 0 36px }
+.tree .hub { border-radius: 22px; padding-inline: 16px; font-weight: 650 } .tree .hub small { font-weight: 400 }
+.tree .hub[aria-expanded] { padding-right: 40px }
+.tree .hub[aria-expanded]::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg) }
+.tree .hub[aria-expanded=true]::after { margin-top: -2px; transform: rotate(225deg) }
+.tree .leaves { display: grid; gap: 8px; margin: 8px 0 0 36px }
+.tree .pairs { grid-template-columns: 1fr 1fr; gap: 8px 44px; margin: 10px 0 0 -36px } .tree .pairs .node { font-weight: 650 } .tree .pairs small { font-weight: 400 }
+.tree.wide .group { margin-left: 0 } .tree.wide .hub { display: block; width: auto; min-width: 50%; margin-inline: auto; text-align: center } .tree.wide .pairs { margin-left: 0 }
+.tree .say { position: relative; z-index: 1; min-height: 0; margin: 0; background: #fff; color: #10211f } .tree .say p + p { color: #48605e }
+.tree .group > .say { margin-top: 8px }
+path { fill: none; stroke-linecap: round; transition: opacity .15s }
+.say { min-height: 5.2em; margin: 14px 0 0; padding: 10px 12px; background: var(--sea-2); border-radius: 10px; font-size: .9375rem }
+.say p { margin: 0; max-width: 80ch } .say p + p { color: var(--sea-soft); margin-top: 3px }
+.more { margin-top: 10px; min-height: 44px; padding: 0 14px; color: #fff; background: none; border: 1px solid var(--sea-soft); border-radius: 10px }
+section { padding: 24px 0 4px }
+ul.plain { list-style: none; padding: 0; margin: 8px 0 }
+ul.plain li { padding: 10px 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 1fr auto; gap: 2px 14px }
+ul.plain li p { grid-column: 1 / -1; margin: 0 }
+.bars { margin-top: 14px; display: flex; align-items: flex-end; height: 96px; gap: 2px; border-bottom: 1px solid var(--edge) }
+.bars i { flex: 1; background: var(--edge); border-radius: 3px 3px 0 0; min-height: 0 }
+.bars i.on { background: var(--ink) }
+.ends { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--soft); margin-top: 4px }
+.two { display: grid; gap: 12px }
+.two button { display: flex; justify-content: space-between; width: 100%; min-height: 44px; align-items: center; gap: 10px;
+  text-align: left; background: none; border: 0; border-top: 1px solid var(--hair); padding: 6px 0 }
+.two h3 { margin: 8px 0 4px; font-size: 1rem }
+details { border-top: 1px solid var(--hair); padding: 10px 0 } summary { cursor: pointer; font-weight: 650; min-height: 32px }
+footer { padding: 12px 0 40px }
+@media (min-width: 760px) {
+  .pick { grid-template-columns: 1fr 1fr } .top { grid-template-columns: 1.1fr 1fr; gap: 12px 48px; align-items: center }
+  .two { grid-template-columns: 1fr 1fr; gap: 40px } .node { font-size: .9375rem }
+  .graph { grid-template-columns: 40% 22% auto; column-gap: 11% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow { stroke-dasharray: 2 14; animation: run 1.6s linear infinite }
+  @keyframes run { to { stroke-dashoffset: -16 } }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Butterfly Effect network</h1>
+  <div class="pick">
+    <label>Company<input id="company" list="names" autocomplete="off" placeholder="Name or ticker"></label>
+    <label>Or an event<select id="event"></select></label>
+  </div>
+  <datalist id="names"></datalist>
+</div></header>
+<main>
+  <div class="wrap top" id="top"><p>Loading.</p></div>
+  <div class="net"><div class="wrap">
+    <h2 id="nettitle"></h2>
+    <div class="key"><span><i style="background:var(--bad)"></i>Bad for the company</span><span><i style="background:var(--good)"></i>Good for it</span><span>Thicker means larger</span><span id="hint"></span></div>
+    <div class="graph" id="graph"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <button class="more" id="more" hidden></button>
+  </div></div>
+  <div class="wrap">
+    <section id="nextbox"><h2>What could come next</h2><p class="soft">Not in the score, because it is not in force or only a possibility. We do not say how likely it is.</p><ul class="plain" id="next"></ul></section>
+    <section><h2>All companies</h2><div class="bars" id="bars" role="img"></div><div class="ends"><span>0 heavy pressure</span><span>50</span><span>strong support 100</span></div>
+      <div class="two" id="two"></div></section>
+    <section><h2>How the score is made</h2>
+      <details><summary>The rule</summary><p>Each event is turned into a share of the company's yearly sales, good or bad. Duties, oil and freight have figures from trade tables and company reports. News has a rough rule. The good and the bad side are added up and put on a scale. 50 is neutral.</p></details>
+      <details><summary>When events overlap</summary><p>Duties in force leave each other's goods out, so they can be added. News of the same kind in the same place counts in full once, then half, then a quarter. News on something that already has figures is not counted again.</p></details>
+      <details><summary>What it is not</summary><p>It is not a probability and not a forecast of the share price. We have not yet shown that it predicts profits. Word rules read the news, without AI. They miss most news and can misread some.</p></details>
+    </section>
+    <footer class="soft" id="foot"></footer>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const pct = v => !v ? "none" : (v >= 1 ? v.toFixed(1) : v >= .1 ? v.toFixed(2) : v >= .001 ? v.toFixed(3) : "under 0.001") + "%";
+const GOODS = { import_duty: "Import duties", input_price: "Dearer raw materials", freight: "Dearer sea freight", export_limit: "Fewer sales abroad", foreign_sales_limit: "Fewer sales abroad", supply_loss: "Lost supply", interest_rate: "Interest rates", currency: "The dollar", demand: "Changed orders" };
+let S, byTicker = {}, all = false, now = null;
+const parts = {};
+const get = async f => { const r = await fetch(f); if (!r.ok) throw Error(f); return r.json(); };
+
+function nodeName(id) {
+  const [kind, name] = [id.slice(0, id.indexOf(":")), id.slice(id.indexOf(":") + 1)];
+  if (kind === "country") return S.countries[name] || name;
+  if (kind === "company") return byTicker[name] ? byTicker[name][1] : name;
+  if (kind === "mechanism") return GOODS[name] || name;
+  const t = name.replace(/_/g, " "); return t[0].toUpperCase() + t.slice(1);
+}
+function verdict(s) {
+  return s == null ? "We know too little for a score" : s < 25 ? "Heavy pressure" : s < 42 ? "Under pressure" : s <= 58 ? "Close to neutral" : s <= 75 ? "Supported" : "Strongly supported";
+}
+
+/* The network: columns of buttons, with curves drawn between their edges. */
+const phone = matchMedia("(max-width: 719px)");
+let again = null, open = null;
+phone.onchange = () => again && again();
+function draw(cols, edges, say, root) {
+  again = () => draw(cols, edges, say, root);
+  $("say").hidden = phone.matches; $("hint").textContent = !phone.matches ? "" : root === "end" ? "Tap a box to see why" : "Tap a company to open it";
+  if (phone.matches) return tree(cols, edges, say, root);
+  const g = $("graph"); g.className = "graph"; g.replaceChildren();
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true"); g.append(svg);
+  const made = {}; let chosen = null;
+  cols.forEach((nodes, i) => {
+    const c = el("div", null, "col " + ["", "mid", "end"][i]);
+    for (const n of nodes) {
+      const b = el("button", n.name, "node" + (n.big ? " big" : "")); b.type = "button";
+      if (n.note) b.append(el("small", n.note));
+      b.setAttribute("aria-pressed", "false");
+      b.onclick = () => { if (n.go) return n.go(); chosen = chosen === n.id ? null : n.id; mark(); };
+      made[n.id] = b; c.append(b);
+    }
+    g.append(c);
+  });
+  const top = Math.max(...edges.map(e => Math.max(e.up, e.down)), 1e-9);
+  const lines = [];
+  function lay() {
+    svg.replaceChildren(); lines.length = 0;
+    const box = g.getBoundingClientRect();
+    for (const e of edges) {
+      const a = made[e.from].getBoundingClientRect(), b = made[e.to].getBoundingClientRect();
+      const x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top, x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top, m = (x1 + x2) / 2;
+      const both = e.up && e.down;
+      for (const [v, color, off] of [[e.down, "var(--bad)", both ? 3 : 0], [e.up, "var(--good)", both ? -3 : 0]]) {
+        if (!v) continue;
+        const w = 1.5 + 8 * Math.sqrt(v / top), d = `M${x1} ${y1 + off} C${m} ${y1 + off} ${m} ${y2 + off} ${x2} ${y2 + off}`;
+        const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.style.stroke = color; p.style.strokeWidth = w; p.style.opacity = .8;
+        const f = document.createElementNS(NS, "path"); f.setAttribute("d", d); f.setAttribute("class", "flow"); f.style.stroke = "#fff"; f.style.strokeWidth = Math.min(2, w); f.style.opacity = .55;
+        svg.append(p, f); lines.push([p, e, .8], [f, e, .55]);
+      }
+    }
+    mark();
+  }
+  function mark() {
+    const on = new Set(), keep = e => !chosen || e.ids.some(i => ids.has(i));
+    const ids = new Set(edges.filter(e => e.from === chosen || e.to === chosen).flatMap(e => e.ids));
+    for (const e of edges) if (keep(e)) on.add(e.from).add(e.to);
+    for (const [id, b] of Object.entries(made)) { b.classList.toggle("dim", !!chosen && !on.has(id)); b.setAttribute("aria-pressed", String(id === chosen)); }
+    for (const [p, e, o] of lines) p.style.opacity = keep(e) ? o : .08;
+    $("say").replaceChildren(...say(chosen).map(t => el("p", t)));
+  }
+  watch(g, lay);
+}
+let watcher = null;
+function watch(g, lay) { if (watcher) watcher.disconnect(); watcher = new ResizeObserver(lay); watcher.observe(g); lay(); }
+
+/* The same network for a phone. The root is the company, or the event. Below it are the steps, and below
+   each step what goes through it. A company opens with its largest steps unfolded. */
+function tree(cols, edges, say, root) {
+  const wide = root === "start", g = $("graph"); g.className = "graph tree" + (wide ? " wide" : ""); g.replaceChildren();
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true"); g.append(svg);
+  const top = (wide ? cols[0] : cols[2])[0], leaves = new Map((wide ? cols[2] : cols[0]).map(n => [n.id, n]));
+  const size = e => e.up + e.down, made = {}, holds = {}; let chosen = null, lines = [];
+  const groups = cols[1].map(n => ({ ...n, stem: edges.find(e => (wide ? e.to : e.from) === n.id && (wide ? e.from : e.to) === top.id),
+    kids: edges.filter(e => (wide ? e.from : e.to) === n.id && leaves.has(wide ? e.to : e.from)).sort((a, b) => size(b) - size(a)) })).sort((a, b) => size(b.stem) - size(a.stem));
+  if (!open || open.root !== top.id) {
+    open = new Set(); open.root = top.id; let shown = 0;
+    for (const h of groups) { if (shown && shown + h.kids.length > 5) break; open.add(h.id); shown += h.kids.length; }
+  }
+  const box = el("div", null, "say"); box.setAttribute("aria-live", "polite");
+  const node = (n, cls, note) => {
+    const b = el("button", null, "node " + cls); b.type = "button"; b.append(el("span", n.name)); if (note) b.append(el("small", note));
+    b.setAttribute("aria-pressed", "false"); made[n.id] = b; return b;
+  };
+  const amount = e => [e.down && "bad " + pct(e.down), e.up && "good " + pct(e.up)].filter(Boolean).join(", ");
+  const pick = id => { chosen = chosen === id ? null : id; mark(); };
+  const first = node(top, "root", top.note); first.onclick = () => { chosen = null; mark(); }; g.append(first);
+  for (const h of groups) {
+    const d = el("div", null, "group"), n = h.kids.length;
+    const b = node(h, "hub", wide ? null : `${n > 1 ? n + " events meet here, " : ""}${amount(h.stem)}`), k = el("div", null, "leaves" + (wide ? " pairs" : ""));
+    d.append(b, k); g.append(d); holds[h.id] = d;
+    for (const e of h.kids) { const leaf = leaves.get(wide ? e.to : e.from), c = node(leaf, "leaf", leaf.note); c.onclick = () => leaf.go ? leaf.go() : pick(leaf.id); k.append(c); }
+    if (wide) { b.onclick = () => pick(h.id); continue; }
+    const fold = () => { k.hidden = !open.has(h.id); b.setAttribute("aria-expanded", String(!k.hidden)); };
+    b.onclick = () => { if (open.has(h.id)) { open.delete(h.id); chosen = null; } else { open.add(h.id); chosen = h.id; } fold(); lay(); };
+    fold();
+  }
+  const most = Math.max(...edges.map(e => Math.max(e.up, e.down)), 1e-9), mixed = edges.some(e => e.up) && edges.some(e => e.down);
+  function lay() {
+    svg.replaceChildren(); lines = [];
+    const o = g.getBoundingClientRect(), at = id => { const r = made[id].getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, y: (r.top + r.bottom) / 2 - o.top }; };
+    const curve = (e, up, down, child) => {   // from the lower box up to the one above it, or the other way
+      const a = at(up), c = at(child);
+      for (const [v, color, side] of [[e.down, "var(--bad)", -1], [e.up, "var(--good)", 1]]) {
+        if (!v) continue;
+        const w = 1.5 + 7 * Math.sqrt(v / most), off = mixed ? side * 5 : 0;
+        const x = wide ? o.width / 2 + off : a.l + 18 + off, end = wide && !down ? null : c.l < x ? c.r : c.l, y = c.y + off, turn = Math.min(14, Math.abs((end ?? x) - x));
+        const d = end == null ? [[x, a.b], [x, c.t]] : [[x, a.b], [x, y - turn], [x, y], [x + Math.sign(end - x) * turn, y], [end, y]];
+        const q = wide ? d : d.slice().reverse();
+        const path = q.length === 2 ? `M${q[0]}L${q[1]}` : `M${q[0]}L${q[1]}Q${q[2]} ${q[3]}L${q[4]}`;
+        for (const [cls, stroke, width, see] of [["", color, w, 1], ["flow", "#fff", Math.min(2, w), .55]]) {
+          const p = document.createElementNS(NS, "path"); p.setAttribute("d", path); p.setAttribute("class", cls); p.style.stroke = stroke; p.style.strokeWidth = width;
+          svg.append(p); lines.push([p, e, see]);
+        }
+      }
+    };
+    for (const h of [...groups].reverse()) { curve(h.stem, top.id, false, h.id); if (wide || open.has(h.id)) for (const e of h.kids) curve(e, h.id, true, wide ? e.to : e.from); }
+    mark(true);
+  }
+  function mark(still) {
+    const ids = new Set(edges.filter(e => e.from === chosen || e.to === chosen).flatMap(e => e.ids)), keep = e => !chosen || e.ids.some(i => ids.has(i)), on = new Set();
+    for (const e of edges) if (keep(e)) on.add(e.from).add(e.to);
+    for (const [id, b] of Object.entries(made)) { b.classList.toggle("dim", !!chosen && !on.has(id)); b.setAttribute("aria-pressed", String(id === chosen)); }
+    for (const [p, e, o] of lines) p.style.opacity = keep(e) ? o : .12;
+    if (still && box.isConnected && box.of === chosen) return;
+    box.of = chosen; box.replaceChildren(...say(chosen).map(t => el("p", t)));
+    if (chosen && !wide) made[chosen].after(box); else box.remove();
+  }
+  watch(g, lay);
+}
+function join(list) {
+  const out = {};
+  for (const e of list) { const k = e.from + ">" + e.to, h = out[k] ||= { from: e.from, to: e.to, up: 0, down: 0, ids: [] }; h.up += e.up; h.down += e.down; h.ids.push(e.id); }
+  return Object.values(out);
+}
+
+async function company(t) {
+  const row = byTicker[t]; if (!row) return;
+  const mine = now = {}; 
+  if (!parts[row[4]]) parts[row[4]] = await get(`cards/${row[4]}.json`);
+  if (mine !== now) return;
+  const c = parts[row[4]][t];
+  $("company").value = `${row[1]} (${t})`; $("event").value = "";
+  const left = el("div"), right = el("div");
+  left.append(el("h2", row[1], "who"), el("p", `${t}, ${row[2]}`, "soft"));
+  const s = el("p", null, "score"); s.append(el("b", c.score ?? "?", "num"), el("span", verdict(c.score))); left.append(s);
+  if (c.score != null) {
+    const bar = el("div", null, "scale"); bar.setAttribute("role", "img"); bar.setAttribute("aria-label", `Score ${c.score} of 100, range ${c.score_low} to ${c.score_high}`);
+    const u = el("u"); u.style.left = c.score_low + "%"; u.style.width = c.score_high - c.score_low + "%";
+    const i = el("i"); i.style.left = c.score + "%"; const a = el("span", "0 pressure"), m = el("span", "50"), z = el("span", "support 100");
+    m.style.cssText = "left:50%;transform:translateX(-50%)"; z.style.right = 0; bar.append(u, i, a, m, z); right.append(bar);
+    const f = el("dl", null, "facts"), add = (k, v, color) => { const d = el("div"), dt = el("dt"); if (color) { const o = el("span", null, "dot"); o.style.background = color; dt.append(o); } dt.append(k); d.append(dt, el("dd", v, "num")); f.append(d); };
+    add("Bad side, share of sales", pct(c.negative.pct_sales), "var(--cost)"); add("Good side, share of sales", pct(c.positive.pct_sales), "var(--gain)");
+    add("Range", `${c.score_low} to ${c.score_high}`); add("Better placed than", `${c.better_than_pct}% of companies`);
+    add("Without news", c.score_without_news ?? "no figures"); add("How sure", c.confidence === "medium" ? "Medium" : "Low");
+    if (c.change != null) add("Since the last run", (c.change > 0 ? "+" : "") + c.change);
+    right.append(f);
+  }
+  $("top").replaceChildren(left, right);
+  $("nettitle").textContent = c.drivers_total ? `${c.drivers_total} events reach ${row[1]}` : `We found no event that reaches ${row[1]}`;
+  const shown = all ? c.drivers : c.drivers.slice(0, 8), end = "company:" + t, mids = new Map(), edges = [];
+  for (const d of shown) {
+    const p = d.path, mid = p.length > 2 ? p[p.length - 2] : p[0];
+    mids.set(mid, (mids.get(mid) || 0) + 1);
+    edges.push({ from: d.id, to: mid, up: d.up, down: d.down, id: d.id }, { from: mid, to: end, up: d.up, down: d.down, id: d.id });
+  }
+  draw([shown.map(d => ({ id: d.id, name: d.t, note: (d.up > d.down ? "good " : "bad ") + pct(Math.max(d.up, d.down)) })),
+    [...mids].map(([id, n]) => ({ id, name: nodeName(id), note: n > 1 ? n + " events meet here" : null })), [{ id: end, name: t, note: c.score == null ? "" : "score " + c.score, big: true }]],
+    join(edges), id => {
+      const d = shown.find(d => d.id === id);
+      if (d) return [`${d.why.replace(/\.?$/, ".")} ${d.up > d.down ? "Good" : "Bad"} for about ${pct(Math.max(d.up, d.down))} of a year's sales.` + (d.part < 1 ? ` Counted at ${100 * d.part}%, because similar news is counted already.` : ""), `${d.basis}. ${d.sure === "medium" ? "Medium" : "Low"} confidence.` + (d.path.length > 2 ? ` Path: ${d.path.map(nodeName).join(", then ")}.` : "")];
+      if (id && id !== end) { const h = shown.filter(d => d.path.includes(id)); return [`${h.length} ${h.length > 1 ? "events reach" : "event reaches"} ${row[1]} through this: ${nodeName(id)}.`, `Together bad for ${pct(h.reduce((a, d) => a + d.down, 0))} and good for ${pct(h.reduce((a, d) => a + d.up, 0))} of a year's sales.`]; }
+      return ["Tap an event or a step to see how it reaches the company."];
+    }, "end");
+  const rest = c.drivers.length - 8; $("more").hidden = rest <= 0; $("more").textContent = all ? "Show the largest only" : `Show ${rest} smaller events`;
+  $("more").onclick = () => { all = !all; company(t); };
+  $("nextbox").hidden = !c.next.length;
+  $("next").replaceChildren(...c.next.map(n => { const li = el("li"); li.append(el("b", n.title), el("span", n.score_if == null ? "" : `score would be ${n.score_if}`, "num"), el("p", `${n.status}. ${n.why.replace("Not in force. It is not in the score.", "")}`, "soft")); return li; }));
+  bars(c.score); history.replaceState(null, "", "#" + t);
+}
+
+function event(id) {
+  const e = S.events[id]; if (!e) return; now = {};
+  $("company").value = ""; $("event").value = id;
+  const left = el("div"); left.append(el("h2", e.t, "who"), el("p", `Reaches ${e.n} of ${S.companies.length} companies in our data. The ${e.hit.length} largest effects are shown.`, "soft"));
+  $("top").replaceChildren(left); $("nettitle").textContent = "Who it reaches"; $("nextbox").hidden = true; $("more").hidden = true;
+  const mids = new Set(), edges = [];
+  for (const [t, up, down, path] of e.hit) { const mid = path.length > 2 ? path[path.length - 2] : path[0]; mids.add(mid); edges.push({ from: id, to: mid, up, down, id: t }, { from: mid, to: "company:" + t, up, down, id: t }); }
+  draw([[{ id, name: e.t }], [...mids].map(m => ({ id: m, name: nodeName(m) })), e.hit.map(([t, up, down]) => ({ id: "company:" + t, name: t, note: (up > down ? "good " : "bad ") + pct(Math.max(up, down)), go: () => { all = false; company(t); scrollTo({ top: 0 }); } }))],
+    join(edges), () => ["Tap a company to open it. The figure is the effect as a share of a year's sales."], "start");
+  bars(null); history.replaceState(null, "", "#event-" + id);
+}
+
+function bars(mark) {
+  const n = Array(25).fill(0), bin = s => Math.min(24, Math.floor(s / 4));
+  for (const c of S.companies) if (c[3] != null) n[bin(c[3])]++;
+  const top = Math.max(...n);
+  $("bars").replaceChildren(...n.map((v, i) => { const b = el("i"); b.style.height = 100 * v / top + "%"; b.title = `Score ${i * 4} to ${i * 4 + 3}: ${v} companies`; if (mark != null && i === bin(mark)) b.className = "on"; return b; }));
+  $("bars").setAttribute("aria-label", "How many companies have which score. Most lie between 25 and 45." + (mark != null ? " The dark bar holds this company." : ""));
+}
+
+(async () => {
+  try { S = await get("start.json"); } catch { $("top").replaceChildren(el("p", "The data could not be loaded. Please try again later.")); return; }
+  for (const c of S.companies) { byTicker[c[0]] = c; const o = el("option"); o.value = `${c[1]} (${c[0]})`; $("names").append(o); }
+  $("event").append(new Option("Choose an event", ""), ...Object.entries(S.events).sort((a, b) => b[1].n - a[1].n).map(([id, e]) => new Option(`${e.t} (${e.n})`, id)));
+  const find = v => { const q = v.trim().toLowerCase(), m = /\(([^)]+)\)$/.exec(v.trim()); return (m && byTicker[m[1]]) || byTicker[q.toUpperCase()] || (q.length > 2 && S.companies.find(c => c[1].toLowerCase().startsWith(q))); };
+  $("company").onchange = e => { const c = find(e.target.value); if (c) { all = false; company(c[0]); e.target.blur(); } else if (e.target.value) $("top").replaceChildren(el("p", "This is not in our list of S&P 500 companies.")); };
+  $("company").onfocus = e => e.target.select(); $("event").onchange = e => e.target.value && event(e.target.value);
+  const known = S.companies.filter(c => c[3] != null).sort((a, b) => a[3] - b[3] || (a[0] < b[0] ? -1 : 1));
+  for (const [title, list] of [["Most pressure", known.slice(0, 6)], ["Most support", known.slice(-6).reverse()]]) {
+    const d = el("div"); d.append(el("h3", title));
+    for (const c of list) { const b = el("button"); b.type = "button"; b.append(el("span", c[1]), el("b", c[3], "num")); b.onclick = () => { all = false; company(c[0]); scrollTo({ top: 0 }); }; d.append(b); }
+    $("two").append(d);
+  }
+  const at = new Date(S.at), v = S.coverage;
+  $("foot").textContent = `Made ${at.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Berlin" })}, Berlin time. ${v.news_read} news events read, ${v.news_that_reach_a_company} of them reach a company by our rules, and ${v.measures_counted} measures in force are counted. News: GDELT Project (gdeltproject.org) and official sites.`;
+  if (Date.now() - at > 36 * 36e5) $("foot").prepend(el("b", "This data is old. "));
+  const go = decodeURIComponent(location.hash.slice(1));
+  if (go.startsWith("event-") && S.events[go.slice(6)]) event(go.slice(6)); else company(byTicker[go] ? go : "AAPL");
+})();
+</script>
+</body>
+</html>

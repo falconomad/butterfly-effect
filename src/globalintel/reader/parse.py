@@ -134,10 +134,7 @@ class Reader:
 
     def read(self, titles: list[str]) -> list[list[Frame]]:
         """The frames of each title, the main one first. Never empty: at least kind "other"."""
-        drafts = list(self.drafts(titles))
-        if self.second is None:
-            return [d.frames for d in drafts]
-        return self.second.settle(self, drafts)
+        return [self.second.judge(d) if self.second else d.frames for d in self.drafts(titles)]
 
     def drafts(self, titles: Iterable[str]) -> Iterable[Draft]:
         from spacy.tokens import Doc
@@ -563,6 +560,7 @@ class Reader:
         root = self.first_verb(s, told)
         chain = self.operators_of(s, clause, m)
         path = "noun"
+        m.chain = tuple(e for _, e, _ in chain)
         if m.verb:
             if m.start == root:
                 points += 3
@@ -595,6 +593,8 @@ class Reader:
             points -= 1.5       # "tariff nation", "flood victims": it only describes another noun
         if m.end - m.start > 1:
             points += 0.5
+        if "react" in m.chain and m.sense.kind not in FORCE | {"cyber"}:
+            points -= 3.0       # "accuses Trump of using tariffs": the words are the news
         if m.sense.kind in ("attack", "cyber") and m.sense.weight >= 5 and self.accused(s, m):
             points = max(points, 9.0)       # the accusation is only the way in which it is told
         m.points, m.path = points, path
@@ -638,6 +638,9 @@ class Reader:
                 g -= 1
             if self.tense(s, g, root, clause, "") == "possible":
                 state = "possible"
+        if m.verb and s.fine[m.start] == "VBG" and state in REAL and any(
+                {"see", "expect", "predict"} & set(s.forms[k]) for k, _, kind in chain if kind == "v"):
+            state = "possible"      # "Goldman sees Brent easing"
         if state in REAL and any("past" == e for k in range(m.end, clause.end) if s.tags[k] == "V"
                                  for _, e in self.operators["v"].at(s.forms, k)[:1]):
             state = "past"          # "family hurt in airport attack returns home"
@@ -793,11 +796,15 @@ class Reader:
             effects = [e.strip("/") for e in m.chain]
             state = "happened" if state == "threatened" or "threat" in effects else "possible"
             kind = "threat"
+        elif kind == "threat" and "warn" in s.forms[m.start] and any(
+                p in ("of", "about", "over") for p, _, _ in m.parts) and not self.codes(s, *m.obj)[1:] \
+                and self.has(s, ("attack", "strike", "war", "invasion"), [x[1:] for x in m.parts]):
+            state = "possible"      # a warning that somebody else may attack
         elif kind == "diplomacy" and m.verb and state in REAL:
             a, b = self.codes(s, *m.subj), self.codes(s, *m.obj)
             if a and b and set(a) == set(b):
                 kind = "politics"       # "Shah slams Gandhi": both are at home in one country
-        elif kind in LEGAL and state == "decided" and ONE_HOUSE.search(s.text):
+        elif kind in LEGAL and m.verb and state in ("decided", "happened") and ONE_HOUSE.search(s.text):
             state = "planned"       # one house alone does not make a law
         elif kind == "clash" and state == "possible":
             kind = "threat"
@@ -875,6 +882,10 @@ class Reader:
                 place, actor, target = (list(s.context) + everyone)[:1], [], []
             else:
                 actor, target = (own or everyone)[:1], []
+        elif kind == "route_closed" and "blockade" not in s.forms[m.end - 1] and (other := next((
+                o for o in draft.mentions if "blockade" in s.forms[o.end - 1]
+                and o.sense.kind == kind and not o.verb), None)):
+            return self.sides(draft, other, kind)
         elif kind == "route_closed":
             actor = [c for c in (ruler or actor or by) if c][:1]
             under = [x.codes[0] for x in s.names if x.end == m.start and x.type == "country"
@@ -925,6 +936,8 @@ class Reader:
         """Countries behind "in", "near" and so on. "In a Houthi attack" is not a place."""
         out: list[str] = []
         for p, a, b in m.parts:
+            if out:
+                break       # the nearest place. It can be a list: "off Oman, Iraq and the UAE"
             if p in LOCATIVE and p != "from" and not any(
                     not o.verb and o is not m and a <= o.start < b and o.sense.kind in FORCE
                     for o in draft.mentions):
@@ -1022,6 +1035,9 @@ class Reader:
             actor = actor or a
             target = target or [c for c in t if c not in actor]
             spots = spots or self.spots(s, draft, o)
+        if not target and m.verb and any(s.low[k] in ("it", "its") for p, x, y in [
+                ("", *m.obj), *m.parts] for k in range(x, y)):
+            target = list(speaker)[:1]      # "Kuwait says drones were launched at it"
         source = [c for o in draft.mentions if o.sense.kind == "attack" for p, x, y in o.parts
                   if p == "from" for c in self.codes(s, x, y)]
         actor = actor or [c for c in source if c not in target]     # "launched from Iraq"
@@ -1044,9 +1060,9 @@ class Reader:
             target = rest[:1] if actor else []
         if kind == "clash" and not target:
             target = [c for c in everyone if c not in actor][:1]
-        target = target[:2]
+        target = target[:3]
         place = [c for c in spots if c not in speaker or c in target or not claims] or target
-        place = place[:1] if kind != "threat" else []
+        place = place[:3] if kind != "threat" else []
         if CRIMEA.search(s.text) and actor == ["UA"]:
             target, place = ["RU"], ["UA"]
         return actor, target, place
@@ -1101,18 +1117,6 @@ class Reader:
                      tuple(sorted(set(place))), goods, site, route, firms,
                      dead(s), rate(s) if kind in ("tariff", "central_bank", "trade_deal") else None,
                      0.5, " ".join(s.words[m.start:m.end]) if m else "")
-
-    def remake(self, draft: Draft, kind: str, state: str, confidence: float) -> Frame:
-        """The frame for the kind and state that the second opinion settled on."""
-        found = next((m for m in draft.mentions if m.sense.kind == kind), None)
-        if found is None and kind == "threat":
-            found = next((m for m in draft.mentions if m.sense.kind == "attack"), None)
-        if found is None:
-            frame = self.bare(draft, kind, state)
-        else:
-            actor, target, place = self.sides(draft, found, kind)
-            frame = self.make(draft, found, kind, state, actor, target, place)
-        return replace(frame, confidence=round(confidence, 3))
 
 
 NOTHING = Sense("", "", (), (), (), (), 0.0, -1)

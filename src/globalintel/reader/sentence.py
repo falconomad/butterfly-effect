@@ -21,7 +21,7 @@ from .words import (
 )
 
 TOKEN = re.compile(
-    r"(?:[A-Z]\.){2,}|(?:Mr|Mrs|Dr|St|Gov|Sen|Rep|Gen|Lt|Jr|Sr|vs|No|Mt|Inc|Corp|Co|Ltd|Col|admin)\."
+    r"(?:[A-Z]\.){2,}|(?:Mr|Mrs|Dr|St|Gov|Sen|Rep|Gen|Lt|Jr|Sr|vs|No|Mt|Inc|Corp|Co|Ltd|Col|admin|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\."
     r"(?=\s)|[$€£¥₹]?\d[\d,.]*\d(?:%|[a-z]{1,4}\b)?|[$€£¥₹]?\d(?:%|[a-z]{1,4}\b)?|CPI\(M\)|J&K|S&P 500"
     r"|AT&T|\w+(?:['&-]\w+)*|[^\w\s]")
 OUTLET = re.compile(
@@ -398,7 +398,7 @@ class Reading:
             score += 3 if low not in ("shot", "cut") else 0
         if before == "T":
             return 3.0 if not past and not low.endswith("s") else -1
-        if before == "D" or before == "G":
+        if before in ("D", "G") or (before == "P" and not past):
             return -3.0
         if before == "V" and s.low[i - 1] in MODAL:
             return 3.0

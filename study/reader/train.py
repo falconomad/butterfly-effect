@@ -11,32 +11,19 @@ part, so no headline is judged by a model that saw it or its twin.
 from __future__ import annotations
 
 import argparse
-import json
 import sqlite3
 import sys
 from pathlib import Path
 
 import numpy as np
 from evaluate import act_right, load, scores
-from scipy.optimize import minimize
 from scipy.sparse import csr_matrix
 from sklearn.linear_model import LogisticRegression
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from globalintel.reader.parse import Reader  # noqa: E402
-from globalintel.reader.second import (  # noqa: E402
-    KIND_LIST,
-    STATE_LIST,
-    Second,
-    evidence,
-    kind_features,
-    pick_state,
-    soft,
-    state_evidence,
-    state_features,
-    sure_features,
-)
+from globalintel.reader.second import KIND_LIST, SIGNS, Second, features, signs  # noqa: E402
 from globalintel.reader.words import base_forms  # noqa: E402
 
 # Which kinds fit the category that the event module gave by its own rules.
@@ -51,7 +38,6 @@ FITS = {
     "economic_policy": {"policy", "price", "aid"}, "regulation": {"policy", "trade_limit"},
 }
 FOLDS, EACH = 5, 350
-STRENGTH = 0.7
 
 
 def silver(reader: Reader, db: Path, skip: set[str]) -> list:
@@ -104,109 +90,45 @@ def vocabulary(rows: list[list[str]], least: int) -> dict[str, int]:
     return {f: i for i, f in enumerate(sorted(f for f, n in count.items() if n >= least))}
 
 
-def linear(rows, labels, weights, names, least, strength) -> tuple[dict, np.ndarray, np.ndarray]:
-    index = vocabulary(rows, least)
-    model = LogisticRegression(C=strength, max_iter=300)
-    model.fit(matrix(rows, index), labels, sample_weight=weights)
-    full = np.zeros((len(index), len(names)))
-    bias = np.full(len(names), -6.0)
-    for n, label in enumerate(model.classes_):
-        full[:, names.index(label)] = model.coef_[n]
-        bias[names.index(label)] = model.intercept_[n]
-    return index, full, bias
+def word_model(gold: list, cheap: list) -> dict:
+    """Which words go with which kind. A label counts as much as ten headlines read by the rules."""
+    rows = [features(d) for d, _, _ in gold] + [features(d) for d, _ in cheap]
+    kinds = [g["kind"] for _, g, _ in gold] + [k for _, k in cheap]
+    index = vocabulary(rows, 3)
+    model = LogisticRegression(C=8.0, max_iter=300)
+    model.fit(matrix(rows, index), kinds, sample_weight=[3.0] * len(gold) + [0.3] * len(cheap))
+    weights, bias = np.zeros((len(index), len(KIND_LIST))), np.full(len(KIND_LIST), -6.0)
+    for n, kind in enumerate(model.classes_):
+        weights[:, KIND_LIST.index(kind)], bias[KIND_LIST.index(kind)] = model.coef_[n], model.intercept_[n]
+    return {"words": np.array(list(index)), "weights": weights, "bias": bias}
 
 
-def fit(gold: list, cheap: list, inner: int = 4, seed: int = 0) -> Second:
-    """gold: [(draft, label, story)], cheap: [(draft, kind)]."""
-    def kind_model(train):
-        rows = [kind_features(d) for d, _, _ in train] + [kind_features(d) for d, _ in cheap]
-        labels = [g["kind"] for _, g, _ in train] + [k for _, k in cheap]
-        weights = [3.0] * len(train) + [0.3] * len(cheap)
-        return linear(rows, labels, weights, KIND_LIST, 3, 8.0)
-
-    def second(kind_part, mix, state_part=None, sure=None, state_mix=None) -> Second:
-        index, full, bias = kind_part
-        s_index, s_full, s_bias = state_part or ({}, np.zeros((0, len(STATE_LIST))),
-                                                 np.zeros(len(STATE_LIST)))
-        return Second({"kind_words": np.array(list(index)), "kind_weights": full, "kind_bias": bias,
-                       "state_words": np.array(list(s_index)) if s_index else np.array([], str),
-                       "state_mix": np.array([1.0, 0, 0]) if state_mix is None else state_mix,
-                       "state_weights": s_full, "state_bias": s_bias, "mix": mix,
-                       "sure": np.zeros(6) if sure is None else sure})
-
-    # The mix is fitted on headlines that the word model did not see, or it would trust it too much.
-    groups = np.array([g for _, _, g in gold])
-    part = groups % inner
-    rows, right = [], []
-    held_kind: dict[int, tuple] = {}
-    for k in range(inner):
-        train = [x for x, p in zip(gold, part, strict=True) if p != k]
-        model = second(kind_model(train), np.zeros(8))
-        held_kind[k] = model
-        for (d, g, _), p in zip(gold, part, strict=True):
-            if p == k:
-                raw = model.score(kind_features(d), model.kind_index, model.kind_weights,
-                                  model.kind_bias)
-                rows.append(evidence(d, np.log(soft(raw) + 1e-4)))
-                right.append(KIND_LIST.index(g["kind"]))
-    stack, right = np.stack(rows), np.array(right)
-
-    def mixed(stack, right, start):
-        def loss(w):
-            z = stack @ w
-            z -= z.max(axis=1, keepdims=True)
-            logs = z - np.log(np.exp(z).sum(axis=1, keepdims=True))
-            return -logs[np.arange(len(right)), right].mean() + 0.003 * (w ** 2).sum()
-        return minimize(loss, np.array(start), method="L-BFGS-B").x
-
-    mix = mixed(stack, right, [0.5, 1, 2, 1, 1, 1, 1, 0.0])
-
-    def state_model(train):
-        rows = [state_features(d, g["kind"]) for d, g, _ in train]
-        return linear(rows, [g["state"] for _, g, _ in train], None, STATE_LIST, 2, STRENGTH)
-
-    rows, right = [], []
-    held_state = {}
-    for k in range(inner):
-        held_state[k] = state_model([x for x, p in zip(gold, part, strict=True) if p != k])
-        model = second((held_kind[k].kind_index, held_kind[k].kind_weights, held_kind[k].kind_bias),
-                       mix, held_state[k])
-        for (d, g, _), p in zip(gold, part, strict=True):
-            if p == k:
-                words = soft(model.score(state_features(d, g["kind"]), model.state_index,
-                                         model.state_weights, model.state_bias))
-                rows.append(state_evidence(d, np.log(words + 1e-3)))
-                right.append(STATE_LIST.index(g["state"]))
-    state_mix = mixed(np.stack(rows), np.array(right), [0.5, 1, 1])
-
-    # How sure: is the reading right (act)? Again judged only on headlines not seen.
-    reader = fit.reader
+def fit(gold: list, cheap: list, parts: int = 4) -> Second:
+    """gold: [(draft, label, story)], cheap: [(draft, kind)]. The sureness is fitted on headlines
+    that the word model did not see, or it would trust it too much."""
     xs, ys = [], []
-    for k in range(inner):
-        base = held_kind[k]
-        trial = second((base.kind_index, base.kind_weights, base.kind_bias), mix, held_state[k],
-                       state_mix=state_mix)
-        held = [x for x, p in zip(gold, part, strict=True) if p == k]
-        for (d, g, _), found in zip(held, trial.settle(reader, [x[0] for x in held]), strict=True):
-            kinds = trial.kinds(d)
-            kind = KIND_LIST[int(kinds.argmax())]
-            states = trial.states(d, kind)
-            xs.append(sure_features(d, kinds, states, kind, pick_state(states)))
-            ys.append(act_right(found[0], g))
-    sure = LogisticRegression(C=1.0, fit_intercept=False).fit(np.array(xs), ys).coef_[0]
-    return second(kind_model(gold), mix, state_model(gold), sure, state_mix)
+    for k in range(parts):
+        words = Second({**word_model([x for x in gold if x[2] % parts != k], cheap),
+                        "sure": np.zeros(len(SIGNS))})
+        for d, g, _ in (x for x in gold if x[2] % parts == k):
+            xs.append(signs(d, d.frames[0], words.fit(d)))
+            ys.append(act_right(d.frames[0], g))
+    sure = LogisticRegression(C=1.0, fit_intercept=False, max_iter=300).fit(np.array(xs), ys)
+    return Second({**word_model(gold, cheap), "sure": sure.coef_[0]})
 
 
 def main() -> None:
     ask = argparse.ArgumentParser(description=__doc__)
-    ask.add_argument("--titles", type=Path, required=True)
-    ask.add_argument("--labels", type=Path, required=True)
+    ask.add_argument("--titles", type=Path, required=True, nargs="+")
+    ask.add_argument("--labels", type=Path, required=True, nargs="+")
     ask.add_argument("--db", type=Path, required=True)
     ask.add_argument("--save", action="store_true")
     args = ask.parse_args()
-    data = load(args.titles, args.labels)
+    lists = [load(t, y) for t, y in zip(args.titles, args.labels, strict=True)]
+    data = [x for part in lists for x in part]
+    source = np.concatenate([[n] * len(part) for n, part in enumerate(lists)])
     titles = [t for t, _ in data]
-    reader = fit.reader = Reader(second=False)
+    reader = Reader(second=False)
     drafts = list(reader.drafts(titles))
     cheap = silver(reader, args.db, set(titles))
     groups = stories(titles)
@@ -214,33 +136,35 @@ def main() -> None:
     gold = [(d, g, order[s]) for d, (_, g), s in zip(drafts, data, groups, strict=True)]
     print(len(gold), "labelled,", len(order), "stories")
     found: list = [None] * len(gold)
+    guess = [""] * len(gold)
     for k in range(FOLDS):
         model = fit([x for x in gold if x[2] % FOLDS != k], cheap)
         held = [n for n, x in enumerate(gold) if x[2] % FOLDS == k]
-        for n, frames in zip(held, model.settle(reader, [gold[n][0] for n in held]), strict=True):
-            found[n] = frames
+        for n in held:
+            found[n] = model.judge(gold[n][0])
+            guess[n] = KIND_LIST[int(model.fit(gold[n][0]).argmax())]
     labels = [g for _, g in data]
-    plain, both = scores([d.frames for d in drafts], labels), scores(found, labels)
-    print(f"{'':22}{'rules':>8}{'both, cross-validated':>24}")
-    for name in plain:
-        print(f"{name:22}{plain[name]:8.3f}{both[name]:24.3f}")
+    for n, path in enumerate(args.titles):
+        mine = [i for i in range(len(data)) if source[i] == n]
+        print(f"\n{path.name}: {len(mine)} headlines, rules")
+        for name, value in scores([found[i] for i in mine], [labels[i] for i in mine]).items():
+            print(f"  {name:20}{value:.3f}")
+        print(f"  kind by words alone {np.mean([guess[i] == labels[i]['kind'] for i in mine]):.3f}"
+              " (cross-validated)")
+    print("\nconfidence, cross-validated")
     sure = np.array([f[0].confidence for f in found])
     right = np.array([act_right(f[0], g) for f, g in zip(found, labels, strict=True)])
-    for low, high in ((0, 0.5), (0.5, 0.7), (0.7, 0.85), (0.85, 1)):
+    for low, high in ((0, 0.5), (0.5, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1)):
         inside = (sure >= low) & (sure < high)
         if inside.any():
             print(f"confidence {low}-{high}: {inside.sum()} headlines, {right[inside].mean():.2f} right")
     if args.save:
         model = fit(gold, cheap)
-        keep = np.abs(model.kind_weights).max(axis=1) > 0.15
-        words = np.array(list(model.kind_index))[keep]
+        keep = np.abs(model.weights).max(axis=1) > 0.15
         np.savez_compressed(
-            ROOT / "data" / "reader" / "second.npz", kind_words=words,
-            kind_weights=model.kind_weights[keep].astype(np.float16), kind_bias=model.kind_bias,
-            state_words=np.array(list(model.state_index)),
-            state_weights=model.state_weights.astype(np.float16), state_bias=model.state_bias,
-            mix=model.mix, sure=model.sure, state_mix=model.state_mix)
-        print("saved. Mix:", json.dumps([round(float(x), 2) for x in model.mix]))
+            ROOT / "data" / "reader" / "second.npz", words=np.array(list(model.index))[keep],
+            weights=model.weights[keep].astype(np.float16), bias=model.bias, sure=model.sure)
+        print("saved.", dict(zip(SIGNS, model.sure.round(2).tolist(), strict=True)))
 
 
 if __name__ == "__main__":

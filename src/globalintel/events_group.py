@@ -34,6 +34,11 @@ STORY_SHARED = 0.65      # and in two languages this much likeness of countries,
 STORY_ONE = 0.38         # words, where a second country should be part of the core but is missing
 SPLIT_FROM = 12          # an event with fewer stories than this is never split
 SPLIT_PART = 5           # and a part needs this many stories, and a tenth of the event
+TURN_VOICES = 10         # so many publishers must say within a day that an attack happened
+TURN_QUIET = timedelta(days=5)   # and nobody said so between the two countries in the days before
+TURN_LEAP = 3            # the first day brings so many times the stories of all those days together
+TURN_BEFORE = 5          # an event with fewer stories from before the attack is left as it is
+TURN_FEW = 0.2           # and at most this part of its earlier headlines may tell of an attack
 LONG_AGO = datetime.min.replace(tzinfo=UTC)
 WEIGHT = {"t": 1.0, "c": 0.8, "k": 0.6, "n": 0.7}  # words, countries, concepts, names
 
@@ -343,6 +348,17 @@ def similarity(a: Story, b: Story) -> float:
     return factor * dot(left, right) * JOIN / JOIN_FOREIGN
 
 
+HAPPENS = {"attack", "blast"}
+
+
+def _tells_attack(item: Item) -> bool:
+    """An English headline that says that an attack happened. Not a fear, a plan or a claim."""
+    return (item.language == "en" and not item.commentary and bool(item.concepts & HAPPENS)
+            and item.category in ("conflict", "infrastructure_attack", "shipping")
+            and bool(rules.ATTACK_DONE.search(item.title))
+            and not rules.ATTACK_NOT_DONE.search(item.title))
+
+
 class Grouper:
     """Takes documents in the order in which they were seen, and puts each one in an event."""
 
@@ -613,6 +629,78 @@ class Grouper:
                 self._changed |= {event.id, new.id}
                 done.append((event.id, new.id))
         return done
+
+    def turns(self) -> list[tuple[str, str, list[Item]]]:
+        """Give an attack its own event once it really happens. Returns (old event, new event, what moved).
+
+        Before a first strike there are often days of news about a possible one, in the same words.
+        So the strike would end up as one more chapter of "fears of an attack". The rule: at least
+        TURN_VOICES publishers say within a day that one country attacked the other, and nobody said
+        so in the TURN_QUIET before. From then on all stories on it, in every language, are one event.
+        """
+        told: dict[frozenset, list[Story]] = defaultdict(list)
+        stories = [s for e in self.events.values() for s in e.stories]
+        begin = min((s.first.seen for s in stories), default=LONG_AGO)
+        for story in stories:
+            if _tells_attack(story.first) and len(
+                    pair := frozenset(places.in_title(story.first.title))) == 2:
+                told[pair].append(story)
+        done = []
+        for pair, found in sorted(told.items(), key=lambda p: sorted(p[0])):
+            found.sort(key=lambda s: s.first.order)
+            start = found[0].first
+            day = {v for s in found if s.first.seen - start.seen <= timedelta(days=1) for v in s.voices}
+            if len(day) < TURN_VOICES or start.seen - begin < TURN_QUIET:
+                continue
+            near = [s for s in stories if s.first.concepts & HAPPENS
+                    and pair <= {*s.first.countries, *s.first.lead_countries}]
+            about = [s for s in near if timedelta(0) <= s.first.seen - start.seen <= WINDOW]
+            # In other languages a fear and an attack look alike, but an attack is far more news.
+            early = [s for s in near if timedelta(0) < start.seen - s.first.seen <= TURN_QUIET]
+            fresh = [s for s in about if s.first.seen - start.seen <= timedelta(days=1)]
+            if len(fresh) < TURN_LEAP * len(early):
+                continue
+            homes = Counter(s.event_id for s in found)
+            mixed = {k for k in homes if self._feared(self.events[k], start.seen)}
+            if not mixed:
+                continue
+            clean = [k for k in homes if k not in mixed
+                     and min(i.seen for i in self.events[k].items) >= start.seen]
+            if clean:
+                goal = min(clean, key=lambda k: (-homes[k], k))
+            else:
+                code = hashlib.sha256(f"turn|{start.source}|{start.key}".encode()).hexdigest()[:10]
+                goal = f"ev-{start.seen:%Y%m%d}-{code}"
+                self.events.setdefault(goal, Event(goal))
+            for old in sorted({s.event_id for s in about} - {goal}):
+                part = [s for s in about if s.event_id == old]
+                self._move(old, goal, part)
+                done.append((old, goal, [i for s in part for i in s.items]))
+        return done
+
+    @staticmethod
+    def _feared(event: Event, start: datetime) -> bool:
+        """The event is older than the attack, and until then it was not about attacks that happened."""
+        early = [s.first for s in event.stories if s.first.seen < start]
+        return len(early) >= TURN_BEFORE and sum(
+            map(_tells_attack, early)) <= TURN_FEW * len(early)
+
+    def _move(self, old: str, new: str, part: list[Story]) -> None:
+        ids, event, goal = {id(s) for s in part}, self.events[old], self.events[new]
+        event.stories = [s for s in event.stories if id(s) not in ids]
+        goal.stories = sorted(goal.stories + part, key=lambda s: s.first.order)
+        for story in part:
+            story.event_id = new
+            for item in story.items:
+                self.member[item.id] = new
+        goal.last = max(i.seen for i in goal.items)
+        self._changed.add(new)
+        if event.stories:
+            event.last = max(i.seen for i in event.items)
+            self.apart.add(frozenset((old, new)))
+            self._changed.add(old)
+        else:
+            del self.events[old]
 
     @staticmethod
     def _part(event: Event) -> list[Story]:

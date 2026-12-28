@@ -194,6 +194,11 @@ def weight(event: dict) -> float:
                  * LIVE.get(event["status"], 0.3), 4)
 
 
+def goods_words() -> list[tuple[str, re.Pattern]]:
+    return [(r["commodity"], re.compile(rf"\b(?:{r['words']})\b", re.IGNORECASE))
+            for r in table("goods_words.csv")]
+
+
 def goods_in(title: str, words: list[tuple[str, re.Pattern]]) -> list[str]:
     return [name for name, pattern in words if pattern.search(title)]
 
@@ -340,8 +345,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
     listed = read(site / "impacts.json").get("impacts", [])
     news_file, chain_file = read(site / "events.json"), read(site / "chains.json")
     homes = {r["name"]: r["country"] for r in table("supplier_homes.csv")}
-    words = [(r["commodity"], re.compile(rf"\b(?:{r['words']})\b", re.IGNORECASE))
-             for r in table("goods_words.csv")]
+    words = goods_words()
     mine = defaultdict(list)
     for link in links:
         mine[link["from"]].append(link)

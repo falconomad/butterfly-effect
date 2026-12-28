@@ -958,6 +958,10 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
             break
     divided = grouper.split()
     moved = [(*i.id, new, old) for old, new in divided for i in grouper.events[new].items]
+    for old, new, part in grouper.turns():
+        moved += [(*i.id, new, old) for i in part]
+        if old not in grouper.events:       # nothing was left of it
+            merged.append((old, new))
     for _ in range(4):
         found = grouper.merge_stories()
         merged += found

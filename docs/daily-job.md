@@ -61,3 +61,9 @@ prices. Without new answers in `BUTTERFLY_PRICES`, the page keeps the last price
   programs. No personal details to any site.
 - The state holds price data without a licence to republish. Keep `SHARED` private.
 - Nothing here says what a share price will do.
+
+## The public page
+
+https://butterfly-effect-dashboard.vercel.app shows the folder `dashboard/` of this repo. Vercel updates it after every push to `main`. After a good daily run, `scripts/publish_dashboard.sh DATA` copies the network page there and pushes it.
+
+The page and this repo are public. The page holds scores, reasons, headlines and links. It must never hold share prices or keys.

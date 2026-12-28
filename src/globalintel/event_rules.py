@@ -608,3 +608,15 @@ def publisher_kind(domain: str) -> str:
     if names & (AGGREGATOR | {"bignews"}):
         return "aggregator"
     return "established newsroom" if names & ESTABLISHED else "other"
+
+
+# A headline that says that an attack happened, and words that make it a fear, a plan or a claim.
+ATTACK_DONE = re.compile(
+    r"\b(?:strikes?|struck|attack(?:s|ed)?|hits?|bomb(?:s|ed|ings?)?|airstrikes?|invad(?:es?|ed)"
+    r"|invasion of|shell(?:s|ed)|raid(?:s|ed)?|launch(?:es|ed))\b", re.IGNORECASE)
+ATTACK_NOT_DONE = re.compile(
+    r"\b(?:could|may|might|would|will|should|if|possibl[ey]|potential\w*|fear\w*|threat\w*|weigh\w*"
+    r"|consider\w*|plan\w*|prepar\w*|loom\w*|imminent|ahead of|speculat\w*|warn\w*|urg\w+|oppos\w+"
+    r"|rul\w+ out|about to|ready|on edge|next|foil\w*|avert\w*|risks?|deals?|agreement|against any?"
+    r"|drills?|exercis\w+|anniversary|accus\w*|claims?|alleg\w+|den(?:y|ies|ied)|suspect\w*|before"
+    r"|cyber\w*|years? ago)\b|\?", re.IGNORECASE)

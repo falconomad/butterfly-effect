@@ -62,6 +62,12 @@ are from general knowledge: check them before you sell or republish anything.
 4. **Merging.** Two events that become 0.38 alike are joined. The older id stays.
 5. **Splitting.** A large event about dealings between countries is divided when at least 5 stories and
    a tenth of it name another partner. So the Indian deals with the EU and with Canada are two events.
+   **An attack that really happens** gets its own event. Before a first strike there are often days
+   of news about a possible one, in the same words. So at least 10 publishers must say within a day
+   that one country attacked the other, nobody may have said so in the 5 days before, and the first
+   day must bring three times the stories of those days. Then all stories on it since, in every
+   language, become one event. It is not applied to wars that go on. On 28 December 2026 it took the
+   US strikes on Cuba out of older events about a feared attack. Its limits come from that one case.
 6. **Long stories.** Two events are chapters of one story when they share the leading countries and a
    main topic, lie at most 4 days apart and are alike as a whole. For sanctions, tariffs, export
    controls, trade deals and diplomacy the second country must be the same too. A new event starts only

@@ -2,7 +2,8 @@
 
     python -m globalintel.network_page --data DATA --out OUT
 
-It only looks at DATA/site/scorecards.json, the same file that the API serves.
+The network comes from DATA/site/scorecards.json, the same file that the API serves. The list of the
+main world news comes from DATA/site/events.json. It also names what reaches no company, and says so.
 """
 
 from __future__ import annotations
@@ -11,13 +12,17 @@ import argparse
 import json
 import shutil
 from collections import defaultdict
+from datetime import datetime, timedelta
 from pathlib import Path
 
+from . import scorecard
 from .health import DATA
 
 HERE = Path(__file__).parent / "network"
 PARTS = 24  # files with full cards, so that a phone loads one small file per company
 MOST = 14   # companies shown per event
+WORLD = 12  # world events in the list of the main news
+RECENT, FRESH = timedelta(days=2), timedelta(days=3)    # last report, and first report, not older
 
 
 def tight(body: object) -> str:
@@ -31,10 +36,50 @@ def small(driver: dict) -> dict:
             "part": driver["counted"]}
 
 
+def why_none(event: dict, words: list) -> str:
+    """Why a world event reaches no company, in one sentence."""
+    if event.get("impact_id"):
+        return "It belongs to a measure that is not in force, so it does not count."
+    if event["status"] in ("reversed", "resolved"):
+        return "It is over or was taken back, so it does not count."
+    if not scorecard.reading(event, words):
+        return ("Our word rules found no clear effect on business in its headlines. That does not mean"
+                " that there is none.")
+    return ("No company in our data reports enough sales, assets or suppliers there. Wider effects, for"
+            " example on oil prices or on markets, are not measured by this rule.")
+
+
+def world(events: list[dict], reached: dict[str, dict], now: datetime) -> list[dict]:
+    """The main world news: what most independent publishers reported on lately, new matters first."""
+    def age(event: dict, field: str) -> timedelta:
+        when = datetime.fromisoformat(event[field])
+        return now - (when if when.tzinfo else when.replace(tzinfo=now.tzinfo))
+
+    words = scorecard.goods_words()
+    rows = sorted((e for e in events if age(e, "latest_development") <= RECENT),
+                  key=lambda e: (-e["independent_sources"], e["event_id"]))[:WORLD]
+    rows.sort(key=lambda e: age(e, "first_seen") > FRESH)
+    out = []
+    for event in rows:
+        # News on a measure is counted there, with real figures. So the list leads to the measure.
+        leads = event["impact_id"] if event.get("impact_id") in reached else event["event_id"]
+        n = reached.get(leads, {}).get("n", 0)
+        links = [s for s in event["sources"] if s.get("language") == "en"
+                 and s["url"].startswith(("https://", "http://"))] or []
+        out.append({"id": leads, "t": event["title"], "n": n,
+                    "pub": event["independent_sources"], "new": age(event, "first_seen") <= FRESH,
+                    "since": event["first_seen"][:10], "at": event["countries"][:4],
+                    "why": None if n else why_none(event, words),
+                    "src": [[s["publisher"], s["title"], s["url"]] for s in links[:4]]})
+    return out
+
+
 def build(data: Path, out: Path) -> dict:
     cards = json.loads((data / "site" / "scorecards.json").read_text(encoding="utf-8"))
     about = json.loads((data / "site" / "relations.json").read_text(encoding="utf-8")
                        ) if (data / "site" / "relations.json").exists() else {}
+    news = data / "site" / "events.json"
+    news = json.loads(news.read_text(encoding="utf-8"))["events"] if news.exists() else []
     if out.exists():
         shutil.rmtree(out / "cards", ignore_errors=True)
     (out / "cards").mkdir(parents=True, exist_ok=True)
@@ -59,6 +104,7 @@ def build(data: Path, out: Path) -> dict:
     (out / "start.json").write_text(tight({
         "at": cards["generated_at"], "compared_with": cards["compared_with"],
         "coverage": cards["coverage"], "companies": rows, "events": events,
+        "world": world(news, events, datetime.fromisoformat(cards["generated_at"])),
         "countries": {c["iso2"]: c["name"] for c in about.get("countries", [])}}),
         encoding="utf-8")
     shutil.copy(HERE / "index.html", out / "index.html")

@@ -355,3 +355,31 @@ def test_chapters_of_a_story_join_and_a_second_partner_is_split_off():
     ((old, new),) = made.split()
     assert old == event.id and len(made.events[new].stories) == 6
     assert frozenset((old, new)) in made.apart
+
+
+def test_an_attack_that_really_happens_gets_its_own_event():
+    feared = [f"Fears grow of a US attack on Cuba, {w}" for w in
+              ("Havana says", "senators say", "Mexico warns", "envoy says", "bishops say", "union says")]
+    done = [f"US strikes Cuba, {w}" for w in (
+        "Trump says", "Havana says", "witnesses say", "army says", "dozens flee", "port burns",
+        "airport shut", "markets fall", "UN to meet", "Russia reacts", "China reacts", "Spain reacts",
+        "Brazil reacts", "envoy leaves", "power fails", "two ships sink", "leaders meet", "schools shut")]
+    old = "Flood in Peru kills 30 people"            # the news reaches back far enough
+    def made(second):
+        items = [item(old, "old.com", 0)]
+        items += [item(t, f"f{n}.com", 24 * 5 + n) for n, t in enumerate(feared)]
+        items += [item(t, f"d{n}.com", 24 * 6 + n / 4) for n, t in enumerate(second)]
+        both = Grouper(Weights([tokens(i) for i in items]))
+        both.put(items[0], "ev-20261218-0000000000")
+        for i in items[1:]:
+            both.put(i, "ev-20261223-1111111111")    # all in one event, as it was on 28 December 2026
+        return both
+    events = made(done)
+    ((before, after, moved),) = events.turns()
+    assert before == "ev-20261223-1111111111" and {i.title for i in moved} == set(done)
+    assert {i.title for i in events.events[before].items} == set(feared)
+    assert frozenset((before, after)) in events.apart
+    assert events.turns() == []                       # a second run changes nothing
+    assert made(done[:6]).turns() == []               # too few publishers
+    assert made([f"US could strike Cuba, {n} say" for n in range(18)]).turns() == []
+    assert made([t.replace("strikes Cuba", "strikes deal with Cuba") for t in done]).turns() == []

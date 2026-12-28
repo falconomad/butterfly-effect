@@ -26,9 +26,13 @@ from . import geo, industry_paths, places
 from .health import DATA, stamp, utcnow
 from .readings import FEW, LOCAL, WIDE
 
-VERSION = "3"      # 3: the reader (docs/reader.md) says what a story tells, with regions and industries
+VERSION = "4"      # 4: wars, disasters and truces have their size from past trade (docs/event-sizes.md)
 TABLES = Path(__file__).resolve().parents[2] / "data"
 STAKE = 2.0        # percent of the reached business that news of full weight puts at stake: our guess
+# The size of an effect against STAKE, from US trade with the country after 47 wars and 14 earthquakes.
+# A war cost 14% of the trade and so some 6% of the business there. The other two were about zero in
+# the total of a country. What is left of them stands for losses that such a total hides: our judgement.
+MEASURED = {"attack": 3.0, "clash": 3.0, "disaster": 0.25, "truce": 0.25}
 FADE = 0.5         # the next event of the same kind at the same place counts half of the one before
 STATED = 0.05      # a material that a filing names, when no share is known
 MAKER = 0.5        # part of a maker's sales that is the material, when no share is known
@@ -248,8 +252,8 @@ def reading(event: dict, words: list[tuple[str, re.Pattern]]) -> list[tuple[str,
     Where the reader (readings.py) has read the story, it decides about places, and it must agree
     that something happened to the goods. The word rules are the fallback for stories without it."""
     if told := event.get("reading"):
-        found = [("place", t["country"], t["sign"] * t["size"] * t["part"], t["why"])
-                 for t in told["touches"] if t["part"]]
+        found = [("place", t["country"], t["sign"] * t["size"] * t["part"]
+                  * MEASURED.get(t["kind"], 1.0), t["why"]) for t in told["touches"] if t["part"]]
         if told["loss"]:
             old = reading({k: v for k, v in event.items() if k != "reading"}, words)
             found += [p for p in old if p[0] == "goods" and p[1] in told["loss"]]
@@ -535,7 +539,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
     out = {"version": VERSION, "generated_at": stamp(now), "compared_with": before,
            "meaning": "0 is heavy pressure, 50 is neutral, 100 is strong support. A size, not a"
                       " probability and not a price forecast.",
-           "stake_pct": STAKE, "coverage": {
+           "stake_pct": STAKE, "measured_sizes": MEASURED, "coverage": {
                "companies": len(cards), "with_score": len(known), "measures_counted": sum(
                    e["status"] == "In force" for e in listed), "news_read": len(news),
                "news_that_reach_a_company": len(placed), "news_without_a_rule": len(unclear)},

@@ -131,6 +131,7 @@ STEPS = [
     Step("drafts auto", "drafts",
          lambda c: ["auto", "--data", c.data, "--home", c.data.parent], 10),
     Step("us rates", "rates", _plain(), 2, "collect"),
+    Step("year changes", "swings", _plain(), 2),
     Step("gather events", "pipeline", _plain("gather"), 2),
     Step("debt", "debt", lambda c: ["--accounts", c.impact / "accounts.csv", "--cache",
          c.data / "debt_frames", "--out", c.data / "debt.csv"], 10, "collect", days=30),
@@ -186,7 +187,7 @@ def gather(data: Path) -> list[str]:
         event["assumptions"] = [words, *event.get("assumptions", [])]
         save(target / path.name, event)
         names.append(path.name)
-    for path in sorted((data / "rates").glob("*.json")):
+    for path in sorted([*(data / "rates").glob("*.json"), *(data / "swings").glob("*.json")]):
         copy_file(path, target / path.name)
         names.append(path.name)
     for old in target.glob("*.json"):  # this folder is ours alone

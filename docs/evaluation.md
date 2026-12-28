@@ -37,6 +37,7 @@ Current values, 26 December 2026. "Not measured" means that nobody has checked i
 | Against a plain baseline | Same companies, rank correlation in dollars | ours 0.71, company size alone 0.67. The gain is small |
 | Estimated cost against the cost stated in 2018 and 2019 | Test fixed beforehand, 6 companies (`docs/validation.md`) | 2 of 6 between half and double, 1 inside our range: inconclusive |
 | Estimated cost against the later change in margins | 4 tests fixed beforehand, 234 to 275 companies, with placebo periods | none passed: **we have not shown that our cost figure predicts margins** (`docs/validation.md`) |
+| Currency effect against real sales | Sales growth since 2012, 494 companies, 60 quarters, rule fixed beforehand (`docs/swings.md`) | supported: 0.83 of a currency's move shows in sales (0.54 to 1.12), we assume 0.8. Profit is not tested |
 | Duties against imports from China | Test fixed beforehand, 2,873 products, 2017 to 2019 | supported: imports fell. Our figures assume that buyers do not switch, so they are too high |
 | China exposure and price reaction, sessions 0 to 1 | Test fixed beforehand, 38 events, 2016 to 2024 | slope -0.13, p 0.051: **not shown** (`study/RESULTS.md`) |
 | Against the sector | Same, with a technology fund | slope -0.06, p 0.117: not shown |

@@ -38,7 +38,7 @@ Product codes that span several industries are split so that industry totals mov
 | `data/links.csv` | Optional. Rows of kind `made_in` or `contract_manufacturer` to a country say where a product is made. Low confidence is ignored |
 | `DATA/debt.csv` | `ticker, total_debt, debt_due_1y, cash, interest_expense, as_of, bank, tags`. Empty means not reported |
 
-Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`, and the five below. Countries are ISO2 codes. `input_price` also accepts `users` (who pays), `makers_share` (part of the makers' sales that is this product) and `not_makers`. Sales limits accept `servicing`, `not_makers` and `stated_share` (ticker: share of its sales that is covered; all other companies get nothing).
+Channels: `import_duty`, `input_price`, `export_limit`, `foreign_sales_limit`, and the five below. Countries are ISO2 codes. `input_price` also accepts `users` (who pays), `makers_share` (part of the makers' sales that is this product) `makers_share_of` (the same for one ticker), `not_makers` and `passes_on` (tickers whose contracts hand the change to customers). Sales limits accept `servicing`, `not_makers` and `stated_share` (ticker: share of its sales that is covered; all other companies get nothing).
 
 ## Method
 
@@ -83,7 +83,7 @@ All results of these channels are inference. The assumed numbers are constants a
 
 **Interest.** Extra interest = change x (debt due within a year + a small floating part of the rest). Banks and lenders get no figure: we do not estimate what they earn on loans. Interest earned on cash and short-term investments is taken off: 75% of it follows the key rate (50 to 100%), which is our judgement. A company with more cash than debt due gains from a rise. Lending arms such as those of car makers pass part of it on.
 
-**Currency.** Sales abroad x the part priced in local money x the change in value. Known country shares are used. If not, the company's industry is spread like US exports, from zero to twice that. A stronger dollar lowers sales. Profit changes with the usual margin.
+**Currency.** Sales abroad x the part priced in local money x the change in value (`docs/swings.md`). Known shares of a country or a region are used. If there are none, the company's industry is spread like US exports, from zero to twice that. These sales are worth less, not lost, so they are not in sales at risk. A stronger dollar lowers sales. Profit changes with the usual margin.
 
 **Demand.** The order goes first to the industries that make the goods, then through the BEA tables to their suppliers. `stated_share` replaces this for a company that reports its share of sales to the buyer. Imported goods are left out. A rise in sales is in the columns `sales_change_*`, not in sales at risk.
 
@@ -98,7 +98,8 @@ All results of these channels are inference. The assumed numbers are constants a
 | Later debt that floats | 0% | 5% | 15% |
 | Debt due within a year, when not reported | 0% | 7% | 14% |
 | Sales abroad priced in local money | 50% | 80% | 100% |
-| The same for oil, metals, chips, chip tools, aircraft | 0% | 10% | 30% |
+| The same for oil, metals, chips, storage, chip tools, aircraft | 0% | 10% | 30% |
+| The same for software, data, computers, network gear | 20% | 50% | 80% |
 | Profit change per dollar of sales, against the usual margin | 0.5 | 1 | 2 |
 
 Support for the choices is in `data/mechanisms.csv`. Most are our judgement, not measured values. None of the five channels has been compared with reported company figures.

@@ -27,3 +27,11 @@ russia-oil-buyers-duties-2026,Graham Act|Graham's Act|secondary tariff*|tariff* 
 canada-us-alcohol-ban-2025,liquor board*|shelves|provinces|LCBO + US alcohol|U.S. alcohol|American alcohol|US liquor|U.S. liquor|American liquor|American wine|US wine|bourbon,CA,,Provinces that do not sell US alcohol
 china-us-beef-lockout-2025,US beef|U.S. beef|American beef + China|Chinese + permit*|registration*|plant*|licen?e*|ban*|export*,CN,,Chinese permits for US beef plants
 us-interest-rates,Fed|Federal Reserve|FOMC|Warsh|Powell + rate|rates|rate-hike|hike*|tighten*|minutes|cut|cuts,,Bank of England|ECB|BOJ|Bank of Japan|RBI|mortgage lender,The key rate of the Federal Reserve
+us-dollar-exchange-rates,ECB|European Central Bank|Bank of England|BOJ|Bank of Japan|RBI|Reserve Bank of India|Bank of Canada|Banxico|Bank of Mexico|Bank of Korea|PBOC|People's Bank of China|Swiss National Bank|SNB|Copom + rate|rates|rate-hike|hike*|monetary policy,,recovery rate|death rate|jobless rate|unemployment*|Fed|Federal Reserve,"A rate decision abroad reaches a US company through the exchange rate, which is measured"
+us-dollar-exchange-rates,yen|euro|yuan|won|peso|rupee|sterling|real|lira + dollar|greenback + rise*|fall*|slide*|slip*|weak*|strong*|gain*|low|high|record,,gold|oil|bond*,Moves of a currency against the dollar
+us-dollar-exchange-rates,dollar index|US dollar|U.S. dollar|greenback + rise*|fall*|slide*|slip*|weak*|strong*|gain*|low|high,,gold|oil|bond*,Moves of the dollar
+copper-price,copper + price|prices|LME|record high|surge*|rally|rallies,,tariff*|duty|duties,The world price of copper
+aluminium-price,aluminium|aluminum + price|prices|LME|record high|surge*|rally|rallies,,tariff*|duty|duties,The world price of aluminium
+maize-price,corn|maize + price|prices|futures,,,The world price of maize
+coffee-price,coffee + bean*|arabica|robusta|futures + price|prices|surge*|slump*|rise*|fall*,,tariff*|duty|duties,The world price of coffee
+us-natural-gas-price,natural gas|natgas|Henry Hub + price|prices|futures,US,Europe*|EU|TTF|Asia*|pump|gasoline,The US price of natural gas

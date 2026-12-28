@@ -1,0 +1,58 @@
+{
+ "all": {
+  "b": 0.83,
+  "low": 0.54,
+  "high": 1.12,
+  "rows": 21702,
+  "companies": 494,
+  "quarters": 60
+ },
+ "placebo": {
+  "b": -0.11,
+  "low": -0.47,
+  "high": 0.27,
+  "rows": 20388,
+  "companies": 489,
+  "quarters": 56
+ },
+ "local": {
+  "b": 1.02,
+  "low": 0.63,
+  "high": 1.46,
+  "rows": 15985,
+  "companies": 359,
+  "quarters": 60
+ },
+ "part": {
+  "b": 0.1,
+  "low": -0.53,
+  "high": 0.75,
+  "rows": 3497,
+  "companies": 81,
+  "quarters": 60
+ },
+ "dollar": {
+  "b": 0.54,
+  "low": -0.27,
+  "high": 1.23,
+  "rows": 2220,
+  "companies": 54,
+  "quarters": 60
+ },
+ "filing": {
+  "b": 0.18,
+  "low": -0.79,
+  "high": 0.86,
+  "rows": 4246,
+  "companies": 101,
+  "quarters": 60
+ },
+ "filing_local": {
+  "b": 0.76,
+  "low": -0.41,
+  "high": 1.74,
+  "rows": 2415,
+  "companies": 59,
+  "quarters": 59
+ }
+}

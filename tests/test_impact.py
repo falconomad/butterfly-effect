@@ -267,7 +267,7 @@ def test_currency_by_hand(t):
     # 40% is sold abroad, 80% of that in local money, which is worth a fifth less.
     row, _ = one(t, shock, company(us_share=0.6))
     assert row["sales_change_central_usd"] == pytest.approx(-6.4e7)
-    assert row["sales_at_risk_central_usd"] == pytest.approx(6.4e7)
+    assert row["sales_at_risk_central_usd"] == 0  # worth less, but not lost
     assert row["profit_effect_central_usd"] == pytest.approx(-6.4e6)  # at its 10% margin
     metal, _ = one(t, shock, company(code="331000", us_share=0.6))  # priced in dollars: 10%
     assert metal["sales_change_central_usd"] == pytest.approx(-0.8e7)

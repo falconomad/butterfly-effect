@@ -16,6 +16,8 @@ FULL = 0.6     # from here it counts in full. Between them it grows, so one head
 SAME = 1 / 3   # part of the headlines that must name a good, a route or a site
 STATE = 0.3    # the size of an attack by another state, of 1 for a whole country: our judgement
 LOCAL = 0.1    # the size of news about one site, one town or a few firms: our judgement
+TOLD = 0.4     # sureness of a headline from which the text of its page can confirm it
+CONFIRMED = 0.9    # its sureness then. In our test 27 of 27 were right (docs/reader.md)
 MOST = 300     # headlines read per story, spread over its whole time
 
 
@@ -60,6 +62,7 @@ class Stories:
 
     def __init__(self) -> None:
         self.read: dict[str, tuple] = {}
+        self.confirmed: dict[str, set] = {}  # headline -> effects that the text of its page tells too
 
     @cached_property
     def reader(self):
@@ -142,6 +145,8 @@ class Stories:
             sums: dict[tuple[str, str], float] = defaultdict(float)
             for title in part:
                 for effect, sure in self.read[title][1].items():
+                    if sure > TOLD and effect in self.confirmed.get(title, ()):
+                        sure = max(sure, CONFIRMED)
                     sums[effect] += sure / len(part)
             for effect, sure in sums.items():
                 best[effect] = max(sure, best.get(effect, 0.0))
@@ -176,4 +181,5 @@ class Stories:
         good = name in ("truce", "trade_good")
         return {"country": country, "effect": name, "kind": kind, "state": state,
                 "sign": 1 if good else -1, "sure": round(sure, 2), "part": grown(sure),
-                "size": size, "why": why, "headline": best}
+                "size": size, "why": why, "headline": best,
+                "text_confirms": sum((country, name) in self.confirmed.get(t, ()) for t in clear)}

@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from .http import Client
-from .sources import feeds, gdelt
+from .sources import article_text, feeds, gdelt
 from .store import Store, utcnow
 
 INDEX = """
@@ -90,6 +90,10 @@ def collect(data: Path, *, hours: int | None = None, days: int = 0, every: int =
             report[name] = collect_gdelt(store, db, client, start, end, step, backfilled=old)
         except Exception as exc:  # noqa: BLE001 - one failed part must not stop the others
             report[name] = {"error": f"{type(exc).__name__}: {exc}"}
+    try:  # an extra: it confirms what headlines say, and its data set is a pilot
+        report["article_text"] = article_text.collect(store, db, client, now - timedelta(hours=hours), now)
+    except Exception as exc:  # noqa: BLE001
+        report["article_text"] = {"skipped": f"{type(exc).__name__}: {exc}"}
     report["finished_at"] = utcnow()
     return report
 

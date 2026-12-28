@@ -23,9 +23,9 @@ from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from . import attention, places
 from . import event_rules as rules
 from . import events_auto as auto
-from . import places
 from .events_collect import collect, index
 from .events_group import (
     PAIRED,
@@ -47,6 +47,7 @@ from .events_group import (
 )
 from .events_official import ofac_items, register_items
 from .readings import Stories
+from .sources import article_text
 from .sources.feeds import BY_SOURCE
 from .store import Store, utcnow
 
@@ -1004,6 +1005,11 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
                                                         key=lambda i: (i.published, i.order))
                                 if i.language == "en"] for e in kept}
         stories_read.learn(title for titles in told.values() for title in titles)
+        texts = article_text.told(db)
+        for event in kept:
+            for item in grouper.events[event["event_id"]].items:
+                if effects := texts.get(item.url):
+                    stories_read.confirmed.setdefault(item.title, set()).update(effects)
         for event in kept:
             if reading := stories_read.story(told[event["event_id"]], event["title"]):
                 event["reading"] = reading
@@ -1011,6 +1017,9 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
         if edited := event.get("edited"):
             edited["documents_since"] = sum(
                 utc(i.received) > utc(edited["at"]) for i in grouper.events[event["event_id"]].items)
+    for event in kept:    # attention and proof. Neither is part of a score
+        event["attention"] = attention.measure(grouper.events[event["event_id"]].items, now)
+        event["evidence_level"] = attention.evidence(event)
     path, live = data / "site" / "events.json", {e["event_id"] for e in kept}
     before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     past = {*before.get("moved", {}), *(e["event_id"] for e in before.get("events", []))}
@@ -1024,6 +1033,7 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
            "events_joined_by_rules": len(one_matter), "ai_edits_not_used": unused,
            "titles_from_data": sum(e["title_from"] == "data" for e in kept)},
         "method": "fixed rules and edits, some by an AI" if with_ai_edits else "fixed rules",
+        "evidence_levels": attention.LEVELS, "companies_together": attention.together(kept)[:200],
         "moved": gone, "events": kept}      # moved: ids shown earlier, and where they are now
     _write(path, result)
     return result

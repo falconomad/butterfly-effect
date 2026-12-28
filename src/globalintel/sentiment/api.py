@@ -464,7 +464,7 @@ def create_app(home: Path, keys: Keys, audit: Audit | None = None, limiter: Limi
             found = db.execute(f"""SELECT a.id AS article_id, a.url, m.ticker, m.company_id, a.title,
                 nullif(m.said, a.title) AS part, a.language, a.domain AS source, a.published_at, a.text_id AS same_text_as,
                 a.backfilled, m.use, m.sure AS firm_sureness, m.why, t.label, t.positive, t.negative, t.neutral, t.model, m.rules,
-                t.read_at, a.day FROM article a JOIN mention m ON m.article_id = a.id
+                t.read_at, a.day FROM article a {'' if ticker else 'CROSS'} JOIN mention m ON m.article_id = a.id
                 LEFT JOIN tone t ON t.said_key = m.said_key AND t.model = ? WHERE {' AND '.join(where)}
                 ORDER BY a.day DESC, a.id DESC, m.ticker DESC LIMIT ?""", (*given, limit + 1)).fetchall()
         rows = found[:limit]

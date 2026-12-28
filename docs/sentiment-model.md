@@ -42,17 +42,43 @@ not average out. The model leans to neutral, so real scores are probably somewha
 
 Every headline that counts for a company was checked again on fresh samples, drawn after the rules were written.
 
-@@COMPANY@@
+| Sample | Drawn from | One of all headlines | One company, then one of its headlines | Together |
+| --- | --- | --- | --- | --- |
+| First, 140 | November 2026 | 81% of 70 | 80% of 70 | 81% |
+| Second, 140, after better rules | September and October 2026 | 77% of 70 | 89% of 70 | 83% |
+
+So about one in six headlines that count should not. Most of these are offers, how-tos and platforms (Instagram,
+YouTube) and firms that only speak about others. A few rules were added after the second sample, so 83% is from just
+before them. Headlines that were wrongly left out were not counted.
 
 ## Which size of the model
 
-@@SPEED@@
+Measured on the cloud machine of the project: 4 processors, no graphics card, 1,000 real headlines.
+`study/sentiment/speed.json` has all figures.
 
-FP16 gives the same answers as FP32 and is slower here, because this processor calculates in 32 bits. INT8 is
+| | FP32 | FP16 | INT8 |
+| --- | --- | --- | --- |
+| Right (of 258) | 64% | 64% | 59% |
+| One headline | 12 ms | 12 ms | 6 ms |
+| 100 headlines | 0.6 s | 0.6 s | 0.3 s |
+| 1,000 headlines | 4.6 s | 4.9 s | 2.6 s |
+| Headlines a second | 216 | 205 | 382 |
+| File | 563 MB | 282 MB | 142 MB |
+| Most memory of the whole program | 1.1 GB | 0.8 GB | 0.6 GB |
+| Start | 2 s | 2 s | 1 s |
+
+FP16 gives the same answers as FP32 and is no faster here, because this processor calculates in 32 bits. It saves memory. INT8 is
 fastest, but gives another answer for 19% of the headlines and is right less often (59%). So **FP32** is used. One
 copy is in memory, only during the run.
 
-@@DAY@@
+| Work | Time |
+| --- | --- |
+| A normal day: 192 files, about 4,400 articles, 2,000 texts to read | about 1 minute in all |
+| The busiest day so far, 12,088 articles: storing them | 2.5 s |
+| Making the page's files | 10 s |
+| Everything since 14 September: 20,322 files, 749,000 headlines looked at, 469,000 articles kept | 42 minutes to fetch, 4 to store |
+| Reading the tone of its 212,000 different texts | about 16 minutes at full speed |
+| Counting 105 days again for all companies | 10 s |
 
 **On a Mac this was not measured.** The program runs there without a change. To try Apple's own chip parts:
 

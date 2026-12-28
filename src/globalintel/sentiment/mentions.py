@@ -30,7 +30,7 @@ NOTICE = _r(r"""class action|(?:securities|investor) (?:lawsuit|fraud) alert|inv
 HOLDING = _r(r"""\b(?:shares?|stake|position|holdings?|stock) (?:of|in|held by)\b.*\b(?:LLC|L\.L\.C|LP|Inc\.?|Ltd\.?|Advisors?|Advisers|Management|Partners|Trust|Wealth|Capital|Group|Bank|Co\.|Fund|Associates)\b
 |\b(?:LLC|LP|Inc\.?|Ltd\.?|Advisors?|Advisers|Management|Partners|Trust|Wealth|Capital|Group|Bank|Co\.|Fund|Associates|Corp)\b.{0,30}\b(?:sells?|sold|buys?|bought|acquires?|purchases?|trims?|cuts?|lowers?|raises?|boosts?|increases?|decreases?|reduces?|grows?|has|takes?|makes?|invests?)\b.{0,50}\b(?:shares?|stake|position|holdings?|stock)\b
 |\b(?:director|insider|CEO|CFO|EVP|SVP|VP|COO|president|officer|chairman)\b.{0,40}\b(?:sells?|sold|unloads|buys)\b.{0,40}\b(?:shares|stock)\b
-|\b(?:shares?|stock|position|holdings?|stake) (?:(?:position|holdings?|stake) )?(?:sold|bought|acquired|purchased|raised|lifted|boosted|increased|decreased|lowered|reduced|trimmed|cut|grown|sells|up|down) by\b|\$[\d.,]+ ?(?:million|m|k|bn)?\b.{0,20}\b(?:stake|position|holdings) in|Form (?:4|144|13[FDG])|Director/PDMR""")
+|\b(?:shares?|stock|position|holdings?|stake) (?:(?:position|holdings?|stake) )?(?:sold|bought|acquired|purchased|raised|lifted|boosted|increased|decreased|lowered|reduced|trimmed|cut|grown|sells|up|down) by\b|\$[\d.,]+ ?(?:million|m|k|bn)?\b.{0,20}\b(?:stake|position|holdings) in|\bmakes? new investment in\b|\bnew (?:position|stake|holdings) in\b|Form (?:4|144|13[FDG])|Director/PDMR""")
 SHOPPING = _r(r"""\b(?:black friday|cyber monday|prime day|prime deals?|gift (?:guide|ideas|cards?)|coupons?|promo codes?|discount(?:ed)? (?:to|at|on)|\d+ ?% off|refurbished|used but|new in box|\(m/w/d\)|\(h/f\)|usado|nuevo en caja|nueva? sellad\w+|módulo|repuesto|blitzangebote|unter \d+ euro|für (?:nur )?\d+ euro|prezzo|best deals?|deals? (?:on|of the day|under)|save (?:up to )?(?:[$€£]|\d+ ?%)
 |lowest price|lifetime (?:of|access)|super s(?:unday|aturday)|\d+ ?€ (?:su|bei|chez|en) amazon|su amazon a |geschenke\b|all-time low price|on sale (?:for|at|now)|for (?:just|only|under) [$€£]|under \$\d+|cheaper than ever|now [$€£]\d+|buying guide|we tested|hands-on
 |im angebot|angebote?|günstiger|zum bestpreis|schnäppchen(?! ?\?)|rabatt|reduziert|statt \d+(?! ?(?:prozent|%))|gratis|sparen|oferta\w*|rebaja\w*|descuento\w*|al mejor precio|chollo|en promotion|promo|bon plan|soldes|à prix|moins cher|en réduction
@@ -55,8 +55,9 @@ BUSINESS = _r(r"""\b(?:shares?|stocks?|aktien?|acciones|azioni|ações|bourse|bo
 
 # ---------------------------------------------------------------- a bank or rating firm that speaks about others
 
-VOICES = {"GS", "MS", "JPM", "C", "BAC", "WFC", "RJF", "BLK", "KKR", "BX", "APO", "MCO", "SPGI", "MSCI", "IT", "STT", "SCHW", "BNY", "TROW", "IVZ", "BEN", "USB", "PNC", "NTRS", "MRSH", "NDAQ", "ICE", "FDS", "CBOE", "CME", "CBRE", "TFC"}
-OPINION = _r(r"""\b(?:price targets?|upgrades?d?|downgrades?d?|initiat\w+|reiterat\w+|overweight|underweight|equal[- ]weight|outperform|buy rating|rating|ratings|sees?|says?|said|expects?|forecasts?|predicts?|warns?|according to|analysts?|strategists?|economists?|note|survey|report|recommends?|picks?|favou?rs?|bullish|bearish|cuts|raises|lifts|lowers|maintains?|affirms?|assigns?
+VOICES = {"GS", "MS", "JPM", "C", "BAC", "WFC", "RJF", "BLK", "KKR", "BX", "APO", "MCO", "SPGI", "MSCI", "IT", "STT", "SCHW", "BNY", "TROW", "IVZ", "BEN", "USB", "PNC", "NTRS", "MRSH", "NDAQ", "ICE", "FDS", "CBOE", "CME", "CBRE", "TFC", "KEY", "RF", "FITB", "CFG", "HBAN", "MTB"}
+FUNDS = {"IVZ", "TROW", "BLK", "BEN", "STT", "GS", "JPM", "SCHW"}    # an ETF with their name is a product
+OPINION = _r(r"""\b(?:price targets?|upgrades?d?|downgrades?d?|initiat\w+|reiterat\w+|overweight|underweight|equal[- ]weight|outperform|buy rating|rating|ratings|sees?|says?|said|expects?|forecasts?|predicts?|warns?|according to|analysts?|strategists?|economists?|note|survey|report|recommends?|picks?|favou?rs?|bullish|bearish|cuts?|raises?|lifts?|migliora|peggiora|conferma|lowers|maintains?|affirms?|assigns?
 |kursziel|analyse|stuft|belässt|hebt|senkt|sieht|erwartet|rät|warnt|laut|recommand\w+|relève|abaisse|objectif de cours|selon|prévoit|según|prevé|ve|recorta|eleva|advierte|recomienda|secondo|alza|taglia|vede|prevede|mantém|vê|segundo|recomenda|corta|volgens|verhoogt|verlaagt|neutral|hold|halten|kaufen|verkaufen|buy|sell|projec\w+|proyecta\w*|study|studie|étude|estudio|studio|onderzoek|index)\b""")
 RESEARCH = {"IT"}    # a firm whose work is to speak about others: only its own shares and results count
 RIVAL = _r(r"""^(?:['’]s)?(?:[- ]\w+)?[- ](?:rivals?|challengers?|killers?|competitors?|konkurrent\w*|rivale?n?|concurrente?s?)\b""")
@@ -89,6 +90,8 @@ def role(title: str, found: Found) -> str:
         return "notice"
     if HOLDING.search(title):
         return "holding"
+    if found.ticker in FUNDS and re.search(r"\bETFs?\b|\bfunds?\b", title) and not OWN_NEWS.search(title):
+        return "product"
     if RIVAL.search(after):
         return "rival"
     speaks = OPINION.search(title) or after.startswith(":") or found.ticker in RESEARCH

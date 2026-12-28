@@ -100,6 +100,8 @@ different ways. That is an observation, not a signal. The API gives it only to a
   each part with its error, number of marks.
 - The page says by itself when its news is over 30 hours old or files are missing.
 - The database grows by about 5 MB a day. Two saved versions are kept in `SHARED`.
+- The page's files are about 10 MB, 3 MB when sent packed. A phone loads only the overview and the company or the
+  days that are opened.
 - A damaged database: move it away and run `load --shared SHARED`. Without a saved one, `backfill` makes it again
   from GDELT's archive.
 - Free sources only: The GDELT Project, https://www.gdeltproject.org/.

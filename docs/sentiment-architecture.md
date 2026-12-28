@@ -30,6 +30,9 @@ GDELT files -> collect.py -> names.py, mentions.py -> tone.py -> figures.py -> p
 One article is stored once. Each text is read once per model. Each company in a headline has a record of
 its own, also when it does not count, with the reason.
 
+317 of 503 share classes had a score on 28 December 2026: 152 over 7 days, 165 over 28. The other 186 had fewer than
+5 headlines in 28 days. GDELT has little on many smaller companies, and nothing is filled in for them.
+
 ## Why it is apart, and how that is kept
 
 - The engine imports nothing from `sentiment/`. `sentiment/` imports only the shared helpers above.

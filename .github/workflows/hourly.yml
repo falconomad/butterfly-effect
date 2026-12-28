@@ -1,0 +1,75 @@
+# News, events, scores and the public page, every hour. See docs/hourly.md.
+name: Hourly news
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write    # one commit in the folder dashboard/
+
+concurrency:
+  group: hourly
+  cancel-in-progress: false
+
+env:
+  DATA: /home/user/kgi-data/live
+  CASCATA_MEANING: /home/user/kgi-data/models/meaning
+
+jobs:
+  news:
+    if: github.repository == 'falconomad/cascata'    # not in copies of this repo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Get the state of the last daily run
+        id: seed
+        run: |
+          sudo mkdir -p /home/user && sudo chown "$USER" /home/user
+          git fetch --quiet --depth 1 origin engine-state
+          echo "id=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+          mkdir "$RUNNER_TEMP/seed"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/seed"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --quiet --no-dev --extra reader
+
+      # Made once from the open model, then kept. GitHub drops it after a week without a run.
+      - name: Look for the model of meaning
+        id: model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CASCATA_MEANING }}
+          key: meaning-${{ hashFiles('study/reader/export_meaning.py') }}
+      - name: Make the model of meaning
+        if: steps.model.outputs.cache-hit != 'true'
+        run: >
+          uv run --no-project --python 3.12 --index https://download.pytorch.org/whl/cpu
+          --index-strategy unsafe-best-match --with torch --with transformers --with onnx
+          --with onnxscript --with onnxruntime
+          python study/reader/export_meaning.py "$CASCATA_MEANING"
+
+      # The work of the hours since the last daily run. A new daily run starts from its own state.
+      - name: Load the last hour
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            /home/user/kgi-data/live
+            /home/user/kgi-data/impact
+          key: hour-${{ steps.seed.outputs.id }}-${{ github.run_id }}
+          restore-keys: hour-${{ steps.seed.outputs.id }}-
+      - name: Read the news and make the scores
+        run: scripts/hourly.sh "$DATA" "$RUNNER_TEMP/seed"
+      - name: Send the page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/publish_dashboard.sh "$DATA"
+      - name: Keep this hour
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            /home/user/kgi-data/live
+            /home/user/kgi-data/impact
+          key: hour-${{ steps.seed.outputs.id }}-${{ github.run_id }}

@@ -30,6 +30,7 @@ Rules that the code enforces:
 | The network page | `network_page.py`, `network/` | `docs/app.md` |
 | The API: send a ticker, get a scorecard | `webapi/`, `openapi/`, `sdk/python` | `docs/api/README.md` |
 | Daily run, health | `pipeline.py`, `health.py` | `docs/operations.md`, `docs/daily-job.md` |
+| Hourly news run on GitHub | `seed.py`, `scripts/hourly.sh` | `docs/hourly.md` |
 
 How the parts fit together: `docs/contracts.md`. How good it is: `docs/evaluation.md`. How kaibo could
 read it later: `docs/api/kaibo.md` and `docs/kaibo-integration.md`.

@@ -24,5 +24,9 @@ if git diff --cached --quiet -- dashboard; then
     exit 0
 fi
 git commit --quiet -m "Dashboard of $(date -u +%F)" -- dashboard
-git push --quiet origin main
+for _ in 1 2 3; do    # someone else may have pushed in between
+    git push --quiet origin main && break
+    git pull --rebase --quiet origin main
+done
+[ -z "$(git log origin/main..main --oneline)" ] || { echo "error: the page was not sent"; exit 1; }
 echo "The public page was sent: $(git log -1 --format=%h)"

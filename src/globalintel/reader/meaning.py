@@ -34,6 +34,7 @@ class Meaning:
     def __init__(self, folder: Path = FOLDER) -> None:
         import onnxruntime
         from tokenizers import Tokenizer
+        self.version = (folder / "VERSION").read_text(encoding="utf-8").strip()
         self.words = Tokenizer.from_file(str(folder / "tokenizer.json"))
         self.words.no_padding()
         self.words.enable_truncation(MOST_WORDS)
@@ -47,10 +48,12 @@ class Meaning:
             import tokenizers  # noqa: F401
         except ImportError:
             return False
-        return (folder / "model.onnx").exists() and (folder / "tokenizer.json").exists()
+        return (folder / "model.onnx").exists() and (folder / "VERSION").exists()
 
     def fit(self, pairs: list[tuple[str, str]]) -> list[float]:
         """(headline, statement) -> above 0 it follows, below 0 it does not. About -8 to 8."""
+        if not pairs:
+            return []
         rows = [self.words.encode(*pair).ids for pair in pairs]
         order = sorted(range(len(rows)), key=lambda n: (len(rows[n]), n))
         out = [0.0] * len(rows)

@@ -63,6 +63,8 @@ class Stories:
     def __init__(self, fast: bool = False) -> None:
         """fast: without the model of meaning, for very many short texts."""
         self.fast = fast
+        self.answers: dict[tuple[str, str], float] = {}  # (headline, statement) -> meaning.py's answer
+        self.used: set[tuple[str, str]] = set()
         self.read: dict[str, tuple] = {}
         self.confirmed: dict[str, set] = {}  # headline -> effects that the text of its page tells too
 
@@ -100,10 +102,13 @@ class Stories:
             from .reader.effects import candidates
             from .reader.meaning import statement
             asked = [(n, e) for n, one in enumerate(read) for e in candidates(*one)]
-            answers = self.meaning.fit([(new[n], statement(*e)) for n, e in asked])
+            pairs = [(new[n], statement(*e)) for n, e in asked]
+            self.used.update(pairs)
+            unknown = sorted(set(pairs) - self.answers.keys())
+            self.answers |= zip(unknown, self.meaning.fit(unknown), strict=True)
             fits = [{} for _ in new]
-            for (n, effect), answer in zip(asked, answers, strict=True):
-                fits[n][effect] = answer
+            for (n, effect), pair in zip(asked, pairs, strict=True):
+                fits[n][effect] = self.answers[pair]
         for title, (draft, frames), fit in zip(new, read, fits, strict=True):
             self.read[title] = frames, self.effects.judge(draft, frames, fit)
 

@@ -95,3 +95,21 @@ def test_a_statement_follows_from_other_words():
     yes, no = model.fit(pairs)
     assert yes > 0 > no
     assert model.fit(pairs[::-1]) == pytest.approx([no, yes], abs=0.05)    # the order does not matter
+
+
+def test_an_answer_that_is_known_is_not_asked_again():
+    class Counting:
+        version, asked = "test", 0
+
+        def fit(self, pairs):
+            self.asked += len(pairs)
+            return [1.0] * len(pairs)
+
+    first, model = Stories(), Counting()
+    first.__dict__["meaning"] = model
+    first.learn(["U.S. launches military strike on Cuba"])
+    assert model.asked and first.used == first.answers.keys()
+    before, second = model.asked, Stories()
+    second.__dict__["meaning"], second.answers = model, dict(first.answers)
+    second.learn(["U.S. launches military strike on Cuba"])
+    assert model.asked == before and second.read == first.read

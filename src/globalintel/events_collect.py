@@ -21,6 +21,9 @@ CREATE TABLE IF NOT EXISTS merged (         -- events later found to be one: old
 CREATE TABLE IF NOT EXISTS split (          -- documents taken out of a mixed event; the newest row counts
     id INTEGER PRIMARY KEY, source TEXT NOT NULL, source_key TEXT NOT NULL, event_id TEXT NOT NULL,
     from_id TEXT NOT NULL, split_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS fits (           -- answers of the model of meaning, so it is asked once
+    model TEXT NOT NULL, headline TEXT NOT NULL, statement TEXT NOT NULL, answer REAL NOT NULL,
+    PRIMARY KEY (model, headline, statement)) WITHOUT ROWID;
 """
 
 

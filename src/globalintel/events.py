@@ -992,6 +992,10 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
     pattern = re.compile(rf"\b(?:{'|'.join(re.escape(n) for n in sorted(tickers, key=len)[::-1])})\b"
                          ) if tickers else None
     stories_read = Stories() if Stories.ready() else None
+    if stories_read and stories_read.meaning:
+        version = stories_read.meaning.version
+        stories_read.answers = {(headline, says): answer for headline, says, answer in db.execute(
+            "SELECT headline, statement, answer FROM fits WHERE model=?", (version,))}
     if stories_read:    # all at once is much faster than one by one
         stories_read.learn(i.title for e in grouper.events.values() for i in (s.first for s in e.stories)
                            if i.language == "en" and rules.REVERSAL.search(i.title))
@@ -1013,6 +1017,11 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
         for event in kept:
             if reading := stories_read.story(told[event["event_id"]], event["title"]):
                 event["reading"] = reading
+        if stories_read.meaning:    # keeps the answers that this run needed, and drops the others
+            with db:
+                db.execute("DELETE FROM fits")
+                db.executemany("INSERT INTO fits VALUES (?,?,?,?)", [
+                    (version, *pair, stories_read.answers[pair]) for pair in sorted(stories_read.used)])
     for event in kept:
         if edited := event.get("edited"):
             edited["documents_since"] = sum(

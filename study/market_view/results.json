@@ -1,0 +1,165 @@
+{
+ "test_years": {
+  "market": {
+   "periods": 18,
+   "stable": 0.7097,
+   "stable_share": 1.0,
+   "useful": 0.2895,
+   "useful_share": 1.0,
+   "useful_t": 14.8291,
+   "beyond_sector": 0.2416
+  },
+  "oil": {
+   "periods": 18,
+   "stable": 0.3927,
+   "stable_share": 0.9444,
+   "useful": 0.1482,
+   "useful_share": 1.0,
+   "useful_t": 9.5079,
+   "beyond_sector": 0.0965
+  },
+  "dollar": {
+   "periods": 18,
+   "stable": 0.1364,
+   "stable_share": 0.3333,
+   "useful": 0.0345,
+   "useful_share": 0.8333,
+   "useful_t": 3.4768,
+   "beyond_sector": 0.0285
+  },
+  "long rates": {
+   "periods": 18,
+   "stable": 0.5032,
+   "stable_share": 1.0,
+   "useful": 0.1858,
+   "useful_share": 1.0,
+   "useful_t": 11.4753,
+   "beyond_sector": 0.134
+  },
+  "fear": {
+   "periods": 18,
+   "stable": 0.6527,
+   "stable_share": 0.9444,
+   "useful": 0.276,
+   "useful_share": 1.0,
+   "useful_t": 13.8667,
+   "beyond_sector": 0.1842
+  },
+  "defence": {
+   "periods": 18,
+   "stable": 0.363,
+   "stable_share": 0.7222,
+   "useful": 0.1162,
+   "useful_share": 0.9444,
+   "useful_t": 5.0265,
+   "beyond_sector": 0.0905
+  },
+  "travel": {
+   "periods": 18,
+   "stable": 0.5462,
+   "stable_share": 1.0,
+   "useful": 0.1966,
+   "useful_share": 1.0,
+   "useful_t": 6.8238,
+   "beyond_sector": 0.1513
+  }
+ },
+ "market_estimators": {
+  "error": {
+   "120": 0.1621,
+   "250": 0.1383,
+   "250 vasicek": 0.131,
+   "250 sector": 0.1308,
+   "60 half-life": 0.1412
+  },
+  "periods": 18,
+  "same_third": 0.6215,
+  "opposite_third": 0.0386
+ },
+ "last_check": {
+  "market": {
+   "periods": 3,
+   "stable": 0.8475,
+   "stable_share": 1.0,
+   "useful": 0.4184,
+   "useful_share": 1.0,
+   "useful_t": 15.1929,
+   "beyond_sector": 0.3746
+  },
+  "oil": {
+   "periods": 3,
+   "stable": 0.3644,
+   "stable_share": 1.0,
+   "useful": 0.1221,
+   "useful_share": 1.0,
+   "useful_t": 7.4253,
+   "beyond_sector": 0.0615
+  },
+  "dollar": {
+   "periods": 3,
+   "stable": -0.115,
+   "stable_share": 0.0,
+   "useful": -0.0266,
+   "useful_share": 0.0,
+   "useful_t": -4.5453,
+   "beyond_sector": -0.0355
+  },
+  "long rates": {
+   "periods": 3,
+   "stable": 0.5495,
+   "stable_share": 1.0,
+   "useful": 0.1487,
+   "useful_share": 1.0,
+   "useful_t": 6.0673,
+   "beyond_sector": 0.0942
+  },
+  "fear": {
+   "periods": 3,
+   "stable": 0.7588,
+   "stable_share": 1.0,
+   "useful": 0.2937,
+   "useful_share": 1.0,
+   "useful_t": 10.221,
+   "beyond_sector": 0.2013
+  },
+  "defence": {
+   "periods": 3,
+   "stable": 0.4109,
+   "stable_share": 1.0,
+   "useful": 0.103,
+   "useful_share": 1.0,
+   "useful_t": 16.5114,
+   "beyond_sector": 0.0741
+  },
+  "travel": {
+   "periods": 3,
+   "stable": 0.5505,
+   "stable_share": 1.0,
+   "useful": 0.1568,
+   "useful_share": 1.0,
+   "useful_t": 7.5997,
+   "beyond_sector": 0.1328
+  }
+ },
+ "passed": [
+  "market",
+  "long rates",
+  "fear",
+  "travel"
+ ],
+ "size_words": {
+  "days": 249,
+  "groups": {
+   "usual": 0.7738,
+   "small": 0.1855,
+   "clear": 0.0407
+  },
+  "market": {
+   "usual": 0.755,
+   "small": 0.1968,
+   "clear": 0.0482
+  },
+  "clear_groups_a_day": 0.6506,
+  "days_with_a_clear_group": 0.3695
+ }
+}

@@ -52,8 +52,8 @@ simplified, in the Equal Earth projection. Natural Earth is in the public domain
 ## The network page
 
 `python -m globalintel.network_page --data DATA` writes `DATA/out/network`, the public dashboard. It has two
-main pages. **Today** shows a butterfly with one dot per company and one part of a wing per sector. It lights
-up for all events together or for one event. Below are the ranked events and the most reported world news.
+main pages. **Today** shows a cascade: events at the top, and lines that fall to one dot per company, in one column per
+sector. It shows all events together or one event. Below are the ranked events and the most reported world news.
 **Companies** lists all of them by score, with a filter by sector. Every event and every company has its own
 page. Links: `#today`, `#companies`, `#companies-SECTOR`, `#e-EVENT`, `#c-TICKER` (a dot in a ticker becomes
 `-`). The place of a dot depends on the score, so it is the same for all events of a day. The icon files are

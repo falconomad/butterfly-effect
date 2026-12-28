@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Butterfly Effect</title>
+<title>Cascata</title>
 <meta name="description" content="What world events cost or bring each S&amp;P 500 company, as a share of its yearly sales.">
-<meta name="claude:search" content="A dashboard of world events and what they do to S&amp;P 500 companies. A butterfly made of one dot per company lights up for each event. Every event and every company has its own page, with a score from 0 to 100. Not a probability and not a price forecast.">
+<meta name="claude:search" content="A dashboard of world events and what they do to S&amp;P 500 companies. Effects fall like water from the events to one dot per company, in columns by sector. Every event and every company has its own page, with a score from 0 to 100. Not a probability and not a price forecast.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -43,12 +43,12 @@ nav { display: flex; gap: 24px } nav button { min-height: 44px; color: var(--sof
 .ask { margin-left: auto; width: 300px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--fill); color: var(--soft); display: flex; align-items: center; gap: 10px } .ask:hover { color: var(--ink) }
 svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
 
-/* today: the events on the left, the butterfly on the right */
+/* today: the events on the left, the cascade on the right */
 .today { display: grid; grid-template-columns: minmax(340px, 5fr) 8fr; gap: 0 56px; align-items: start; padding-top: 20px }
 .today .lead { grid-column: 1 } .lead p { margin-top: 14px; font-size: 1.0625rem }
 .stage { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 76px }
-.fly { position: relative } .fly canvas { display: block; width: 100%; cursor: pointer; touch-action: pan-y }
-.fly .tag { position: absolute; font-size: .875rem; line-height: 1.15; color: var(--soft); white-space: nowrap; padding: 4px } .fly .tag:hover { color: var(--ink); text-decoration: underline }
+.fall { position: relative } .fall canvas { display: block; width: 100%; cursor: pointer; touch-action: pan-y }
+.fall .tag { position: absolute; font-size: .8125rem; line-height: 1.2; color: var(--soft); white-space: nowrap; padding: 4px } .fall .tag:hover { color: var(--ink); text-decoration: underline } .fall.tiny .tag { writing-mode: vertical-rl; padding: 6px 2px }
 .tip { position: absolute; z-index: 4; padding: 8px 12px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .875rem; line-height: 1.3; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none } .tip.on { pointer-events: auto } .tip b { display: block; font-weight: 650 }
 .cap { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: center; min-height: 74px } .cap h2 { font-size: 1.25rem; line-height: 1.2 } .cap p { grid-column: 1 }
 .step { display: flex; gap: 8px; grid-row: 1 / 3; grid-column: 2 } .round { width: 44px; height: 44px; border-radius: 50%; background: var(--fill); display: grid; place-items: center } .round:hover { background: var(--hair) }
@@ -103,7 +103,7 @@ footer { margin-top: 72px; border-top: 1px solid var(--hair); padding: 24px 0 48
   header { position: static } header .wrap { height: 58px } .ask { display: none }
   nav { position: fixed; z-index: 20; inset: auto 0 0; justify-content: space-around; gap: 0; background: var(--bg); border-top: 1px solid var(--hair); padding: 4px 12px calc(4px + env(safe-area-inset-bottom)) } nav button { flex: 1; display: grid; justify-items: center; gap: 1px; padding: 5px 0; font-size: .8125rem } nav svg.i { display: block; width: 23px; height: 23px }
   footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)) }
-  .news, .how { grid-template-columns: 1fr } .news button { padding: 14px 0 18px } .fly { margin-inline: -8px } .fly .tag { font-size: .8125rem }
+  .news, .how { grid-template-columns: 1fr } .news button { padding: 14px 0 18px }
   .ends { gap: 0 20px } .ends button { min-height: 48px; font-size: .9375rem }
   .bars button { grid-template-columns: 8.2em 1fr 6.2em; gap: 10px; font-size: .9375rem; line-height: 1.2; min-height: 44px } .seg { width: 100% } .seg button { flex: 1; padding: 0 6px; text-align: center; font-size: .9375rem }
   .firms button { grid-template-columns: 1fr 26% 2em } .note { margin-inline: -8px; padding: 18px } dialog { margin-top: 12px; max-height: 62dvh } .spread svg { height: 150px }
@@ -114,9 +114,9 @@ footer { margin-top: 72px; border-top: 1px solid var(--hair); padding: 24px 0 48
 </head>
 <body>
 <header><div class="wrap">
-  <button type="button" class="brand" id="home"><img src="icon.svg" alt="">Butterfly Effect</button>
+  <button type="button" class="brand" id="home"><img src="icon.svg" alt="">Cascata</button>
   <nav aria-label="Pages">
-    <button type="button" data-view="today"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v11M12 11C9 5 3 4 3 8s3 6 6 5c-3 1-4 5-1 5s4-3 4-5M12 11c3-6 9-7 9-3s-3 6-6 5c3 1 4 5 1 5s-4-3-4-5"/></svg>Today</button>
+    <button type="button" data-view="today"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h10a6 6 0 0 1 6 6v9M3 10h8a3 3 0 0 1 3 3v7M3 15h4a2 2 0 0 1 2 2v3"/></svg>Today</button>
     <button type="button" data-view="companies"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>Companies</button>
     <button type="button" class="find" data-find><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search</button>
   </nav>
@@ -137,9 +137,7 @@ const VIA = { import_duty: "Import duties", input_price: "Dearer raw materials",
 const KIND = { import_duty: "Tariff", input_price: "Raw materials", freight: "Shipping", export_limit: "Trade ban", foreign_sales_limit: "Trade ban", supply_loss: "Lost supply", interest_rate: "Interest rates", currency: "Currency", demand: "Orders", news: "News" };
 const PROOF = ["", "Confirmed by an official source", "Reported by several independent publishers", "Reported by one publisher only", "Claimed or disputed, not confirmed"];
 const MOOD = { market: ["When the whole market moves", "Swings more than most", "Swings less than most"], calm: ["When money turns to safety", "Holds up better than most", "Suffers more than most"], travel: ["When travel shares move", "Moves with them", "Moves little, or against them"], long_rates: ["When long interest rates rise", "Does better than most", "Does worse than most"] };
-/* Order inside each wing, from the top. The two wings hold about the same number of companies. */
-const LEFT = ["Industrials", "Consumer Discretionary", "Consumer Staples", "Energy", "Health Care"], RIGHT = ["Information Technology", "Communication Services", "Utilities", "Materials", "Real Estate", "Financials"];
-const BRIEF = { "Information Technology": "Technology", "Consumer Discretionary": "Discretionary", "Consumer Staples": "Staples", "Communication Services": "Communication" };
+const BRIEF = { "Information Technology": "Technology", "Consumer Discretionary": "Discretionary", "Consumer Staples": "Staples", "Communication Services": "Media, telecom" };
 let S, by = {}, sectors = [], ranked = [], view = "today", inside = 0, turn = 0, undo = [];
 const parts = {};
 
@@ -165,94 +163,68 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 /* A long list that starts short. */
 function short(items, n, cls) { const box = make("div"), fill = all => { box.replaceChildren(rows(all ? items : items.slice(0, n), cls)); if (items.length > n && !all) box.append(tap("more", () => fill(true), `Show all ${items.length}`)); }; fill(false); return box; }
 
-/* ---- the butterfly: one dot per company, one part of a wing per sector ---- */
-let shape;
-function wings() {   // in units of the longest wing. Fixed for a day, so a company never moves between events
-  if (shape) return shape;
-  const D = Math.PI / 180, lobe = (a, mid, wide, len) => { const x = (a - mid) / wide; return Math.abs(x) >= 1 ? 0 : len * Math.cos(x * Math.PI / 2) ** .42; };
-  const edge = a => Math.max(lobe(a, 36, a > 36 ? 38 : 56, 1), lobe(a, -46, a < -46 ? 30 : 42, .76));
-  const side = (names, sign, s) => {
-    let free = [];
-    for (let r = .13, k = 0; r < 1; r += s * .92, k++) for (let a = 80 * D - (k % 2) * s / r / 2; a > -80 * D; a -= s / r) if (r <= edge(a / D)) free.push([a, r]);
-    free.sort((x, y) => y[0] - x[0]);
-    const out = []; let from = 9;
-    for (const n of names) {
-      const firms = S.companies.filter(c => c[2] === n).sort((x, y) => (x[3] ?? 50) - (y[3] ?? 50));
-      const fit = free.filter(([a, r]) => (from - a) * r >= s * 1.5); if (fit.length < firms.length) return null;
-      const mine = fit.slice(0, firms.length), used = new Set(mine); from = mine.at(-1)[0]; free = free.filter(x => !used.has(x));
-      const mid = mine.reduce((t, x) => t + x[0], 0) / mine.length, far = Math.max(...mine.map(x => x[1]));
-      out.push({ n, mid, far, sign }); mine.sort((x, y) => x[1] - y[1]).forEach(([a, r], i) => dots.push({ t: firms[i][0], x: sign * Math.cos(a) * r, y: -Math.sin(a) * r, r }));
-    }
-    return out;
-  };
-  let dots = [], lo = .02, hi = .09, best;
-  const known = [...LEFT, ...RIGHT], others = sectors.filter(s => !known.includes(s)), right = [...RIGHT.filter(s => sectors.includes(s)), ...others], left = LEFT.filter(s => sectors.includes(s));
-  for (let i = 0; i < 16; i++) { const s = (lo + hi) / 2; dots = []; const a = side(left, -1, s), b = a && side(right, 1, s); if (b) { best = { s, dots, tags: [...a, ...b] }; lo = s; } else hi = s; }
-  best.top = Math.min(...best.dots.map(d => d.y)); best.low = Math.max(...best.dots.map(d => d.y)); best.wide = Math.max(...best.dots.map(d => Math.abs(d.x)));
-  for (const t of best.tags) t.dots = best.dots.filter(d => by[d.t][2] === t.n);
-  return shape = best;
-}
-/* paint(values, unit) lights the dots. values: ticker to [strength from -1 to 1, text]. */
-function butterfly(label) {
-  const box = make("div", "fly"), c = make("canvas"), g = c.getContext("2d"), tip = tap("tip", () => {}), W = wings(); tip.hidden = true;
+/* ---- the cascade: events at the brink, one drop per company below, one column per sector ---- */
+/* fall(sources) lets the effects run down. sources: [name, [[ticker, strength from -1 to 1], ...]]. dots: ticker to [strength, text]. */
+function cascade() {
+  const box = make("div", "fall"), c = make("canvas"), g = c.getContext("2d"), tip = tap("tip", () => {}); tip.hidden = true;
   c.setAttribute("role", "img"); box.append(c, tip);
-  const tags = W.tags.map(t => { const b = tap("tag", () => go("companies-" + encodeURIComponent(t.n)), BRIEF[t.n] || t.n); b.title = `All companies in ${t.n}`; box.append(b); return [t, b]; });
-  let w = 0, hh = 0, unit = 1, cy = 0, now = new Map(), old = new Map(), begun = 0, frame = 0, over = null, ink = {};
-  const at = d => [w / 2 + d.x * unit + Math.sign(d.x) * unit * .015, cy + d.y * unit];
+  const cols = sectors.map(n => ({ n, firms: S.companies.filter(x => x[2] === n).sort((a, b) => (a[3] ?? 50) - (b[3] ?? 50) || a[0].localeCompare(b[0])) })).sort((a, b) => b.firms.length - a.firms.length || a.n.localeCompare(b.n));
+  for (const k of cols) { k.tag = tap("tag", () => go("companies-" + encodeURIComponent(k.n)), BRIEF[k.n] || k.n); k.tag.title = `All companies in ${k.n}`; box.append(k.tag); }
+  const TOP = 14; let w = 0, hh = 0, pool = 0, s = 1, end = 0, spots = [], place = new Map(), sources = [], now = new Map(), lines = [], brink = [], begun = 0, frame = 0, over = null, ink = {};
   function size() {
-    const width = box.clientWidth; if (!width) return; const tiny = width < 560;
-    unit = tiny ? Math.min((width - 20) / 2 / W.wide, 330) : Math.min((width - 216) / 2 / W.wide, 440); w = width; cy = 30 - W.top * unit; hh = cy + W.low * unit + 32;
+    const width = box.clientWidth; if (!width) return; w = width; const tiny = w < 560, n = cols.length, gap = tiny ? 7 : 16, across = tiny ? 3 : 4; s = Math.min(18, (w - gap * (n - 1)) / n / across); pool = TOP + (tiny ? 150 : 190); spots = []; place = new Map();
+    const wide = s * across, step = (w - wide) / (n - 1); box.classList.toggle("tiny", tiny);
+    cols.forEach((k, i) => { k.x = i * step; k.firms.forEach((f, j) => { const d = { t: f[0], x: k.x + (j % across + .5) * s, y: pool + (Math.floor(j / across) + .5) * s }; spots.push(d); place.set(d.t, d); }); k.y = pool + Math.ceil(k.firms.length / across) * s; });
+    hh = 0; cols.forEach((k, i) => { const b = k.tag, bw = b.offsetWidth; b.style.top = k.y + 4 + "px"; b.style.left = (tiny ? k.x + wide / 2 - bw / 2 : i === n - 1 ? w - bw + 4 : k.x - 4) + "px"; hh = Math.max(hh, k.y + 8 + b.offsetHeight); }); end = Math.max(...cols.map(k => k.y));
     const z = Math.min(devicePixelRatio || 1, 3); c.width = w * z; c.height = hh * z; c.style.height = hh + "px"; g.setTransform(z, 0, 0, z, 0, 0);
-    for (const [, b] of tags) b.hidden = false;
-    for (const [t, b] of tags) {   // beside or above its part of the wing, clear of every dot
-      const outer = [...t.dots].sort((a, b) => b.r - a.r).slice(0, Math.ceil(t.dots.length / 4)), mean = f => outer.reduce((q, d) => q + f(d), 0) / outer.length, bw = b.offsetWidth, bh = b.offsetHeight, up = t.mid > .75, down = t.mid < -.75, gap = W.s * unit * .5 + 2;
-      let px = mean(d => at(d)[0]), py = mean(d => at(d)[1]);
-      if (up || down) { px -= bw / 2; const ys = W.dots.map(at).filter(([x]) => x > px - 6 && x < px + bw + 6).map(q => q[1]); py = up ? Math.min(...ys) - gap - bh : Math.max(...ys) + gap; }
-      else { py -= bh / 2; const xs = W.dots.filter(d => Math.sign(d.x) === t.sign).map(at).filter(([, y]) => y > py - 4 && y < py + bh + 4).map(q => q[0]); px = t.sign < 0 ? Math.min(...xs) - gap - bw : Math.max(...xs) + gap; }
-      if (px < -6 || px + bw > w + 6) b.hidden = true; b.style.left = px + "px"; b.style.top = py + "px";
+    const probe = make("i"); box.append(probe); for (const k of ["rest", "cost", "gain", "ink"]) { probe.style.color = `var(--${k})`; ink[k] = getComputedStyle(probe).color; } probe.remove(); lay(); show();
+  }
+  function lay() {   // each event gets a stretch of the brink as wide as the number of companies it reaches
+    lines = []; brink = []; const all = sources.reduce((a, x) => a + x[1].length, 0) || 1, one = sources.length === 1, room = one ? w * Math.min(.62, .1 + all / 300) : w - 6 * (sources.length - 1) - sources.length * 8; let x = one ? (w - room) / 2 : 0;
+    for (const [name, hits] of sources) {
+      const wide = (one ? 0 : 8) + room * hits.length / all, sorted = hits.map(h => [place.get(h[0]), h[1]]).filter(h => h[0]).sort((a, b) => a[0].x - b[0].x || b[0].y - a[0].y); brink.push([x, wide, name]);
+      sorted.forEach(([d, v], i) => lines.push([x + wide * (i + .5) / sorted.length, d, v])); x += wide + 6;
     }
-    const css = getComputedStyle(document.documentElement), probe = make("i"); box.append(probe); for (const k of ["rest", "cost", "gain", "ink"]) { probe.style.color = `var(--${k})`; ink[k] = getComputedStyle(probe).color; } probe.remove(); show();
+    lines.sort((a, b) => Math.abs(a[2]) - Math.abs(b[2]));
   }
   function show() {
-    const age = still.matches ? 1 : Math.min(1, (performance.now() - begun) / 900), wave = age * 1.35; g.clearRect(0, 0, w, hh); g.lineCap = "round";
-    const s = W.s * unit, lit = d => { const a = Math.max(0, Math.min(1, (wave - d.r) / .3)); return (old.get(d.t)?.[0] || 0) * (1 - a) + (now.get(d.t)?.[0] || 0) * a; }, thin = [...now.values()].filter(v => v[0]).length > 300;
-    for (const d of W.dots) {   // the way from the event to the company
-      const v = lit(d); if (Math.abs(v) < .02) continue; const [x, y] = at(d), y0 = cy - unit * .02 + d.y * unit * .16, side = Math.sign(d.x);
-      g.globalAlpha = (thin ? .1 : .16) + Math.abs(v) * (thin ? .2 : .42); g.strokeStyle = v < 0 ? ink.cost : ink.gain; g.lineWidth = .6 + Math.abs(v) * s * .13;
-      g.beginPath(); g.moveTo(w / 2, y0); g.bezierCurveTo(w / 2 + side * unit * .1, y0 + d.y * unit * .75, x - d.x * unit * .42, y - d.y * unit * .02, x, y); g.stroke();
+    const age = still.matches ? 1 : Math.min(1, (performance.now() - begun) / 1100), front = TOP + (hh - TOP) * (1 - (1 - age) ** 2), many = lines.length > 300; g.clearRect(0, 0, w, hh); g.lineCap = "butt";
+    g.save(); g.beginPath(); g.rect(0, 0, w, front); g.clip();
+    for (const [x, d, v] of lines) {
+      const k = Math.abs(v), y = pool - s * .3; g.globalAlpha = (many ? .13 : .2) + k * (many ? .35 : .5); g.strokeStyle = v < 0 ? ink.cost : ink.gain; g.lineWidth = .7 + k * s * .16;
+      g.beginPath(); g.moveTo(x, TOP); g.bezierCurveTo(x, TOP + (y - TOP) * .62, d.x, TOP + (y - TOP) * .38, d.x, y); g.lineTo(d.x, d.y); g.stroke();
     }
-    g.globalAlpha = 1;
-    for (const d of W.dots) { const v = lit(d), k = Math.abs(v), [x, y] = at(d); g.fillStyle = k < .02 ? ink.rest : v < 0 ? ink.cost : ink.gain; g.globalAlpha = k < .02 ? 1 : .5 + .5 * Math.min(1, k * 1.6); g.beginPath(); g.arc(x, y, s * (k < .02 ? .2 : .24 + .24 * k), 0, 7); g.fill(); }
-    g.globalAlpha = 1; g.fillStyle = g.strokeStyle = ink.ink; const b = unit * .017;   // body and feelers
-    g.beginPath(); g.ellipse(w / 2, cy + unit * .06, b, unit * .2, 0, 0, 7); g.fill(); g.beginPath(); g.arc(w / 2, cy - unit * .15, b * 1.45, 0, 7); g.fill(); g.lineWidth = Math.max(1.4, unit * .006);
-    for (const q of [-1, 1]) { g.beginPath(); g.moveTo(w / 2 + q * b * .5, cy - unit * .16); g.quadraticCurveTo(w / 2 + q * unit * .03, cy - unit * .36, w / 2 + q * unit * .13, cy - unit * .43); g.stroke(); g.beginPath(); g.arc(w / 2 + q * unit * .13, cy - unit * .43, b * .55, 0, 7); g.fill(); }
-    if (over) { const [x, y] = at(over); g.strokeStyle = ink.ink; g.lineWidth = 2; g.beginPath(); g.arc(x, y, s * .62, 0, 7); g.stroke(); }
+    g.restore(); g.globalAlpha = 1;
+    for (const d of spots) { const v = d.y < front ? now.get(d.t)?.[0] || 0 : 0, k = Math.abs(v); g.fillStyle = k < .02 ? ink.rest : v < 0 ? ink.cost : ink.gain; g.beginPath(); g.arc(d.x, d.y, s * (k < .02 ? .2 : .25 + .21 * k), 0, 7); g.fill(); }
+    g.fillStyle = ink.ink; for (const [x, wide] of brink) { g.beginPath(); g.roundRect ? g.roundRect(x, TOP - 7, wide, 7, 3) : g.rect(x, TOP - 7, wide, 7); g.fill(); }
+    if (over) { g.strokeStyle = ink.ink; g.lineWidth = 2; g.beginPath(); g.arc(over.x, over.y, s * .62, 0, 7); g.stroke(); }
     if (age < 1) frame = requestAnimationFrame(show);
   }
-  const near = e => { const o = c.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top; let hit = null, least = Math.max(16, W.s * unit) ** 2; for (const d of W.dots) { const [a, b] = at(d), q = (a - x) ** 2 + (b - y) ** 2; if (q < least) { least = q; hit = d; } } return hit; };
+  const near = e => { const o = c.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top; let hit = null, least = Math.max(14, s) ** 2; for (const d of spots) { const q = (d.x - x) ** 2 + (d.y - y) ** 2; if (q < least) { least = q; hit = d; } } return hit; };
   const point = (d, hold) => {
-    over = d; tip.hidden = !d; tip.classList.toggle("on", !!hold); if (d) { const [x, y] = at(d); tip.replaceChildren(make("b", "", by[d.t][1]), by[d.t][2], make("br"), now.get(d.t)?.[1] || "No effect found", hold ? make("b", "", "Tap to open") : ""); tip.onclick = () => openCompany(d.t); const half = tip.offsetWidth / 2; tip.style.left = Math.max(half, Math.min(w - half, x)) + "px"; tip.style.top = Math.max(tip.offsetHeight, y) + "px"; }
+    over = d; tip.hidden = !d; tip.classList.toggle("on", !!hold); if (d) { tip.replaceChildren(make("b", "", by[d.t][1]), by[d.t][2], make("br"), now.get(d.t)?.[1] || "No effect found", hold ? make("b", "", "Tap to open") : ""); tip.onclick = () => openCompany(d.t); const half = tip.offsetWidth / 2; tip.style.left = Math.max(half, Math.min(w - half, d.x)) + "px"; tip.style.top = d.y + "px"; }
     cancelAnimationFrame(frame); show();
   };
   c.onpointermove = e => { if (e.pointerType === "mouse") { const d = near(e); if (d !== over) point(d); } }; c.onpointerleave = e => { if (e.pointerType === "mouse") point(null); };
   c.onclick = e => { const d = near(e); if (e.pointerType === "touch" || matchMedia("(hover: none)").matches) point(d, true); else if (d) openCompany(d.t); };
   const ro = new ResizeObserver(size), dark = matchMedia("(prefers-color-scheme: dark)"); ro.observe(box); dark.addEventListener("change", size); document.fonts?.ready.then(size); undo.push(() => { ro.disconnect(); dark.removeEventListener("change", size); cancelAnimationFrame(frame); });
-  return { box, paint(values, text) { old = now; now = values; begun = performance.now(); over = null; tip.hidden = true; c.setAttribute("aria-label", text); cancelAnimationFrame(frame); if (w) show(); } };
+  return { box, fall(from, dots, text) { sources = from; now = dots; begun = performance.now(); over = null; tip.hidden = true; c.setAttribute("aria-label", text); cancelAnimationFrame(frame); if (w) { lay(); show(); } } };
 }
+const strength = v => Math.sign(v) * Math.min(1, Math.sqrt(Math.abs(v) / 4)), oneSource = (e, least) => [[e.t, e.hit.filter(x => Math.abs(x[1]) >= least).map(([t, v]) => [t, least ? strength(v) : Math.sign(v) * .15])]];
 const eventDots = e => new Map(e.hit.map(([t, v]) => [t, [Math.abs(v) < CLEAR ? 0 : Math.sign(v) * Math.min(1, Math.sqrt(Math.abs(v) / 4)), `${v < 0 ? "Costs" : "Brings"} it ${tinyV(v) ? "under " : ""}${pct(Math.abs(v))} of a year's sales`]]));
 const scoreDots = () => new Map(S.companies.map(c => [c[0], [c[3] == null || Math.abs(c[3] - 50) <= 8 ? 0 : Math.max(-1, Math.min(1, ((c[3] - 50) / 33) ** 3)), c[3] == null ? "No score" : `Score ${c[3]}, ${verdict(c[3]).toLowerCase()}`]]));
-const legend = all => { const k = (c, t) => { const i = make("i"); if (c) i.style.background = `var(--${c})`; return make("span", "", i, t); }; return make("div", "key", k("cost", all ? "Under pressure" : "Costs the company"), k("gain", all ? "Supported" : "Brings it money"), k("", all ? "Close to neutral" : "No clear effect"), make("span", "", "Each dot is a company, each part of a wing a sector.")); };
+const legend = all => { const k = (c, t) => { const i = make("i"); if (c) i.style.background = `var(--${c})`; return make("span", "", i, t); }; return make("div", "key", k("cost", all ? "Under pressure" : "Costs the company"), k("gain", all ? "Supported" : "Brings it money"), k("", all ? "Close to neutral" : "No clear effect"), make("span", "", "Each dot is a company, each column a sector.")); };
 
 /* ---- today ---- */
 const pressure = () => S.companies.filter(c => c[3] != null && c[3] < 42).length, support = () => S.companies.filter(c => c[3] > 58).length, counts = e => make("span", "v pair num", e.hurt ? make("span", "cost", String(e.hurt)) : "", e.help ? make("span", "gain", "+" + e.help) : "");
 const kindOf = e => `${e.k} since ${day(e.since)}`;
 function todayPage() {
-  const fly = butterfly(), cap = make("div", "cap"), clear = ranked.filter(e => e.clear), tiny = ranked.filter(e => !e.clear), scored = S.companies.filter(c => c[3] != null).length, n = pressure(), up = support();
+  const pic = cascade(), cap = make("div", "cap"), clear = ranked.filter(e => e.clear), tiny = ranked.filter(e => !e.clear), scored = S.companies.filter(c => c[3] != null).length, n = pressure(), up = support();
   const list = [null, ...clear], line = []; let at = 0; const key = make("div"), ends = make("div", "ends");
   const pick = i => {
     at = (i + list.length) % list.length; const e = list[at]; line.forEach((b, j) => b.classList.toggle("on", j === at)); key.replaceChildren(legend(!e));
     const text = e ? `Costs ${many(e.hurt, "company", "companies")}` + (e.help ? `, brings money to ${e.help}` : "") : `${n} under pressure, ${up} supported, ${scored - n - up} close to neutral`;
-    fly.paint(e ? eventDots(e) : scoreDots(), (e ? e.t : "All events together") + ". " + text);
+    pic.fall(e ? oneSource(e, CLEAR) : clear.map(x => oneSource(x, CLEAR)[0]), e ? eventDots(e) : scoreDots(), (e ? e.t : "All events together") + ". " + text);
     const sorted = e ? e.hit.map(([t, v]) => [t, v, signed(v)]) : S.companies.filter(c => c[3] != null).map(c => [c[0], c[3] - 50, make("span", "num " + (c[3] < 50 ? "cost" : "gain"), String(c[3]))]).sort((a, b) => a[1] - b[1]);
     ends.replaceChildren(...[[e ? "Pays the most" : "Most pressure", sorted.filter(x => x[1] < 0).slice(0, 3)], [e ? "Gains the most" : "Most support", sorted.filter(x => x[1] > 0).slice(-3).reverse()]].filter(x => x[1].length).map(([t, l]) => make("div", "", h(3, t), ...l.map(([k, , v]) => tap("", () => openCompany(k), make("span", "", by[k][1]), v)))));
     cap.replaceChildren(h(2, e ? e.t : "All events together"), p("soft", text), make("div", "step", ...[[-1, "Event before", "M15 5l-7 7 7 7"], [1, "Next event", "M9 5l7 7-7 7"]].map(([d, l, s]) => { const b = tap("round", () => pick(at + d), icon(s)); b.setAttribute("aria-label", l); return b; })));
@@ -264,7 +236,7 @@ function todayPage() {
   const more = make("div"); if (tiny.length) more.append(tap("more", () => more.replaceChildren(rows(tiny.map(e => tap("", () => openEvent(e.id), make("b", "", e.t), make("span", "soft small", `${e.hit.length} touched`), make("small", "", kindOf(e)))))), `${tiny.length} more with tiny effects`));
   main.replaceChildren(wrap(make("div", "today",
     make("div", "lead", h(1, `World events weigh on ${n} of ${scored} companies`), ranked[0] ? p("soft", `${ranked[0].t} reaches the most. ${up} companies come out ahead.`) : ""),
-    make("div", "stage", cap, fly.box, key, ends),
+    make("div", "stage", cap, pic.box, key, ends),
     make("div", "list", rows(line, "events"), p("soft small", `Companies that pay or gain at least ${CLEAR}% of a year's sales.`), more)),
     newsPart(), howPart()));
   pick(0);
@@ -312,7 +284,7 @@ function eventPage(id) {
   if (e.clear) { if (e.hurt) fact(make("span", "cost", String(e.hurt)), e.hurt === 1 ? "company pays" : "companies pay"); if (e.help) fact(make("span", "gain", String(e.help)), e.help === 1 ? "company gains" : "companies gain"); }
   if (low[1] < 0) fact(signed(low[1]), "largest cost, " + by[low[0]][1]); if (high[1] > 0) fact(signed(high[1]), "largest gain, " + by[high[0]][1]);
   left.append(big, p("soft small", e.clear ? `Share of a year's sales. Counted from ${CLEAR}%.` : `It touches ${many(e.hit.length, "company", "companies")}, but none by ${CLEAR}% of a year's sales.`));
-  const fly = butterfly(), dots = eventDots(e); if (!e.clear) for (const [t, v] of e.hit) dots.get(t)[0] = v < 0 ? -.12 : .12;
+  const pic = cascade(), dots = eventDots(e); if (!e.clear) for (const [t, v] of e.hit) dots.get(t)[0] = v < 0 ? -.12 : .12;
   const secs = sectors.map(s => [s, e.hit.filter(x => by[x[0]][2] === s).reduce((a, x) => a + x[1], 0) / S.companies.filter(c => c[2] === s).length]).filter(x => x[1]).sort((a, b) => a[1] - b[1]);
   const lo = Math.min(0, ...secs.map(x => x[1])), hi = Math.max(0, ...secs.map(x => x[1])), span = hi - lo || 1, bars = make("div", "bars"), firms = make("div"); let only = null; bars.style.setProperty("--zero", 100 * -lo / span + "%");
   const fill = () => {
@@ -321,8 +293,8 @@ function eventPage(id) {
     for (const [t, l] of [["Who pays", hit.filter(x => x[1] < 0)], ["Who gains", hit.filter(x => x[1] > 0).reverse()]]) if (l.length) two.append(make("section", "", h(2, t), p("soft", `${many(l.length, "company", "companies")}${only ? " in " + only : ""}, largest first.`), short(l.map(line), 8)));
     firms.replaceChildren(two);
   }; fill();
-  main.replaceChildren(wrap(back(), make("div", "top", left, make("div", "", fly.box, legend())), make("div", "two", make("section", "", h(2, "By sector"), p("soft", "Average effect. Tap one to filter the companies below."), bars), known), firms));
-  fly.paint(dots, `${e.t}: costs ${e.hurt} companies, brings money to ${e.help}.`);
+  main.replaceChildren(wrap(back(), make("div", "top", left, make("div", "", pic.box, legend())), make("div", "two", make("section", "", h(2, "By sector"), p("soft", "Average effect. Tap one to filter the companies below."), bars), known), firms));
+  pic.fall(oneSource(e, e.clear ? CLEAR : 0), dots, `${e.t}: costs ${e.hurt} companies, brings money to ${e.help}.`);
 }
 
 /* ---- one company ---- */
@@ -401,7 +373,7 @@ function route() {
   const t = at.startsWith("c-") ? S.companies.find(c => key(c[0]) === at.slice(2)) : by[at], id = at.replace(/^(event-|e-)/, ""), e = id !== at && (S.events[id] || S.world.some(w => w.id === id)), firms = at.startsWith("companies");
   if (!t && !e) view = firms ? "companies" : "today";
   for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-current", !t && !e && b.dataset.view === view ? "page" : "false");
-  document.title = (t ? `${t[1]} ${t[3] ?? ""} · ` : e ? `${(S.events[id] || S.world.find(w => w.id === id)).t} · ` : firms ? "Companies · " : "") + "Butterfly Effect";
+  document.title = (t ? `${t[1]} ${t[3] ?? ""} · ` : e ? `${(S.events[id] || S.world.find(w => w.id === id)).t} · ` : firms ? "Companies · " : "") + "Cascata";
   if (t) companyPage(t[0]).catch(() => main.replaceChildren(wrap(back(), p("", "This company could not be loaded. Please try again.")))); else if (e) eventPage(id); else if (firms) { const s = at.slice(10); firmsPage(sectors.includes(s) ? s : ""); } else todayPage();
   scrollTo(0, 0);
 }

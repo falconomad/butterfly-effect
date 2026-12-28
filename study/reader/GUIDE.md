@@ -5,10 +5,11 @@ Use only the headline and its date. Do not look anything up. Kinds and states: `
 
 1. **Main point only.** A headline can tell two things. Label the one that it is mainly about. If a second one is
    as important, add `"also": {"kind", "state", "actor", "target", "place"}`.
-2. **kind** is the thing itself, not the talk about it. "Israel threatens to strike Iran" is `attack` with the state
-   `threatened`? No: use kind `threat`, state `happened`. Use `attack` only for force that is used, or was, or is
-   denied. In the same way "US considers tariffs on India" is `tariff` with state `planned`: trade measures keep
-   their kind, and the state tells how far they are.
+2. **kind** is the thing itself, not the talk about it.
+   - Force that is only threatened or feared is kind `threat`: "Israel threatens to strike Iran" is `threat`, `happened`.
+   - Use `attack` for force that is used, was used, or is denied.
+   - Trade measures and laws keep their kind, and the state tells how far they are: "US considers tariffs on India"
+     is `tariff`, `planned`.
 3. **state**: see the list. "X says it struck Y" is `happened`. "X could strike Y" is kind `threat`, state `possible`.
    A law that passed and is not yet in force is `decided`. "Won't sign, but lets it become law" is `decided`.
    A ban that is lifted, a port that reopens, output that resumes: `ended`, with the kind of the thing that ends.

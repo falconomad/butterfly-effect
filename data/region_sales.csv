@@ -1,0 +1,1016 @@
+ticker,region,region_as_written,share,what,year,accession,quote,note
+A,Americas,Americas,0.4039,sales,2025,0001090872-25-000087,"Americas | $1,337 | $1,095 | $374 | $2,806",
+A,Asia Pacific,Asia Pacific,0.3194,sales,2025,0001090872-25-000087,"Asia Pacific | 603 | 1,002 | 614 | 2,219",
+A,Europe,Europe,0.2768,sales,2025,0001090872-25-000087,"Europe | 786 | 811 | 326 | 1,923",
+A,Rest of world,Rest of World,0.1912,assets,2025,0001090872-25-000087,Rest of World | 532 | 529,assets in the table: long-lived assets. after United States; Canada; Germany
+AAPL,Americas,Americas,0.4137,sales,2026,0000320193-26-000026,"Americas | $198,083 | 11% | $178,353 | 7% | $167,045",
+AAPL,Europe,Europe,0.2665,sales,2026,0000320193-26-000026,"Europe | 127,604 | 15% | 111,032 | 10% | 101,328",
+AAPL,Greater China,Greater China,0.172,sales,2026,0000320193-26-000026,"Greater China | 82,378 | 28% | 64,377 | (4)% | 66,952",
+AAPL,Other Asia Pacific,Rest of Asia Pacific,0.0832,sales,2026,0000320193-26-000026,"Rest of Asia Pacific | 39,861 | 18% | 33,696 | 10% | 30,658",
+AAPL,Outside the US,Other countries,0.2054,assets,2026,0000320193-26-000026,"Other countries | 10,698 | 9,560",assets in the table: long-lived assets. the only other row is the US
+ABBV,Outside the US,International,0.238,sales,2025,0001551152-26-000008,"International | 14,557 | 13,305 | 12,435 | 9.4% | 7.0% | 9.2% | 11.1%",
+ABBV,Europe,Europe,0.3205,assets,2025,0001551152-26-000008,"Europe | 1,804 | 1,485",assets in the table: long-lived assets
+ABBV,Rest of world,All other,0.0746,assets,2025,0001551152-26-000008,All other | 420 | 318,assets in the table: long-lived assets. after United States; Europe
+ABNB,Outside the US,International1,0.6067,sales,2025,0001559720-26-000004,"International1 | 5,627 | 6,462 | 7,427",
+ABNB,North America,North America,0.4245,sales,2025,0001559720-26-000004,"North America | $4,638 | $5,006 | $5,196",
+ABNB,EMEA,"Europe, the Middle East, and Africa",0.3863,sales,2025,0001559720-26-000004,"Europe, the Middle East, and Africa | 3,615 | 4,135 | 4,729",
+ABNB,Latin America,Latin America,0.0948,sales,2025,0001559720-26-000004,"Latin America | 824 | 969 | 1,160",
+ABNB,Asia Pacific,Asia Pacific,0.0944,sales,2025,0001559720-26-000004,"Asia Pacific | 840 | 992 | 1,156",
+ABNB,Rest of world,Other international,0.055,assets,2025,0001559720-26-000004,Other international | 16 | 31,assets in the table: long-lived assets. after United States; Ireland
+ABT,Rest of world,All Other Countries,0.3605,sales,2025,0001628280-26-010185,"All Other Countries | 15,979 | 14,786 | 14,168",after United States; Germany; China; Switzerland; India; Japan; United Kingdom
+ACN,Americas,Americas,0.4927,sales,2026,0001467373-26-000049,"Americas | $36,547 | $35,057 | 4% | 4%",
+ACN,EMEA,EMEA,0.3634,sales,2026,0001467373-26-000049,"EMEA | 26,959 | 24,644 | 9 | 4",
+ACN,Asia Pacific,Asia Pacific,0.1439,sales,2026,0001467373-26-000049,"Asia Pacific | 10,678 | 9,972 | 7 | 8",
+ADBE,Americas,Total Americas,0.5941,sales,2025,0000796343-26-000003,"Total Americas | 14,120 | 12,891 | 11,654",counted by the place of the customer
+ADBE,EMEA,EMEA,0.2646,sales,2025,0000796343-26-000003,"EMEA | 6,289 | 5,554 | 4,881",counted by the place of the customer
+ADBE,Asia Pacific,APAC,0.1414,sales,2025,0000796343-26-000003,"APAC | 3,360 | 3,060 | 2,874",counted by the place of the customer
+ADI,Europe,Europe,0.2109,sales,2026,0000006281-26-000089,"Europe | 3,201,421 | 2,285,598 | 915,823 | 40%",counted by the place of the customer
+ADI,Other Asia,Rest of Asia,0.1337,sales,2026,0000006281-26-000089,"Rest of Asia | 2,030,048 | 1,485,292 | 544,756 | 37%",counted by the place of the customer
+ADI,Other Americas,Rest of North and South America,0.0189,sales,2026,0000006281-26-000089,"Rest of North and South America | 286,773 | 162,470 | 124,303 | 77%",counted by the place of the customer
+ADI,Rest of world,All other regions,0.0376,assets,2026,0000006281-26-000089,"All other regions | 133,186 | 97,935 | 110,029","assets in the table: property, plant. after United States; Ireland; Philippines; Thailand; Malaysia"
+ADM,Rest of world,Other Foreign,0.1897,sales,2025,0000007084-26-000011,"Other Foreign | 15,227 | 15,697 | 16,443",counted by the place of the seller. after United States; Switzerland; Cayman Islands; Brazil; Mexico; Canada; United Kingdom. rows that are no place: Cayman Islands
+ADM,Rest of world,Other Foreign,0.2928,assets,2025,0000007084-26-000011,"Other Foreign | 3,273 | 3,000","assets in the table: property, plant. after United States; Brazil"
+ADM,Outside the US,Other Foreign,0.1959,assets,2025,0000007084-26-000011,Other Foreign | 259 | 295,assets in the table: long-lived assets. the only other row is the US
+ADP,EMEA,EMEA,0.079,sales,2026,0000008670-26-000030,"Revenues | $19,279.8 | $1,733.3 | $523.7 | $410.6 | $21,947.4",
+ADP,Rest of world,Other,0.0187,sales,2026,0000008670-26-000030,"Revenues | $19,279.8 | $1,733.3 | $523.7 | $410.6 | $21,947.4",after United States; EMEA; Canada
+ADSK,Americas,Total Americas,0.441,sales,2026,0000769397-26-000015,"Total Americas | 3,178 | 462 | 17% | 17% | 2,716 | 278 | 11% | 12% | 2,438",
+ADSK,EMEA,EMEA,0.3877,sales,2026,0000769397-26-000015,"EMEA | 2,794 | 487 | 21% | 21% | 2,307 | 265 | 13% | 13% | 2,042",
+ADSK,Asia Pacific,APAC,0.1712,sales,2026,0000769397-26-000015,"APAC | 1,234 | 126 | 11% | 14% | 1,108 | 91 | 9% | 13% | 1,017",
+ADSK,Americas,Total Americas,0.6007,assets,2026,0000769397-26-000015,Total Americas | 167 | 183,assets in the table: long-lived assets
+ADSK,EMEA,"Europe, Middle East, and Africa",0.2014,assets,2026,0000769397-26-000015,"Europe, Middle East, and Africa | 56 | 64",assets in the table: long-lived assets
+ADSK,Asia Pacific,Asia Pacific,0.1978,assets,2026,0000769397-26-000015,Asia Pacific | 55 | 39,assets in the table: long-lived assets
+AIG,Outside North America,International,0.5257,sales,2025,0000005272-26-000023,"International | 14,076 | 14,220 | 13,237",the other row is North America. filing: International revenues consists of revenues from our General Insurance International operations
+AIG,North America,North America,0.4743,sales,2025,0000005272-26-000023,"North America | $12,699 | $13,031 | $14,701",
+AIZ,Outside the US,Foreign countries,0.1768,sales,2025,0001267238-26-000010,"Foreign countries | 2,265.3 | 82.4",
+AJG,Rest of world,Other foreign,0.0635,sales,2025,0001628280-26-008662,Other foreign | 879 | 7 | — | 886,after United States; United Kingdom; Australia; Canada; New Zealand
+AJG,Rest of world,Other foreign,0.1311,assets,2025,0001628280-26-008662,"Other foreign | 6,755 | 19 | 145 | 6,919",assets in the table: identifiable assets. after United States; United Kingdom; Australia; Canada; New Zealand
+AKAM,Outside the US,International,0.4917,sales,2025,0001086222-26-000022,"International | 2,069,002 | 1,915,635 | 1,843,141",counted by the place of the seller
+ALB,Outside the US,outside the U.S.,0.83,sales,2025,0000915913-26-000018,"We conduct a substantial portion of our business outside the U.S., with approximately 83% of our net sales to foreign countries.",chosen by a reader
+ALGN,Rest of world,Other International,0.3601,sales,2025,0001097149-26-000014,"Other International | 1,453,191 | 1,319,687 | 1,028,015",after U.S.; Switzerland
+ALGN,Rest of world,Other International,0.4403,assets,2025,0001097149-26-000014,"Other International | 545,848 | 605,193",assets in the table: long-lived assets. after Switzerland; U.S
+ALLE,Outside the US,Non-U.S.,0.2502,sales,2025,0001579241-26-000007,"Non-U.S. | 1,017.5 | 913.5 | 896.1",
+ALLE,Outside the US,Non-U.S.,0.6103,assets,2025,0001579241-26-000007,Non-U.S. | 710.0 | 393.1,assets in the table: long-lived assets
+AMAT,Outside the US,Total outside United States,0.892,sales,2025,0001628280-25-056742,"Total outside United States | 25,305 | 23,358 | 22,511",counted by the place of the customer
+AMAT,Asia Pacific,Asia Pacific,0.8581,sales,2025,0001628280-25-056742,"Asia Pacific | 24,343 | 86% | 21,915 | 81% | 11%",counted by the place of the customer
+AMAT,Southeast Asia,Southeast Asia,0.0379,sales,2025,0001628280-25-056742,"Southeast Asia | 1,076 | 1,141 | 758",counted by the place of the customer
+AMAT,Europe,Europe,0.0339,sales,2025,0001628280-25-056742,"Europe | 962 | 3% | 1,443 | 5% | (33)%",counted by the place of the customer
+AMAT,Europe,Europe,0.5827,assets,2025,0001628280-25-056742,Europe | 155 | 113,assets in the table: long-lived assets
+AMAT,Southeast Asia,Southeast Asia,0.0789,assets,2025,0001628280-25-056742,Southeast Asia | 21 | 5,assets in the table: long-lived assets
+AMAT,Outside the US,Total outside United States,0.0498,assets,2025,0001628280-25-056742,Total outside United States | 266 | 196,assets in the table: long-lived assets
+AMCR,North America,North America,0.4988,sales,2026,0001748790-26-000022,"North America | $6,346 | $5,379 | $11,725",
+AMCR,Europe,Europe (1),0.3336,sales,2026,0001748790-26-000022,"Europe (1) | 4,536 | 3,305 | 7,841","filing: (1)Includes the Company's country of domicile, Jersey. The Company had no sales in Jersey in the periods shown"
+AMCR,Asia Pacific,Asia Pacific,0.0876,sales,2026,0001748790-26-000022,"Asia Pacific | 1,697 | 363 | 2,060",
+AMCR,Latin America,Latin America,0.08,sales,2026,0001748790-26-000022,"Latin America | 250 | 1,630 | 1,880",
+AMD,Rest of world,Other regions,0.1748,sales,2025,0000002488-26-000018,"Other regions | 6,055 | 3,946 | 7,354",counted by the place of the customer. after United States; China (including Hong Kong); Taiwan; Singapore
+AMD,Rest of world,Other countries,0.128,assets,2025,0000002488-26-000018,Other countries | 296 | 246,assets in the table: property and equipment. after United States; Singapore; Canada
+AME,Asia,Asia,0.2012,sales,2025,0001037868-26-000016,"Asia | 1,237,055 | 251,733 | 1,488,788",counted by the place of the customer
+AME,Europe without UK,European Union countries,0.1472,sales,2025,0001037868-26-000016,"European Union countries | 639,377 | 450,153 | 1,089,530",counted by the place of the customer
+AME,Rest of world,Other foreign countries,0.0987,sales,2025,0001037868-26-000016,"Other foreign countries | 545,406 | 184,820 | 730,226",counted by the place of the customer. after United States; United Kingdom; European Union countries; Asia
+AME,Europe without UK,European Union countries,0.3721,assets,2025,0001037868-26-000016,"European Union countries | 95,602 | 84,707",assets in the table: long-lived assets
+AME,Rest of world,Other foreign countries,0.2798,assets,2025,0001037868-26-000016,"Other foreign countries | 71,873 | 62,863",assets in the table: long-lived assets. after United Kingdom; European Union countries; Asia
+AME,Asia,Asia,0.047,assets,2025,0001037868-26-000016,"Asia | 12,078 | 12,416",assets in the table: long-lived assets
+AMGN,Outside the US,ROW,0.2811,sales,2025,0000318154-26-000010,"Total revenues | $26,419 | $10,332 | $36,751 | $23,863 | $9,561 | $33,424 | $19,806 | $8,384 | $28,190",the only other row is the US
+AMGN,Rest of world,ROW,0.1835,assets,2025,0000318154-26-000010,"ROW | 1,452 | 1,213","assets in the table: property, plant. after U.S.; Puerto Rico"
+AMT,US and Canada,U.S. & Canada,0.525,sales,2025,0001053507-26-000035,"Total revenue | $5,588.3 | $1,422.9 | $937.7 | $1,642.6 | $1,053.1 | $10,644.6",rows that are no place: Data Centers
+AMT,Latin America,Latin America,0.1543,sales,2025,0001053507-26-000035,"Total revenue | $5,588.3 | $1,422.9 | $937.7 | $1,642.6 | $1,053.1 | $10,644.6",rows that are no place: Data Centers
+AMT,Africa and Asia Pacific,Africa & APAC,0.1337,sales,2025,0001053507-26-000035,"Total revenue | $5,588.3 | $1,422.9 | $937.7 | $1,642.6 | $1,053.1 | $10,644.6",rows that are no place: Data Centers
+AMT,Europe,Europe,0.0881,sales,2025,0001053507-26-000035,"Total revenue | $5,588.3 | $1,422.9 | $937.7 | $1,642.6 | $1,053.1 | $10,644.6",rows that are no place: Data Centers
+AMZN,North America,North America,0.5946,sales,2025,0001018724-26-000004,"North America | $387,497 | $426,305",rows that are no place: AWS
+AMZN,Outside North America,International,0.2258,sales,2025,0001018724-26-000004,"International | 142,906 | 161,894",the other row is North America. rows that are no place: AWS
+AMZN,Rest of world,Rest of world,0.1499,sales,2025,0001018724-26-000004,"Rest of world | 81,967 | 93,832 | 107,467",counted by the place of the seller. after United States; Germany; United Kingdom; Japan
+ANET,Americas,Americas,0.7908,sales,2025,0001596532-26-000013,"Americas | $7,122.1 | 79.1% | $5,729.0 | 81.8%",
+ANET,EMEA,"Europe, Middle East and Africa",0.1188,sales,2025,0001596532-26-000013,"Europe, Middle East and Africa | 1,070.3 | 11.9 | 713.2 | 10.2",
+ANET,Asia Pacific,Asia-Pacific,0.0903,sales,2025,0001596532-26-000013,Asia-Pacific | 813.3 | 9.0 | 560.9 | 8.0,
+AON,EMEA without UK and Ireland,"Europe, Middle East, & Africa other than U.K. and Ireland",0.1835,sales,2025,0001628280-26-008116,"Europe, Middle East, & Africa other than U.K. and Ireland | 2,321 | 832 | — | 3,153",
+AON,Asia Pacific,Asia Pacific,0.0996,sales,2025,0001628280-26-008116,"Asia Pacific | 1,343 | 368 | — | 1,711",
+AON,Americas without US,Americas other than U.S.,0.095,sales,2025,0001628280-26-008116,"Americas other than U.S. | 1,131 | 502 | — | 1,633",
+AOS,North America,North America,0.774,sales,2025,0000091142-26-000008,"Sales from external customers | $2,964.4 | $865.8 | $— | $3,830.2 | $— | $3,830.2",rows that are no place: Inter-segment Elimination
+AOS,Rest of world,Rest of World,0.226,sales,2025,0000091142-26-000008,"Sales from external customers | $2,964.4 | $865.8 | $— | $3,830.2 | $— | $3,830.2",after North America; Inter-segment Elimination. rows that are no place: Inter-segment Elimination
+AOS,Rest of world,Other Foreign,0.1033,assets,2025,0000091142-26-000008,Other Foreign | 80.4 | 75.1 | 52.1 | Other Foreign | 211.8 | 153.2 | 143.0,assets in the table: long-lived assets. after United States; China; Canada
+APD,Rest of world,Other foreign operations,0.446,sales,2026,0000002969-26-000050,"Other foreign operations | 5,793.9 | 5,411.3 | 5,235.1",after United States; China
+APD,Americas,Americas,0.4374,sales,2026,0000002969-26-000050,"Sales(A) | $5,681.7 | $3,458.7 | $3,242.2 | $129.1 | $479.2 | $12,990.9",rows that are no place: Corporate and other
+APD,Asia,Asia,0.2662,sales,2026,0000002969-26-000050,"Sales(A) | $5,681.7 | $3,458.7 | $3,242.2 | $129.1 | $479.2 | $12,990.9",rows that are no place: Corporate and other
+APD,Europe,Europe,0.2496,sales,2026,0000002969-26-000050,"Sales(A) | $5,681.7 | $3,458.7 | $3,242.2 | $129.1 | $479.2 | $12,990.9",rows that are no place: Corporate and other
+APD,Middle East and India,Middle East and India,0.0099,sales,2026,0000002969-26-000050,"Sales(A) | $5,681.7 | $3,458.7 | $3,242.2 | $129.1 | $479.2 | $12,990.9",rows that are no place: Corporate and other
+APH,Outside the US,Foreign,0.6541,sales,2025,0001104659-26-013549,"Foreign | ​ | 15,107.0 | ​ | 9,950.4 | ​ | 52% | ​ | 1% | ​ | 51% | ​ | 7% | ​ | 44% | ​",
+APH,Rest of world,Other foreign locations,0.4243,assets,2025,0001104659-26-013549,"Other foreign locations | ​ | 1,215.4 | ​ | 901.9 | ​ | 718.1",assets in the table: long-lived assets. after United States; China
+APP,Outside the US,Rest of the world,0.4841,sales,2025,0001751008-26-000010,"Rest of the world | 2,653,469 | 1,497,856 | 825,865",the only other row is the US
+APP,Rest of world,All other countries,0.0394,assets,2025,0001751008-26-000010,"All other countries | 5,822 | 6,767",assets in the table: long-lived assets. after United States; Germany; Netherlands
+APTV,North America,North America,0.371,sales,2025,0001521332-26-000009,"North America | $2,269 | $2,094 | $3,566 | $(361) | $7,568",
+APTV,EMEA,"Europe, Middle East & Africa (3)",0.3219,sales,2025,0001521332-26-000009,"Europe, Middle East & Africa (3) | 6,566 | 1,693 | 6,489 | 1,538 | 6,738 | 1,576","filing: (3)Includes Aptiv’s country of domicile, Jersey. The Company had no sales or long-lived assets in Jersey in any period. The largest portion of net sales in the Europe, Middle East & Africa region was $1,639 million, $1,632 million and $1,701 million in Germany"
+APTV,Asia Pacific,Asia Pacific (4),0.2879,sales,2025,0001521332-26-000009,"Asia Pacific (4) | 5,872 | 1,079 | 5,722 | 1,060 | 5,697 | 1,104",
+APTV,South America,South America,0.0192,sales,2025,0001521332-26-000009,South America | 392 | 62 | 361 | 53 | 421 | 63,
+APTV,Other North America,Other North America,0.0101,sales,2025,0001521332-26-000009,Other North America | 207 | 379 | 207 | 375 | 174 | 378,
+AVGO,Asia Pacific,Asia Pacific,0.5619,sales,2025,0001730168-25-000121,"Total | $18,939 | $35,896 | $9,052 | $63,887",
+AVGO,Americas,Americas,0.2964,sales,2025,0001730168-25-000121,"Total | $18,939 | $35,896 | $9,052 | $63,887",
+AVGO,EMEA,"Europe, the Middle East and Africa",0.1417,sales,2025,0001730168-25-000121,"Total | $18,939 | $35,896 | $9,052 | $63,887",
+AVY,Outside the US,outside the U.S.,0.69,sales,2025,0000008818-26-000015,"With approximately 69% of our 2025 net sales originating outside the U.S. and approximately 40% of our net sales originating in emerging markets (Latin America, Eastern Europe, Middle East/Northern Africa, and most countries in Asia Pacific), our employees are located in more than 50 countries to best serve our customers.",chosen by a reader
+AVY,Asia,Asia,0.3079,sales,2025,0000008818-26-000015,"Asia | 2,726.8 | 2,763.1 | 2,545.2",
+AVY,Europe and Middle East and North Africa,"Europe, the Middle East and North Africa",0.2775,sales,2025,0000008818-26-000015,"Europe, the Middle East and North Africa | 2,457.1 | 2,418.6 | 2,306.7",
+AVY,Latin America,Latin America,0.0641,sales,2025,0000008818-26-000015,Latin America | 567.3 | 599.8 | 582.3,
+AVY,Rest of world,Other,0.0399,sales,2025,0000008818-26-000015,Other | 353.3 | 360.8 | 351.8,"after U.S.; Europe, the Middle East and No; Asia; Latin America"
+AXON,Outside the US,Other countries,0.1707,sales,2025,0001628280-26-011360,"Other countries | 474,524 | 17 | 307,332 | 15",the only other row is the US
+AZO,Outside the US,Outside the United States,0.134,sales,2026,0001104659-26-118791,"Outside the United States | 2,724,723 | 2,267,111 | 2,270,698",
+BA,Asia,Asia,0.1841,sales,2025,0001628280-26-004357,"Asia | $16,466 | $11,994 | $10,013 … Total revenues | $89,463 | $66,517 | $77,794",place of the customer. A plane can be used elsewhere. chosen by a reader
+BA,Europe,Europe,0.1276,sales,2025,0001628280-26-004357,"Europe | 11,419 | 8,734 | 10,520 … Total revenues | $89,463 | $66,517 | $77,794",place of the customer. A plane can be used elsewhere. chosen by a reader
+BA,Middle East,Middle East,0.0785,sales,2025,0001628280-26-004357,"Middle East | 7,023 | 4,635 | 6,594 … Total revenues | $89,463 | $66,517 | $77,794",place of the customer. A plane can be used elsewhere. chosen by a reader
+BA,Africa,Africa,0.0182,sales,2025,0001628280-26-004357,"Africa | 1,625 | 1,143 | 825 … Total revenues | $89,463 | $66,517 | $77,794",place of the customer. A plane can be used elsewhere. chosen by a reader
+BA,Oceania,Oceania,0.0177,sales,2025,0001628280-26-004357,"Oceania | 1,587 | 1,565 | 1,655 … Total revenues | $89,463 | $66,517 | $77,794",place of the customer. A plane can be used elsewhere. chosen by a reader
+BA,Latin America and Caribbean,"Latin America, Caribbean and other",0.0165,sales,2025,0001628280-26-004357,"Latin America, Caribbean and other | 1,479 | 1,246 | 1,524 … Total revenues | $89,463 | $66,517 | $77,794",place of the customer. A plane can be used elsewhere. The row holds other places too. chosen by a reader
+BALL,Outside the US,outside of the U.S.,0.53,sales,2025,0001104659-26-017410,"We derived approximately 53 percent of our consolidated net sales from outside of the U.S. for the year ended December 31, 2025.",chosen by a reader
+BAX,Outside the US,International,0.4555,sales,2025,0001628280-26-007733,"Total Baxter | $6,122 | $5,122 | $11,244 | $5,850 | $4,786 | $10,636 | $5,802 | $4,558 | $10,360",counted by the place of the customer
+BBY,Outside the US,International,0.0819,sales,2026,0000764478-26-000009,"Revenue | $38,278 | $3,413 | $41,691",
+BBY,Outside the US,International,0.0861,assets,2026,0000764478-26-000009,"International | 1,263 | 1,215",assets in the table: total assets
+BDX,Outside the US,International,0.3802,sales,2026,0000010795-26-000039,"International | 7,397 | 7,101 | 6,515 | 4.2% | 2.8% | 1.4% | 9.0% | 0.3% | 8.7%",
+BDX,Europe,Europe,0.1838,sales,2026,0000010795-26-000039,"Europe | 3,577 | 3,429 | 3,151",
+BDX,Asia,Greater Asia,0.1237,sales,2026,0000010795-26-000039,"Greater Asia | 2,407 | 2,384 | 2,139",
+BDX,Europe,Europe,0.1421,assets,2026,0000010795-26-000039,"Europe | 6,035 | 6,392 | 6,387",assets in the table: long-lived assets. rows that are no place: Other; Corporate
+BDX,Asia,Greater Asia,0.0309,assets,2026,0000010795-26-000039,"Greater Asia | 1,314 | 1,458 | 1,332",assets in the table: long-lived assets. rows that are no place: Other; Corporate
+BEN,Asia Pacific,Asia-Pacific,0.0406,sales,2026,0000038777-26-000289,"Total | $6,874.9 | $1,559.0 | $382.3 | $296.2 | $302.9 | $9,415.3",
+BEN,EMEA without LU,"Europe, Middle East and Africa, Excluding Luxembourg",0.0322,sales,2026,0000038777-26-000289,"Total | $6,874.9 | $1,559.0 | $382.3 | $296.2 | $302.9 | $9,415.3",
+BEN,Americas without US,Americas Excluding United States,0.0315,sales,2026,0000038777-26-000289,"Total | $6,874.9 | $1,559.0 | $382.3 | $296.2 | $302.9 | $9,415.3",
+BEN,EMEA,"Europe, Middle East and Africa",0.1763,assets,2026,0000038777-26-000289,"Europe, Middle East and Africa | 153.5 | 150.6",assets in the table: long-lived assets
+BEN,Asia Pacific,Asia-Pacific,0.0354,assets,2026,0000038777-26-000289,Asia-Pacific | 30.8 | 29.4,assets in the table: long-lived assets
+BEN,Americas without US,Americas excluding United States,0.0028,assets,2026,0000038777-26-000289,Americas excluding United States | 2.4 | 5.0,assets in the table: long-lived assets
+BF.B,Outside the US,outside of the United States,0.58,sales,2026,0000014693-26-000024,"The United States, our most important market, accounted for 42% of our net sales in fiscal 2026, and the other 58% were outside of the United States.",chosen by a reader
+BG,Rest of world,Rest of world,0.4334,sales,2025,0001628280-26-009842,"Rest of world | 30,478 | 23,339 | 30,945",counted by the place of the seller. after United States; Switzerland; Netherlands
+BIIB,Outside the US,Rest of world,0.5017,sales,2025,0000875045-26-000013,"Rest of world | 3,571.5 | 3,976.2 | 4,105.3 | (10.2) | (3.1) | (404.7) | (129.1)",the table covers 72% of all sales. the only other row is the US
+BIIB,Middle East,the broader Middle East region,0.02,sales,2025,0000875045-26-000013,"Additionally, revenue generated from sales in the broader Middle East region represents less than 2.0% of total revenue for the years ended December 31, 2025, 2024 and 2023.",the filing says less than. chosen by a reader
+BKNG,Outside the US,Outside of the U.S. (1),0.9042,sales,2025,0001075531-26-000009,"December 31, 2025 | $2,579 | $24,338 | $26,917","filing: (1) Includes $21.7 billion, $18.6 billion, and $17.0 billion for the years ended December 31, 2025, 2024, and 2023, respectively, attributed to an entity domiciled in the Netherlands"
+BKR,Outside the US,Non-U.S.,0.7224,sales,2025,0001701605-26-000007,"Non-U.S. | 20,033 | 20,446 | 18,949",
+BKR,Outside the US,Non-U.S.,0.6908,assets,2025,0001701605-26-000007,"Non-U.S. | 3,679 | 3,333","assets in the table: property, plant"
+BLK,Americas,Americas,0.6589,sales,2025,0001193125-26-071966,"Americas | $15,956 | $13,411 | $11,899",counted by the place of the customer
+BLK,Europe,Europe,0.2959,sales,2025,0001193125-26-071966,"Europe | 7,166 | 6,137 | 5,209",counted by the place of the customer
+BLK,Asia Pacific,Asia-Pacific,0.0452,sales,2025,0001193125-26-071966,"Asia-Pacific | 1,094 | 859 | 751",counted by the place of the customer
+BMY,Outside the US,Non-U.S.(c),0.3095,sales,2025,0000014272-26-000004,"Non-U.S.(c) | 14,915 | 14,195 | 5%",the total is our sum of the rows. filing: (c) Includes international and other
+BMY,Outside the US,International,0.3463,assets,2025,0000014272-26-000004,"International | 2,612 | 2,322","assets in the table: property, plant"
+BNY,Outside the US,International clients,0.35,sales,2025,0001390777-26-000033,International clients accounted for 35% of revenues in 2025 and 35% in 2024.,counted by client. chosen by a reader
+BR,Outside the US,outside of the U.S.,0.15,sales,2026,0001628280-26-052243,"While the substantial majority of our business is conducted within the U.S., approximately 15% of our fiscal year 2026 revenues were earned outside of the U.S. Our operations outside of the U.S. primarily reside in Canada, Europe and India.",chosen by a reader
+BSX,EMEA,"Europe, Middle East and Africa",0.1719,sales,2025,0000885725-26-000010,"Europe, Middle East and Africa | 3,451 | 3,228 | 2,856",
+BSX,Asia Pacific,Asia-Pacific,0.1534,sales,2025,0000885725-26-000010,"Asia-Pacific | 3,080 | 2,686 | 2,400",
+BSX,Latin America and Canada,Latin America and Canada,0.0338,sales,2025,0000885725-26-000010,Latin America and Canada | 678 | 624 | 560,
+BX,Americas,Americas,0.8,sales,2025,0001193125-26-082531,Americas | 80% | 76% | 78%,share of total revenues. chosen by a reader
+BX,EMEA,"Europe, Middle East and Africa",0.13,sales,2025,0001193125-26-082531,"Europe, Middle East and Africa | 13% | 16% | 15%",share of total revenues. chosen by a reader
+BX,Asia Pacific,Asia-Pacific,0.07,sales,2025,0001193125-26-082531,Asia-Pacific | 7% | 8% | 7%,share of total revenues. chosen by a reader
+C,North America,North America(1),0.5164,sales,2025,0000831001-26-000011,"North America(1) | $44,012 | $39,748 | $36,402",counted by the place of the customer. rows that are no place: Corporate/Other(4)
+C,Outside North America,International(2)(3),0.4963,sales,2025,0000831001-26-000011,"International(2)(3) | 42,295 | 40,306 | 39,549",counted by the place of the customer. the other row is North America. rows that are no place: Corporate/Other(4)
+CAH,Outside the US,International,0.0067,sales,2026,0000721371-26-000038,"International | 1,705 | 1,669 | 1,681",the table covers 100% of all sales
+CARR,Europe,Europe,0.2801,sales,2025,0001783180-26-000008,"Europe | 6,092 | 6,687 | 3,910 | 1,404 | 1,253",
+CARR,Asia Pacific,Asia Pacific,0.1766,sales,2025,0001783180-26-000008,"Asia Pacific | 3,841 | 3,817 | 3,949 | 482 | 486",
+CARR,Rest of world,Other,0.0312,sales,2025,0001783180-26-000008,Other | 678 | 688 | 635 | 490 | 453,after United States Operations; Europe; Asia Pacific
+CAT,Outside the US,Outside United States,0.5135,sales,2025,0000018230-26-000008,"Outside United States | 34,709 | 34,185 | 36,007 | 5,685 | 5,148",counted by the place of the customer
+CBOE,Europe and Asia Pacific,Europe and Asia Pacific,0.0803,sales,2025,0001628280-26-010013,Europe and Asia Pacific | 378.6 | 324.2 | 17% | 8% | 8%,rows that are no place: Options; North American Equities; Futures; Global FX
+CBRE,Rest of world,All other countries,0.2958,sales,2025,0001138118-26-000005,"All other countries | 11,993 | 10,637 | 10,098",after United States; United Kingdom
+CCL,North America,North America,0.6613,sales,2025,0000815097-26-000007,"Total Revenues | $17,604 | $8,467 | $309 | $241 | $26,622",rows that are no place: Cruise Support; Tour and Other
+CCL,Europe,Europe,0.318,sales,2025,0000815097-26-000007,"Total Revenues | $17,604 | $8,467 | $309 | $241 | $26,622",rows that are no place: Cruise Support; Tour and Other
+CCL,Caribbean,Caribbean,0.35,capacity,2025,0000815097-26-000007,Caribbean | 35% | 34% | 34%,share of passenger capacity
+CCL,Rest of world,Other,0.22,capacity,2025,0000815097-26-000007,Other | 22 | 24 | 23,share of passenger capacity. after Caribbean; Europe without Mediterranean; Mediterranean; Alaska; Australia and New Zealand
+CCL,Europe without Mediterranean,Europe without Mediterranean,0.17,capacity,2025,0000815097-26-000007,Europe without Mediterranean | 17 | 16 | 17,share of passenger capacity
+CCL,Mediterranean,Mediterranean,0.14,capacity,2025,0000815097-26-000007,Mediterranean | 14 | 14 | 13,share of passenger capacity
+CCL,Alaska,Alaska,0.07,capacity,2025,0000815097-26-000007,Alaska | 7 | 6 | 6,share of passenger capacity
+CCL,Australia and New Zealand,Australia and New Zealand,0.05,capacity,2025,0000815097-26-000007,Australia and New Zealand | 5 | 6 | 7,share of passenger capacity
+CDNS,Americas,Total Americas,0.4681,sales,2025,0000813672-26-000016,"Total Americas | 2,479,314 | 2,252,804 | 1,759,788",
+CDNS,Asia,Total Asia,0.3182,sales,2025,0000813672-26-000016,"Total Asia | 1,685,203 | 1,429,015 | 1,445,947",
+CDNS,Other Asia,Other Asia,0.1898,sales,2025,0000813672-26-000016,"Other Asia | 1,005.2 | 855.9 | 149.3 | 17%",
+CDNS,EMEA,"Europe, Middle East and Africa (“EMEA”)",0.1493,sales,2025,0000813672-26-000016,"Europe, Middle East and Africa (“EMEA”) | 790.6 | 699.3 | 91.3 | 13%",
+CDNS,Other Americas,Other Americas,0.0318,sales,2025,0000813672-26-000016,Other Americas | 168.3 | 93.1 | 75.2 | 81%,
+CDW,Outside the US,Rest of World,0.125,sales,2025,0001402057-26-000011,"Rest of World | 70.7 | 26.8 | 10.4 | 2,695.0 | 2,802.9",counted by the place of the customer. the only other row is the US
+CF,North America,North America,0.8461,sales,2025,0001324404-26-000007,"North America | $1,702 | $1,781 | $1,865 | $178 | $468 | $5,994",
+CF,Europe,Europe and other,0.1539,sales,2025,0001324404-26-000007,"Europe and other | 474 | — | 296 | 243 | 77 | 1,090",the row holds other places too
+CF,North America without US and Canada,"North America, excluding U.S. and Canada",0.0082,sales,2025,0001324404-26-000007,"North America, excluding U.S. and Canada | 58 | 72 | 75",counted by the place of the customer
+CF,Rest of world,Total foreign,0.0773,assets,2025,0001324404-26-000007,Total foreign | 519 | 563 | 603,"assets in the table: property, plant. after United States; Canada; United Kingdom"
+CHD,Outside the US,countries outside of the United States,0.18,sales,2025,0001193125-26-048139,"Over the past two two decades, we have diversified from an almost exclusively U.S. business to a global company with approximately 18% of sales derived from countries outside of the United States in 2025, and we believe ongoing international expansion represents a significant opportunity to grow our business.",chosen by a reader
+CHRW,Outside the US,Other locations,0.1166,sales,2025,0001043277-26-000009,"Other locations | 1,893,269 | 2,852,645 | 2,800,784",counted by the place of the customer. the only other row is the US
+CHRW,Outside the US,Other locations,0.2597,assets,2025,0001043277-26-000009,"Other locations | 208,233 | 220,458 | 142,448",assets in the table: long-lived assets. the only other row is the US
+CIEN,Americas,Americas,0.7561,sales,2025,0001628280-25-056698,"Americas | $3,606,407 | 75.6 | $2,951,915 | 73.5 | $654,492 | 22.2",
+CIEN,EMEA,EMEA,0.1535,sales,2025,0001628280-25-056698,"EMEA | 731,912 | 15.4 | 648,870 | 16.2 | 83,042 | 12.8",
+CIEN,Asia Pacific,APAC,0.0904,sales,2025,0001628280-25-056698,"APAC | 431,188 | 9.0 | 414,170 | 10.3 | 17,018 | 4.1",
+CL,CIS,Eurasia,0.01,sales,2025,0000021665-26-000006,"For the year ended December 31, 2025, our business in the Eurasia region constituted approximately 1% of our consolidated net sales and approximately 2% of our consolidated operating profit.",chosen by a reader
+CL,Outside the US,International,0.487,assets,2025,0000021665-26-000006,"International | 2,528 | 2,223",assets in the table: long-lived assets
+CLX,Outside the US,international markets,0.16,sales,2026,0000021076-26-000034,"In fiscal year 2026, 16% of the Company’s net sales were attributable to international markets.",chosen by a reader
+CME,Rest of world,Other foreign countries,0.2,sales,2025,0001156375-26-000009,"Other foreign countries | 1,303.9 | 1,237.0 | 1,134.4 | 46.8 | 50.9",counted by the place of the customer. after United States; United Kingdom (1)
+CMI,US and Canada,United States and Canada,0.5989,sales,2025,0000026172-26-000009,"United States and Canada | $20,165 | $20,820 | $20,650 | $(655) | (3)% | $170 | 1%",counted by the place of the customer
+CMI,Outside North America,International,0.4011,sales,2025,0000026172-26-000009,"International | 13,505 | 13,282 | 13,415 | 223 | 2% | (133) | (1)%",counted by the place of the customer. the other row is North America
+COHR,North America,North America,0.651,sales,2026,0000820318-26-000020,"North America | $4,633,696 | $3,564,846 | $2,622,569",counted by the place of the customer
+COHR,Europe,Europe,0.1144,sales,2026,0000820318-26-000020,"Europe | 814,176 | 698,800 | 714,282",counted by the place of the customer
+COHR,Rest of world,Rest of World,0.0655,sales,2026,0000820318-26-000020,"Rest of World | 466,559 | 475,749 | 408,056",counted by the place of the customer. after North America; Europe; China; Japan
+COIN,Outside the US,International(2),0.163,sales,2025,0001679788-26-000015,"International(2) | 1,170,718 | 1,103,208 | 382,763",
+COO,Europe,Europe,0.3062,sales,2025,0001628280-25-055615,"Net sales to unaffiliated customers | $2,054.0 | $1,253.2 | $785.2 | $4,092.4","rows that are no place: Rest of World, Other Eliminations & Corp"
+COP,Outside the US,International,0.2092,sales,2025,0001163165-26-000009,"International | 12,333 | 11,265 | 11,040 | 24,619 | 23,825 | 23,994",
+COP,EMENA,EMENA,0.1101,sales,2025,0001163165-26-000009,"Consolidated sales and other operating revenues#* | 5,638 | 41,395 | 3,625 | 6,484 | 1,770 | 58,912 | 32 | 58,944",rows that are no place: L48
+COP,Alaska,Alaska,0.0957,sales,2025,0001163165-26-000009,"Consolidated sales and other operating revenues#* | 5,638 | 41,395 | 3,625 | 6,484 | 1,770 | 58,912 | 32 | 58,944",rows that are no place: L48
+COP,Asia Pacific,AP,0.03,sales,2025,0001163165-26-000009,"Consolidated sales and other operating revenues#* | 5,638 | 41,395 | 3,625 | 6,484 | 1,770 | 58,912 | 32 | 58,944",rows that are no place: L48
+COR,Outside the US,international operations,0.09,sales,2026,0001140859-26-000044,"We conduct operations in over 50 countries and, in fiscal 2026, approximately 9% of our revenue was derived from our international operations, which subjects us to various risks inherent in global operations.",chosen by a reader
+COST,Outside the US,"international operations, including Canada",0.27,sales,2026,0000909832-26-000093,"During 2026, our international operations, including Canada, generated 27% and 35% of our net sales and operating income.",chosen by a reader
+CPAY,Outside the US,international businesses,0.513,sales,2025,0001175454-26-000018,Revenues from our international businesses were 51.3% and 47.7% of total revenues for the years ended,foreign subsidiaries. chosen by a reader
+CPRT,Outside the US,International,0.184,sales,2026,0001193125-26-405731,"Total service revenues and vehicle sales | 3,807,430 | 858,779 | 4,666,209",
+CRH,Other Europe,Rest of Europe (ii),0.1969,sales,2025,0001628280-26-009043,"Rest of Europe (ii) | – | – | 7,373 | 7,373",
+CRH,Rest of world,Rest of World (i),0.0927,sales,2025,0001628280-26-009043,"Rest of World (i) | 1,147 | 308 | 2,018 | 3,473",after United States; United Kingdom; Rest of Europe (ii)
+CRM,Americas,Americas,0.6549,sales,2026,0001108524-26-000060,"Americas | $27,193 | 65% | $25,143 | 67% | 8%",
+CRM,Europe,Europe,0.2412,sales,2026,0001108524-26-000060,"Europe | 10,017 | 25 | 8,891 | 23 | 13",
+CRM,Asia Pacific,Asia Pacific,0.1039,sales,2026,0001108524-26-000060,"Asia Pacific | 4,315 | 10 | 3,861 | 10 | 12",
+CRWD,EMEA,"Europe, Middle East, and Africa",0.1626,sales,2026,0001535527-26-000010,"Europe, Middle East, and Africa | 782,666 | 16% | 619,483 | 16% | 467,928 | 15%",counted by the place of the customer
+CRWD,Asia Pacific,Asia Pacific,0.103,sales,2026,0001535527-26-000010,"Asia Pacific | 495,701 | 10% | 402,453 | 10% | 315,524 | 10%",counted by the place of the customer
+CRWD,Rest of world,Other,0.0659,sales,2026,0001535527-26-000010,"Other | 316,984 | 7% | 248,746 | 6% | 184,049 | 7%","counted by the place of the customer. after United States; Europe, Middle East, and Afric; Asia Pacific"
+CRWD,Rest of world,Other countries,0.0805,assets,2026,0001535527-26-000010,"Other countries | 84,222 | 54,194",assets in the table: property and equipment. after United States; Germany
+CSCO,Americas,Americas,0.5969,sales,2026,0000858877-26-000132,"Americas | $37,799 | $33,656 | $31,971",
+CSCO,EMEA,EMEA,0.2623,sales,2026,0000858877-26-000132,"EMEA | 16,613 | 14,824 | 14,117",
+CSCO,Asia Pacific,APJC,0.1408,sales,2026,0000858877-26-000132,"APJC | 8,914 | 8,174 | 7,716",
+CSCO,Outside the US,International,0.3225,assets,2026,0000858877-26-000132,"International | 1,340 | 1,044",assets in the table: long-lived assets
+CTSH,North America,North America,0.7476,sales,2025,0001058290-26-000008,"North America | $5,311 | $4,380 | $3,728 | $2,361 | $15,780",
+CTSH,Europe,Europe - Total,0.1901,sales,2025,0001058290-26-000008,"Europe - Total | 881 | 1,283 | 1,234 | 614 | 4,012",
+CTSH,Europe without UK,Continental Europe,0.099,sales,2025,0001058290-26-000008,"Continental Europe | 667 | 640 | 650 | 133 | 2,090",
+CTSH,Rest of world,Rest of World,0.0623,sales,2025,0001058290-26-000008,"Rest of World | 155 | 510 | 323 | 328 | 1,316",after North America; United Kingdom; Continental Europe
+CTSH,Rest of world,Rest of World(3),0.6066,assets,2025,0001058290-26-000008,Rest of World(3) | 566 | 584,assets in the table: long-lived assets. after North America(2); Europe
+CTSH,North America,North America(2),0.3215,assets,2025,0001058290-26-000008,North America(2) | $300 | $338,assets in the table: long-lived assets
+CTSH,Europe,Europe,0.0718,assets,2025,0001058290-26-000008,Europe | 67 | 72,assets in the table: long-lived assets
+DAL,Atlantic,Atlantic,0.1699,sales,2025,0000027904-26-000013,"Atlantic | 9,270 | 9,133 | 9,057 | 10,766 | 10,535 | 10,458",counted by the place of the customer
+DAL,Latin America,Latin America,0.0723,sales,2025,0000027904-26-000013,"Latin America | 3,980 | 3,995 | 3,798 | 4,579 | 4,564 | 4,292",counted by the place of the customer
+DAL,Pacific,Pacific,0.0531,sales,2025,0000027904-26-000013,"Pacific | 2,787 | 2,540 | 2,086 | 3,364 | 3,036 | 2,453",counted by the place of the customer
+DASH,Outside the US,International(1),0.1645,sales,2025,0001792789-26-000013,"International(1) | 854 | 1,319 | 2,257",
+DD,Asia Pacific,Asia Pacific 2,0.2395,sales,2025,0001666700-26-000013,"Asia Pacific 2 | 1,640 | 1,647 | 1,754",counted by the place of the customer
+DD,EMEA,EMEA 1,0.2143,sales,2025,0001666700-26-000013,"EMEA 1 | 1,468 | 1,379 | 1,383",counted by the place of the customer
+DD,Latin America,Latin America,0.0476,sales,2025,0001666700-26-000013,Latin America | 326 | 322 | 331,counted by the place of the customer
+DD,EMEA,EMEA 1,0.3323,assets,2025,0001666700-26-000013,"EMEA 1 | 1,151 | 1,045 | 1,100",assets in the table: long-lived assets
+DD,Asia Pacific,Asia Pacific,0.0831,assets,2025,0001666700-26-000013,Asia Pacific | 288 | 247 | 293,assets in the table: long-lived assets
+DD,Latin America,Latin America,0.0107,assets,2025,0001666700-26-000013,Latin America | 37 | 32 | 34,assets in the table: long-lived assets
+DDOG,North America,North America (1),0.7099,sales,2025,0001628280-26-008819,"North America (1) | $2,433,083 | $1,874,321 | $1,487,319","counted by the place of the customer. filing: 1)Includes revenue from the United States of $2,320.3 million, $1,785.5 million, and $1,411.0 million for the years ended December 31, 2025, 2024, and 2023, respectively"
+DDOG,Outside North America,International,0.2901,sales,2025,0001628280-26-008819,"International | 994,075 | 809,954 | 641,040",counted by the place of the customer. the other row is North America
+DECK,Outside the US,International,0.4168,sales,2026,0001628280-26-037664,"International | 2,280,778 | 1,798,903 | 481,875 | 26.8",
+DECK,Outside the US,International (1),0.1678,assets,2026,0001628280-26-037664,"International (1) | 56,663 | 35,927",assets in the table: property and equipment
+DELL,Outside the US,Foreign countries,0.4439,sales,2026,0001571996-26-000008,"Foreign countries | 50,398 | 44,553 | 44,439",counted by the place of the customer
+DELL,Outside the US,Foreign countries,0.334,assets,2026,0001571996-26-000008,"Foreign countries | 2,230 | 1,940","assets in the table: property, plant"
+DHR,North America,North America(a),0.4215,sales,2025,0000313616-26-000062,"North America(a) | $2,418 | $3,018 | $4,920 | $10,356",rows that are no place: Other developed markets(b); High-growth markets(c)
+DHR,Western Europe,Western Europe,0.2417,sales,2025,0000313616-26-000062,"Western Europe | 2,558 | 1,674 | 1,706 | 5,938",rows that are no place: Other developed markets(b); High-growth markets(c)
+DIS,Americas,Americas(1),0.8019,sales,2026,0001744489-26-000066,"Americas(1) | $36,526 | $18,253 | $29,708 | $(2,416) | $82,071",
+DIS,Europe,Europe,0.122,sales,2026,0001744489-26-000066,"Europe | 7,236 | 301 | 4,951 | — | 12,488",
+DIS,Asia Pacific,Asia Pacific,0.0761,sales,2026,0001744489-26-000066,"Asia Pacific | 2,800 | 78 | 4,907 | — | 7,785",
+DIS,Americas,Americas(2),0.7042,assets,2026,0001744489-26-000066,"Americas(2) | $63,474 | $61,888",assets in the table: long-lived assets
+DIS,Europe,Europe,0.1735,assets,2026,0001744489-26-000066,"Europe | 15,638 | 13,227",assets in the table: long-lived assets
+DIS,Asia Pacific,Asia Pacific,0.1222,assets,2026,0001744489-26-000066,"Asia Pacific | 11,018 | 10,799",assets in the table: long-lived assets
+DLR,Outside the US,Outside the United States,0.4818,sales,2025,0001104659-26-015365,"Outside the United States | ​ | 2,945.0 | ​ | ​ | ​ | 2,644.5 | ​ | ​ | ​ | 2,641.1 | ​",the total is our sum of the rows
+DOV,Europe,Europe,0.2186,sales,2025,0000029905-26-000009,"Europe | 1,768,813 | 1,676,209 | 1,756,999 | 381,436 | 302,129",
+DOV,Asia,Asia,0.1112,sales,2025,0000029905-26-000009,"Asia | 900,210 | 832,764 | 923,890 | 56,427 | 57,113",
+DOV,Other Americas,Other Americas,0.0874,sales,2025,0000029905-26-000009,"Other Americas | 707,520 | 729,709 | 671,162 | 31,733 | 26,431",
+DOV,Rest of world,Other,0.039,sales,2025,0000029905-26-000009,"Other | 315,529 | 305,800 | 361,597 | 3,093 | 3,161",after United States; Europe; Asia; Other Americas
+DOW,US and Canada,U.S. & Canada,0.3955,sales,2025,0001751788-26-000018,"U.S. & Canada | $15,806 | $16,423 | $16,640",
+DOW,EMEA and India,"Europe, Middle East, Africa and India (""EMEAI"")",0.31,sales,2025,0001751788-26-000018,"In 2025, the Company had net sales of $40 billion, of which 40 percent were to customers in the U.S. & Canada; 31 percent were in Europe, Middle East, Africa and India (""EMEAI""); while the remaining 29 percent were to customers in Asia Pacific and Latin America.",chosen by a reader
+DOW,Asia Pacific and Latin America,Asia Pacific and Latin America,0.29,sales,2025,0001751788-26-000018,"In 2025, the Company had net sales of $40 billion, of which 40 percent were to customers in the U.S. & Canada; 31 percent were in Europe, Middle East, Africa and India (""EMEAI""); while the remaining 29 percent were to customers in Asia Pacific and Latin America.",chosen by a reader
+DOW,Asia Pacific,Asia Pacific,0.1806,sales,2025,0001751788-26-000018,"Asia Pacific | 7,219 | 7,707 | 8,266",
+DOW,Latin America,Latin America,0.1089,sales,2025,0001751788-26-000018,"Latin America | 4,354 | 4,876 | 5,179",
+DVA,Outside the US,International operations,0.1,sales,2025,0000927066-26-000012,International operations generate approximately 10% of total consolidated revenues.,chosen by a reader
+DXCM,Outside the US,International,0.2847,sales,2025,0001093557-26-000027,"Total revenue | $3,334.9 | $1,327.1 | $4,662.0 | $2,889.8 | $1,143.2 | $4,033.0",
+DXCM,Rest of world,Other countries,0.066,assets,2025,0001093557-26-000027,Other countries | 108.0 | 120.3,assets in the table: long-lived assets. after Ireland; Malaysia; United States
+EBAY,Outside the US,International,0.4785,sales,2025,0001065088-26-000027,"International | 5,311 | 5% | 5,045 | —% | 5,039",counted by the place of the customer
+ECHO,North America,North America,0.9808,sales,2025,0001104659-26-021817,"North America | ​ | $14,717,241 | ​ | $15,508,769 | ​ | $16,670,377",counted by the place of the customer
+ECHO,Outside North America,Foreign,0.0192,sales,2025,0001104659-26-021817,"Foreign | ​ | ​ | 287,748 | ​ | ​ | 316,747 | ​ | ​ | 345,221",counted by the place of the customer. the other row is North America
+ECHO,North America,North America,0.999,assets,2025,0001104659-26-021817,"North America | ​ | $36,968,298 | ​ | $51,729,583",assets in the table: long-lived assets
+ECHO,Outside North America,Foreign,0.001,assets,2025,0001104659-26-021817,"Foreign | ​ | ​ | 38,718 | ​ | ​ | 160,483",assets in the table: long-lived assets. the other row is North America
+ECL,Outside the US,outside the United States,0.47,sales,2025,0001104659-26-018357,"We conduct business in more than 170 countries and, in 2025, approximately 47% of our net sales were generated from customers outside the United States.",chosen by a reader
+ECL,Europe,Europe,0.1584,assets,2025,0001104659-26-018357,Europe | ​ | 798.9 | ​ | ​ | ​ | 660.6 | ​,assets in the table: long-lived assets
+ECL,Greater China,Greater China,0.0542,assets,2025,0001104659-26-018357,Greater China | ​ | 273.3 | ​ | ​ | ​ | 176.0 | ​,assets in the table: long-lived assets
+ECL,Asia Pacific without Greater China,Asia Pacific,0.0521,assets,2025,0001104659-26-018357,Asia Pacific | ​ | ​ | 262.6 | ​ | ​ | ​ | 241.6 | ​,assets in the table: long-lived assets
+ECL,Latin America,Latin America,0.0413,assets,2025,0001104659-26-018357,Latin America | ​ | 208.5 | ​ | ​ | ​ | 170.1 | ​,assets in the table: long-lived assets
+ECL,India and Middle East and Africa,"India, Middle East and Africa",0.0235,assets,2025,0001104659-26-018357,"India, Middle East and Africa | ​ | ​ | 118.6 | ​ | ​ | ​ | 78.6 | ​",assets in the table: long-lived assets
+EFX,Outside the US,International,0.2327,sales,2025,0000033185-26-000010,"International | 1,413.7 | 1,354.3 | 1,229.0 | 59.4 | 4% | 125.3 | 10%",the filing says only International. rows that are no place: Workforce Solutions; U.S. Information Solutions
+EFX,Rest of world,Total International,0.2327,sales,2025,0000033185-26-000010,"Total International | 1,413.7 | 1,354.3 | 1,229.0 | 59.4 | 4% | 125.3 | 10%",after Total Workforce Solutions; Online Information Solutions; Financial Marketing Services; Latin America; Europe; Asia Pacif. rows that are no place: Total Workforce Solutions; Online Information Solutions; Financial Marketing Services
+EFX,Latin America,Latin America,0.0664,sales,2025,0000033185-26-000010,Latin America | 403.4 | 384.9 | 290.9 | 18.5 | 5% | 94.0 | 32%,rows that are no place: Total Workforce Solutions; Online Information Solutions; Financial Marketing Services
+EFX,Europe,Europe,0.0653,sales,2025,0000033185-26-000010,Europe | 396.7 | 369.2 | 333.2 | 27.5 | 7% | 36.0 | 11%,rows that are no place: Total Workforce Solutions; Online Information Solutions; Financial Marketing Services
+EFX,Asia Pacific,Asia Pacific,0.0564,sales,2025,0000033185-26-000010,Asia Pacific | 342.3 | 335.4 | 345.3 | 6.9 | 2% | (9.9) | (3)%,rows that are no place: Total Workforce Solutions; Online Information Solutions; Financial Marketing Services
+EL,Rest of world,All other countries,0.4897,sales,2026,0001001250-26-000041,"All other countries | 7,370 | 6,912 | 7,702",after United States; Mainland China
+EL,Americas,The Americas,0.2963,sales,2026,0001001250-26-000041,"The Americas | $4,463 | $4,410 | $4,579","the table covers 100% of all sales. rows that are no place: Europe, the United Kingdom and Ireland a"
+EL,Asia Pacific without China,Asia/Pacific,0.2487,sales,2026,0001001250-26-000041,"Asia/Pacific | 3,746 | 3,606 | 4,587","the table covers 100% of all sales. rows that are no place: Europe, the United Kingdom and Ireland a"
+EL,Middle East,locations impacted by the conflict in the Middle East,0.02,sales,2026,0001001250-26-000041,Net sales from locations impacted by the conflict in the Middle East accounted for approximately 2% of consolidated net sales in fiscal 2025.,only the places that the conflict touches. The figure is for fiscal 2025. chosen by a reader
+EMR,Americas,the Americas,0.52,sales,2026,0000032604-26-000054,"Sales by geographic destination in 2026 were: the Americas, 52 percent; Asia, Middle East & Africa, 30 percent (China, 9 percent); and Europe, 18 percent.",chosen by a reader
+EMR,"Asia, Middle East and Africa","Asia, Middle East & Africa",0.3,sales,2026,0000032604-26-000054,"Sales by geographic destination in 2026 were: the Americas, 52 percent; Asia, Middle East & Africa, 30 percent (China, 9 percent); and Europe, 18 percent.",chosen by a reader
+EMR,Europe,Europe,0.18,sales,2026,0000032604-26-000054,"Sales by geographic destination in 2026 were: the Americas, 52 percent; Asia, Middle East & Africa, 30 percent (China, 9 percent); and Europe, 18 percent.",chosen by a reader
+EMR,Americas,Americas,0.5957,assets,2026,0000032604-26-000054,"Americas | $1,672 | 1,717 | 1,685","assets in the table: property, plant"
+EMR,Europe,Europe,0.2113,assets,2026,0000032604-26-000054,Europe | 593 | 553 | 576,"assets in the table: property, plant"
+EMR,Asia and Middle East and Africa,"Asia, Middle East & Africa",0.1931,assets,2026,0000032604-26-000054,"Asia, Middle East & Africa | 542 | 601 | 598","assets in the table: property, plant"
+EOG,Rest of world,Other International,0.0002,sales,2025,0000821189-26-000054,"Operating Revenues and Other (1) | 22,269 | 359 | 4 | 22,632",after United States; Trinidad
+EQIX,Americas,Americas,0.446,sales,2025,0001101239-26-000032,"Total revenues (2) | 4,111 | 3,130 | 1,976 | 9,217",
+EQIX,EMEA,EMEA,0.3396,sales,2025,0001101239-26-000032,"Total revenues (2) | 4,111 | 3,130 | 1,976 | 9,217",
+EQIX,Asia Pacific,Asia-Pacific,0.2144,sales,2025,0001101239-26-000032,"Total revenues (2) | 4,111 | 3,130 | 1,976 | 9,217",
+EQIX,Americas,Americas (1),0.4596,assets,2025,0001101239-26-000032,"Americas (1) | $10,840 | $9,193 | $340 | $389","assets in the table: property, plant"
+EQIX,EMEA,EMEA,0.3525,assets,2025,0001101239-26-000032,"EMEA | 8,314 | 6,405 | 449 | 398","assets in the table: property, plant"
+EQIX,Asia Pacific,Asia-Pacific,0.1878,assets,2025,0001101239-26-000032,"Asia-Pacific | 4,430 | 3,651 | 603 | 632","assets in the table: property, plant"
+ETN,Europe,Europe,0.185,sales,2025,0001551182-26-000007,"Europe | 5,078 | 4,530 | 4,339",counted by the place of the customer
+ETN,Asia Pacific,Asia Pacific,0.0985,sales,2025,0001551182-26-000007,"Asia Pacific | 2,704 | 2,459 | 2,288",counted by the place of the customer
+ETN,Latin America,Latin America,0.0532,sales,2025,0001551182-26-000007,"Latin America | 1,461 | 1,680 | 1,549",counted by the place of the customer
+ETN,Europe,Europe,0.2166,assets,2025,0001551182-26-000007,Europe | 935 | 790 | 797,assets in the table: long-lived assets
+ETN,Latin America,Latin America,0.1214,assets,2025,0001551182-26-000007,Latin America | 524 | 465 | 476,assets in the table: long-lived assets
+ETN,Asia Pacific,Asia Pacific,0.1094,assets,2025,0001551182-26-000007,Asia Pacific | 472 | 453 | 453,assets in the table: long-lived assets
+EW,Outside the US,Outside of the United States,0.4161,sales,2025,0001099800-26-000009,"Outside of the United States | 2,524.5 | 2,233.5 | 291.0 | 13.0%",
+EW,Europe,Europe,0.2501,sales,2025,0001099800-26-000009,"Europe | 1,517.5 | 1,321.7 | 195.8 | 14.8%",
+EW,Rest of world,Rest of World,0.1075,sales,2025,0001099800-26-000009,Rest of World | 652.3 | 572.0 | 80.3 | 14.0%,after United States; Europe; Japan
+EXPD,North Asia,NORTH ASIA,0.2473,sales,2025,0001193125-26-071569,"Revenues | $3,583,826 | 470,612 | 262,439 | 2,737,513 | 1,555,189 | 1,829,248 | 638,771 | (8,589) | 11,069,009",rows that are no place: ELIMINATIONS
+EXPD,Europe,EUROPE,0.1653,sales,2025,0001193125-26-071569,"Revenues | $3,583,826 | 470,612 | 262,439 | 2,737,513 | 1,555,189 | 1,829,248 | 638,771 | (8,589) | 11,069,009",rows that are no place: ELIMINATIONS
+EXPD,South Asia,SOUTH ASIA,0.1405,sales,2025,0001193125-26-071569,"Revenues | $3,583,826 | 470,612 | 262,439 | 2,737,513 | 1,555,189 | 1,829,248 | 638,771 | (8,589) | 11,069,009",rows that are no place: ELIMINATIONS
+EXPD,Middle East and Africa and India,"MIDDLE EAST, AFRICA AND INDIA",0.0577,sales,2025,0001193125-26-071569,"Revenues | $3,583,826 | 470,612 | 262,439 | 2,737,513 | 1,555,189 | 1,829,248 | 638,771 | (8,589) | 11,069,009",rows that are no place: ELIMINATIONS
+EXPD,Other North America,OTHER NORTH AMERICA,0.0425,sales,2025,0001193125-26-071569,"Revenues | $3,583,826 | 470,612 | 262,439 | 2,737,513 | 1,555,189 | 1,829,248 | 638,771 | (8,589) | 11,069,009",rows that are no place: ELIMINATIONS
+EXPD,Latin America,LATIN AMERICA,0.0237,sales,2025,0001193125-26-071569,"Revenues | $3,583,826 | 470,612 | 262,439 | 2,737,513 | 1,555,189 | 1,829,248 | 638,771 | (8,589) | 11,069,009",rows that are no place: ELIMINATIONS
+EXPE,Outside the US,All other countries,0.4088,sales,2025,0001324424-26-000008,"All other countries | 6,023 | 5,319 | 4,692",the only other row is the US
+EXPE,Outside the US,All other countries,0.0233,assets,2025,0001324424-26-000008,All other countries | 57 | 58,assets in the table: property and equipment. the only other row is the US
+FAST,Canada and Mexico,Canada and Mexico,0.1354,sales,2025,0000815556-26-000009,"Canada and Mexico | 1,110.2 | 1,035.6 | 981.9",counted by the place of the seller
+FAST,Rest of world,All other foreign countries,0.0331,sales,2025,0000815556-26-000009,All other foreign countries | 271.4 | 237.3 | 225.0,counted by the place of the seller. after United States; Canada and Mexico
+FAST,Canada and Mexico,Canada and Mexico,0.0714,assets,2025,0000815556-26-000009,Canada and Mexico | 112.9 | 101.3,assets in the table: long-lived assets
+FAST,Rest of world,All other foreign countries,0.0293,assets,2025,0000815556-26-000009,All other foreign countries | 46.3 | 41.6,assets in the table: long-lived assets. after United States; Canada and Mexico
+FDS,Americas,Americas,0.6532,sales,2026,0001628280-26-066391,"Americas | $1,617,438 | $1,506,108 | 7.4%",
+FDS,EMEA,EMEA,0.2445,sales,2026,0001628280-26-066391,"EMEA | $605,339 | $580,284 | 4.3%",
+FDS,Asia Pacific,Asia Pacific,0.1024,sales,2026,0001628280-26-066391,"Asia Pacific | $253,479 | $235,356 | 7.7%",
+FDS,Americas,Americas,0.8328,assets,2026,0001628280-26-066391,"Americas | $3,447,703 | $3,523,467 | $3,178,800",assets in the table: total assets
+FDS,EMEA,EMEA,0.1296,assets,2026,0001628280-26-066391,"EMEA | 536,357 | 610,364 | 600,206",assets in the table: total assets
+FDS,Asia Pacific,Asia Pacific,0.0377,assets,2026,0001628280-26-066391,"Asia Pacific | 155,963 | 170,441 | 276,034",assets in the table: total assets
+FDX,Outside the US,Total international revenue,0.2827,sales,2026,0001048911-26-000105,"Total international revenue | 26,776 | 25,010 | 24,162",counted by the place of the seller. rows that are no place: Federal Express segment; FedEx Freight segment; Other
+FDXF,Outside the US,International,0.0276,sales,2026,0001628280-26-053359,International | 243 | 247 | 266,"counted by the place of the seller. filing: International revenue includes shipments that either originate in or are destined to locations outside the United States, which could include U.S"
+FFIV,Americas,Total Americas,0.5307,sales,2026,0001048695-26-000077,"Total Americas | 1,813,197 | 1,724,069 | 1,581,272",
+FFIV,EMEA,EMEA,0.305,sales,2026,0001048695-26-000077,"EMEA | 1,042,114 | 827,168 | 755,934",
+FFIV,Asia Pacific,APAC,0.1643,sales,2026,0001048695-26-000077,"APAC | 561,358 | 536,835 | 478,914",
+FFIV,Americas,Total Americas,0.8126,assets,2026,0001048695-26-000077,"Total Americas | 173,367 | 120,110",assets in the table: property and equipment
+FFIV,EMEA,EMEA,0.1204,assets,2026,0001048695-26-000077,"EMEA | 25,688 | 20,985",assets in the table: property and equipment
+FFIV,Asia Pacific,APAC,0.067,assets,2026,0001048695-26-000077,"APAC | 14,301 | 15,852",assets in the table: property and equipment
+FICO,EMEA,"Europe, Middle East and Africa",0.067,sales,2026,0000814547-26-000042,"Europe, Middle East and Africa | 6,350 | 163,438 | 169,788 | 7%",rows that are no place: Americas (*)
+FICO,Asia Pacific,Asia Pacific,0.0362,sales,2026,0000814547-26-000042,"Asia Pacific | 2,927 | 88,929 | 91,856 | 4%",rows that are no place: Americas (*)
+FIS,North America,North America,0.7779,sales,2025,0001136893-26-000013,"North America | $6,283 | $1,916 | $107 | $8,306",rows that are no place: All others
+FISV,Outside the US,internationally,0.16,sales,2025,0000798354-26-000009,Approximately 16% of our total revenue was generated internationally in 2025.,chosen by a reader
+FLEX,Americas,Americas,0.4951,sales,2026,0000866374-26-000012,"Americas | $13,820 | 50% | $12,656 | 49%",
+FLEX,Asia,Asia,0.301,sales,2026,0000866374-26-000012,"Asia | 8,401 | 30% | 7,701 | 30%",
+FLEX,Europe,Europe,0.2039,sales,2026,0000866374-26-000012,"Europe | 5,693 | 20% | 5,456 | 21%",
+FLEX,Americas,Americas,0.5665,assets,2026,0000866374-26-000012,"Americas | $1,419 | 57% | $1,292 | 55%",assets in the table: property and equipment
+FLEX,Asia,Asia,0.2335,assets,2026,0000866374-26-000012,Asia | 585 | 23% | 555 | 24%,assets in the table: property and equipment
+FLEX,Europe,Europe,0.2,assets,2026,0000866374-26-000012,Europe | 501 | 20% | 483 | 21%,assets in the table: property and equipment
+FSLR,Rest of world,All other foreign countries,0.0044,sales,2025,0001274494-26-000021,"All other foreign countries | 22,810 | 65,361 | 51,828",after United States; India; France
+FTNT,EMEA,EMEA,0.4168,sales,2025,0001262039-26-000007,"EMEA | 2,834.3 | 42 | 2,396.2 | 40 | 438.1 | 18",
+FTNT,Americas,Americas,0.3971,sales,2025,0001262039-26-000007,"Americas | $2,700.4 | 40% | $2,442.2 | 41% | $258.2 | 11%",
+FTNT,Asia Pacific,APAC,0.186,sales,2025,0001262039-26-000007,"APAC | 1,264.9 | 18 | 1,117.4 | 19 | 147.5 | 13",
+FTNT,Americas,Total Americas,0.8245,assets,2025,0001262039-26-000007,"Total Americas | 1,334.9 | 1,214.7",assets in the table: property and equipment
+FTNT,EMEA,EMEA,0.1305,assets,2025,0001262039-26-000007,EMEA | 211.3 | 73.3,assets in the table: property and equipment
+FTNT,Asia Pacific,APAC,0.045,assets,2025,0001262039-26-000007,APAC | 72.8 | 61.5,assets in the table: property and equipment
+FTNT,Latin America,Latin America,0.0037,assets,2025,0001262039-26-000007,Latin America | 4.9 | 4.4,assets in the table: property and equipment
+FTV,North America,North America (a),0.599,sales,2025,0001659166-26-000007,"North America (a) | $2,491.1 | $1,737.0 | $754.1",
+FTV,Asia Pacific,Asia-Pacific,0.1755,sales,2025,0001659166-26-000007,Asia-Pacific | 730.1 | 449.7 | 280.4,
+FTV,EMEA,"Europe, Middle East, and Africa",0.1745,sales,2025,0001659166-26-000007,"Europe, Middle East, and Africa | 725.8 | 553.8 | 172.0",
+FTV,Latin America,Latin America,0.051,sales,2025,0001659166-26-000007,Latin America | 212.1 | 115.8 | 96.3,
+GD,North America,Total North America,0.848,sales,2025,0000040533-26-000006,"Total North America | 44,562 | 41,037 | 37,121",counted by the place of the customer
+GD,Outside the US,Non-U.S. commercial,0.0919,sales,2025,0000040533-26-000006,"Non-U.S. commercial | 4,594 | — | 202 | 35 | 4,831",rows that are no place: Total U.S. government; Non-U.S. government
+GD,Europe,Europe,0.0674,sales,2025,0000040533-26-000006,"Europe | 3,540 | 3,161 | 2,765",counted by the place of the customer
+GD,Africa and Middle East,Africa/Middle East,0.0383,sales,2025,0000040533-26-000006,"Africa/Middle East | 2,015 | 1,680 | 1,147",counted by the place of the customer
+GD,Asia Pacific,Asia/Pacific,0.0381,sales,2025,0000040533-26-000006,"Asia/Pacific | 2,001 | 1,546 | 1,086",counted by the place of the customer
+GD,South America,South America,0.0082,sales,2025,0000040533-26-000006,South America | 432 | 292 | 153,counted by the place of the customer
+GDDY,Outside the US,International,0.3286,sales,2025,0001609711-26-000010,"International | 1,626.8 | 1,459.8 | 1,381.1",
+GDDY,Outside the US,All international,0.1224,assets,2025,0001609711-26-000010,All international | 17.8 | 23.3,assets in the table: property and equipment
+GE,Outside the US,Total Non-U.S.,0.6032,sales,2025,0000040545-26-000008,"Total Non-U.S. | $27,661 | $21,363 | $18,243",
+GE,Asia,Asia,0.2359,sales,2025,0000040545-26-000008,"Asia | 10,819 | 7,237 | 5,734",
+GE,Europe,Europe,0.1876,sales,2025,0000040545-26-000008,"Europe | 8,603 | 7,800 | 7,248",
+GE,Middle East and Africa,Middle East and Africa,0.0998,sales,2025,0000040545-26-000008,"Middle East and Africa | 4,575 | 3,734 | 3,399",
+GE,Americas without US,Americas,0.0799,sales,2025,0000040545-26-000008,"Americas | 3,664 | 2,593 | 1,862",
+GEHC,US and Canada,United States and Canada (“USCAN”),0.4621,sales,2025,0001932393-26-000007,"United States and Canada (“USCAN”) | $9,531 | $8,981 | 6.1%",
+GEHC,EMEA,"Europe, the Middle East, and Africa (“EMEA”)",0.263,sales,2025,0001932393-26-000007,"Europe, the Middle East, and Africa (“EMEA”) | 5,425 | 5,051 | 7.4%",
+GEHC,Rest of world,Rest of World,0.1657,sales,2025,0001932393-26-000007,"Rest of World | 3,418 | 3,280 | 4.2%","after United States and Canada (“USC; Europe, the Middle East, and A; China region"
+GEHC,Rest of world,All other countries,0.3321,assets,2025,0001932393-26-000007,"All other countries | 1,027 | 893",assets in the table: long-lived assets. after United States; China; Norway; Japan
+GEN,Americas,Americas,0.7066,sales,2026,0000849399-26-000017,"Americas | $3,533 | $2,587 | $2,484",counted by the place of the customer
+GEN,EMEA,EMEA,0.2122,sales,2026,0000849399-26-000017,"EMEA | 1,061 | 953 | 917",counted by the place of the customer
+GEN,Asia Pacific,APJ,0.0812,sales,2026,0000849399-26-000017,APJ | 406 | 395 | 399,counted by the place of the customer. filing: APJ includes Asia Pacific and Japan
+GEV,Outside the US,Total Non-U.S.,0.5445,sales,2025,0001996810-26-000015,"Total Non-U.S. | $20,728 | $20,256 | $20,772",
+GEV,Europe,Europe,0.1995,sales,2025,0001996810-26-000015,"Europe | 7,594 | 8,325 | 8,417",
+GEV,Middle East and Africa,Middle East and Africa,0.1416,sales,2025,0001996810-26-000015,"Middle East and Africa | 5,389 | 4,194 | 3,919",
+GEV,Asia,Asia,0.1216,sales,2025,0001996810-26-000015,"Asia | 4,629 | 4,698 | 5,259",
+GEV,Americas without US,Americas,0.0819,sales,2025,0001996810-26-000015,"Americas | 3,116 | 3,038 | 3,177",
+GEV,Outside the US,Total Non-U.S.,0.5931,assets,2025,0001996810-26-000015,"Total Non-U.S. | $3,562 | $3,210",assets in the table: long-lived assets
+GEV,Europe,Europe,0.3511,assets,2025,0001996810-26-000015,"Europe | 2,109 | 1,811",assets in the table: long-lived assets
+GEV,Asia,Asia,0.1387,assets,2025,0001996810-26-000015,Asia | 833 | 798,assets in the table: long-lived assets
+GEV,Americas without US,Americas,0.0554,assets,2025,0001996810-26-000015,Americas | 333 | 320,assets in the table: long-lived assets
+GEV,Middle East and Africa,Middle East and Africa,0.0478,assets,2025,0001996810-26-000015,Middle East and Africa | 287 | 282,assets in the table: long-lived assets
+GILD,Europe,Europe(6),0.172,sales,2025,0000882095-26-000006,"(in millions) | U.S. | Europe(6) | Rest of World(6) | Total | U.S. | Europe(6) | Rest of World(6) | Total | U.S. | Europe(6) | Rest of World(6) | Total … Total revenues | $20,876 | $5,064 | $3,503 | $29,443 | $20,591 | $4,634 | $3,529 | $28,754 | $19,438 | $4,310 | $3,368 | $27,116",chosen by a reader
+GILD,Rest of world,Rest of World(6),0.119,sales,2025,0000882095-26-000006,"(in millions) | U.S. | Europe(6) | Rest of World(6) | Total | U.S. | Europe(6) | Rest of World(6) | Total | U.S. | Europe(6) | Rest of World(6) | Total … Total revenues | $20,876 | $5,064 | $3,503 | $29,443 | $20,591 | $4,634 | $3,529 | $28,754 | $19,438 | $4,310 | $3,368 | $27,116",after U.S.; Europe. chosen by a reader
+GILD,Outside the US,International(1),0.1126,assets,2025,0000882095-26-000006,International(1) | 631 | 627,"assets in the table: property, plant"
+GIS,Outside the US,International,0.1654,sales,2026,0001628280-26-046466,"Segment net sales | $10,571.8 | $3,043.8 | $2,613.3 | $2,169.5 | $18,398.4",the filing says only International. rows that are no place: North America Retail; North America Pet; North America Foodservice
+GLW,Outside the US,international markets,0.57,sales,2025,0000024741-26-000124,"In 2025 and 2024, sales in international markets accounted for 57% and 61% of total net sales, respectively.",chosen by a reader
+GLW,Asia Pacific,Total Asia Pacific,0.466,sales,2025,0000024741-26-000124,"Total Asia Pacific | 7,646 | 8,659 | 7,311 | 8,456 | 6,999 | 9,658 … Total | $16,408 | $20,525 | $14,469 | $18,613 | $13,580 | $20,135",chosen by a reader
+GLW,North America,Total North America,0.433,sales,2025,0000024741-26-000124,"Total North America | 7,105 | 10,544 | 5,555 | 8,903 | 4,840 | 9,004 … Total | $16,408 | $20,525 | $14,469 | $18,613 | $13,580 | $20,135",chosen by a reader
+GLW,Europe,Total Europe,0.0861,sales,2025,0000024741-26-000124,"Total Europe | 1,412 | 1,300 | 1,420 | 1,227 | 1,533 | 1,420 … Total | $16,408 | $20,525 | $14,469 | $18,613 | $13,580 | $20,135",chosen by a reader
+GLW,Rest of world,Other,0.0708,assets,2025,0000024741-26-000124,Other | 541 | 83 | 424 | 88 | 620 | 88,assets in the table: long-lived assets. after Japan; Taiwan; China; Korea
+GNRC,Outside the US,International,0.1754,sales,2025,0001437749-26-004568,"International | 738,181 | 696,685 | 41,496 | 6.0%",
+GOOG,EMEA,EMEA(1),0.3,sales,2025,0001652044-26-000018,"EMEA(1) | 91,038 | 30 | 102,127 | 29 | 117,152 | 29",counted by the place of the customer. percent as the filing prints it. rows that are no place: Hedging gains (losses)
+GOOG,Asia Pacific,APAC(1),0.17,sales,2025,0001652044-26-000018,"APAC(1) | 51,514 | 17 | 56,815 | 16 | 67,680 | 17",counted by the place of the customer. percent as the filing prints it. rows that are no place: Hedging gains (losses)
+GOOG,Other Americas,Other Americas(1),0.06,sales,2025,0001652044-26-000018,"Other Americas(1) | 18,320 | 6 | 20,418 | 6 | 23,902 | 6",counted by the place of the customer. percent as the filing prints it. rows that are no place: Hedging gains (losses)
+GOOG,Outside the US,International,0.2472,assets,2025,0001652044-26-000018,"International | 45,631 | 66,481",assets in the table: long-lived assets
+GOOGL,EMEA,EMEA(1),0.3,sales,2025,0001652044-26-000018,"EMEA(1) | 91,038 | 30 | 102,127 | 29 | 117,152 | 29",counted by the place of the customer. percent as the filing prints it. rows that are no place: Hedging gains (losses)
+GOOGL,Asia Pacific,APAC(1),0.17,sales,2025,0001652044-26-000018,"APAC(1) | 51,514 | 17 | 56,815 | 16 | 67,680 | 17",counted by the place of the customer. percent as the filing prints it. rows that are no place: Hedging gains (losses)
+GOOGL,Other Americas,Other Americas(1),0.06,sales,2025,0001652044-26-000018,"Other Americas(1) | 18,320 | 6 | 20,418 | 6 | 23,902 | 6",counted by the place of the customer. percent as the filing prints it. rows that are no place: Hedging gains (losses)
+GOOGL,Outside the US,International,0.2472,assets,2025,0001652044-26-000018,"International | 45,631 | 66,481",assets in the table: long-lived assets
+GPC,North America,Total North America,0.7371,sales,2025,0000040987-26-000003,"Total North America | $17,912,083 | $17,388,706 | $17,329,781",rows that are no place: Automotive; Industrial; Europe - Automotive
+GPC,Europe,Europe,0.1651,sales,2025,0000040987-26-000003,"Europe | 4,010,876 | 3,839,134 | 3,611,453",
+GPC,Oceania,Australasia,0.0978,sales,2025,0000040987-26-000003,"Australasia | 2,377,182 | 2,258,729 | 2,149,376",
+GPC,Europe,Europe,0.1952,assets,2025,0000040987-26-000003,"Europe | 423,976 | 384,161 | 339,330","assets in the table: property, plant"
+GPC,Oceania,Australasia,0.1168,assets,2025,0000040987-26-000003,"Australasia | 253,670 | 214,677 | 193,638","assets in the table: property, plant"
+GPN,Americas,Americas,0.7973,sales,2025,0001123360-26-000008,"Americas | $6,143,825 | $6,279,160 | $5,893,573",
+GPN,Europe,Europe,0.1662,sales,2025,0001123360-26-000008,"Europe | 1,280,865 | 1,197,098 | 1,042,532",
+GPN,Asia Pacific,Asia Pacific,0.0365,sales,2025,0001123360-26-000008,"Asia Pacific | 281,188 | 259,712 | 260,939",
+GRMN,Americas,Americas,0.4767,sales,2025,0001193125-26-056028,"Net sales to external customers (1) | $3,453,936 | $2,741,580 | $1,050,003 | $7,245,519",
+GRMN,EMEA,EMEA,0.3784,sales,2025,0001193125-26-056028,"Net sales to external customers (1) | $3,453,936 | $2,741,580 | $1,050,003 | $7,245,519",
+GRMN,Asia Pacific,APAC,0.1449,sales,2025,0001193125-26-056028,"Net sales to external customers (1) | $3,453,936 | $2,741,580 | $1,050,003 | $7,245,519",
+GS,Americas,Americas,0.6271,sales,2025,0000886982-26-000091,"Americas | $36,548 | 63% | $34,448 | 64% | $29,335 | 64%",counted by the place of the customer
+GS,EMEA,EMEA,0.2429,sales,2025,0000886982-26-000091,"EMEA | 14,155 | 24% | 12,250 | 23% | 11,744 | 25%",counted by the place of the customer
+GS,Asia,Asia,0.1301,sales,2025,0000886982-26-000091,"Asia | 7,580 | 13% | 6,814 | 13% | 5,175 | 11%",counted by the place of the customer. filing: Asia includes Australia and New Zealand
+GWW,Rest of world,Other foreign countries,0.0359,sales,2025,0000277135-26-000011,Other foreign countries | 645 | 667 | 646,counted by the place of the customer. after United States; Japan; Canada
+HAL,North America,North America,0.4087,sales,2025,0000045012-26-000015,"North America | $9,066 | $9,626 | $(560) | (6)%",
+HAL,Middle East and Asia,Middle East/Asia,0.2629,sales,2025,0000045012-26-000015,"Middle East/Asia | 5,832 | 6,104 | (272) | (4)",
+HAL,Latin America,Latin America,0.1774,sales,2025,0000045012-26-000015,"Latin America | 3,935 | 4,211 | (276) | (7)",
+HAL,Europe and Africa and CIS,Europe/Africa/CIS,0.1511,sales,2025,0000045012-26-000015,"Europe/Africa/CIS | 3,351 | 3,003 | 348 | 12",
+HAL,North America,North America,0.4355,assets,2025,0000045012-26-000015,"North America | $2,291 | $2,595","assets in the table: property, plant"
+HAL,Middle East and Asia,Middle East/Asia,0.2954,assets,2025,0000045012-26-000015,"Middle East/Asia | 1,554 | 923","assets in the table: property, plant"
+HAL,Latin America,Latin America,0.1388,assets,2025,0000045012-26-000015,"Latin America | 730 | 1,002","assets in the table: property, plant"
+HAL,Europe and Africa and CIS,Europe/Africa/CIS,0.1304,assets,2025,0000045012-26-000015,Europe/Africa/CIS | 686 | 593,"assets in the table: property, plant"
+HAS,Outside the US,International,0.4031,sales,2025,0000046080-26-000011,"International | 1,895.2 | 1,535.7 | 1,993.2",counted by the place of the customer
+HAS,Outside the US,International,0.4508,assets,2025,0000046080-26-000011,International | 111.7 | 116.7,assets in the table: long-lived assets
+HD,Outside the US,Net sales – outside the U.S.,0.076,sales,2026,0001628280-26-019436,"Net sales – outside the U.S. | 12,513 | 12,507 | 12,586",
+HLT,Asia Pacific,Asia Pacific,0.1748,capacity,2025,0001585689-26-000007,"Asia Pacific | 5 | 2,844 | 391 | 104,738 | 863 | 125,083 | 1,259 | 232,665 … Total hotels | 46 | 15,287 | 873 | 264,760 | 8,125 | 1,050,900 | 9,044 | 1,330,947","rooms of the system, most of them not owned. chosen by a reader"
+HLT,Europe,Europe,0.0975,capacity,2025,0001585689-26-000007,"Europe | 37 | 10,662 | 113 | 28,116 | 754 | 90,987 | 904 | 129,765 … Total hotels | 46 | 15,287 | 873 | 264,760 | 8,125 | 1,050,900 | 9,044 | 1,330,947","rooms of the system, most of them not owned. chosen by a reader"
+HLT,Americas without US,Americas (excluding U.S.),0.0559,capacity,2025,0001585689-26-000007,"Americas (excluding U.S.) | 1 | 405 | 69 | 18,118 | 432 | 55,895 | 502 | 74,418 … Total hotels | 46 | 15,287 | 873 | 264,760 | 8,125 | 1,050,900 | 9,044 | 1,330,947","rooms of the system, most of them not owned. The Americas include all Caribbean nations, by the words of the filing. chosen by a reader"
+HLT,Middle East and Africa,Middle East & Africa,0.0319,capacity,2025,0001585689-26-000007,"Middle East & Africa | 3 | 1,376 | 120 | 34,437 | 45 | 6,704 | 168 | 42,517 … Total hotels | 46 | 15,287 | 873 | 264,760 | 8,125 | 1,050,900 | 9,044 | 1,330,947","rooms of the system, most of them not owned. chosen by a reader"
+HON,Europe,Europe,0.2167,sales,2025,0000773840-26-000013,"Europe | 8,112 | 7,963 | 7,265 | 484 | 415 | 439",the total is our sum of the rows
+HON,Rest of world,Other international,0.2015,sales,2025,0000773840-26-000013,"Other international | 7,546 | 7,223 | 7,047 | 952 | 903 | 932",the total is our sum of the rows. after United States; Europe
+HPE,Americas,Total Americas,0.4621,sales,2025,0001645590-25-000130,"Total Americas | 15,848 | 13,235 | 12,577",
+HPE,EMEA,"Europe, Middle East and Africa",0.3356,sales,2025,0001645590-25-000130,"Europe, Middle East and Africa | 11,510 | 10,189 | 10,151",
+HPE,Asia Pacific and Japan,Asia Pacific and Japan,0.2023,sales,2025,0001645590-25-000130,"Asia Pacific and Japan | 6,938 | 6,703 | 6,407",
+HPE,Outside the US,Other countries,0.5032,assets,2025,0001645590-25-000130,"Other countries | 3,020 | 3,048","assets in the table: property, plant. the only other row is the US"
+HPQ,Outside the US,Other countries,0.6526,sales,2025,0000047217-25-000071,"Other countries | 36,083 | 34,769 | 34,889",counted by the place of the customer. the only other row is the US
+HPQ,Americas,Americas,0.4258,sales,2025,0000047217-25-000071,"Americas | $23,545 | $23,251 | $23,095",
+HPQ,EMEA,"Europe, Middle East and Africa",0.3363,sales,2025,0000047217-25-000071,"Europe, Middle East and Africa | 18,596 | 18,044 | 17,819",
+HPQ,Asia Pacific and Japan,Asia-Pacific and Japan,0.2379,sales,2025,0000047217-25-000071,"Asia-Pacific and Japan | 13,154 | 12,264 | 12,804",
+HPQ,Rest of world,Other countries,0.2584,assets,2025,0000047217-25-000071,Other countries | 788 | 811,"assets in the table: property, plant. after United States; Singapore; South Korea"
+HRL,Outside the US,Foreign,0.0553,sales,2025,0000048465-25-000059,"Foreign | 669,109 | 636,819 | 594,915",
+HST,Outside the US,International,0.0173,sales,2025,0001070750-26-000054,International | 104 | 101 | 92,the table covers 98% of all sales
+HSY,Outside the US,International,0.0805,sales,2025,0001628280-26-008586,International | 941.6 | 948.0 | 949.2,the filing says only International. rows that are no place: North America Confectionery; North America Salty Snacks
+HUBB,Outside the US,International,0.0741,sales,2025,0001628280-26-007500,International | 433.3 | 469.2 | 450.5,
+HUBB,Outside the US,International,0.0867,assets,2025,0001628280-26-007500,International | 486.1 | 457.3 | 488.8,assets in the table: long-lived assets
+HWM,North America,North America,0.72,sales,2025,0000004281-26-000012,"Based upon the country where the point of shipment occurred, North America and Europe generated 72% and 22%, respectively, of Howmet’s sales in 2025.",by the country that the goods are sent from. chosen by a reader
+HWM,Europe,Europe,0.22,sales,2025,0000004281-26-000012,"Based upon the country where the point of shipment occurred, North America and Europe generated 72% and 22%, respectively, of Howmet’s sales in 2025.",by the country that the goods are sent from. chosen by a reader
+IBKR,Outside the US,International,0.3031,sales,2025,0001381197-26-000062,"International | 1,881 | 1,596 | 1,312",
+IBM,Outside the US,Other countries,0.6018,sales,2025,0000051143-26-000010,"Other countries | 40,643 | 37,609 | 36,551",counted by the place of the customer. the only other row is the US
+IBM,Americas,Americas,0.4937,sales,2025,0000051143-26-000010,"Americas | $33,342 | $31,266 | 6.6% | 6.9%",the total is our sum of the rows
+IBM,EMEA,Europe/Middle East/Africa,0.3286,sales,2025,0000051143-26-000010,"Europe/Middle East/Africa | 22,189 | 19,429 | 14.2 | 9.0",the total is our sum of the rows
+IBM,Asia Pacific,Asia Pacific,0.1777,sales,2025,0000051143-26-000010,"Asia Pacific | 12,004 | 12,058 | (0.4) | (0.7)",the total is our sum of the rows
+IDXX,Americas,Total Americas,0.6995,sales,2025,0000874716-26-000038,"Total Americas | 3,010,521 | 2,769,749 | 2,625,460",rows that are no place: Other; Other
+IDXX,Outside the US,International,0.3604,sales,2025,0000874716-26-000038,"International | 1,550,917 | 1,364,330 | 186,587 | 13.7% | 2.3% | — | 11.3%",the total is our sum of the rows
+IDXX,EMEA,"Total Europe, the Middle East, and Africa",0.2178,sales,2025,0000874716-26-000038,"Total Europe, the Middle East, and Africa | 937,252 | 806,731 | 716,184",rows that are no place: Other; Other
+IDXX,Asia Pacific,Total Asia Pacific,0.0827,sales,2025,0000874716-26-000038,"Total Asia Pacific | 355,929 | 321,024 | 319,309",rows that are no place: Other; Other
+IDXX,Americas,Total Americas,0.8092,assets,2025,0000874716-26-000038,"Total Americas | 604,761 | 583,904",assets in the table: total assets. rows that are no place: Other; Other
+IDXX,EMEA,"Total Europe, the Middle East, and Africa",0.1361,assets,2025,0000874716-26-000038,"Total Europe, the Middle East, and Africa | 101,711 | 92,822",assets in the table: total assets. rows that are no place: Other; Other
+IDXX,Asia Pacific,Total Asia Pacific,0.0547,assets,2025,0000874716-26-000038,"Total Asia Pacific | 40,908 | 36,397",assets in the table: total assets. rows that are no place: Other; Other
+IEX,Outside the US,International sales,0.4907,sales,2025,0000832101-26-000003,"International sales | 1,696.7 | 1,650.7 | 46.0 | 3%",
+IEX,Europe,Europe,0.2447,sales,2025,0000832101-26-000003,Europe | 448.4 | 202.6 | 195.2 | 846.2,rows that are no place: Other(1); Intersegment elimination
+IEX,Asia,Asia,0.1628,sales,2025,0000832101-26-000003,Asia | 292.3 | 158.1 | 112.6 | 563.0,rows that are no place: Other(1); Intersegment elimination
+IEX,North America without US,"North America, excluding U.S.",0.0375,sales,2025,0000832101-26-000003,"North America, excluding U.S. | 24.7 | 73.0 | 32.0 | 129.7",rows that are no place: Other(1); Intersegment elimination
+IEX,Europe without Netherlands,"Europe, excluding Netherlands",0.1786,assets,2025,0000832101-26-000003,"Europe, excluding Netherlands | 83.6 | 71.6",assets in the table: long-lived assets
+IEX,Asia,Asia,0.0878,assets,2025,0000832101-26-000003,Asia | 41.1 | 44.7,assets in the table: long-lived assets
+IEX,North America without US,"North America, excluding U.S.",0.041,assets,2025,0000832101-26-000003,"North America, excluding U.S. | 19.2 | 20.6",assets in the table: long-lived assets
+IEX,Rest of world,Other(1),0.0006,assets,2025,0000832101-26-000003,Other(1) | 0.3 | 0.4,"assets in the table: long-lived assets. after U.S.; North America, excluding U.S.; Netherlands; Europe, excluding Netherlands; Asia"
+IFF,EMEA,"Europe, Africa and Middle East",0.3422,sales,2025,0000051253-26-000006,"Europe, Africa and Middle East | $3,727 | $3,840 | $3,834",
+IFF,North America,North America,0.2934,sales,2025,0000051253-26-000006,"North America | 3,195 | 3,440 | 3,477",
+IFF,Asia,Greater Asia,0.2338,sales,2025,0000051253-26-000006,"Greater Asia | 2,546 | 2,731 | 2,677",
+IFF,Latin America,Latin America,0.1306,sales,2025,0000051253-26-000006,"Latin America | 1,422 | 1,473 | 1,491",
+IFF,Outside the US,Foreign Countries,0.5979,assets,2025,0000051253-26-000006,"Foreign Countries | 2,409 | 2,129",assets in the table: long-lived assets
+ILMN,Americas,Americas (1),0.554,sales,2025,0001110803-26-000024,"Americas (1) | $2,406 | $2,441 | $2,521",
+ILMN,Europe,Europe,0.291,sales,2025,0001110803-26-000024,"Europe | 1,264 | 1,185 | 1,140",
+ILMN,Asia Pacific and Middle East and Africa without Greater China,"Asia-Pacific, Middle East and Africa (3)",0.099,sales,2025,0001110803-26-000024,"Asia-Pacific, Middle East and Africa (3) | 430 | 438 | 459",
+ILMN,Greater China,Greater China (2),0.056,sales,2025,0001110803-26-000024,Greater China (2) | 243 | 308 | 384,
+ILMN,Rest of world,Other countries,0.0611,assets,2025,0001110803-26-000024,Other countries | 69 | 81,assets in the table: long-lived assets. after United States; Singapore; United Kingdom
+INCY,Europe,Europe,0.063,sales,2025,0000879169-26-000010,"Europe | 323,734 | 260,437 | 175,866",
+INCY,Rest of world,Other countries,0.0034,sales,2025,0000879169-26-000010,"Other countries | 17,567 | 6,213 | 4,910",after United States; Europe
+INCY,Rest of world,Other countries,0.0195,assets,2025,0000879169-26-000010,"Other countries | 14,254 | 11,693",assets in the table: property and equipment. after United States; Switzerland
+INTC,Rest of world,Other regions,0.1361,sales,2025,0000050863-26-000011,"Other regions | 7,195 | 6,584 | 9,947",counted by the place of the customer. after United States; China; Singapore; Taiwan
+INTC,Rest of world,Other countries,0.0618,assets,2025,0000050863-26-000011,"Other countries | 6,516 | 7,285","assets in the table: property, plant. after United States; Ireland; Israel"
+INTU,Outside the US,international,0.08,sales,2026,0000896878-26-000037,"Total international net revenue was approximately 8% of consolidated total net revenue in each of the twelve months ended July 31, 2026, 2025, and 2024.",chosen by a reader
+IP,EMEA,EMEA,0.3576,sales,2025,0000051434-26-000055,"EMEA | — | 8,451 | — | 8,451",
+IP,Americas without US,"Americas, other than U.S.",0.0302,sales,2025,0000051434-26-000055,"Americas, other than U.S. | 713 | — | — | 713",
+IP,Asia Pacific,Pacific Rim and Asia,0.0013,sales,2025,0000051434-26-000055,Pacific Rim and Asia | 31 | — | — | 31,
+IQV,Americas,Americas,0.4749,sales,2025,0001628280-26-008322,"Americas | $3,363 | $4,105 | $277 | $7,745",
+IQV,Europe and Africa,Europe and Africa,0.3179,sales,2025,0001628280-26-008322,"Europe and Africa | 2,646 | 2,273 | 266 | 5,185",
+IQV,Asia Pacific,Asia-Pacific,0.2072,sales,2025,0001628280-26-008322,"Asia-Pacific | 617 | 2,518 | 245 | 3,380",
+IR,Americas,Total Americas,0.4969,sales,2025,0001628280-26-008617,"Total Americas | 2,962.0 | 2,914.1 | 840.0 | 739.4 | 3,802.0 | 3,653.5",
+IR,EMEA and India,EMEIA,0.34,sales,2025,0001628280-26-008617,"EMEIA | 2,008.0 | 1,854.9 | 593.5 | 520.0 | 2,601.5 | 2,374.9",
+IR,Asia Pacific,Total Asia Pacific,0.163,sales,2025,0001628280-26-008617,"Total Asia Pacific | 1,086.4 | 1,049.1 | 161.0 | 157.5 | 1,247.4 | 1,206.6",
+IR,Other Asia Pacific,Other Asia Pacific,0.0598,sales,2025,0001628280-26-008617,Other Asia Pacific | 414.1 | 368.3 | 43.8 | 43.7 | 457.9 | 412.0,
+IR,Americas,Total Americas,0.4664,assets,2025,0001628280-26-008617,Total Americas | 433.9 | 419.9,"assets in the table: property, plant"
+IR,EMEA and India,EMEIA(1),0.3529,assets,2025,0001628280-26-008617,EMEIA(1) | 328.3 | 256.5,"assets in the table: property, plant"
+IR,Asia Pacific,Total Asia Pacific,0.1807,assets,2025,0001628280-26-008617,Total Asia Pacific | 168.1 | 165.7,"assets in the table: property, plant"
+IR,Other Asia Pacific,Other Asia Pacific,0.0196,assets,2025,0001628280-26-008617,Other Asia Pacific | 18.2 | 13.4,"assets in the table: property, plant"
+IRM,Rest of world,Remaining Countries,0.2251,sales,2025,0001020569-26-000013,"Remaining Countries | 1,553,243 | 1,411,861 | 1,299,913",the total is our sum of the rows. after United States; United Kingdom; Canada
+ISRG,Outside the US,OUS,0.3228,sales,2025,0001035267-26-000010,"OUS | 3,248.9 | 2,762.7 | 2,435.5 … Total revenue | $10,064.7 | $8,352.1 | $7,124.1",OUS: outside the US. chosen by a reader
+IT,US and Canada,United States and Canada,0.6207,sales,2025,0000749251-26-000112,"United States and Canada | $4,032,601 | $4,017,730 | $14,871 | —%",
+IT,EMEA,"Europe, Middle East and Africa",0.2607,sales,2025,0000749251-26-000112,"Europe, Middle East and Africa | 1,693,732 | 1,517,815 | 175,917 | 12",
+IT,Rest of world,Other International,0.1186,sales,2025,0000749251-26-000112,"Other International | 770,893 | 731,866 | 39,027 | 5","after United States and Canada; Europe, Middle East and Africa"
+IT,US and Canada,United States and Canada,0.6082,assets,2025,0000749251-26-000112,"United States and Canada | $572,869 | $574,559",assets in the table: long-lived assets
+IT,EMEA,"Europe, Middle East and Africa",0.3234,assets,2025,0000749251-26-000112,"Europe, Middle East and Africa | 304,606 | 326,196",assets in the table: long-lived assets
+IT,Rest of world,Other International,0.0685,assets,2025,0000749251-26-000112,"Other International | 64,483 | 97,491","assets in the table: long-lived assets. after United States and Canada; Europe, Middle East and Africa"
+ITW,North America,Total North America,0.5285,sales,2025,0000049826-26-000008,"Total North America | 8,480 | 8,530 | 8,722",
+ITW,EMEA,"Europe, Middle East and Africa",0.2594,sales,2025,0000049826-26-000008,"Europe, Middle East and Africa | 4,162 | 4,101 | 4,147",
+ITW,Asia Pacific,Asia Pacific,0.1919,sales,2025,0000049826-26-000008,"Asia Pacific | 3,079 | 2,961 | 2,935",
+ITW,South America,South America,0.0201,sales,2025,0000049826-26-000008,South America | 323 | 306 | 303,
+IVZ,Americas,Americas,0.7474,sales,2025,0000914208-26-000079,"Total operating revenues (1) | $4,766.1 | $295.3 | $1,315.7 | $6,377.1",
+IVZ,EMEA,EMEA,0.2063,sales,2025,0000914208-26-000079,"Total operating revenues (1) | $4,766.1 | $295.3 | $1,315.7 | $6,377.1",
+IVZ,Asia Pacific,APAC,0.0463,sales,2025,0000914208-26-000079,"Total operating revenues (1) | $4,766.1 | $295.3 | $1,315.7 | $6,377.1",
+J,Europe,Europe,0.2055,sales,2026,0001628280-26-075495,"Europe | 3,242,037 | 2,871,566 | 2,689,298",
+J,Australia and New Zealand,Australia and New Zealand,0.0446,sales,2026,0001628280-26-075495,"Australia and New Zealand | 704,262 | 573,237 | 549,571",
+J,Middle East,Middle East,0.039,sales,2026,0001628280-26-075495,"Middle East | 614,640 | 596,330 | 536,531",
+J,Asia without India,Asia,0.0089,sales,2026,0001628280-26-075495,"Asia | 140,921 | 144,944 | 132,658",
+JBL,Outside the US,Total Foreign,0.7309,sales,2026,0001628280-26-067038,"Total Foreign | 26,280 | 2,868 | 22,358 | 2,677 | 23,836 | 2,809",
+JCI,Americas,Americas,0.6779,sales,2026,0000833444-26-000108,"Americas | $17,398 | $15,831 | 10%",
+JCI,EMEA,EMEA,0.1994,sales,2026,0000833444-26-000108,"EMEA | 5,119 | 4,968 | 3%",
+JCI,Asia Pacific,APAC,0.1227,sales,2026,0000833444-26-000108,"APAC | 3,149 | 2,797 | 13%",
+JKHY,Outside the US,International,0.01,sales,2026,0000779152-26-000067,"International sales accounted for less than 1% of Jack Henry’s total revenue in each of fiscal 2026, 2025, and 2024.",the filing says less than. chosen by a reader
+JNJ,Outside the US,International,0.4293,sales,2025,0000200406-26-000016,"International | 40,441 | 38,519 | 38,715 | 5.0 | (0.5)",
+JNJ,Europe,Europe,0.2286,sales,2025,0000200406-26-000016,"Europe | 21,535 | 20,212 | 20,410 | 27,987 | 27,267",
+JNJ,Asia Pacific and Africa,"Asia-Pacific, Africa",0.149,sales,2025,0000200406-26-000016,"Asia-Pacific, Africa | 14,031 | 13,593 | 13,756 | 1,544 | 1,454",
+JNJ,Americas without US,Western Hemisphere excluding U.S.,0.0518,sales,2025,0000200406-26-000016,"Western Hemisphere excluding U.S. | 4,875 | 4,714 | 4,549 | 2,204 | 1,728",
+JPM,North America,North America(a),0.7656,sales,2025,0001628280-26-008131,"North America(a) | 139,689 | 84,576 | 55,113 | 44,573 | 3,343,431",
+JPM,Outside North America,Total international,0.2344,sales,2025,0001628280-26-008131,"Total international | 42,758 | 25,276 | 17,482 | 12,475 | 1,081,469",the other row is North America
+JPM,North America,North America,0.7477,assets,2025,0001628280-26-008131,"North America | 3,582 | 3,033 | 2,534",assets in the table: total assets. rows that are no place: Total international assets under managem
+KDP,Outside the US,Foreign,0.1265,sales,2025,0001418135-26-000016,"Foreign | 2,101 | 1,983 | 1,853",
+KDP,Outside the US,Foreign,0.1774,assets,2025,0001418135-26-000016,Foreign | 573 | 514,"assets in the table: property, plant"
+KEYS,Americas,Americas,0.4828,sales,2025,0001601046-25-000127,"Americas | $1,799 | $408 | $2,207 | $1,657 | $398 | $2,055 | $1,798 | $407 | $2,205",
+KEYS,Asia Pacific,Asia Pacific,0.3731,sales,2025,0001601046-25-000127,"Asia Pacific | 1,390 | 822 | 2,212 | 1,245 | 745 | 1,990 | 1,351 | 952 | 2,303",
+KEYS,Europe,Europe,0.1441,sales,2025,0001601046-25-000127,Europe | 537 | 419 | 956 | 518 | 416 | 934 | 536 | 420 | 956,
+KHC,North America,North America,0.7452,sales,2025,0001637459-26-000009,"North America | $18,586 | $19,543",rows that are no place: International Developed Markets; Emerging Markets
+KLAC,North America,North America,0.1294,sales,2026,0000319201-26-000027,"North America | 1,757,337 | 13.0% | 1,362,311 | 11.2% | 1,070,791 | 10.9%",counted by the place of the customer
+KLAC,Europe and Israel,Europe and Israel,0.0535,sales,2026,0000319201-26-000027,"Europe and Israel | 726,693 | 5.4% | 574,197 | 4.7% | 540,263 | 5.6%",counted by the place of the customer
+KLAC,Other Asia,Rest of Asia,0.0482,sales,2026,0000319201-26-000027,"Rest of Asia | 654,399 | 4.8% | 385,867 | 3.2% | 396,274 | 4.0%",counted by the place of the customer
+KLAC,Europe,Europe,0.2098,assets,2026,0000319201-26-000027,"Europe | 289,614 | 253,848",assets in the table: property and equipment
+KLAC,Other Asia,Rest of Asia,0.053,assets,2026,0000319201-26-000027,"Rest of Asia | 73,110 | 49,109",assets in the table: property and equipment
+KO,Outside the US,International,0.601,sales,2025,0001628280-26-010047,"Total | $19,127 | $28,814 | $47,941",
+KO,North America,North America,0.408,sales,2025,0001628280-26-010047,North America | 40.8 | 40.1,percent as the filing prints it. rows that are no place: Bottling Investments; Corporate
+KO,EMEA,EMEA,0.226,sales,2025,0001628280-26-010047,EMEA | 22.6% | 21.8%,percent as the filing prints it. rows that are no place: Bottling Investments; Corporate
+KO,Latin America,Latin America,0.132,sales,2025,0001628280-26-010047,Latin America | 13.2 | 13.8,percent as the filing prints it. rows that are no place: Bottling Investments; Corporate
+KO,Asia Pacific,Asia Pacific,0.111,sales,2025,0001628280-26-010047,Asia Pacific | 11.1 | 10.9,percent as the filing prints it. rows that are no place: Bottling Investments; Corporate
+LDOS,Outside the US,International,0.0821,sales,2026,0001336920-26-000030,"International | 43 | 9 | 1,319 | 33 | 1,404",the table covers 100% of all sales
+LH,North America,North America,0.8396,assets,2025,0000920148-26-000111,"North America | $2,587.1 | $2,576.1","assets in the table: property, plant"
+LH,Europe,Europe,0.1202,assets,2025,0000920148-26-000111,Europe | 370.4 | 355.5,"assets in the table: property, plant"
+LH,Rest of world,Other,0.0402,assets,2025,0000920148-26-000111,Other | 124.0 | 113.8,"assets in the table: property, plant. after North America; Europe"
+LHX,Outside the US,outside the U.S.,0.22,sales,2026,0000202058-26-000015,"In fiscal 2025, revenue where the end consumer is located outside the U.S., including foreign military sales funded through the U.S. Government, whether directly or through prime contractors, was $4.8 billion (22% of our revenue) and came from over 100 countries with no single foreign country accounting for more than 5% of our total revenue.",chosen by a reader
+LII,Outside the US,outside of the U.S.,0.07,sales,2025,0001069202-26-000028,Net sales outside of the U.S. comprised approximately 7% of our total net sales in 2025.,chosen by a reader
+LII,Rest of world,Other international,0.0072,assets,2025,0001069202-26-000028,Other international | 6.4 | 5.9 | 2.4,"assets in the table: property, plant. after United States; Mexico; Canada"
+LIN,Americas,Americas,0.4475,sales,2025,0001628280-26-011430,"Americas | $15,208 | $14,442 | 5%",rows that are no place: Engineering; Other
+LIN,EMEA,EMEA,0.2515,sales,2025,0001628280-26-011430,"EMEA | 8,549 | 8,352 | 2%",rows that are no place: Engineering; Other
+LIN,Asia Pacific,APAC,0.196,sales,2025,0001628280-26-011430,"APAC | 6,661 | 6,632 | —%",rows that are no place: Engineering; Other
+LITE,Asia Pacific,Total Asia-Pacific,0.5814,sales,2026,0001628280-26-057358,"Total Asia-Pacific | $1,752.2 | 58.2% | $1,000.6 | 60.9% | $779.8 | 57.4%",counted by the place of the customer
+LITE,Americas,Total Americas,0.3599,sales,2026,0001628280-26-057358,"Total Americas | $1,084.8 | 35.9% | $480.9 | 29.2% | $451.2 | 33.2%",counted by the place of the customer
+LITE,Other Asia Pacific,Other Asia-Pacific,0.072,sales,2026,0001628280-26-057358,Other Asia-Pacific | 216.9 | 7.3 | 136.4 | 8.4 | 181.3 | 13.4,counted by the place of the customer
+LITE,EMEA,EMEA,0.0587,sales,2026,0001628280-26-057358,EMEA | $177.0 | 5.9% | $163.5 | 9.9% | $128.2 | 9.4%,counted by the place of the customer
+LITE,Rest of world,Other countries,0.0469,assets,2026,0001628280-26-057358,Other countries | 54.4 | 54.3,"assets in the table: property, plant. after United States; Thailand; Japan; United Kingdom; China"
+LLY,Outside the US,Outside U.S.,0.3329,sales,2025,0000059478-26-000013,"Outside U.S. | 21,698 | 14,668 | 48",
+LLY,Europe,Europe,0.1773,sales,2025,0000059478-26-000013,"Europe | 11,558 | 6,921 | 6,175",counted by the place of the customer
+LLY,Rest of world,Rest of world,0.0929,sales,2025,0000059478-26-000013,"Rest of world | 6,057 | 4,271 | 2,946",counted by the place of the customer. after U.S.; Europe; Japan; China
+LMT,Outside the US,International (a),0.2844,sales,2025,0001628280-26-004195,"International (a) | 10,916 | 4,245 | 5,967 | 215 | 21,343",rows that are no place: U.S. Government
+LMT,Europe,Europe,0.1173,sales,2025,0001628280-26-004195,"Europe | 5,567 | 1,728 | 1,411 | 99 | 8,805",
+LMT,Asia Pacific,Asia Pacific,0.1041,sales,2025,0001628280-26-004195,"Asia Pacific | 3,825 | 1,065 | 2,816 | 109 | 7,815",
+LMT,Middle East,Middle East,0.0382,sales,2025,0001628280-26-004195,"Middle East | 589 | 1,383 | 885 | 7 | 2,864",
+LMT,Rest of world,Other,0.0248,sales,2025,0001628280-26-004195,"Other | 935 | 69 | 855 | — | 1,859",after United States; Europe; Asia Pacific; Middle East
+LNG,Rest of world,Other countries,0.62,sales,2025,0000003570-26-000005,"Other countries | 12,068 | 9,458 | 10,641",the table covers 97% of all sales. after U.S.; Singapore; United Kingdom
+LRCX,Southeast Asia,Southeast Asia,0.0536,sales,2026,0000707549-26-000037,"Southeast Asia | 1,245,931 | 837,242 | 794,054",
+LRCX,Europe,Europe,0.0301,sales,2026,0000707549-26-000037,"Europe | 698,706 | 562,562 | 706,996",
+LRCX,Southeast Asia,Southeast Asia,0.1944,assets,2026,0000707549-26-000037,"Southeast Asia | 651,935 | 451,283 | 390,514",assets in the table: long-lived assets
+LRCX,Europe,Europe,0.0455,assets,2026,0000707549-26-000037,"Europe | 152,702 | 134,707 | 115,316",assets in the table: long-lived assets
+LULU,Americas,Americas,0.7068,sales,2026,0001397187-26-000020,"Americas | $7,847,044 | $7,928,156 | 70.7% | 74.9% | $(81,112) | (1)% | (1)%",rows that are no place: China Mainland
+LULU,Rest of world,Rest of World,0.1352,sales,2026,0001397187-26-000020,"Rest of World | 1,500,757 | 1,298,633 | 13.5 | 12.3 | 202,124 | 16 | 14",after Americas; China Mainland. rows that are no place: China Mainland
+LYV,Outside the US,international operations,0.43,sales,2025,0001335258-26-000009,"For the year ended December 31, 2025, our international operations accounted for approximately 43% of our revenue.",chosen by a reader
+MA,EMEA and Asia Pacific,"Asia Pacific, Europe, Middle East and Africa",0.5717,sales,2025,0001141391-26-000013,"Asia Pacific, Europe, Middle East and Africa | 18,747 | 15,792 | 13,963",
+MA,Americas,Americas 1,0.4283,sales,2025,0001141391-26-000013,"Americas 1 | $14,044 | $12,375 | $11,135","filing: Americas includes the United States, Canada and Latin America"
+MAR,US and Canada,U.S. & Canada,0.6064,capacity,2025,0001048286-26-000007,"U.S. & Canada | Europe | Middle East & Africa | Asia Pacific excluding China | Greater China | Caribbean & Latin America | Total … Subtotal Rooms | 1,065,108 | 167,323 | 84,934 | 157,326 | 188,596 | 93,134 | 1,756,421","rooms of the system, most of them not owned. chosen by a reader"
+MAR,Greater China,Greater China,0.1074,capacity,2025,0001048286-26-000007,"U.S. & Canada | Europe | Middle East & Africa | Asia Pacific excluding China | Greater China | Caribbean & Latin America | Total … Subtotal Rooms | 1,065,108 | 167,323 | 84,934 | 157,326 | 188,596 | 93,134 | 1,756,421","rooms of the system, most of them not owned. chosen by a reader"
+MAR,Europe,Europe,0.0953,capacity,2025,0001048286-26-000007,"U.S. & Canada | Europe | Middle East & Africa | Asia Pacific excluding China | Greater China | Caribbean & Latin America | Total … Subtotal Rooms | 1,065,108 | 167,323 | 84,934 | 157,326 | 188,596 | 93,134 | 1,756,421","rooms of the system, most of them not owned. chosen by a reader"
+MAR,Asia Pacific without China,Asia Pacific excluding China,0.0896,capacity,2025,0001048286-26-000007,"U.S. & Canada | Europe | Middle East & Africa | Asia Pacific excluding China | Greater China | Caribbean & Latin America | Total … Subtotal Rooms | 1,065,108 | 167,323 | 84,934 | 157,326 | 188,596 | 93,134 | 1,756,421","rooms of the system, most of them not owned. chosen by a reader"
+MAR,Caribbean and Latin America,Caribbean & Latin America,0.053,capacity,2025,0001048286-26-000007,"U.S. & Canada | Europe | Middle East & Africa | Asia Pacific excluding China | Greater China | Caribbean & Latin America | Total … Subtotal Rooms | 1,065,108 | 167,323 | 84,934 | 157,326 | 188,596 | 93,134 | 1,756,421","rooms of the system, most of them not owned. chosen by a reader"
+MAR,Middle East and Africa,Middle East & Africa,0.0484,capacity,2025,0001048286-26-000007,"U.S. & Canada | Europe | Middle East & Africa | Asia Pacific excluding China | Greater China | Caribbean & Latin America | Total … Subtotal Rooms | 1,065,108 | 167,323 | 84,934 | 157,326 | 188,596 | 93,134 | 1,756,421","rooms of the system, most of them not owned. chosen by a reader"
+MAS,North America,North America,0.7868,sales,2025,0000062996-26-000005,"North America | $3,380 | $2,570 | $5,950",
+MAS,Outside North America,International,0.2132,sales,2025,0000062996-26-000005,"International | 1,612 | — | 1,612",the other row is North America
+MCD,Outside the US,International Operated Markets; International Developmental Licensed Markets & Corporate,0.5974,sales,2025,0000063908-26-000035,"International Operated Markets | 13,633 | 12,628 | 12,382 … International Developmental Licensed Markets & Corporate | 2,427 | 2,661 | 2,543 … Total revenues | 26,885 | 25,920 | 25,494",our sum of two rows. The second holds the head office too. chosen by a reader
+MCHP,Asia,Asia,0.4992,sales,2026,0000827054-26-000016,"Asia | 2,352.9 | 49.9 | 2,197.8 | 49.9",
+MCHP,Americas,Americas,0.2952,sales,2026,0000827054-26-000016,"Americas | $1,391.3 | 29.5 | $1,325.7 | 30.2","filing: Americas sales include sales to customers in the U.S., Canada, Central America and South America"
+MCHP,Europe,Europe,0.2056,sales,2026,0000827054-26-000016,Europe | 968.9 | 20.6 | 878.1 | 19.9,
+MCK,Outside the US,foreign operations,0.04,sales,2026,0000927653-26-000069,"Our foreign operations represented approximately 4% of our consolidated revenues in each of fiscal 2026 and fiscal 2025, respectively.",chosen by a reader
+MCK,Outside the US,Foreign,0.0743,assets,2026,0000927653-26-000069,Foreign | 255 | 306,assets in the table: long-lived assets
+MCO,Outside the US,Total Non-U.S.,0.4596,sales,2025,0001628280-26-009136,"Total Non-U.S. | 3,547 | 3,252 | 9%",
+MCO,EMEA,EMEA,0.3079,sales,2025,0001628280-26-009136,"EMEA | 2,376 | 2,174 | 9%",
+MCO,Asia Pacific,Asia-Pacific,0.0906,sales,2025,0001628280-26-009136,Asia-Pacific | 699 | 629 | 11%,
+MCO,Americas without US,Americas,0.0612,sales,2025,0001628280-26-009136,Americas | 472 | 449 | 5%,
+MCO,EMEA,EMEA,0.6699,assets,2025,0001628280-26-009136,"EMEA | 2,376 | 2,174 | 1,886",assets in the table: long-lived assets
+MCO,Outside the US,Non-U.S.,0.5111,assets,2025,0001628280-26-009136,"Non-U.S. | 4,722 | 4,361 | 4,562",assets in the table: long-lived assets
+MCO,Asia Pacific,Asia-Pacific,0.1971,assets,2025,0001628280-26-009136,Asia-Pacific | 699 | 629 | 570,assets in the table: long-lived assets
+MCO,Americas,Americas,0.1331,assets,2025,0001628280-26-009136,Americas | 472 | 449 | 389,assets in the table: long-lived assets
+MDLZ,Europe,Europe,0.3899,sales,2025,0001628280-26-005345,"Europe | 15,027 | 13,309",
+MDLZ,North America,North America,0.2771,sales,2025,0001628280-26-005345,"North America | 10,679 | 10,910",
+MDLZ,"Asia, Middle East and Africa",AMEA,0.2058,sales,2025,0001628280-26-005345,"AMEA | 7,932 | 7,296",
+MDLZ,Latin America,Latin America,0.1271,sales,2025,0001628280-26-005345,"Latin America | $4,899 | $4,926",
+MDT,Rest of world,Rest of world,0.4982,sales,2026,0001628280-26-044354,"Rest of world | 18,118 | 16,250 | 15,689 | 1,623 | 1,414",counted by the place of the customer. after Ireland; United States
+MDT,Outside the US,Rest of world,0.5002,assets,2026,0001628280-26-044354,"Rest of world | 18,118 | 16,250 | 15,689 | 1,623 | 1,414","assets in the table: property, plant. the only other row is the US"
+MET,Asia,Asia,0.1654,sales,2025,0001099219-26-000013,"Asia | 11,955 | 11,415 | 10,926",the table covers 94% of all sales. rows that are no place: Group; RIS; MIM (1)
+MET,Latin America,Latin America,0.1149,sales,2025,0001099219-26-000013,"Latin America | 8,304 | 7,586 | 7,371",the table covers 94% of all sales. rows that are no place: Group; RIS; MIM (1)
+MET,EMEA,EMEA,0.0436,sales,2025,0001099219-26-000013,"EMEA | 3,154 | 2,770 | 2,543",the table covers 94% of all sales. rows that are no place: Group; RIS; MIM (1)
+META,US and Canada,United States and Canada (1),0.3924,sales,2025,0001628280-26-003942,"United States and Canada (1) | $78,866 | $63,207 | $52,888",counted by the place of the customer
+META,Asia Pacific,Asia-Pacific,0.2678,sales,2025,0001628280-26-003942,"Asia-Pacific | 53,817 | 45,009 | 36,154",counted by the place of the customer
+META,Europe,Europe (2),0.2317,sales,2025,0001628280-26-003942,"Europe (2) | 46,569 | 38,361 | 31,210","counted by the place of the customer. filing: Europe includes Russia and Turkey, and Rest of World includes Africa, Latin America, and the Middle East"
+META,Rest of world,Rest of World (2),0.108,sales,2025,0001628280-26-003942,"Rest of World (2) | 21,714 | 17,924 | 14,650","counted by the place of the customer. after United States and Canada (1); Europe (2); Asia-Pacific. filing: Rest of World includes Africa, Latin America, and the Middle East"
+META,Outside the US,Rest of the world (1),0.119,assets,2025,0001628280-26-003942,"Rest of the world (1) | 23,414 | 18,790",assets in the table: long-lived assets. the only other row is the US
+MKC,Americas,Americas,0.7116,sales,2025,0000063754-26-000037,"2025 | $4,867.8 | $1,268.5 | $704.0 | $6,840.3",
+MKC,EMEA,EMEA,0.1854,sales,2025,0000063754-26-000037,"2025 | $4,867.8 | $1,268.5 | $704.0 | $6,840.3",
+MKC,Asia Pacific,APAC,0.1029,sales,2025,0000063754-26-000037,"2025 | $4,867.8 | $1,268.5 | $704.0 | $6,840.3",
+MLM,Outside the US,Foreign,0.0094,sales,2025,0001193125-26-059193,Foreign | 58 | 49 | 70,
+MMM,Americas,Americas,0.5443,sales,2025,0000066740-26-000014,"Net sales (millions) | $13,579 | $7,095 | $4,274 | $24,948",
+MMM,Asia Pacific,Asia Pacific,0.2844,sales,2025,0000066740-26-000014,"Net sales (millions) | $13,579 | $7,095 | $4,274 | $24,948",
+MMM,EMEA,EMEA,0.1713,sales,2025,0000066740-26-000014,"Net sales (millions) | $13,579 | $7,095 | $4,274 | $24,948",
+MNST,EMEA,EMEA1,0.229,sales,2025,0001104659-26-020831,"Total Net Sales | ​ | $5,072,691 | ​ | $1,899,568 | ​ | $624,113 | ​ | $697,971 | ​ | $8,294,343",rows that are no place: Oceania)
+MNST,Caribbean,Caribbean,0.0842,sales,2025,0001104659-26-020831,"Total Net Sales | ​ | $5,072,691 | ​ | $1,899,568 | ​ | $624,113 | ​ | $697,971 | ​ | $8,294,343",rows that are no place: Oceania)
+MPWR,Southeast Asia,Southeast Asia,0.0531,sales,2025,0001437749-26-006113,"Southeast Asia | 148,136 | 78,765 | 85,150",counted by the place of the customer. the total is our sum of the rows
+MPWR,Europe,Europe,0.0407,sales,2025,0001437749-26-006113,"Europe | 113,533 | 86,899 | 132,620",counted by the place of the customer. the total is our sum of the rows
+MRK,Outside the US,International,0.4384,sales,2025,0000310158-26-000063,"International | 28,501 | (11)% | (10)% | 31,891 | 1% | 6% | 31,635",
+MRK,EMEA,"Europe, Middle East and Africa",0.2243,sales,2025,0000310158-26-000063,"Europe, Middle East and Africa | 14,580 | 14,041 | 13,254",
+MRK,Latin America,Latin America,0.0525,sales,2025,0000310158-26-000063,"Latin America | 3,410 | 3,459 | 3,086",
+MRK,Asia Pacific without Japan and China,Asia Pacific (other than Japan and China),0.0459,sales,2025,0000310158-26-000063,"Asia Pacific (other than Japan and China) | 2,983 | 3,058 | 3,225",
+MRNA,Rest of world,Rest of world,0.356,sales,2025,0001682852-26-000033,"Rest of world | 692 | 853 | 3,598",after United States; Europe
+MRNA,Europe,Europe,0.0273,sales,2025,0001682852-26-000033,"Europe | 53 | 598 | 1,355",
+MRNA,Rest of world,Rest of world,0.1701,assets,2025,0001682852-26-000033,Rest of world | 363 | 381,"assets in the table: property, plant. after United States; Europe"
+MRNA,Europe,Europe,0.142,assets,2025,0001682852-26-000033,Europe | 303 | 283,"assets in the table: property, plant"
+MRVL,Asia,customers with operations in Asia,0.77,sales,2026,0001835632-26-000011,"Sales shipped to customers with operations in Asia represented approximately 77% of our net revenue in fiscal 2026, 75% of our net revenue in fiscal 2025 and 70% of our net revenue in fiscal 2024.",the place that goods are shipped to. chosen by a reader
+MS,Americas,Americas,0.7488,sales,2025,0000895421-26-000086,"Americas | $52,897 | $46,929 | $41,651",
+MS,Asia,Asia,0.1333,sales,2025,0000895421-26-000086,"Asia | 9,420 | 7,635 | 6,434",
+MS,EMEA,EMEA,0.1179,sales,2025,0000895421-26-000086,"EMEA | 8,328 | 7,197 | 6,058",
+MS,Americas,Americas,0.7003,assets,2025,0000895421-26-000086,"Americas | 994,553 | $893,170",assets in the table: total assets
+MS,EMEA,EMEA,0.1611,assets,2025,0000895421-26-000086,"EMEA | 228,870 | 179,187",assets in the table: total assets
+MS,Asia,Asia,0.1386,assets,2025,0000895421-26-000086,"Asia | 196,847 | 142,714",assets in the table: total assets
+MSCI,Americas,Total Americas,0.4492,sales,2025,0001408198-26-000011,"Total Americas | 1,408,108 | 1,297,948 | 1,155,981",rows that are no place: Other; Other
+MSCI,EMEA,Total EMEA,0.3962,sales,2025,0001408198-26-000011,"Total EMEA | 1,241,979 | 1,111,807 | 977,119",rows that are no place: Other; Other
+MSCI,Asia and Australia,Total Asia & Australia,0.1545,sales,2025,0001408198-26-000011,"Total Asia & Australia | 484,372 | 446,373 | 395,820",rows that are no place: Other; Other
+MSCI,Americas,Total Americas,0.7896,assets,2025,0001408198-26-000011,"Total Americas | 277,560 | 260,630",assets in the table: long-lived assets. rows that are no place: Other; Other
+MSCI,EMEA,Total EMEA,0.1272,assets,2025,0001408198-26-000011,"Total EMEA | 44,726 | 39,789",assets in the table: long-lived assets. rows that are no place: Other; Other
+MSCI,Asia and Australia,Total Asia & Australia,0.0831,assets,2025,0001408198-26-000011,"Total Asia & Australia | 29,215 | 28,475",assets in the table: long-lived assets. rows that are no place: Other; Other
+MSFT,Outside the US,Other countries,0.4853,sales,2026,0001193125-26-323660,"Other countries | 161,045 | 137,178 | 120,418",the only other row is the US
+MSFT,Outside the US,Other countries,0.3684,assets,2026,0001193125-26-323660,"Other countries | 175,159 | 141,833 | 115,263",assets in the table: long-lived assets. the only other row is the US
+MSI,North America,North America,0.7158,sales,2025,0000068505-26-000010,"North America | $5,318 | $3,044 | $8,362 | $5,097 | $2,723 | $7,820 | $4,507 | $2,425 | $6,932",
+MSI,Outside North America,International,0.2842,sales,2025,0000068505-26-000010,"International | 1,935 | 1,385 | 3,320 | 1,786 | 1,211 | 2,997 | 1,735 | 1,311 | 3,046",the other row is North America
+MTD,Americas,Total Americas,0.4171,sales,2025,0001037646-26-000011,"Total Americas | 1,679,423 | 1,606,292 | 1,568,210 | 229,579 | 228,802",
+MTD,Europe,Total Europe,0.2883,sales,2025,0001037646-26-000011,"Total Europe | 1,160,968 | 1,100,399 | 1,015,498 | 473,093 | 415,826",
+MTD,Other Europe,Other Europe,0.1414,sales,2025,0001037646-26-000011,"Other Europe | 569,258 | 533,249 | 483,693 | 33,046 | 25,969",
+MTD,Rest of world,Rest of World,0.1389,sales,2025,0001037646-26-000011,"Rest of World | 559,176 | 543,876 | 497,009 | 39,512 | 35,919",after Total Americas; Germany; France; United Kingdom; Switzerland; Other Europe; China
+MTD,Other Americas,Other Americas,0.154,assets,2025,0001037646-26-000011,"Other Americas | 258,694 | 247,531 | 221,742 | 22,248 | 12,485","assets in the table: property, plant"
+MU,Other Asia Pacific,Other Asia Pacific,0.0434,sales,2026,0000723125-26-000023,"Other Asia Pacific | 5,777 | 1,913 | 1,330",counted by the place of the customer
+MU,Europe,Europe,0.0129,sales,2026,0000723125-26-000023,"Europe | 1,716 | 625 | 818",counted by the place of the customer
+MU,Rest of world,Other,0.0055,sales,2026,0000723125-26-000023,Other | 729 | 383 | 131,counted by the place of the customer. after U.S.; Taiwan; Mainland China (excluding Hong; Hong Kong; Other Asia Pacific; Japan; Europe
+NCLH,North America with Caribbean,North America,0.5748,sales,2025,0001104659-26-022067,"North America | ​ | $5,649,039 | ​ | $5,318,676 | ​ | $5,002,796","filing: North America includes the U.S., the Caribbean, Canada and Mexico"
+NCLH,Europe,Europe,0.295,sales,2025,0001104659-26-022067,"Europe | ​ | 2,898,886 | ​ | 3,035,406 | ​ | 2,754,160","filing: Europe includes the Baltic region, Canary Islands and Mediterranean"
+NCLH,Asia Pacific,Asia-Pacific,0.1014,sales,2025,0001104659-26-022067,"Asia-Pacific | ​ | 996,748 | ​ | 779,484 | ​ | 533,484","filing: Asia-Pacific includes Australia, New Zealand and Asia"
+NCLH,Rest of world,Other,0.0288,sales,2025,0001104659-26-022067,"Other | ​ | 282,919 | ​ | 346,085 | ​ | 259,484",after North America; Europe; Asia-Pacific. filing: Other includes all other international territories
+NDAQ,Outside the US,All other countries,0.2802,sales,2025,0001628280-26-007703,"All other countries | 2,315 | 1,583 | 1,194",the only other row is the US
+NDAQ,Outside the US,All other countries,0.3132,assets,2025,0001628280-26-007703,All other countries | 228 | 168,assets in the table: property and equipment. the only other row is the US
+NDSN,Americas,Americas,0.4319,sales,2025,0000072331-25-000144,"Americas | $1,205,830 | 43.2% | $1,178,626 | 43.8% | (6.7)% | 9.5% | (0.5)% | 2.3%",
+NDSN,Asia Pacific,Asia Pacific,0.3094,sales,2025,0000072331-25-000144,"Asia Pacific | 863,636 | 30.9% | 785,195 | 29.2% | 7.6% | 2.3% | 0.1% | 10.0%",
+NDSN,Europe,Europe,0.2587,sales,2025,0000072331-25-000144,"Europe | 722,221 | 25.9% | 726,100 | 27.0% | (6.7)% | 4.2% | 2.0% | (0.5)%",
+NDSN,Americas,Americas,0.7287,assets,2025,0000072331-25-000144,"Americas | $433,123 | $465,521 | $328,312",assets in the table: long-lived assets
+NDSN,Europe,Europe,0.1785,assets,2025,0000072331-25-000144,"Europe | 106,122 | 113,274 | 109,428",assets in the table: long-lived assets
+NDSN,Asia Pacific,Asia Pacific,0.0928,assets,2025,0000072331-25-000144,"Asia Pacific | 55,147 | 59,432 | 61,282",assets in the table: long-lived assets
+NFLX,US and Canada,United States and Canada (UCAN),0.4417,sales,2025,0001065280-26-000034,"United States and Canada (UCAN) | $19,957,152 | $17,359,369 | $14,873,783 | $2,597,783 | 15%",
+NFLX,EMEA,"Europe, Middle East, and Africa (EMEA)",0.3212,sales,2025,0001065280-26-000034,"Europe, Middle East, and Africa (EMEA) | 14,514,646 | 12,387,035 | 10,556,487 | 2,127,611 | 17%",
+NFLX,Latin America,Latin America (LATAM),0.1186,sales,2025,0001065280-26-000034,"Latin America (LATAM) | 5,357,521 | 4,839,816 | 4,446,461 | 517,705 | 11%",
+NFLX,Asia Pacific,Asia-Pacific (APAC),0.1185,sales,2025,0001065280-26-000034,"Asia-Pacific (APAC) | 5,353,717 | 4,414,746 | 3,763,727 | 938,971 | 21%",
+NKE,North America,North America,0.4536,sales,2026,0000320187-26-000088,"North America | $20,511 | $19,572 | 5% | 5% | $21,396 | -9% | -8%",the table covers 97% of all sales. rows that are no place: Global Brand Divisions(2)
+NKE,EMEA,"Europe, Middle East & Africa",0.278,sales,2026,0000320187-26-000088,"Europe, Middle East & Africa | 12,572 | 12,257 | 3% | -3% | 13,607 | -10% | -10%",the table covers 97% of all sales. rows that are no place: Global Brand Divisions(2)
+NKE,Asia Pacific and Latin America without Greater China,Asia Pacific & Latin America,0.1381,sales,2026,0000320187-26-000088,"Asia Pacific & Latin America | 6,243 | 6,251 | 0% | -1% | 6,729 | -7% | -3%",the table covers 97% of all sales. rows that are no place: Global Brand Divisions(2)
+NKE,Greater China,Greater China,0.1293,sales,2026,0000320187-26-000088,"Greater China | 5,847 | 6,586 | -11% | -13% | 7,545 | -13% | -12%",the table covers 97% of all sales. rows that are no place: Global Brand Divisions(2)
+NOC,Outside the US,International(2),0.1428,sales,2025,0001133421-26-000003,"Total sales | $35,183 | $5,990 | $781 | $41,954 | 100%","the filing says only International. filing: International sales include sales from contracts for which we are the prime contractor, as well as those for which we are a subcontractor and the ultimate customer is an international customer. rows that are no place: U.S. Government(1); Other Customers"
+NOC,Europe,Europe,0.0783,sales,2025,0001133421-26-000003,"Europe | 3,286 | 8% | 2,837 | 7% | 2,455 | 6%",counted by the place of the customer
+NOC,Asia Pacific,Asia/Pacific,0.0457,sales,2025,0001133421-26-000003,"Asia/Pacific | 1,919 | 4% | 1,552 | 4% | 1,568 | 4%",counted by the place of the customer
+NOC,Rest of world,Other geographic regions(2),0.0187,sales,2025,0001133421-26-000003,Other geographic regions(2) | 785 | 2% | 611 | 1% | 882 | 2%,counted by the place of the customer. after United States; Asia/Pacific; Europe
+NOW,North America,North America (1),0.6287,sales,2025,0001373715-26-000007,"North America (1) | $8,348 | $6,909 | $5,702",counted by the place of the customer
+NOW,EMEA,EMEA (2),0.2562,sales,2025,0001373715-26-000007,"EMEA (2) | 3,402 | 2,834 | 2,298",counted by the place of the customer
+NOW,Asia Pacific,Asia Pacific and other,0.1151,sales,2025,0001373715-26-000007,"Asia Pacific and other | 1,528 | 1,241 | 971",counted by the place of the customer. the row holds other places too
+NOW,North America,North America (3),0.6278,assets,2025,0001373715-26-000007,"North America (3) | $1,437 | $1,144",assets in the table: property and equipment
+NOW,EMEA,EMEA (2),0.246,assets,2025,0001373715-26-000007,EMEA (2) | 563 | 428,assets in the table: property and equipment
+NOW,Asia Pacific,Asia Pacific and other,0.1263,assets,2025,0001373715-26-000007,Asia Pacific and other | 289 | 191,assets in the table: property and equipment. the row holds other places too
+NTAP,EMEA,"Europe, Middle East and Africa (EMEA)",0.3405,sales,2026,0001193125-26-259683,"Europe, Middle East and Africa (EMEA) | 2,358 | 2,204 | 2,104","rows that are no place: United States, Canada and Latin America "
+NTAP,Asia Pacific,Asia Pacific (APAC),0.1534,sales,2026,0001193125-26-259683,"Asia Pacific (APAC) | 1,062 | 1,021 | 971","rows that are no place: United States, Canada and Latin America "
+NTAP,Outside the US,International,0.3699,assets,2026,0001193125-26-259683,International | 219 | 219,assets in the table: property and equipment
+NTRS,Outside the US,non-U.S. operations,0.3,sales,2025,0000073124-26-000016,Our non-U.S. operations accounted for 30% of our revenue in 2025.,chosen by a reader
+NTRS,Outside the US,Non-U.S.,0.3094,assets,2025,0000073124-26-000016,"Non-U.S. | $54,803.5 | 31% | $2,434.6 | 30% | $556.6 | 24% | $439.5 | 25%",assets in the table: total assets
+NVDA,Outside the US,outside of the United States,0.31,sales,2026,0001045810-26-000021,"Revenue from sales to customers headquartered outside of the United States accounted for 31% and 41% of total revenue for fiscal years 2026 and 2025, respectively.","counted by the head office of the customer, not by where the goods go. chosen by a reader"
+NWS,US and Canada,U.S. and Canada(b),0.4838,sales,2026,0001564708-26-000175,"U.S. and Canada(b) | $4,368 | $4,121 | $4,004",counted by the place of the customer
+NWS,Oceania,Australasia and Other(d),0.3135,sales,2026,0001564708-26-000175,"Australasia and Other(d) | 2,830 | 2,621 | 2,514",counted by the place of the customer
+NWS,Europe,Europe(c),0.2027,sales,2026,0001564708-26-000175,"Europe(c) | 1,830 | 1,710 | 1,734",counted by the place of the customer
+NWS,US and Canada,U.S. and Canada,0.4915,assets,2026,0001564708-26-000175,"U.S. and Canada | $1,686 | $1,415",assets in the table: long-lived assets
+NWS,Europe,Europe,0.2627,assets,2026,0001564708-26-000175,Europe | 901 | 924,assets in the table: long-lived assets
+NWS,Oceania,Australasia and Other,0.2458,assets,2026,0001564708-26-000175,Australasia and Other | 843 | 781,assets in the table: long-lived assets. the row holds other places too
+NWSA,US and Canada,U.S. and Canada(b),0.4838,sales,2026,0001564708-26-000175,"U.S. and Canada(b) | $4,368 | $4,121 | $4,004",counted by the place of the customer
+NWSA,Oceania,Australasia and Other(d),0.3135,sales,2026,0001564708-26-000175,"Australasia and Other(d) | 2,830 | 2,621 | 2,514",counted by the place of the customer
+NWSA,Europe,Europe(c),0.2027,sales,2026,0001564708-26-000175,"Europe(c) | 1,830 | 1,710 | 1,734",counted by the place of the customer
+NWSA,US and Canada,U.S. and Canada,0.4915,assets,2026,0001564708-26-000175,"U.S. and Canada | $1,686 | $1,415",assets in the table: long-lived assets
+NWSA,Europe,Europe,0.2627,assets,2026,0001564708-26-000175,Europe | 901 | 924,assets in the table: long-lived assets
+NWSA,Oceania,Australasia and Other,0.2458,assets,2026,0001564708-26-000175,Australasia and Other | 843 | 781,assets in the table: long-lived assets. the row holds other places too
+NXPI,Asia Pacific without China,"APAC, excluding China",0.2919,sales,2025,0001413447-26-000008,"APAC, excluding China | 3,581 | 3,794 | (213) | (5.6)%",counted by the place of the seller. rows that are no place: China 2)
+NXPI,Americas,Americas,0.2752,sales,2025,0001413447-26-000008,"Americas | 3,376 | 3,471 | (95) | (2.7)%",counted by the place of the seller. rows that are no place: China 2)
+NXPI,EMEA,EMEA,0.267,sales,2025,0001413447-26-000008,"EMEA | 3,276 | 3,428 | (152) | (4.4)%",counted by the place of the seller. rows that are no place: China 2)
+OKTA,Outside the US,International,0.2049,sales,2026,0001660134-26-000020,International | 598 | 548 | 480,counted by the place of the customer
+OKTA,Outside the US,Rest of World,0.2913,assets,2026,0001660134-26-000020,Rest of World | 30 | 23,assets in the table: long-lived assets. the only other row is the US
+OMC,North America,North America,0.5554,sales,2025,0000029989-26-000006,"North America | $9,592.2 | 55.5% | $8,650.2 | 55.1% | $942.0 | 11.0%",
+OMC,Europe,Europe,0.2782,sales,2025,0000029989-26-000006,"Europe | 4,804.9 | 27.9% | 4,439.0 | 28.4% | 365.9 | 4.4%",
+OMC,Asia Pacific,Asia-Pacific,0.1115,sales,2025,0000029989-26-000006,"Asia-Pacific | 1,925.4 | 11.1% | 1,847.0 | 11.8% | 78.4 | 5.1%",
+OMC,Latin America,Latin America,0.0313,sales,2025,0000029989-26-000006,Latin America | 540.2 | 3.1% | 433.7 | 2.8% | 106.5 | 29.3%,
+OMC,Middle East and Africa,Middle East and Africa,0.0237,sales,2025,0000029989-26-000006,Middle East and Africa | 409.2 | 2.4% | 319.2 | 2.0% | 90.0 | 27.8%,
+ORCL,Americas,Americas,0.6603,sales,2026,0001193125-26-277521,"Americas | $44,478 | 22% | 22% | $36,339",
+ORCL,EMEA,EMEA(1),0.2271,sales,2026,0001193125-26-277521,"EMEA(1) | 15,297 | 9% | 3% | 14,025",
+ORCL,Asia Pacific,Asia Pacific,0.1126,sales,2026,0001193125-26-277521,"Asia Pacific | 7,582 | 8% | 8% | 7,035",
+OTIS,Outside the US,international operations,0.71,sales,2025,0001781335-26-000011,"We conduct our business on a global basis, with approximately 71% of our 2025 net sales derived from international operations.",chosen by a reader
+OXY,Outside North America,outside North America,0.19,sales,2025,0001628280-26-009059,"In 2025, net sales outside North America totaled $4.2 billion, or approximately 19% of total net sales, excluding discontinued operations.",chosen by a reader
+OXY,Rest of world,Other International,0.0061,assets,2025,0001628280-26-009059,Other International | 40 | 44 | 35,"assets in the table: property, plant. after UAE; Oman; Algeria; Qatar"
+P,Outside the US,Rest of the world,0.3271,sales,2026,0001474432-26-000027,"Rest of the world | 851,296 | 960,789 | 1,198,297",counted by the place of the customer. the only other row is the US
+P,Outside the US,Rest of the world,0.0297,assets,2026,0001474432-26-000027,"Rest of the world | 13,696 | 17,090",assets in the table: long-lived assets. the only other row is the US
+PANW,Americas,Americas,0.6689,sales,2026,0001327567-26-000023,"Americas | $7,679 | $6,205 | $1,474 | 24% | $6,205 | $5,483 | $722 | 13%",
+PANW,EMEA,"Europe, the Middle East, and Africa (“EMEA”)",0.2115,sales,2026,0001327567-26-000023,"Europe, the Middle East, and Africa (“EMEA”) | 2,428 | 1,917 | 511 | 27% | 1,917 | 1,602 | 315 | 20%",
+PANW,Asia Pacific and Japan,Asia Pacific and Japan (“APAC”),0.1196,sales,2026,0001327567-26-000023,"Asia Pacific and Japan (“APAC”) | 1,373 | 1,099 | 274 | 25% | 1,099 | 942 | 157 | 17%",
+PANW,Rest of world,Other countries,0.1979,assets,2026,0001327567-26-000023,Other countries | 242 | 154,assets in the table: long-lived assets. after United States; Israel
+PAYX,Europe,Europe,0.01,sales,2026,0001193125-26-307785,"Geographic information: Substantially all of the Company's revenue is generated within the U.S. Approximately 1% of the Company's total revenue was generated within Europe for fiscal 2026, 2025, and 2024.",chosen by a reader
+PCAR,US and Canada,U.S. and Canada,0.5749,sales,2025,0001193125-26-057025,"U.S. and Canada | $12,219.7 | $11,196.9 | 9",the table covers 75% of all sales
+PCAR,Europe,Europe,0.2442,sales,2025,0001193125-26-057025,"Europe | 6,945.9 | 6,962.6 | 8,741.4",
+PCAR,Mexico and Australia and Brazil,"Mexico, Australia, Brasil and other",0.2346,sales,2025,0001193125-26-057025,"Mexico, Australia, Brasil and other | 4,986.2 | 4,514.9 | 10",the table covers 75% of all sales. the row holds other places too
+PCAR,Rest of world,Other,0.2134,sales,2025,0001193125-26-057025,"Other | 6,069.0 | 8,036.7 | 7,544.4",after United States; Europe. filing: Other includes a $350.0 charge related to civil litigation in Europe (EC-related claims) which is discussed in Note L
+PEP,EMEA,EMEA,0.1919,sales,2025,0000077476-26-000007,"Net revenue | $27,528 | $28,197 | $4,997 | $18,025 | $10,549 | $4,629 | $93,925",rows that are no place: PFNA; PBNA; IB Franchise; LatAm Foods
+PEP,Rest of world,All other countries,0.191,sales,2025,0000077476-26-000007,"All other countries | 17,941 | 17,023 | 16,872",after United States; Mexico; Russia; Canada; China; United Kingdom; Brazil; South Africa
+PEP,Outside the US,International (a),0.4425,assets,2025,0000077476-26-000007,"International (a) | 13,234 | 11,458","assets in the table: property, plant"
+PFE,Outside the US,outside the U.S.,0.41,sales,2025,0000078003-26-000026,"Revenues from operations outside the U.S. of $25.5 billion, $24.9 billion and $31.4 billion accounted for 41%, 39% and 53% of Total revenues in 2025, 2024 and 2023, respectively.",chosen by a reader
+PFE,Europe,Europe,0.21,sales,2025,0000078003-26-000026,"In 2025, 41% of our total revenues were derived from international operations, including 21% from Europe and 12% from China, Japan and the rest of the Asia Pacific region.",chosen by a reader
+PFE,Asia Pacific,"China, Japan and the rest of the Asia Pacific region",0.12,sales,2025,0000078003-26-000026,"In 2025, 41% of our total revenues were derived from international operations, including 21% from Europe and 12% from China, Japan and the rest of the Asia Pacific region.",chosen by a reader
+PG,Outside the US,International,0.5207,sales,2026,0000080424-26-000103,International | $45.3 | $42.7 | $43.5,the total is our sum of the rows
+PH,North America,North America,0.6691,sales,2026,0000076334-26-000105,"North America | $14,386 | $13,406 | $13,512",
+PH,Outside the US,Other countries,0.3572,sales,2026,0000076334-26-000105,"Other countries | 7,680 | 6,997 | 7,068 | 1,269 | 1,235 | 1,158",counted by the place of the seller. the only other row is the US
+PH,EMEA,EMEA,0.1943,sales,2026,0000076334-26-000105,"EMEA | 4,178 | 3,862 | 3,916",
+PH,Asia Pacific,Asia Pacific,0.1261,sales,2026,0000076334-26-000105,"Asia Pacific | 2,711 | 2,364 | 2,278",
+PH,Latin America,Latin America,0.0104,sales,2026,0000076334-26-000105,Latin America | 224 | 218 | 224,
+PLD,Europe,Europe,0.0249,sales,2025,0001193125-26-051453,"Europe | 218,818 | 194,530 | 181,651",rows that are no place: Total real estate segment
+PLD,Other Americas,Other Americas,0.0102,sales,2025,0001193125-26-051453,"Other Americas | 89,961 | 92,307 | 89,783",rows that are no place: Total real estate segment
+PLD,Asia,Asia,0.0096,sales,2025,0001193125-26-051453,"Asia | 84,588 | 88,075 | 95,396",rows that are no place: Total real estate segment
+PLTR,Rest of world,Rest of world (1),0.1627,sales,2025,0001321655-26-000011,"Rest of world (1) | 728,005 | 16% | 660,685 | 23% | 611,508 | 27%",after United States; United Kingdom
+PLTR,Rest of world,Rest of world,0.034,assets,2025,0001321655-26-000011,"Rest of world | 1,768 | 3% | 1,853 | 5%",assets in the table: property and equipment. after United States; Japan; United Kingdom
+PM,Europe,Europe,0.421,sales,2025,0001628280-26-005939,"Net revenues | $17,111 | $12,051 | $6,632 | $4,854 | $40,648","rows that are no place: EA, AU & PMI GTR"
+PM,South and Southeast Asia and CIS and Middle East and Africa,"SSEA, CIS & MEA",0.2965,sales,2025,0001628280-26-005939,"Net revenues | $17,111 | $12,051 | $6,632 | $4,854 | $40,648","rows that are no place: EA, AU & PMI GTR"
+PM,Americas,Americas,0.1194,sales,2025,0001628280-26-005939,"Net revenues | $17,111 | $12,051 | $6,632 | $4,854 | $40,648","rows that are no place: EA, AU & PMI GTR"
+PNR,Western Europe,Western Europe,0.1188,sales,2025,0000077360-26-000007,Western Europe | 496.0 | 493.3 | 471.9,counted by the place of the customer. rows that are no place: Developing (1); Other Developed (2)
+PODD,Outside the US,International,0.2821,sales,2025,0001145197-26-000028,International | 754.3 | 523.4 | 44.1% | 4.8% | 39.3%,the table covers 99% of all sales
+PPG,US and Canada,United States and Canada,0.3384,sales,2025,0000079879-26-000046,"United States and Canada | $5,372 | $5,352 | 0.4%",
+PPG,EMEA,"Europe, Middle East and Africa (EMEA)",0.3381,sales,2025,0000079879-26-000046,"Europe, Middle East and Africa (EMEA) | 5,368 | 5,386 | (0.3)%",
+PPG,Asia Pacific,Asia Pacific,0.185,sales,2025,0000079879-26-000046,"Asia Pacific | 2,937 | 2,912 | 0.9%",
+PPG,Latin America,Latin America,0.1385,sales,2025,0000079879-26-000046,"Latin America | 2,198 | 2,195 | 0.1%",
+PRU,Rest of world,Other countries,0.1725,sales,2025,0001137774-26-000048,"Other countries | 10,486 | 8,077 | 7,410",after United States; Japan
+PSX,Rest of world,Other countries,0.0749,sales,2025,0001534701-26-000006,"Other countries | 9,917 | 11,576 | 8,424",counted by the place of the seller. after United States; United Kingdom; Germany
+PSX,Rest of world,Other countries,0.0001,assets,2025,0001534701-26-000006,Other countries | 3 | 87 | 90,assets in the table: long-lived assets. after United States; United Kingdom; Germany
+PTC,Americas,Americas(1),0.4655,sales,2026,0001193125-26-470217,"Americas(1) | $1,272,545 | $1,327,229 | $1,087,929","counted by the place of the customer. filing: (1)Includes revenue in the United States totaling $1,228.6 million, $1,287.5 million, and $1,057.3 million for 2026, 2025 and 2024, respectively"
+PTC,Europe,Europe(2),0.3795,sales,2026,0001193125-26-470217,"Europe(2) | 1,037,202 | 995,094 | 859,387","counted by the place of the customer. filing: (2)Includes revenue in Germany totaling $348.8 million, $368.8 million, and $330.5 million for 2026, 2025 and 2024, respectively"
+PTC,Asia Pacific,Asia Pacific,0.155,sales,2026,0001193125-26-470217,"Asia Pacific | 423,684 | 416,903 | 351,156",counted by the place of the customer
+PWR,Outside the US,foreign operations,0.07,sales,2025,0001050915-26-000006,"For the year ended December 31, 2025, we derived $2.00 billion, or 7.0%, of our consolidated revenues from foreign operations, the substantial majority of which was related to Canada and Australia.",chosen by a reader
+PYPL,Outside the US,Other countries(1),0.4312,sales,2025,0001633917-26-000024,"Other countries(1) | 14,304 | 13,530 | 12,518",the only other row is the US
+PYPL,Outside the US,Other countries,0.1027,assets,2025,0001633917-26-000024,Other countries | 230 | 222,assets in the table: long-lived assets. the only other row is the US
+Q,Asia Pacific,Asia Pacific:,0.7882,sales,2025,0002058873-26-000010,"Asia Pacific: | 2,143 | 1,604 | 3,747",counted by the place of the customer. rows that are no place: Other
+Q,Other Asia Pacific,Rest of Asia Pacific:,0.4579,sales,2025,0002058873-26-000010,"Rest of Asia Pacific: | 1,430 | 747 | 2,177",counted by the place of the customer. rows that are no place: Other
+Q,EMEA,EMEA 2,0.0795,sales,2025,0002058873-26-000010,EMEA 2 | 206 | 172 | 378,counted by the place of the customer. rows that are no place: Other
+Q,Other Americas,Other Americas 1,0.008,sales,2025,0002058873-26-000010,Other Americas 1 | 3 | 35 | 38,counted by the place of the customer. rows that are no place: Other
+Q,Asia Pacific,Asia Pacific:,0.3374,assets,2025,0002058873-26-000010,Asia Pacific: | 574 | 507,assets in the table: long-lived assets
+Q,Other Asia Pacific,Other Asia Pacific,0.0653,assets,2025,0002058873-26-000010,Other Asia Pacific | 111 | 98,assets in the table: long-lived assets
+Q,Other Americas,Other Americas 1,0.0223,assets,2025,0002058873-26-000010,Other Americas 1 | 38 | 36,assets in the table: long-lived assets
+Q,EMEA,EMEA 2,0.0165,assets,2025,0002058873-26-000010,EMEA 2 | 28 | 28,assets in the table: long-lived assets
+QCOM,Rest of world,Other foreign,0.1109,sales,2026,0000804328-26-000128,"Other foreign | 4,782 | 11 | 3,887 | 9 | 3,455 | 9",after China (including Hong Kong); United States; South Korea
+RCL,North America with Caribbean,North America (1),0.6761,sales,2025,0000884887-26-000007,"North America (1) | $11,542 | $10,594 | $8,707","counted by the place of the seller. the table covers 95% of all sales. filing: (1) Includes the United States, Canada, Mexico, and the Caribbean"
+RCL,Europe,Europe,0.1729,sales,2025,0000884887-26-000007,"Europe | 2,951 | 2,697 | 2,685",counted by the place of the seller. the table covers 95% of all sales
+RCL,Asia Pacific,Asia/Pacific,0.1005,sales,2025,0000884887-26-000007,"Asia/Pacific | 1,716 | 1,380 | 993",counted by the place of the seller. the table covers 95% of all sales
+RDDT,Outside the US,Rest of world(1),0.1893,sales,2025,0001713445-26-000022,"Rest of world(1) | 416,952 | 236,649 | 152,651",counted by the place of the customer. the only other row is the US
+RJF,Europe,Europe,0.0378,sales,2026,0000720005-26-000086,Europe | 597 | 549 | 494,
+RJF,Europe,Europe,0.0307,assets,2026,0000720005-26-000086,"Europe | 2,897 | 2,759",assets in the table: total assets
+RL,Americas,The Americas(b),0.4307,sales,2026,0001628280-26-037074,"The Americas(b) | $3,495.1 | $3,215.1 | $3,122.2",counted by the place of the seller
+RL,North America,North America,0.4103,sales,2026,0001628280-26-037074,"North America | $3,329.6 | $3,050.1 | $279.5 | $1.9 | $277.6 | 9.2% | 9.1%",rows that are no place: Other non-reportable segments
+RL,Europe,Europe(c),0.31,sales,2026,0001628280-26-037074,"Europe(c) | 2,515.8 | 2,154.5 | 1,942.6",counted by the place of the seller
+RL,Asia,Asia(d),0.2592,sales,2026,0001628280-26-037074,"Asia(d) | 2,103.6 | 1,709.4 | 1,566.6",counted by the place of the seller
+RL,Americas,The Americas(b),0.5635,assets,2026,0001628280-26-037074,"The Americas(b) | $1,335.7 | $1,079.2","assets in the table: long-lived assets. filing: (b)Includes the U.S., Canada, and Latin America. Net revenues earned in the U.S. were $3.304 billion, $3.047 billion, and $2.971 billion in Fiscal 2026, Fiscal 2025, and Fiscal 2024, respectively. Long-lived assets located in the U.S. were $1.314 billion and $"
+RL,Europe,Europe(c),0.2794,assets,2026,0001628280-26-037074,Europe(c) | 662.2 | 493.4,assets in the table: long-lived assets. filing: (c)Includes the Middle East
+RL,Asia,Asia(d),0.1571,assets,2026,0001628280-26-037074,Asia(d) | 372.3 | 286.9,assets in the table: long-lived assets. filing: (d)Includes Australia and New Zealand
+RMD,Outside the US,Rest of the World,0.3699,sales,2026,0000943819-26-000047,"Rest of the World | 2,091,419 | 1,860,746 | 1,705,244",the only other row is the US
+ROK,North America,North America,0.6453,sales,2026,0001024478-26-000048,"North America | $5,801 | 10% | 11%",rows that are no place: Other unallocated items (2)
+ROK,EMEA,"Europe, Middle East and Africa",0.1783,sales,2026,0001024478-26-000048,"Europe, Middle East and Africa | 1,603 | 8% | 7%",rows that are no place: Other unallocated items (2)
+ROK,Asia Pacific,Asia Pacific,0.1233,sales,2026,0001024478-26-000048,"Asia Pacific | 1,108 | 8% | 8%",rows that are no place: Other unallocated items (2)
+ROK,Latin America,Latin America,0.0625,sales,2026,0001024478-26-000048,Latin America | 562 | —% | (7)%,rows that are no place: Other unallocated items (2)
+ROL,Outside the US,Other countries,0.0717,sales,2025,0000084839-26-000008,"Other countries | 269,725 | 245,336 | 219,957",counted by the place of the customer. the only other row is the US
+ROP,Europe,Europe,0.0685,sales,2025,0000882835-26-000009,Europe | 541.4 | 495.1 | 453.2,
+ROP,Rest of world,Rest of the world,0.0159,sales,2025,0000882835-26-000009,Rest of the world | 125.5 | 118.4 | 90.5,after United States; Canada; Europe; Asia
+ROP,Asia,Asia,0.009,sales,2025,0000882835-26-000009,Asia | 71.1 | 74.1 | 75.1,
+ROP,Outside the US,Non-U.S.,0.0875,assets,2025,0000882835-26-000009,Non-U.S. | 32.6 | 23.9 | 20.1,assets in the table: long-lived assets
+RTX,Europe,Europe,0.0614,sales,2025,0000101829-26-000006,"Europe | 5,438 | 5,493 | 4,849 | 1,135 | 1,189",
+RTX,Rest of world,Other regions,0.0584,sales,2025,0000101829-26-000006,"Other regions | 5,175 | 4,471 | 3,858 | 942 | 927",after United States (1); Europe; Asia Pacific; Middle East and North Africa
+RTX,Asia Pacific,Asia Pacific,0.0323,sales,2025,0000101829-26-000006,"Asia Pacific | 2,864 | 2,587 | 2,182 | 899 | 834",
+RTX,MENA,Middle East and North Africa,0.0039,sales,2025,0000101829-26-000006,Middle East and North Africa | 348 | 486 | 492 | 101 | 98,
+RVTY,Americas,Americas,0.4398,sales,2025,0000031791-26-000012,"Americas | $750,857 | $505,104 | $1,255,961 | $745,206 | $477,881 | $1,223,087 | $759,782 | $455,831 | $1,215,613",
+RVTY,Europe,Europe,0.2889,sales,2025,0000031791-26-000012,"Europe | 343,507 | 481,471 | 824,978 | 315,173 | 427,441 | 742,614 | 344,713 | 402,310 | 747,023",
+RVTY,Asia,Asia,0.2714,sales,2025,0000031791-26-000012,"Asia | 336,740 | 438,372 | 775,112 | 338,222 | 451,103 | 789,325 | 353,697 | 434,238 | 787,935",
+RVTY,Rest of world,Other international,0.5782,assets,2025,0000031791-26-000012,"Other international | 1,000,204 | 931,705 | 859,902",assets in the table: long-lived assets. after China; Germany; United Kingdom
+SBAC,Outside the US,international operations,0.25,sales,2025,0001034054-26-000002,"The site leasing revenues generated by our international operations were approximately 25.0% of our total revenues during the year ended December 31, 2025, and we anticipate that our revenues from our international operations will continue to grow in the future.",chosen by a reader
+SBAC,Rest of world,Other international,0.1946,assets,2025,0001034054-26-000002,"Other international | 1,975,560 | 1,307,026",assets in the table: long-lived assets. after Domestic; Brazil; Guatemala
+SBUX,North America,North America,0.7623,sales,2026,0000829224-26-000162,"Total net revenues | $28,897.8 | $6,744.4 | $2,172.7 | $95.7 | $37,910.6",counted by the place of the customer. rows that are no place: Channel Development; Corporate and Other
+SBUX,Rest of world,Other countries,0.1936,sales,2026,0000829224-26-000162,"Other countries | 7,338.0 | 6,898.9 | 6,460.6",counted by the place of the customer. after United States; China (2)
+SBUX,Outside North America,International,0.1779,sales,2026,0000829224-26-000162,"Total net revenues | $28,897.8 | $6,744.4 | $2,172.7 | $95.7 | $37,910.6",counted by the place of the customer. the other row is North America. rows that are no place: Channel Development; Corporate and Other
+SBUX,Rest of world,Other countries (3),0.1469,assets,2026,0000829224-26-000162,"Other countries (3) | 3,044.2 | 2,024.2",assets in the table: long-lived assets. after United States; China (2); Japan
+SHW,North America with Caribbean,North America,0.8,sales,2025,0000089800-26-000008,"Approximately 80% of the Company’s Net sales are in the North America region (which is comprised of the United States, Canada and the Caribbean region), slightly less than 10% in the EMEAI region (Europe, Middle East, Africa and India), with the remaining global regions accounting for the residual balance.","the region holds the Caribbean, by the words of the filing. chosen by a reader"
+SHW,Outside the US,foreign subsidiaries,0.196,sales,2025,0000089800-26-000008,"Net sales of our consolidated foreign subsidiaries totaled approximately 19.6%, 19.2% and 19.2% of our total consolidated Net sales in 2025, 2024 and 2023, respectively.",chosen by a reader
+SJM,Rest of world,All other international,0.0157,sales,2026,0000091419-26-000050,All other international | 141.9 | 128.0 | 96.3,after United States; Canada
+SJM,Rest of world,Total international,0.0218,assets,2026,0000091419-26-000050,Total international | $352.9 | $373.3 | $790.6,assets in the table: total assets. after United States; Canada; All other international
+SKYD,Outside the US,International,0.1877,sales,2025,0002041610-26-000011,"International | 2,303 | 3,246 | 5,525 | 5,690",
+SKYD,Outside the US,International,0.0729,assets,2025,0002041610-26-000011,International | 242 | 253,assets in the table: long-lived assets
+SLB,Outside North America,International,0.7825,sales,2025,0001193125-26-021017,"$7,515 | $27,942 | $251 | $35,708",the other row is North America
+SLB,Middle East and Asia,Middle East & Asia,0.3422,sales,2025,0001193125-26-021017,"Middle East & Asia | 12,218 | 13,026 | 11,019",rows that are no place: Eliminations & other
+SLB,Europe and Africa,Europe & Africa *,0.2681,sales,2025,0001193125-26-021017,"Europe & Africa * | 9,572 | 9,671 | 8,524",rows that are no place: Eliminations & other
+SLB,North America,North America,0.2105,sales,2025,0001193125-26-021017,"North America | $7,515 | $6,680 | $6,727",rows that are no place: Eliminations & other
+SLB,Latin America,Latin America,0.1723,sales,2025,0001193125-26-021017,"Latin America | 6,152 | 6,719 | 6,645",rows that are no place: Eliminations & other
+SMCI,Asia,Asia,0.1552,sales,2026,0001375365-26-000022,"Asia | 6,063,327 | 5,494,147 | 2,912,570",counted by the place of the customer
+SMCI,Europe,Europe,0.0685,sales,2026,0001375365-26-000022,"Europe | 2,674,494 | 2,726,994 | 1,293,959",counted by the place of the customer
+SMCI,Rest of world,Other,0.0675,sales,2026,0001375365-26-000022,"Other | 2,635,184 | 698,338 | 595,391",counted by the place of the customer. after United States; Asia; Europe
+SN,Outside the US,International(2),0.327,sales,2025,0001957132-26-000015,"International(2) | 2,092,550 | 32.7 | 1,732,932 | 31.3 | 1,235,672 | 29.0",counted by the place of the customer. filing: International consists of net sales in markets outside the United States and Canada
+SNA,Europe,Europe,0.1601,sales,2026,0000091440-26-000045,Europe | 825.5 | 793.8 | 760.9,
+SNA,Rest of world,All other,0.1348,sales,2026,0000091440-26-000045,All other | 695.3 | 673.7 | 683.1,after United States; Europe
+SNA,Europe,Europe,0.2939,assets,2026,0000091440-26-000045,Europe | 186.9 | 163.9,assets in the table: long-lived assets
+SNA,Rest of world,All other,0.0748,assets,2026,0000091440-26-000045,All other | 47.6 | 55.4,assets in the table: long-lived assets. after United States; Europe
+SNDK,Asia,Asia,0.7033,sales,2026,0001628280-26-057406,"Asia | $14,241 | $4,457 | $4,510",
+SNDK,Americas,Americas,0.2111,sales,2026,0001628280-26-057406,"Americas | 4,275 | 1,618 | 1,095",
+SNDK,EMEA,"Europe, Middle East and Africa",0.0855,sales,2026,0001628280-26-057406,"Europe, Middle East and Africa | 1,732 | 1,280 | 1,058",
+SNDK,Other Asia,Rest of Asia,0.1083,assets,2026,0001628280-26-057406,Rest of Asia | 73 | 67,assets in the table: long-lived assets
+SNDK,EMEA,"Europe, Middle East and Africa",0.0623,assets,2026,0001628280-26-057406,"Europe, Middle East and Africa | 42 | 47",assets in the table: long-lived assets
+SNPS,Rest of world,Other,0.1849,sales,2025,0000883241-25-000028,"Other | 1,304,236 | 1,010,554 | 860,700",after United States; Europe; China; Korea
+SNPS,Europe,Europe,0.126,sales,2025,0000883241-25-000028,"Europe | 888,524 | 614,584 | 514,780",
+SOLV,Outside the US,International,0.4393,sales,2025,0001964738-26-000007,"Net sales | $4,668 | $3,657 | $8,325",counted by the place of the customer
+SOLV,Rest of world,Other Countries,0.2276,assets,2025,0001964738-26-000007,Other Countries | 366 | 356,assets in the table: long-lived assets. after United States; Germany
+SPGI,Europe,European region,0.2302,sales,2025,0000064040-26-000013,"European region | 3,531 | 3,256 | 2,822 | 153 | 115",
+SPGI,Asia,Asia,0.1069,sales,2025,0000064040-26-000013,"Asia | 1,640 | 1,491 | 1,375 | 203 | 182",
+SPGI,Rest of world,Rest of the world,0.055,sales,2025,0000064040-26-000013,Rest of the world | 843 | 821 | 758 | 34 | 32,after U.S.; European region; Asia
+SRE,Outside the US,International,0.3571,sales,2025,0001032208-26-000010,International | 5 | — | 5,the total is our sum of the rows
+STE,Rest of world,Other foreign revenues,0.2516,sales,2026,0001628280-26-039136,"Other foreign revenues | 1,493.7 | 1,344.6 | 149.1 | 11.1%",the total is our sum of the rows. after Ireland revenues; United States revenues
+STT,Outside the US,Non-U.S.(1),0.4257,sales,2025,0000093751-26-000124,"Total revenue | $5,936 | $8,008 | $13,944 | $5,485 | $7,515 | $13,000 | $5,108 | $6,837 | $11,945",
+STZ,Outside the US,Non-U.S. (1),0.0146,sales,2026,0000016918-26-000011,Non-U.S. (1) | 133.3 | 192.3 | 213.7,counted by the place of the customer
+SW,North America,North America,0.5844,sales,2025,0001628280-26-012555,"Net sales (unaffiliated customers) | $18,220 | $10,860 | $2,099 | $31,179",
+SW,Europe and Middle East and Africa and Asia Pacific,"Europe, MEA and APAC",0.3483,sales,2025,0001628280-26-012555,"Net sales (unaffiliated customers) | $18,220 | $10,860 | $2,099 | $31,179",
+SW,Latin America,LATAM,0.0673,sales,2025,0001628280-26-012555,"Net sales (unaffiliated customers) | $18,220 | $10,860 | $2,099 | $31,179",
+SW,North America,North America,0.8095,assets,2025,0001628280-26-012555,North America | $170 | $23 | $—,"assets in the table: property, plant"
+SW,Europe and Middle East and Africa and Asia Pacific,"Europe, MEA and APAC",0.1857,assets,2025,0001628280-26-012555,"Europe, MEA and APAC | 39 | 1 | 5","assets in the table: property, plant"
+SW,Latin America,LATAM,0.0048,assets,2025,0001628280-26-012555,LATAM | 1 | — | —,"assets in the table: property, plant"
+SWK,Europe,Europe,0.2036,sales,2025,0000093556-26-000009,"Europe | 3,079.8 | 3,018.3 | 3,024.7",
+SWK,Asia,Asia,0.0802,sales,2025,0000093556-26-000009,"Asia | 1,213.9 | 1,222.8 | 1,262.7",
+SWK,Other Americas,Other Americas,0.0555,sales,2025,0000093556-26-000009,Other Americas | 839.6 | 879.7 | 870.9,
+SWK,Europe,Europe,0.1583,assets,2026,0000093556-26-000009,Europe | 290.0 | 273.4,"assets in the table: property, plant"
+SWK,Asia,Asia,0.1573,assets,2026,0000093556-26-000009,Asia | 288.1 | 290.1,"assets in the table: property, plant"
+SWK,Other Americas,Other Americas,0.1066,assets,2026,0000093556-26-000009,Other Americas | 195.3 | 208.4,"assets in the table: property, plant"
+SWKS,EMEA,"Europe, Middle East, and Africa",0.0452,sales,2026,0000004127-26-000055,"Europe, Middle East, and Africa | 178.9 | 185.8 | 114.5",
+SWKS,Other Asia Pacific,Other Asia-Pacific,0.01,sales,2026,0000004127-26-000055,Other Asia-Pacific | 39.4 | 40.6 | 36.5,
+SWKS,Rest of world,Rest of world,0.0225,assets,2026,0000004127-26-000055,Rest of world | 27.0 | 27.8,"assets in the table: property, plant. after Japan; Mexico; Singapore; United States"
+SYK,Outside the US,International,0.2433,sales,2025,0000310764-26-000010,"International | 6,110 | 5,652 | 5,241 | 8.1 | 6.4 | 7.9 | 9.8",the total is our sum of the rows
+SYK,EMEA,"Europe, Middle East, Africa",0.1267,sales,2025,0000310764-26-000010,"Europe, Middle East, Africa | 3,181 | 2,897 | 2,618 | 1,562 | 1,260",counted by the place of the seller
+SYK,Asia Pacific,Asia Pacific,0.0862,sales,2025,0000310764-26-000010,"Asia Pacific | 2,164 | 2,020 | 1,946 | 97 | 75",counted by the place of the seller
+SYK,Rest of world,Other countries,0.0305,sales,2025,0000310764-26-000010,Other countries | 765 | 735 | 677 | 133 | 116,"counted by the place of the seller. after United States; Europe, Middle East, Africa; Asia Pacific"
+SYY,Outside the US,International Foodservice Operations,0.19,sales,2026,0000096021-26-000033,"In fiscal 2026, U.S. Foodservice Operations and International Foodservice Operations represented approximately 69.5% and 19.0%, respectively, of Sysco’s overall sales, compared to 70.0% and 18.3%, respectively, in fiscal 2025.",chosen by a reader
+T,Latin America,Latin America,0.0349,sales,2025,0000732717-26-000120,"Total | $89,482 | $17,231 | $14,183 | $4,379 | $373 | $125,648",rows that are no place: Mobility; Business Wireline; Consumer Wireline; Corporate & Other
+T,Asia Pacific,Asia/Pacific Rim,0.0031,sales,2025,0000732717-26-000120,Asia/Pacific Rim | 395 | 68 | 462 | 82 | 521 | 99,the total is our sum of the rows
+T,Europe,Europe,0.003,sales,2025,0000732717-26-000120,Europe | 382 | 126 | 441 | 139 | 504 | 166,the total is our sum of the rows
+T,Latin America without Mexico,Latin America,0.0009,sales,2025,0000732717-26-000120,Latin America | 110 | 54 | 149 | 60 | 194 | 67,the total is our sum of the rows
+TDG,Outside the US,Foreign Countries,0.3503,sales,2026,0001260221-26-000077,"Foreign Countries | 3,698 | 3,296 | 2,908",counted by the place of the customer
+TDG,Outside the US,Foreign Countries,0.1991,assets,2026,0001260221-26-000077,Foreign Countries | 383 | 305 | 276,assets in the table: long-lived assets
+TDY,Europe,Europe,0.2495,sales,2025,0001094285-26-000017,"Total | $1,559.4 | $4,556.0 | $6,115.4 | $3,182.8 | $1,525.8 | $894.4 | $512.4 | $6,115.4",
+TDY,Asia,Asia,0.1463,sales,2025,0001094285-26-000017,"Total | $1,559.4 | $4,556.0 | $6,115.4 | $3,182.8 | $1,525.8 | $894.4 | $512.4 | $6,115.4",
+TDY,Rest of world,All other,0.0838,sales,2025,0001094285-26-000017,"Total | $1,559.4 | $4,556.0 | $6,115.4 | $3,182.8 | $1,525.8 | $894.4 | $512.4 | $6,115.4",after United States; Europe; Asia
+TDY,Rest of world,All other countries,0.064,assets,2025,0001094285-26-000017,All other countries | 53.7 | 46.4 | 44.4,assets in the table: long-lived assets. after United States; United Kingdom; Canada; Sweden; France
+TEL,Asia Pacific,Asia–Pacific,0.39,sales,2026,0001104659-26-124497,Asia–Pacific | 39% | 38% | 34%,percent as the filing prints it
+TEL,EMEA,Europe/Middle East/Africa (“EMEA”),0.32,sales,2026,0001104659-26-124497,Europe/Middle East/Africa (“EMEA”) | 32 | 33 | 37,percent as the filing prints it
+TEL,Americas,Americas,0.29,sales,2026,0001104659-26-124497,Americas | 29 | 29 | 29,percent as the filing prints it
+TER,Asia Pacific,Asia Pacific,0.7963,sales,2025,0001193125-26-059002,"Asia Pacific | $1,743,549 | $497,714 | $124,426 | $59,883 | $114,766 | $2,540,338",
+TER,Americas,Americas,0.1334,sales,2025,0001193125-26-059002,"Americas | 85,200 | 4,957 | 4,730 | $122,178 | 208,441 | 425,506",
+TER,EMEA,"Europe, Middle East and Africa",0.0703,sales,2025,0001193125-26-059002,"Europe, Middle East and Africa | 60,936 | 2,232 | — | $126,234 | 34,778 | 224,180",
+TER,Europe,Europe,0.0675,sales,2025,0001193125-26-059002,"Europe | 215,432 | 251,285 | 273,784",counted by the place of the customer
+TKO,North America,North America,0.7423,sales,2025,0001193125-26-071651,"North America | $3,514,848 | $2,999,284 | $2,096,314",
+TKO,EMEA,Europe/Middle East/Africa,0.1897,sales,2025,0001193125-26-071651,"Europe/Middle East/Africa | 898,150 | 1,459,627 | 767,887",
+TKO,Asia Pacific,Asia Pacific,0.051,sales,2025,0001193125-26-071651,"Asia Pacific | 241,672 | 337,522 | 285,692",
+TKO,Latin America,Latin America,0.017,sales,2025,0001193125-26-071651,"Latin America | 80,481 | 87,808 | 74,903",
+TMO,North America,North America,0.5169,sales,2025,0000097745-26-000018,"North America | $23,033 | $22,504 | $22,764",counted by the place of the customer
+TMO,Europe,Europe,0.2654,sales,2025,0000097745-26-000018,"Europe | 11,826 | 10,857 | 10,741",counted by the place of the customer
+TMO,Asia Pacific,Asia-Pacific,0.1818,sales,2025,0000097745-26-000018,"Asia-Pacific | 8,101 | 7,956 | 7,873",counted by the place of the customer
+TMO,Rest of world,Other regions,0.0358,sales,2025,0000097745-26-000018,"Other regions | 1,597 | 1,561 | 1,479",counted by the place of the customer. after North America; Europe; Asia-Pacific
+TPR,Outside the US,outside of the United States,0.413,sales,2026,0001116132-26-000018,"We operate on a global basis, with approximately 41.3% of our net sales coming from operations outside of the United States for fiscal year 2026.",chosen by a reader
+TPR,Middle East,Middle East,0.01,sales,2026,0001116132-26-000018,The Company does not have directly operated stores in the Middle East and has a minimal distributor business which represented less than 1% of the Company’s total Net sales for fiscal 2026 and fiscal 2025.,the filing says less than. chosen by a reader
+TRMB,North America,North America,0.5787,sales,2026,0000864749-26-000015,"North America | $935.7 | $841.7 | $298.5 | $2,075.9",counted by the place of the customer
+TRMB,Europe,Europe,0.2848,sales,2026,0000864749-26-000015,"Europe | 392.1 | 396.9 | 232.6 | 1,021.6",counted by the place of the customer
+TRMB,Asia Pacific,Asia Pacific,0.0975,sales,2026,0000864749-26-000015,Asia Pacific | 135.1 | 202.9 | 11.7 | 349.7,counted by the place of the customer
+TRMB,Rest of world,Rest of World,0.0391,sales,2026,0000864749-26-000015,Rest of World | 35.7 | 98.0 | 6.4 | 140.1,counted by the place of the customer. after North America; Europe; Asia Pacific
+TRV,Outside the US,Total Non-U.S.,0.0505,sales,2025,0000086312-26-000065,"Total Non-U.S. | 2,468 | 2,499 | 2,278",
+TRV,Rest of world,Other Non-U.S.,0.023,sales,2025,0000086312-26-000065,"Other Non-U.S. | 1,123 | 1,140 | 997",after U.S.; Canada
+TSLA,Rest of world,Other international,0.2767,sales,2025,0001628280-26-003952,"Other international | 26,238 | 29,021 | 29,793",after United States; China
+TSLA,Rest of world,Other international,0.1022,assets,2025,0001628280-26-003952,"Other international | 4,625 | 4,124",assets in the table: long-lived assets. after United States; Germany
+TSN,Outside the US,International,0.043,sales,2026,0000100493-26-000079,"International | 2,427 | 2,291 | 2,353",the filing says only International. rows that are no place: Beef; Pork; Chicken; Prepared Foods
+TT,Americas,Total Americas,0.8052,sales,2025,0001628280-26-005731,"Total Americas | $17,168.8 | $15,903.2 | $13,832.0",rows that are no place: Equipment; Services; Equipment; Services
+TT,EMEA,Total EMEA,0.1314,sales,2025,0001628280-26-005731,"Total EMEA | $2,802.1 | $2,556.7 | $2,401.2",rows that are no place: Equipment; Services; Equipment; Services
+TT,Asia Pacific,Total Asia Pacific,0.0634,sales,2025,0001628280-26-005731,"Total Asia Pacific | $1,351.0 | $1,378.3 | $1,444.4",rows that are no place: Equipment; Services; Equipment; Services
+TT,Outside the US,Non-U.S.,0.3231,assets,2025,0001628280-26-005731,Non-U.S. | 989.0 | 691.1,assets in the table: long-lived assets
+TTWO,Outside the US,International,0.408,sales,2026,0001628280-26-037434,"International | 2,716.0 | 2,226.8 | 2,070.4",
+TWLO,Outside the US,International,0.3592,sales,2025,0001447669-26-000021,"International | 1,820,357 | 1,559,980 | 1,396,475",counted by the place of the customer
+TWLO,Outside the US,International,0.2635,assets,2025,0001447669-26-000021,"International | 15,561 | 25,676",assets in the table: long-lived assets
+TXN,EMEA,"Europe, Middle East and Africa (a)",0.2119,sales,2025,0000097476-26-000059,"Europe, Middle East and Africa (a) | 3,747 | 21 | 3,519 | 22 | 4,642 | 26",counted by the place of the customer
+TXN,Other Asia,Rest of Asia,0.1067,sales,2025,0000097476-26-000059,"Rest of Asia | 1,887 | 11 | 1,681 | 11 | 1,721 | 10",counted by the place of the customer
+TXN,Rest of world,Rest of world,0.0187,sales,2025,0000097476-26-000059,Rest of world | 331 | 2 | 260 | 2 | 267 | 2,"counted by the place of the customer. after United States; China; Rest of Asia; Europe, Middle East and Africa; Japan"
+TXN,Other Asia,Rest of Asia (a),0.1989,assets,2025,0000097476-26-000059,"Rest of Asia (a) | 2,450 | 1,877","assets in the table: property, plant"
+TXN,EMEA,"Europe, Middle East and Africa",0.0058,assets,2025,0000097476-26-000059,"Europe, Middle East and Africa | 71 | 74","assets in the table: property, plant"
+TXN,Rest of world,Rest of world,0.0028,assets,2025,0000097476-26-000059,Rest of world | 34 | 43,"assets in the table: property, plant. after United States; China; Rest of Asia (a); Europe, Middle East and Africa; Japan"
+TXT,Rest of world,Other international,0.1316,sales,2026,0000217346-26-000006,"Other international | 579 | 723 | 68 | 560 | 4 | 13 | 1,947",after United States; Europe; South and Latin America
+TXT,Europe,Europe,0.0871,sales,2026,0000217346-26-000006,"Europe | 467 | 122 | 43 | 649 | 7 | 1 | 1,289",
+TXT,Latin America,South and Latin America,0.0865,sales,2026,0000217346-26-000006,"South and Latin America | 628 | 281 | 7 | 336 | 2 | 26 | 1,280",
+UAL,US and Canada,Domestic (U.S. and Canada),0.5928,sales,2025,0000100517-26-000023,"Domestic (U.S. and Canada) | $35,017 | $34,067 | $32,400",counted by the place of the customer
+UAL,Atlantic,Atlantic,0.1972,sales,2025,0000100517-26-000023,"Atlantic | 11,647 | 11,097 | 10,982",counted by the place of the customer
+UAL,Pacific,Pacific,0.1164,sales,2025,0000100517-26-000023,"Pacific | 6,878 | 6,462 | 5,267",counted by the place of the customer
+UAL,Latin America,Latin America,0.0936,sales,2025,0000100517-26-000023,"Latin America | 5,528 | 5,437 | 5,068",counted by the place of the customer
+UBER,US and Canada,"United States and Canada (""US&CAN"")",0.5089,sales,2025,0001543151-26-000015,"United States and Canada (""US&CAN"") | $20,436 | $23,618 | $26,469",
+UBER,EMEA,"Europe, Middle East and Africa (""EMEA"")",0.3146,sales,2025,0001543151-26-000015,"Europe, Middle East and Africa (""EMEA"") | 9,904 | 12,529 | 16,364",
+UBER,Asia Pacific,"Asia Pacific (""APAC"")",0.1126,sales,2025,0001543151-26-000015,"Asia Pacific (""APAC"") | 4,429 | 5,036 | 5,857",
+UBER,Latin America,"Latin America (""LatAm"")",0.064,sales,2025,0001543151-26-000015,"Latin America (""LatAm"") | 2,512 | 2,795 | 3,327",
+UBER,Outside the US,All other countries,0.1135,assets,2025,0001543151-26-000015,All other countries | 353 | 439,assets in the table: long-lived assets. the only other row is the US
+UPS,Outside the US,International Package,0.2095,sales,2025,0001628280-26-008432,"International Package | $18,576 | $17,960 | $17,831 … Revenue (in millions) | $88,661 | $91,070 | $(2,409) | (2.6)%",the segment for parcels from and to other countries. Logistics abroad is not in it. chosen by a reader
+URI,Outside the US,Foreign,0.0887,sales,2025,0001067701-26-000007,"Total revenue | 14,671 | 1,428 | 16,099",
+USB,Europe,Europe,0.02,sales,2025,0000036104-26-000011,Revenue generated from sources in Europe represented approximately 2 percent of the Company’s total net revenue for 2025.,chosen by a reader
+V,Outside the US,International,0.6204,sales,2026,0001403161-26-000134,"International | 28,480 | 24,367 | 21,146 | 17% | 15%",
+V,Outside the US,International,0.2837,assets,2026,0001403161-26-000134,International | 746 | 598,assets in the table: property and equipment
+VEEV,North America,North America,0.5957,sales,2026,0001393052-26-000014,"North America | $1,903,342 | $1,621,697 | $1,387,425",counted by the place of the customer
+VEEV,Europe,Europe,0.2941,sales,2026,0001393052-26-000014,"Europe | 939,630 | 790,777 | 662,560",counted by the place of the customer
+VEEV,Asia Pacific,Asia Pacific,0.0877,sales,2026,0001393052-26-000014,"Asia Pacific | 280,162 | 265,735 | 250,600",counted by the place of the customer
+VEEV,Rest of world,Other international,0.0226,sales,2026,0001393052-26-000014,"Other international | 72,177 | 68,410 | 63,088",counted by the place of the customer. after North America; Europe; Asia Pacific
+VEEV,North America,North America,0.7698,assets,2026,0001393052-26-000014,"North America | $54,089 | $47,144",assets in the table: long-lived assets
+VEEV,Europe,Europe,0.1568,assets,2026,0001393052-26-000014,"Europe | 11,018 | 6,778",assets in the table: long-lived assets
+VEEV,Asia Pacific,Asia Pacific,0.0603,assets,2026,0001393052-26-000014,"Asia Pacific | 4,239 | 1,295",assets in the table: long-lived assets
+VEEV,Rest of world,Other international,0.013,assets,2026,0001393052-26-000014,Other international | 915 | 695,assets in the table: long-lived assets. after North America; Europe; Asia Pacific
+VLO,UK and Ireland,U.K. and Ireland,0.129,sales,2025,0001628280-26-011499,"U.K. and Ireland | 15,830 | 15,236 | 16,148",counted by the place of the customer
+VLO,Rest of world,Other countries,0.0467,sales,2025,0001628280-26-011499,"Other countries | 5,733 | 7,352 | 7,865",counted by the place of the customer. after U.S.; Canada; U.K. and Ireland; Mexico and Peru
+VLO,Mexico and Peru,Mexico and Peru,0.0421,sales,2025,0001628280-26-011499,"Mexico and Peru | 5,168 | 5,405 | 6,438",counted by the place of the customer
+VLTO,North America,North America(a),0.4796,sales,2025,0001967680-26-000011,"North America(a) | $1,895 | $744 | $2,639",rows that are no place: Other developed markets; High-growth markets(b)
+VLTO,Western Europe,Western Europe,0.2255,sales,2025,0001967680-26-000011,"Western Europe | 598 | 643 | 1,241",rows that are no place: Other developed markets; High-growth markets(b)
+VRSK,Rest of world,Other countries,0.0977,sales,2025,0001437749-26-004452,Other countries | 300.3 | 281.2 | 253.0,after United States; United Kingdom
+VRSK,Rest of world,Other countries,0.1434,assets,2025,0001437749-26-004452,Other countries | 491.9 | 460.6,assets in the table: long-lived assets. after U.S.; U.K
+VRSN,EMEA,EMEA,0.1687,sales,2025,0001014473-26-000006,EMEA | 279.4 | 12% | 249.6 | 9% | 228.2,
+VRSN,Asia Pacific,APAC,0.1114,sales,2025,0001014473-26-000006,APAC | 184.6 | 5% | 175.7 | 1% | 174.8,
+VRSN,Rest of world,Other,0.0601,sales,2025,0001014473-26-000006,Other | 99.5 | 3% | 96.6 | 1% | 95.4,after U.S; EMEA; APAC
+VRT,Americas,Americas,0.6243,sales,2025,0001674101-26-000008,"Total | $6,386.3 | $2,019.2 | $1,824.4 | $10,229.9",
+VRT,Asia Pacific,Asia Pacific,0.1975,sales,2025,0001674101-26-000008,"Asia Pacific | 2,020.3 | 1,701.5 | 1,480.3",
+VRT,EMEA,"Europe, Middle East, & Africa",0.1783,sales,2025,0001674101-26-000008,"Total | $6,386.3 | $2,019.2 | $1,824.4 | $10,229.9",
+VRT,Europe,Europe,0.1441,sales,2025,0001674101-26-000008,"Europe | 1,474.6 | 1,523.5 | 1,307.1",
+VRT,Latin America and Canada,Latin America and Canada,0.0427,sales,2025,0001674101-26-000008,Latin America and Canada | 436.9 | 426.9 | 448.9,
+VRT,Middle East and Africa,Middle East/Africa,0.0278,sales,2025,0001674101-26-000008,Middle East/Africa | 284.5 | 274.1 | 196.6,
+VRT,Americas,Americas,0.5536,assets,2025,0001674101-26-000008,"Americas | $5,864.3 | $3,728.9",assets in the table: total assets
+VRT,EMEA,"Europe, Middle East & Africa",0.2755,assets,2025,0001674101-26-000008,"Europe, Middle East & Africa | 2,918.0 | 2,654.8",assets in the table: total assets
+VRT,Asia Pacific,Asia Pacific,0.1709,assets,2025,0001674101-26-000008,"Asia Pacific | 1,810.7 | 1,631.6",assets in the table: total assets
+VRTX,Outside the US,ex-U.S.,0.371,sales,2025,0000875320-26-000056,"ex-U.S. | 4,452.7 | 3% | 4,335.2 | 13% | 3,828.8",
+VRTX,Europe,Europe,0.2883,sales,2025,0000875320-26-000056,"Europe | 3,460.3 | 3,453.9 | 3,109.0",counted by the place of the customer. rows that are no place: Other
+VTRS,Greater China,Greater China,0.1637,sales,2025,0001792044-26-000013,"Greater China | 2,332.5 | 2,166.5 | 8% | 1.5 | 2,334.0 | 8%",the table covers 100% of all sales. rows that are no place: Developed Markets (3); Emerging Markets (3)
+VTRS,Japan and Oceania,JANZ,0.0838,sales,2025,0001792044-26-000013,"JANZ | 1,193.8 | 1,346.2 | (11)% | 15.5 | 1,209.3 | (10)%",the table covers 100% of all sales. rows that are no place: Developed Markets (3); Emerging Markets (3)
+WAB,North America,North America,0.5545,sales,2025,0001628280-26-008067,"North America | 6,192 | 5,815 | 5,431 | 1,034 | 968",
+WAB,Europe,Europe,0.1752,sales,2025,0001628280-26-008067,"Europe | 1,956 | 1,814 | 1,644 | 314 | 242",
+WAB,Other Europe,Other Europe,0.0594,sales,2025,0001628280-26-008067,Other Europe | 663 | 612 | 520 | 82 | 58,
+WAB,South America,South America,0.0459,sales,2025,0001628280-26-008067,South America | 513 | 445 | 346 | 54 | 40,
+WAB,Australia and New Zealand,Australia / New Zealand,0.0406,sales,2025,0001628280-26-008067,Australia / New Zealand | 453 | 481 | 451 | 18 | 16,
+WAB,Kazakhstan and CIS,Kazakhstan / CIS,0.0386,sales,2025,0001628280-26-008067,Kazakhstan / CIS | 431 | 559 | 457 | 37 | 34,
+WAB,Africa,Africa,0.0292,sales,2025,0001628280-26-008067,Africa | 326 | 194 | 229 | 3 | 3,
+WAB,Other Asia and Middle East,Other Asia / Middle East,0.0269,sales,2025,0001628280-26-008067,Other Asia / Middle East | 300 | 258 | 240 | 6 | —,
+WAT,Americas,Total Americas,0.367,sales,2025,0001193125-26-062604,"Total Americas | 1,161,513 | 1,115,780 | 1,108,573 | 4% | 1%",
+WAT,Asia,Total Asia,0.3287,sales,2025,0001193125-26-062604,"Total Asia | 1,040,397 | 969,222 | 1,007,825 | 7% | (4%)",
+WAT,Europe,Europe,0.3044,sales,2025,0001193125-26-062604,"Europe | 963,376 | 873,385 | 840,018 | 10% | 4%",
+WAT,Other Americas,Americas Other,0.0618,sales,2025,0001193125-26-062604,"Americas Other | 195,731 | 181,854 | 180,591 | 8% | 1%",
+WAT,Americas,Total Americas,0.6566,assets,2025,0001193125-26-062604,"Total Americas | 421,555 | 447,854 | 443,625",assets in the table: long-lived assets
+WAT,Europe,Europe,0.3089,assets,2025,0001193125-26-062604,"Europe | 198,330 | 176,310 | 167,948",assets in the table: long-lived assets
+WAT,Asia,Asia,0.0345,assets,2025,0001193125-26-062604,"Asia | 22,161 | 27,036 | 27,500",assets in the table: long-lived assets
+WDAY,Outside the US,Other countries,0.2487,sales,2026,0001327811-26-000014,"Other countries | 2,376 | 2,114 | 1,802",counted by the place of the customer. the only other row is the US
+WDAY,Rest of world,Other countries,0.1109,assets,2026,0001327811-26-000014,Other countries | 201 | 163,assets in the table: long-lived assets. after U.S.; Ireland
+WDC,Americas,Americas,0.4398,sales,2026,0001628280-26-057139,"Americas | $5,682 | $4,592 | $2,858",counted by the place of the customer
+WDC,Asia,Asia,0.3965,sales,2026,0001628280-26-057139,"Asia | 5,123 | 3,392 | 2,392",counted by the place of the customer
+WDC,EMEA,"Europe, Middle East and Africa",0.1636,sales,2026,0001628280-26-057139,"Europe, Middle East and Africa | 2,114 | 1,536 | 1,067",counted by the place of the customer
+WDC,Other Asia,Rest of Asia,0.105,assets,2026,0001628280-26-057139,Rest of Asia | 260 | 279,assets in the table: long-lived assets
+WDC,EMEA,"Europe, Middle East and Africa",0.0081,assets,2026,0001628280-26-057139,"Europe, Middle East and Africa | 20 | 1",assets in the table: long-lived assets
+WM,Western Europe,Western Europe(a)(b),0.0129,sales,2025,0001104659-26-012049,Western Europe(a)(b) | ​ | 326 | ​ | 104 | ​ | 18,
+WMT,Outside the US,Non-U.S. operations,0.1851,sales,2026,0000104169-26-000055,"Non-U.S. operations | 131,988 | 123,363 | 116,049",
+WMT,Outside the US,Non-U.S. operations,0.1822,assets,2026,0000104169-26-000055,"Non-U.S. operations | 28,590 | 24,455 | 25,858",assets in the table: long-lived assets
+WST,Americas,Americas,0.46,sales,2025,0000105770-26-000010,Americas | 46% | 45% | 45%,percent as the filing prints it
+WST,EMEA,"Europe, Middle East, Africa",0.45,sales,2025,0000105770-26-000010,"Europe, Middle East, Africa | 45% | 46% | 46%",percent as the filing prints it
+WST,Asia Pacific,Asia Pacific,0.09,sales,2025,0000105770-26-000010,Asia Pacific | 9% | 9% | 9%,percent as the filing prints it
+WTW,Rest of world,Rest of World,0.3086,sales,2025,0001193125-26-069307,"Rest of World | 2,996 | 2,812 | 2,631 | 372 | 341",after Ireland; United States; United Kingdom
+WTW,Rest of world,Rest of World,0.3132,assets,2025,0001193125-26-069307,"Rest of World | 2,996 | 2,812 | 2,631 | 372 | 341",assets in the table: long-lived assets. after United States; United Kingdom
+WY,Rest of world,Other foreign countries,0.0088,sales,2025,0001193125-26-051422,Other foreign countries | 61 | 49 | 48,after U.S.; Canada; Japan; China; Korea
+XOM,Outside the US,Non-U.S.,0.5751,sales,2025,0000034088-26-000045,"Non-U.S. | 186,266 | 200,590 | 207,323",the table covers 97% of all sales
+XOM,Outside the US,Non-U.S.,0.3867,assets,2025,0000034088-26-000045,"Non-U.S. | 115,754 | 115,685 | 119,148",assets in the table: long-lived assets
+XYL,Western Europe,Western Europe,0.2035,sales,2025,0001524472-26-000012,"Western Europe | 1,839 | 20% | 1,745 | 20% | 1,655 | 22%",rows that are no place: Emerging Markets (a); Other
+XYZ,Outside the US,International,0.083,sales,2025,0001628280-26-012254,"International | 2,007,108 | 1,769,221 | 1,499,161",
+XYZ,Rest of world,International,0.1414,assets,2025,0001628280-26-012254,"International | 1,933,458 | 1,790,529",assets in the table: long-lived assets. after United States; Australia
+ZBH,Americas,Americas,0.625,sales,2025,0001193125-26-059853,"Americas | $5,144.6 | $4,794.8 | $4,624.1 | $2,645.7 | $2,576.3 | $2,487.7 | 51.4% | 53.7% | 53.8%",the total is our sum of the rows
+ZBH,Outside the US,International,0.4212,sales,2025,0001193125-26-059853,"International | 3,467.5 | 3,239.6 | 3,105.4 | 7.0 | 4.3",
+ZBH,EMEA,EMEA,0.2222,sales,2025,0001193125-26-059853,"EMEA | 1,828.8 | 1,691.1 | 1,592.4 | 595.0 | 594.3 | 545.0 | 32.5 | 35.1 | 34.2",the total is our sum of the rows
+ZBH,Asia Pacific,Asia Pacific,0.1528,sales,2025,0001193125-26-059853,"Asia Pacific | 1,258.1 | 1,192.8 | 1,177.7 | 446.0 | 462.1 | 437.0 | 35.5 | 38.7 | 37.1",the total is our sum of the rows
+ZBRA,North America,North America,0.4994,sales,2025,0001628280-26-007668,"North America | $2,695 | $2,492 | $2,353 | 8.1% | 5.9%",
+ZBRA,EMEA,EMEA,0.3195,sales,2025,0001628280-26-007668,"EMEA | 1,724 | 1,635 | 1,433 | 5.4% | 14.1%",
+ZBRA,Asia Pacific,Asia-Pacific,0.1136,sales,2025,0001628280-26-007668,Asia-Pacific | 613 | 526 | 513 | 16.5% | 2.5%,
+ZBRA,Latin America,Latin America,0.0675,sales,2025,0001628280-26-007668,Latin America | 364 | 328 | 285 | 11.0% | 15.1%,
+ZBRA,North America,North America,0.7148,assets,2025,0001628280-26-007668,North America | $371 | $341 | $338,assets in the table: long-lived assets
+ZBRA,Asia Pacific,Asia-Pacific,0.1387,assets,2025,0001628280-26-007668,Asia-Pacific | 72 | 69 | 73,assets in the table: long-lived assets
+ZBRA,EMEA,EMEA,0.1156,assets,2025,0001628280-26-007668,EMEA | 60 | 56 | 61,assets in the table: long-lived assets
+ZBRA,Latin America,Latin America,0.0308,assets,2025,0001628280-26-007668,Latin America | 16 | 6 | 6,assets in the table: long-lived assets
+ZTS,Outside the US,International,0.4549,sales,2025,0001555280-26-000011,"International | 4,254 | 4,102 | 3,911 | 4 | 5",the table covers 99% of all sales

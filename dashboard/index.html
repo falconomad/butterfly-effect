@@ -85,6 +85,14 @@ section { padding: 24px 0 4px }
 ul.plain { list-style: none; padding: 0; margin: 8px 0 }
 ul.plain li { padding: 10px 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 1fr auto; gap: 2px 14px }
 ul.plain li p { grid-column: 1 / -1; margin: 0 }
+.world { padding: 10px 0 14px } .world ul { margin-bottom: 0 }
+.world li { padding: 0 !important; display: block !important }
+.world li button { display: grid; grid-template-columns: 1fr auto; gap: 1px 14px; align-items: center; width: 100%; min-height: 48px; padding: 8px 0; text-align: left; background: none; border: 0 }
+.world li b { font-weight: 650 } .world li small { grid-column: 1; color: var(--soft); font-size: .875rem }
+.world li span { grid-column: 2; grid-row: 1 / 3; font-size: .875rem; color: var(--soft); text-align: right } .world li span.on { color: var(--ink); font-weight: 650 }
+.world li[aria-current] b { text-decoration: underline; text-underline-offset: 3px }
+.plainmore { color: var(--ink); border-color: var(--edge) }
+.links { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px } .links a { color: var(--link) }
 .bars { margin-top: 14px; display: flex; align-items: flex-end; height: 96px; gap: 2px; border-bottom: 1px solid var(--edge) }
 .bars i { flex: 1; background: var(--edge); border-radius: 3px 3px 0 0; min-height: 0 }
 .bars i.on { background: var(--ink) }
@@ -116,8 +124,9 @@ footer { padding: 12px 0 40px }
   <datalist id="names"></datalist>
 </div></header>
 <main>
+  <div class="wrap"><section id="worldbox" class="world" hidden><h2>Main world news</h2><p class="soft">What most publishers report now. Many events reach no S&amp;P 500 company by our rules.</p><ul class="plain" id="world"></ul><button class="more plainmore" id="moreworld" hidden></button></section></div>
   <div class="wrap top" id="top"><p>Loading.</p></div>
-  <div class="net"><div class="wrap">
+  <div class="net" id="netbox"><div class="wrap">
     <h2 id="nettitle"></h2>
     <div class="key"><span><i style="background:var(--bad)"></i>Bad for the company</span><span><i style="background:var(--good)"></i>Good for it</span><span>Thicker means larger</span><span id="hint"></span></div>
     <div class="graph" id="graph"></div>
@@ -303,7 +312,7 @@ async function company(t) {
     if (c.change != null) add("Since the last run", (c.change > 0 ? "+" : "") + c.change);
     right.append(f);
   }
-  $("top").replaceChildren(left, right);
+  $("top").replaceChildren(left, right); $("netbox").hidden = false;
   $("nettitle").textContent = c.drivers_total ? `${c.drivers_total} events reach ${row[1]}` : `We found no event that reaches ${row[1]}`;
   const shown = all ? c.drivers : c.drivers.slice(0, 8), end = "company:" + t, mids = new Map(), edges = [];
   for (const d of shown) {
@@ -323,19 +332,43 @@ async function company(t) {
   $("more").onclick = () => { all = !all; company(t); };
   $("nextbox").hidden = !c.next.length;
   $("next").replaceChildren(...c.next.map(n => { const li = el("li"); li.append(el("b", n.title), el("span", n.score_if == null ? "" : `score would be ${n.score_if}`, "num"), el("p", `${n.status}. ${n.why.replace("Not in force. It is not in the score.", "")}`, "soft")); return li; }));
-  bars(c.score); history.replaceState(null, "", "#" + t);
+  bars(c.score); history.replaceState(null, "", "#" + t); news();
+}
+
+const count = n => n === 1 ? "1 company" : n + " companies";
+const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+let allNews = false;
+function news() {
+  const list = S.world || []; $("worldbox").hidden = !list.length;
+  const here = decodeURIComponent(location.hash.slice(7));
+  $("world").replaceChildren(...list.slice(0, allNews ? 99 : 4).map(w => {
+    const li = el("li"), b = el("button"); b.type = "button"; if (here === w.id) li.setAttribute("aria-current", "true");
+    b.append(el("b", w.t), el("small", `${w.new ? "New since" : "Since"} ${day(w.since)}, ${w.pub} publishers`), el("span", w.n ? `reaches ${count(w.n)}` : "reaches none", w.n ? "on" : ""));
+    b.onclick = () => { event(w.id); $("top").scrollIntoView({ block: "start" }); }; li.append(b); return li;
+  }));
+  $("moreworld").hidden = list.length <= 4; $("moreworld").textContent = allNews ? "Show fewer" : `Show ${list.length - 4} more`;
+  $("moreworld").onclick = () => { allNews = !allNews; news(); };
 }
 
 function event(id) {
-  const e = S.events[id]; if (!e) return; now = {};
+  const w = (S.world || []).find(w => w.id === id), e = S.events[id] || (w && { t: w.t, n: 0, hit: [] }); if (!e) return; now = {};
   $("company").value = ""; $("event").value = id;
-  const left = el("div"); left.append(el("h2", e.t, "who"), el("p", `Reaches ${e.n} of ${S.companies.length} companies in our data. The ${e.hit.length} largest effects are shown.`, "soft"));
-  $("top").replaceChildren(left); $("nettitle").textContent = "Who it reaches"; $("nextbox").hidden = true; $("more").hidden = true;
+  const left = el("div"); left.append(el("h2", e.t, "who"), el("p", e.n ? `Reaches ${e.n} of ${S.companies.length} companies in our data. The ${e.hit.length} largest effects are shown.` : `By our rules this reaches none of the ${S.companies.length} companies in our data.`, "soft"));
+  if (w && w.why) left.append(el("p", w.why));
+  $("top").replaceChildren(left);
+  if (w && w.src.length) {
+    const right = el("div"), ul = el("ul", null, "links"); right.append(el("b", `${w.pub} independent publishers report on it`));
+    for (const [who, title, url] of w.src) { const li = el("li"), a = el("a", title); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; li.append(a, el("span", " " + who, "soft")); ul.append(li); }
+    right.append(ul); $("top").append(right);
+  }
+  $("netbox").hidden = !e.n;
+  if (!e.n) { $("nextbox").hidden = true; bars(null); history.replaceState(null, "", "#event-" + id); return news(); }
+  $("nettitle").textContent = "Who it reaches"; $("nextbox").hidden = true; $("more").hidden = true;
   const mids = new Set(), edges = [];
   for (const [t, up, down, path] of e.hit) { const mid = path.length > 2 ? path[path.length - 2] : path[0]; mids.add(mid); edges.push({ from: id, to: mid, up, down, id: t }, { from: mid, to: "company:" + t, up, down, id: t }); }
   draw([[{ id, name: e.t }], [...mids].map(m => ({ id: m, name: nodeName(m) })), e.hit.map(([t, up, down]) => ({ id: "company:" + t, name: t, note: (up > down ? "good " : "bad ") + pct(Math.max(up, down)), go: () => { all = false; company(t); scrollTo({ top: 0 }); } }))],
     join(edges), () => ["Tap a company to open it. The figure is the effect as a share of a year's sales."], "start");
-  bars(null); history.replaceState(null, "", "#event-" + id);
+  bars(null); history.replaceState(null, "", "#event-" + id); news();
 }
 
 function bars(mark) {
@@ -349,7 +382,8 @@ function bars(mark) {
 (async () => {
   try { S = await get("start.json"); } catch { $("top").replaceChildren(el("p", "The data could not be loaded. Please try again later.")); return; }
   for (const c of S.companies) { byTicker[c[0]] = c; const o = el("option"); o.value = `${c[1]} (${c[0]})`; $("names").append(o); }
-  $("event").append(new Option("Choose an event", ""), ...Object.entries(S.events).sort((a, b) => b[1].n - a[1].n).map(([id, e]) => new Option(`${e.t} (${e.n})`, id)));
+  $("event").append(new Option("Choose an event", ""), ...Object.entries(S.events).sort((a, b) => b[1].n - a[1].n).map(([id, e]) => new Option(`${e.t} (${e.n})`, id)),
+    ...(S.world || []).filter(w => !w.n).map(w => new Option(`${w.t} (reaches none)`, w.id)));
   const find = v => { const q = v.trim().toLowerCase(), m = /\(([^)]+)\)$/.exec(v.trim()); return (m && byTicker[m[1]]) || byTicker[q.toUpperCase()] || (q.length > 2 && S.companies.find(c => c[1].toLowerCase().startsWith(q))); };
   $("company").onchange = e => { const c = find(e.target.value); if (c) { all = false; company(c[0]); e.target.blur(); } else if (e.target.value) $("top").replaceChildren(el("p", "This is not in our list of S&P 500 companies.")); };
   $("company").onfocus = e => e.target.select(); $("event").onchange = e => e.target.value && event(e.target.value);
@@ -363,7 +397,7 @@ function bars(mark) {
   $("foot").textContent = `Made ${at.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Berlin" })}, Berlin time. ${v.news_read} news events read, ${v.news_that_reach_a_company} of them reach a company by our rules, and ${v.measures_counted} measures in force are counted. News: GDELT Project (gdeltproject.org) and official sites.`;
   if (Date.now() - at > 36 * 36e5) $("foot").prepend(el("b", "This data is old. "));
   const go = decodeURIComponent(location.hash.slice(1));
-  if (go.startsWith("event-") && S.events[go.slice(6)]) event(go.slice(6)); else company(byTicker[go] ? go : "AAPL");
+  if (go.startsWith("event-") && (S.events[go.slice(6)] || (S.world || []).some(w => w.id === go.slice(6)))) event(go.slice(6)); else company(byTicker[go] ? go : "AAPL");
 })();
 </script>
 </body>

@@ -1,0 +1,30 @@
+place,goods,amount,unit,share,share_of,period,publisher,url,basis
+Strait of Hormuz,oil,20.9,million barrels a day,0.26,seaborne oil trade,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share computed from the table (79.8 in all)
+Strait of Hormuz,lng,11.4,billion cubic feet a day,0.2,world LNG trade,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share stated as over 20%
+Strait of Hormuz,fertiliser,16,million tonnes a year,0.33,seaborne fertiliser trade,2026 page,UNCTAD,https://www.unctad.org/news/hormuz-shipping-disruptions-raise-risks-energy-fertilizers-and-vulnerable-economies,stated as around one third
+Strait of Malacca,oil,23.2,million barrels a day,0.29,seaborne oil trade,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share computed from the table
+Strait of Malacca,lng,9.2,billion cubic feet a day,,,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,stated
+Strait of Malacca,all_trade,2.4,trillion dollars a year,0.21,seaborne trade,2024,CSIS,https://www.csis.org/analysis/south-china-sea-trade-chokepoints,stated as over 2.4 and about 21%
+Strait of Malacca,soybeans,,,0.25,world soybean exports,2017 report,Chatham House,https://www.chathamhouse.org/2017/06/CHHJ4704_Chokpoints_report_260617_EPUB_V2.xhtml,stated as over a quarter
+Taiwan Strait,all_trade,2.4,trillion dollars a year,0.2,seaborne trade,2024,CSIS,https://features.csis.org/chinapower/china-taiwan-strait-trade/,stated as over one-fifth
+Suez Canal,oil,4.9,million barrels a day,0.06,seaborne oil trade,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share computed; with the SUMED pipeline; far below 2023 because ships go round Africa
+Suez Canal,lng,0.9,billion cubic feet a day,,,2025 H1,EIA,https://datahub.io/core/oil-chokepoints,read from a copy of the EIA table
+Suez Canal,all_trade,,,0.12,world trade,2023,UNCTAD,https://www.preventionweb.net/news/red-sea-black-sea-and-panama-canal-unctad-raises-alarm-global-trade-disruptions,stated as 12% to 15% before the attacks on ships
+Bab el-Mandeb,oil,4.2,million barrels a day,0.05,seaborne oil trade,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share computed; far below 2023
+Turkish Straits,oil,3.7,million barrels a day,0.05,seaborne oil trade,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share computed
+Turkish Straits,wheat,,,0.2,world wheat exports,2017 report,Chatham House,https://www.chathamhouse.org/2017/06/CHHJ4704_Chokpoints_report_260617_EPUB_V2.xhtml,stated as about a fifth
+Danish Straits,oil,4.9,million barrels a day,0.06,seaborne oil trade,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share computed
+Danish Straits,lng,1.6,billion cubic feet a day,,,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,stated
+Kiel Canal,oil,0.2,million barrels a day,,,2025 H1,EIA,https://datahub.io/core/oil-chokepoints,read from a copy of the EIA table
+Cape of Good Hope,oil,9.1,million barrels a day,0.11,seaborne oil trade,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share computed
+Cape of Good Hope,lng,5.7,billion cubic feet a day,,,2025 H1,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,stated
+Panama Canal,oil,2.3,million barrels a day,0.03,seaborne oil trade,fiscal 2025,EIA,https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints,share computed
+Panama Canal,containers,270,billion dollars a year,0.4,US container traffic,2025 page,US Federal Maritime Commission,https://www.fmc.gov/ftdo/statement-of-chairman-louis-e-sola-to-the-senate-committee-on-commerce-science-and-transportation-fees-and-foreign-influence-examining-the-panama-canal-and-its-impact-on-u-s-trade-and-n/,stated as in excess of 40%
+Panama Canal,grain,,,,,2017 report,Chatham House,https://www.chathamhouse.org/2017/06/CHHJ4704_Chokpoints_report_260617_EPUB_V2.xhtml,stated as the chokepoint with the most grain; no share given
+US Gulf ports,oil,3.829,million barrels of crude a day,0.97,US crude exports,2025,EIA,https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=mcrexp32&f=a,share computed from the US total of 3.961
+US Gulf ports,grain,65.4,million tonnes a year,0.51,US grain exports,2024,USDA,https://ams.prod.usda.gov/sites/default/files/media/ReliableWaterwaySystem042025.pdf,stated
+Straits of Florida,oil,,,,,,none,,no figure found: it is one of two ways out of the Gulf of Mexico
+Yucatan Channel,oil,,,,,,none,,no figure found: it is one of two ways out of the Gulf of Mexico
+Caribbean Sea,cruise,16.27,million passengers a year,0.44,cruise passengers,2025,CLIA,https://cruising.org/sites/default/files/2026-05/CLIA%20001%20Overview%20Global.pdf,share computed (37.3 in all); with the Bahamas and Bermuda
+Mediterranean Sea,cruise,5.96,million passengers a year,0.16,cruise passengers,2025,CLIA,https://cruising.org/sites/default/files/2026-05/CLIA%20001%20Overview%20Global.pdf,share computed: west and east added
+Gulf of Alaska,cruise,1.7,million passengers a year,0.05,cruise passengers,2025,CLIA,https://cruising.org/sites/default/files/2026-05/CLIA%20001%20Overview%20Global.pdf,share computed

@@ -1,0 +1,47 @@
+name,members,also_called,basis
+Africa,@Africa,African,UN M49
+Americas,@Americas,,UN M49
+North America,US CA MX,NAFTA|USMCA|North American,business use: the three countries of the trade pact
+Latin America,@South America @Central America @Caribbean -FK -GS,LATAM|Latin America and the Caribbean|Latin America and Caribbean|Latin American,UN M49 parts added up
+South America,@South America,South American,UN M49
+Central America,@Central America -MX,Central American,UN M49 without Mexico
+Caribbean,@Caribbean,West Indies|Caribbean Islands|Caribbean islands|Antilles,UN M49
+Europe,@Europe,European,UN M49
+European Union,AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE,EU,membership
+Euro area,AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES,Eurozone|euro zone|euro area,membership with Bulgaria since January 2026
+Western Europe,@Western Europe @Northern Europe @Southern Europe -EE -LV -LT -AL -BA -HR -ME -MK -RS -SI -XK,Western European,business use
+Eastern Europe,PL CZ SK HU RO BG MD UA BY EE LV LT RU,Eastern European,business use
+Central and Eastern Europe,PL CZ SK HU RO BG EE LV LT SI HR RS BA ME MK AL XK,CEE|Central Europe,business use
+Nordics,DK FI IS NO SE FO AX,Nordic countries|Nordic region|Nordic,Nordic Council
+Scandinavia,DK NO SE,Scandinavian,common use
+Baltics,EE LV LT,Baltic states|Baltic countries,common use
+Balkans,AL BA BG GR HR ME MK RO RS SI XK,Balkan,common use
+DACH,DE AT CH,,business use
+Benelux,BE NL LU,,Benelux Union
+Iberia,ES PT AD,Iberian Peninsula,common use
+British Isles,GB IE IM JE GG,UK and Ireland,common use
+Middle East,BH EG IR IQ IL JO KW LB OM PS QA SA SY TR AE YE,Mideast|Middle Eastern,business use: some reports leave out Turkey or Egypt
+Middle East and North Africa,BH EG IR IQ IL JO KW LB OM PS QA SA SY TR AE YE DZ LY MA TN,MENA,business use
+Gulf states,BH KW OM QA SA AE,GCC|Gulf Cooperation Council|Gulf countries|Gulf nations|Arab Gulf,membership of the GCC
+Levant,IL JO LB PS SY,,common use
+EMEA,@Europe @Africa BH IR IQ IL JO KW LB OM PS QA SA SY TR AE YE CY,Europe Middle East and Africa|Europe the Middle East and Africa,business use
+Greater China,CN HK MO TW,,business use: some reports leave out Taiwan or Hong Kong
+Asia Pacific,@Eastern Asia @South-Eastern Asia @Southern Asia @Oceania -IR,APAC|Asia-Pacific|Asia/Pacific|Indo-Pacific,business use: some reports leave out Japan or China
+Asia,@Asia,Asian,UN M49
+East Asia,@Eastern Asia,East Asian,UN M49
+Southeast Asia,@South-Eastern Asia,South East Asia|South-East Asia|Southeast Asian,UN M49
+ASEAN,BN KH ID LA MY MM PH SG TH TL VN,,membership with Timor-Leste since October 2025
+South Asia,@Southern Asia -IR,Indian subcontinent|South Asian,UN M49 without Iran
+Central Asia,@Central Asia,Central Asian,UN M49
+Caucasus,GE AM AZ,South Caucasus,common use
+Australia and New Zealand,AU NZ,ANZ|Australasia,UN M49
+Oceania,@Oceania,,UN M49
+Pacific Islands,@Melanesia @Micronesia @Polynesia,South Pacific,UN M49
+North Africa,DZ EG LY MA TN EH,North African,business use: UN M49 without Sudan
+Sub-Saharan Africa,@Africa -DZ -EG -LY -MA -TN -EH,sub-Saharan Africa,business use
+West Africa,@Western Africa,West African,UN M49
+East Africa,@Eastern Africa,East African,UN M49
+Central Africa,@Middle Africa,Central African,UN M49
+Southern Africa,@Southern Africa ZW ZM MZ MW AO,,business use: UN M49 with the northern neighbours
+Horn of Africa,DJ ER ET SO,,common use
+Sahel,BF ML MR NE TD SN SD,,common use

@@ -1,0 +1,282 @@
+name,country,kind,lat,lon,note,also_called
+Kharg Island,IR,oil_terminal,29.24,50.32,main crude export terminal of Iran,Kharg
+Bandar Abbas,IR,port,27.18,56.27,port on the Strait of Hormuz,Shahid Rajaee
+Bushehr,IR,nuclear,28.83,50.89,nuclear plant,Bushehr nuclear plant
+Natanz,IR,nuclear,33.72,51.73,enrichment site,
+Fordow,IR,nuclear,34.88,50.99,enrichment site,Fordo
+Isfahan,IR,city,32.65,51.67,,Esfahan
+Abadan,IR,refinery,30.34,48.28,refinery,
+Asaluyeh,IR,gas,27.48,52.61,gas plants of South Pars,Assaluyeh
+South Pars,IR,gas,27.3,52.4,gas field shared with Qatar,
+Kish Island,IR,island,26.54,53.98,,
+Qeshm,IR,island,26.8,55.9,,
+Chabahar,IR,port,25.3,60.63,port,
+Ahvaz,IR,oil_field,31.32,48.67,oil region,
+Ras Tanura,SA,oil_terminal,26.64,50.16,refinery and export terminal,Ras Tannurah
+Abqaiq,SA,oil_field,25.93,49.68,oil processing plant,
+Khurais,SA,oil_field,25.07,48.19,oil field,
+Ghawar,SA,oil_field,25.4,49.6,oil field,
+Safaniya,SA,oil_field,28.0,48.75,oil field,
+Yanbu,SA,oil_terminal,24.09,38.06,export terminal on the Red Sea,
+Jubail,SA,refinery,27.0,49.66,refineries and chemicals,
+Jazan,SA,refinery,16.89,42.55,refinery and port near Yemen,Jizan|Gizan
+Jeddah,SA,port,21.49,39.17,port,Jiddah
+Neom,SA,area,28.0,35.2,building project,NEOM
+Dhahran,SA,city,26.29,50.11,seat of Aramco,
+Khamis Mushait,SA,city,18.3,42.73,,
+Najran,SA,city,17.49,44.13,,
+Ras Laffan,QA,gas,25.9,51.55,largest LNG export site,
+Al Udeid,QA,base,25.12,51.32,US air base,Al-Udeid
+Fujairah,AE,oil_terminal,25.17,56.36,oil port outside the Strait of Hormuz,
+Jebel Ali,AE,port,25.01,55.06,container port,
+Ruwais,AE,refinery,24.1,52.73,refinery,
+Barakah,AE,nuclear,23.96,52.23,nuclear plant,
+Mina al-Ahmadi,KW,oil_terminal,29.07,48.15,refinery and export terminal,Mina Al Ahmadi
+Basra,IQ,oil_terminal,30.5,47.8,oil exports,Basrah
+Rumaila,IQ,oil_field,30.35,47.35,oil field,
+Kirkuk,IQ,oil_field,35.47,44.39,oil field,
+Erbil,IQ,city,36.19,44.01,capital of the Kurdistan region,Irbil
+Sulaymaniyah,IQ,city,35.56,45.44,,
+Haifa,IL,port,32.82,34.99,port and refinery,
+Ashdod,IL,port,31.81,34.65,port,
+Ashkelon,IL,oil_terminal,31.67,34.57,oil terminal,
+Eilat,IL,port,29.55,34.95,port on the Gulf of Aqaba,
+Dimona,IL,nuclear,31.07,35.03,nuclear site,
+Leviathan,IL,gas,33.0,33.6,gas field,
+Tamar gas field,IL,gas,32.9,34.1,gas field,
+Golan Heights,SY,area,33.0,35.75,held by Israel,Golan
+Rafah,PS,city,31.3,34.25,,
+Khan Younis,PS,city,31.35,34.3,,Khan Yunis|Khan Yunus
+Gaza City,PS,city,31.52,34.45,,
+Jenin,PS,city,32.46,35.3,,
+Nablus,PS,city,32.22,35.26,,
+Ramallah,PS,city,31.9,35.2,,
+Hebron,PS,city,31.53,35.1,,
+Hodeidah,YE,port,14.8,42.95,port on the Red Sea,Hodeida|Al Hudaydah|Hudaydah
+Ras Isa,YE,oil_terminal,15.12,42.6,fuel terminal,
+Aden,YE,port,12.79,45.03,port,
+Marib,YE,oil_field,15.46,45.33,oil region,Ma'rib
+Mokha,YE,port,13.32,43.25,port,Mocha port
+Socotra,YE,island,12.5,54.0,,
+Aqaba,JO,port,29.53,35.0,port,
+Tartus,SY,port,34.89,35.89,port,Tartous
+Latakia,SY,port,35.52,35.78,port,
+Sidi Kerir,EG,oil_terminal,31.1,29.62,SUMED pipeline terminal,
+Ain Sukhna,EG,oil_terminal,29.6,32.35,SUMED pipeline terminal,Ain Sokhna
+Port Said,EG,port,31.26,32.3,north end of the Suez Canal,
+Sinai,EG,area,29.5,33.8,,Sinai Peninsula
+Zohr,EG,gas,32.2,31.8,gas field,
+Damietta,EG,gas,31.42,31.8,LNG plant and port,
+Ras Lanuf,LY,oil_terminal,30.5,18.55,oil terminal,
+Es Sider,LY,oil_terminal,30.63,18.35,oil terminal,Es Sidra
+Zawiya,LY,refinery,32.77,12.7,refinery,Zawia
+Sharara,LY,oil_field,26.6,12.2,oil field,El Sharara
+Hassi R'Mel,DZ,gas,32.93,3.27,gas field,Hassi RMel
+Skikda,DZ,gas,36.88,6.9,LNG plant,
+Tanger Med,MA,port,35.89,-5.5,container port,Tangier Med
+Bonny,NG,oil_terminal,4.42,7.15,oil and LNG terminal,Bonny Island
+Forcados,NG,oil_terminal,5.35,5.35,oil terminal,
+Niger Delta,NG,oil_field,5.0,6.5,oil region,
+Dangote refinery,NG,refinery,6.45,4.0,refinery,
+Cabinda,AO,oil_field,-5.55,12.2,oil region,
+Kolwezi,CD,mine,-10.72,25.47,copper and cobalt,
+Goma,CD,city,-1.68,29.22,,
+Bukavu,CD,city,-2.51,28.86,,
+Kamoa-Kakula,CD,mine,-10.77,25.25,copper mine,Kamoa
+Tenke Fungurume,CD,mine,-10.6,26.2,copper and cobalt mine,
+Simandou,GN,mine,8.5,-8.9,iron ore mine,
+Cabo Delgado,MZ,gas,-12.3,40.0,LNG projects,
+Richards Bay,ZA,port,-28.8,32.08,coal port,
+Durban,ZA,port,-29.87,31.03,port,
+Marikana,ZA,mine,-25.7,27.48,platinum mine,
+Port Sudan,SD,port,19.62,37.22,port,
+El Fasher,SD,city,13.63,25.35,,Al-Fashir|El-Fasher|Al Fashir
+Darfur,SD,area,13.5,24.0,,
+Tigray,ET,area,13.8,38.8,,
+Berbera,SO,port,10.44,45.02,port,
+Lamu,KE,port,-2.27,40.9,port,
+Zaporizhzhia,UA,nuclear,47.51,34.59,nuclear plant and region,Zaporizhia|Zaporozhye|Zaporizhzhya
+Chernobyl,UA,nuclear,51.39,30.1,closed nuclear plant,Chornobyl
+Kharkiv,UA,city,49.99,36.23,,Kharkov
+Kyiv,UA,city,50.45,30.52,,Kiev
+Odesa,UA,port,46.48,30.73,port on the Black Sea,Odessa
+Chornomorsk,UA,port,46.3,30.65,port,
+Pivdennyi,UA,port,46.62,31.0,port,Yuzhny|Pivdenne
+Izmail,UA,port,45.35,28.84,port on the Danube,
+Mykolaiv,UA,port,46.97,32.0,port,
+Mariupol,UA,port,47.1,37.55,port,
+Dnipro,UA,city,48.46,35.04,,Dnipropetrovsk
+Lviv,UA,city,49.84,24.03,,Lvov
+Bakhmut,UA,city,48.6,38.0,,
+Pokrovsk,UA,city,48.28,37.18,,
+Kramatorsk,UA,city,48.74,37.58,,
+Kupiansk,UA,city,49.71,37.61,,Kupyansk
+Donbas,UA,area,48.2,38.0,,Donbass
+Crimea,UA,area,45.2,34.2,held by Russia,
+Sevastopol,UA,port,44.6,33.52,held by Russia,
+Kremenchuk,UA,refinery,49.07,33.42,refinery,
+Novorossiysk,RU,oil_terminal,44.72,37.8,oil and grain port on the Black Sea,
+Tuapse,RU,refinery,44.1,39.08,refinery and port,
+Taman,RU,port,45.13,36.68,port,
+Primorsk,RU,oil_terminal,60.34,28.67,oil port on the Baltic,
+Ust-Luga,RU,oil_terminal,59.68,28.4,oil and LNG port on the Baltic,
+Yamal,RU,gas,70.5,70.0,gas region,
+Sabetta,RU,gas,71.27,72.06,LNG port,
+Sakhalin,RU,gas,50.5,142.8,oil and LNG,Sakhalin-2|Sakhalin-1
+Kozmino,RU,oil_terminal,42.73,133.02,oil port on the Pacific,
+Norilsk,RU,mine,69.35,88.2,nickel and palladium,
+Druzhba,RU,pipeline,52.1,34.0,oil pipeline to central Europe,Druzhba pipeline
+Belgorod,RU,city,50.6,36.59,,
+Kursk,RU,nuclear,51.73,36.19,nuclear plant and region,
+Bryansk,RU,city,53.24,34.37,,
+Ryazan,RU,refinery,54.63,39.74,refinery,
+Kaliningrad,RU,port,54.71,20.51,,
+Tatarstan,RU,area,55.5,50.9,,
+Engels,RU,base,51.48,46.21,air base,
+Kuril Islands,RU,island,46.5,151.0,claimed by Japan,Kurils
+Nord Stream,DE,pipeline,54.14,13.65,gas pipeline under the Baltic Sea,
+Baku-Tbilisi-Ceyhan,AZ,pipeline,40.2,49.5,oil pipeline,BTC pipeline
+Ceyhan,TR,oil_terminal,36.87,35.93,end of the pipeline from Baku and Kirkuk,
+TurkStream,TR,pipeline,41.6,28.1,gas pipeline under the Black Sea,
+Nagorno-Karabakh,AZ,area,39.8,46.75,,Karabakh
+Abkhazia,GE,area,43.0,41.0,held by Russia,
+South Ossetia,GE,area,42.3,44.0,held by Russia,
+Tengiz,KZ,oil_field,46.1,53.4,oil field,Tengizchevroil
+Kashagan,KZ,oil_field,46.2,51.9,oil field,
+Transnistria,MD,area,47.0,29.5,held by separatists,
+Groningen,NL,gas,53.25,6.7,gas field,
+Rotterdam,NL,port,51.95,4.14,largest port in Europe,Port of Rotterdam
+Schiphol,NL,airport,52.31,4.76,airport,
+Eindhoven,NL,city,51.44,5.48,home of ASML,Veldhoven
+Antwerp,BE,port,51.26,4.4,port,Port of Antwerp
+Hamburg,DE,port,53.54,9.98,port,Port of Hamburg
+Felixstowe,GB,port,51.95,1.31,container port,
+Heathrow,GB,airport,51.47,-0.45,airport,
+Falklands,FK,island,-51.8,-59.0,,Falkland Islands
+Northern Ireland,GB,area,54.6,-6.7,,
+Scotland,GB,area,56.8,-4.2,,Scottish
+Wales,GB,area,52.3,-3.7,,Welsh
+Svalbard,SJ,island,78.7,16.0,,
+Mongstad,NO,refinery,60.8,5.03,refinery,
+Troll,NO,gas,60.65,3.72,gas field,Troll field
+Johan Sverdrup,NO,oil_field,58.8,2.5,oil field,
+Freeport LNG,US,gas,28.94,-95.31,LNG plant,
+Sabine Pass,US,gas,29.75,-93.87,LNG plant,
+Corpus Christi,US,oil_terminal,27.8,-97.4,crude and LNG port,
+Houston Ship Channel,US,port,29.73,-95.1,port,Port of Houston
+Port Arthur,US,refinery,29.87,-93.95,refineries,
+Cameron LNG,US,gas,30.04,-93.33,LNG plant,
+Cushing,US,oil_terminal,35.98,-96.77,storage of WTI crude,
+Permian,US,oil_field,31.9,-102.1,oil region,Permian Basin
+Bakken,US,oil_field,48.0,-103.0,oil region,
+Marcellus,US,gas,41.5,-77.0,gas region,
+Prudhoe Bay,US,oil_field,70.3,-148.6,oil field,
+Port of Los Angeles,US,port,33.74,-118.26,container port,Port of Long Beach
+Port of Baltimore,US,port,39.25,-76.55,port,
+Guantanamo Bay,CU,base,19.91,-75.15,US naval base,Guantanamo
+Mariel,CU,port,22.99,-82.75,container port,
+Cienfuegos,CU,port,22.15,-80.45,port and refinery,
+Fort McMurray,CA,oil_field,56.73,-111.38,oil sands,Athabasca
+Kitimat,CA,gas,54.05,-128.65,LNG Canada plant,
+Trans Mountain,CA,pipeline,49.29,-122.95,oil pipeline,
+Prince Rupert,CA,port,54.31,-130.33,port,
+Pemex Dos Bocas,MX,refinery,18.43,-93.2,refinery,Dos Bocas|Olmeca refinery
+Cantarell,MX,oil_field,19.8,-91.9,oil field,
+Cayo Arcas,MX,oil_terminal,20.2,-91.97,oil terminal,
+Sinaloa,MX,area,25.0,-107.5,,
+Maracaibo,VE,oil_field,10.65,-71.62,oil region,
+Orinoco Belt,VE,oil_field,8.5,-64.5,oil region,
+Jose terminal,VE,oil_terminal,10.08,-64.85,oil terminal,
+Paraguana,VE,refinery,11.75,-70.2,refineries,Amuay|Cardon refinery
+Essequibo,GY,area,5.5,-59.0,claimed by Venezuela,
+Stabroek,GY,oil_field,8.0,-57.0,oil block,
+Point Lisas,TT,gas,10.4,-61.48,ammonia and methanol,
+Port of Santos,BR,port,-23.96,-46.31,port for soybeans and coffee,
+Mato Grosso,BR,area,-13.0,-56.0,soybeans and corn,
+Rio Grande do Sul,BR,area,-30.0,-53.5,,
+Rosario,AR,port,-32.95,-60.65,grain port,
+Vaca Muerta,AR,oil_field,-38.4,-68.9,shale oil and gas,
+Escondida,CL,mine,-24.27,-69.07,copper mine,
+Atacama,CL,mine,-23.5,-68.2,lithium,Salar de Atacama
+El Teniente,CL,mine,-34.09,-70.35,copper mine,
+Chuquicamata,CL,mine,-22.3,-68.9,copper mine,
+Las Bambas,PE,mine,-14.1,-72.3,copper mine,
+Callao,PE,port,-12.05,-77.15,port,
+Chancay,PE,port,-11.58,-77.27,port,
+Cobre Panama,PA,mine,8.85,-80.65,copper mine,
+Balboa,PA,port,8.95,-79.57,port on the Panama Canal,
+Esmeraldas,EC,oil_terminal,0.97,-79.65,oil port and refinery,
+Jamnagar,IN,refinery,22.35,69.87,refinery,
+Mundra,IN,port,22.74,69.7,port,
+Kashmir,IN,area,34.0,75.5,also claimed by Pakistan,Jammu and Kashmir
+Nhava Sheva,IN,port,18.95,72.95,container port,
+Balochistan,PK,area,28.5,66.0,,Baluchistan
+Gwadar,PK,port,25.12,62.32,port,
+Khyber Pakhtunkhwa,PK,area,34.0,71.5,,
+Hambantota,LK,port,6.12,81.1,port,
+Chittagong,BD,port,22.33,91.8,port,Chattogram
+Rakhine,MM,area,20.1,93.5,,
+Hsinchu,TW,factory,24.78,121.0,chip plants,
+Tainan,TW,factory,23.0,120.2,chip plants,
+Kaohsiung,TW,port,22.61,120.28,port,
+Kinmen,TW,island,24.44,118.33,,
+Penghu,TW,island,23.57,119.6,,
+Hualien,TW,city,23.98,121.6,,
+Yangshan,CN,port,30.62,122.07,container port of Shanghai,
+Ningbo,CN,port,29.87,121.55,port,Ningbo-Zhoushan
+Yantian,CN,port,22.57,114.27,container port,
+Qingdao,CN,port,36.07,120.33,port,
+Hong Kong,HK,port,22.32,114.17,,
+Xinjiang,CN,area,41.0,85.0,,
+Tibet,CN,area,31.0,88.0,,
+Inner Mongolia,CN,mine,41.78,109.97,rare earths at Bayan Obo,
+Scarborough Shoal,PH,island,15.15,117.76,claimed by China,
+Second Thomas Shoal,PH,island,9.73,115.87,claimed by China,
+Subic Bay,PH,port,14.8,120.25,port,
+Pyeongtaek,KR,factory,37.0,127.1,chip plants and US base,
+Icheon,KR,factory,37.27,127.44,chip plants,
+Busan,KR,port,35.1,129.04,port,Pusan
+Fukushima,JP,nuclear,37.42,141.03,closed nuclear plant,
+Kashiwazaki-Kariwa,JP,nuclear,37.43,138.6,nuclear plant,Kashiwazaki
+Kumamoto,JP,factory,32.8,130.7,chip plants,
+Okinawa,JP,island,26.5,127.9,US bases,
+Hokkaido,JP,island,43.2,142.8,,
+Senkaku,JP,island,25.75,123.47,claimed by China,Senkaku Islands|Diaoyu
+Yongbyon,KP,nuclear,39.8,125.75,nuclear site,
+Morowali,ID,mine,-2.85,122.15,nickel plants,
+Grasberg,ID,mine,-4.05,137.11,copper and gold mine,
+Batam,ID,port,1.13,104.05,port,
+Bintulu,MY,gas,3.25,113.07,LNG plant,
+Penang,MY,factory,5.35,100.3,chip packaging,
+Johor,MY,port,1.5,103.6,port of Tanjung Pelepas,
+Cai Mep,VN,port,10.5,107.03,container port,
+Haiphong,VN,port,20.85,106.7,port,Hai Phong
+Pilbara,AU,mine,-21.5,119.0,iron ore,
+Port Hedland,AU,port,-20.31,118.58,iron ore port,
+Gorgon,AU,gas,-20.8,115.45,LNG plant,Gorgon LNG
+Ichthys,AU,gas,-12.5,130.9,LNG plant,
+Gladstone,AU,gas,-23.83,151.25,LNG and coal port,
+Greenbushes,AU,mine,-33.86,116.06,lithium mine,
+Valencia,ES,city,39.47,-0.38,more in the news than the city in Venezuela,
+Barcelona,ES,city,41.39,2.17,,
+Santiago,CL,city,-33.45,-70.67,,
+Merida,MX,city,20.97,-89.62,,
+Vancouver,CA,port,49.28,-123.12,largest port of Canada; the city in the US state of Washington needs a hint,
+Georgetown,GY,city,6.8,-58.16,,
+Punjab,IN,area,30.8,75.5,also a province of Pakistan,
+St. Petersburg,RU,port,59.94,30.31,the city in Florida needs a hint,Saint Petersburg
+Tripoli,LY,port,32.89,13.19,the city in Lebanon needs a hint,
+Hyderabad,IN,city,17.38,78.48,,
+Cambridge,GB,city,52.2,0.12,,
+Key West,US,port,24.56,-81.78,,Florida Keys
+Port Canaveral,US,port,28.41,-80.61,cruise port,Cape Canaveral
+PortMiami,US,port,25.77,-80.17,cruise and container port,Port of Miami|Port Everglades
+Silicon Valley,US,area,37.4,-122.0,,
+Gulf Coast,US,area,29.5,-90.0,,U.S. Gulf Coast
+Hawaii,US,area,20.8,-156.3,,
+Alaska,US,area,64.0,-152.0,,
+Gaza,PS,area,31.42,34.37,,Gaza Strip
+Bethlehem,PS,city,31.7,35.2,the city in Pennsylvania needs a hint,
+Trinidad,TT,island,10.4,-61.3,,
+Papua LNG,PG,gas,-7.3,144.9,LNG project,
+Scarborough project,AU,gas,-19.9,113.2,gas field and LNG project,Scarborough LNG|Scarborough gas

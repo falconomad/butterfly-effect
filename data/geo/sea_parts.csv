@@ -1,0 +1,529 @@
+country,sea,part_200,part_500
+AL,Adriatic Sea,0.378,0.835
+BA,Adriatic Sea,0.744,1.0
+GR,Adriatic Sea,0.17,0.587
+HR,Adriatic Sea,0.922,1.0
+IT,Adriatic Sea,1.0,1.0
+ME,Adriatic Sea,0.465,0.957
+SI,Adriatic Sea,0.282,0.798
+GR,Aegean Sea,1.0,1.0
+TR,Aegean Sea,0.721,1.0
+DZ,Alboran Sea,0.696,1.0
+ES,Alboran Sea,1.0,1.0
+GI,Alboran Sea,0.534,1.0
+MA,Alboran Sea,1.0,1.0
+CA,Amundsen Gulf,1.0,1.0
+AQ,Amundsen Sea,1.0,1.0
+ID,Andaman Sea,0.089,0.389
+IN,Andaman Sea,0.488,0.978
+MM,Andaman Sea,0.501,0.923
+TH,Andaman Sea,0.276,0.845
+IN,Arabian Sea,0.082,0.277
+IR,Arabian Sea,0.012,0.071
+MV,Arabian Sea,0.033,0.111
+OM,Arabian Sea,0.07,0.224
+PK,Arabian Sea,0.045,0.13
+SO,Arabian Sea,0.019,0.08
+YE,Arabian Sea,0.075,0.17
+AU,Arafura Sea,0.367,0.818
+ID,Arafura Sea,0.601,0.995
+PG,Arafura Sea,0.086,0.422
+CA,Arctic Ocean,0.066,0.196
+GL,Arctic Ocean,0.028,0.121
+RU,Arctic Ocean,0.098,0.35
+SJ,Arctic Ocean,0.024,0.079
+US,Arctic Ocean,0.015,0.076
+CA,Baffin Bay,0.491,0.978
+GL,Baffin Bay,0.504,0.985
+ES,Balearic Sea,1.0,1.0
+ID,Bali Sea,1.0,1.0
+DE,Baltic Sea,0.216,0.684
+DK,Baltic Sea,0.324,0.847
+EE,Baltic Sea,0.346,0.839
+FI,Baltic Sea,0.176,0.598
+LT,Baltic Sea,0.332,0.972
+LV,Baltic Sea,0.478,0.963
+PL,Baltic Sea,0.498,0.909
+RU,Baltic Sea,0.274,1.0
+SE,Baltic Sea,0.928,1.0
+ID,Banda Sea,1.0,1.0
+TL,Banda Sea,0.147,0.652
+NO,Barents Sea,0.072,0.3
+RU,Barents Sea,0.527,0.916
+SJ,Barents Sea,0.175,0.458
+AU,Bass Strait,1.0,1.0
+BD,Bay of Bengal,0.07,0.213
+ID,Bay of Bengal,0.007,0.047
+IN,Bay of Bengal,0.311,0.83
+LK,Bay of Bengal,0.057,0.196
+MM,Bay of Bengal,0.106,0.306
+ES,Bay of Biscay,0.473,0.982
+FR,Bay of Biscay,0.634,1.0
+CA,Bay of Fundy,1.0,1.0
+US,Bay of Fundy,0.885,1.0
+CA,Beaufort Sea,0.519,0.983
+US,Beaufort Sea,0.304,0.736
+AQ,Bellingshausen Sea,0.946,1.0
+RU,Bering Sea,0.22,0.508
+US,Bering Sea,0.523,0.82
+BJ,Bight of Benin,0.709,1.0
+GH,Bight of Benin,0.315,0.998
+NG,Bight of Benin,0.999,1.0
+TG,Bight of Benin,0.458,1.0
+CM,Bight of Biafra,0.998,1.0
+GQ,Bight of Biafra,0.985,1.0
+NG,Bight of Biafra,0.94,1.0
+PG,Bismarck Sea,1.0,1.0
+BG,Black Sea,0.2,0.553
+GE,Black Sea,0.188,0.49
+RO,Black Sea,0.246,0.604
+RU,Black Sea,0.281,0.76
+TR,Black Sea,0.593,0.991
+UA,Black Sea,0.447,0.97
+CN,Bohai Sea,1.0,1.0
+PH,Bohol Sea,1.0,1.0
+AQ,Bransfield Strait,1.0,1.0
+GB,Bristol Channel,1.0,1.0
+BR,Canal Perigoso,1.0,1.0
+BR,Canal do Norte,1.0,1.0
+BR,Canal do Sul,1.0,1.0
+AG,Caribbean Sea,0.038,0.145
+AI,Caribbean Sea,0.026,0.12
+AW,Caribbean Sea,0.04,0.197
+BB,Caribbean Sea,0.024,0.105
+BL,Caribbean Sea,0.028,0.124
+BQ,Caribbean Sea,0.079,0.307
+BZ,Caribbean Sea,0.032,0.105
+CO,Caribbean Sea,0.17,0.472
+CR,Caribbean Sea,0.029,0.108
+CU,Caribbean Sea,0.118,0.309
+CW,Caribbean Sea,0.042,0.197
+DM,Caribbean Sea,0.043,0.166
+DO,Caribbean Sea,0.06,0.247
+GD,Caribbean Sea,0.05,0.154
+GP,Caribbean Sea,0.045,0.163
+GT,Caribbean Sea,0.017,0.075
+HN,Caribbean Sea,0.094,0.289
+HT,Caribbean Sea,0.067,0.238
+JM,Caribbean Sea,0.077,0.289
+KN,Caribbean Sea,0.04,0.146
+KY,Caribbean Sea,0.073,0.254
+LC,Caribbean Sea,0.046,0.158
+MF,Caribbean Sea,0.028,0.121
+MQ,Caribbean Sea,0.045,0.16
+MS,Caribbean Sea,0.039,0.15
+MX,Caribbean Sea,0.048,0.133
+NI,Caribbean Sea,0.072,0.263
+PA,Caribbean Sea,0.06,0.171
+PR,Caribbean Sea,0.051,0.196
+SX,Caribbean Sea,0.028,0.121
+TT,Caribbean Sea,0.032,0.119
+US,Caribbean Sea,0.042,0.227
+VC,Caribbean Sea,0.057,0.16
+VE,Caribbean Sea,0.187,0.448
+VG,Caribbean Sea,0.026,0.13
+VI,Caribbean Sea,0.036,0.159
+AZ,Caspian Sea,0.454,0.916
+IR,Caspian Sea,0.3,0.735
+KZ,Caspian Sea,0.532,0.943
+RU,Caspian Sea,0.421,0.873
+TM,Caspian Sea,0.413,0.919
+ID,Celebes Sea,0.583,0.998
+MY,Celebes Sea,0.187,0.688
+PH,Celebes Sea,0.485,0.984
+ID,Ceram Sea,1.0,1.0
+US,Chesapeake Bay,1.0,1.0
+RU,Chukchi Sea,0.602,0.96
+US,Chukchi Sea,0.506,0.909
+NZ,Cook Strait,1.0,1.0
+AU,Coral Sea,0.188,0.445
+NC,Coral Sea,0.081,0.225
+PG,Coral Sea,0.069,0.209
+SB,Coral Sea,0.061,0.172
+VU,Coral Sea,0.075,0.19
+PH,Davao Gulf,1.0,1.0
+AQ,Davis Sea,0.847,1.0
+CA,Davis Strait,0.398,0.828
+GL,Davis Strait,0.389,0.864
+GL,Denmark Strait,0.488,1.0
+IS,Denmark Strait,0.654,1.0
+CA,Dixon Entrance,1.0,1.0
+US,Dixon Entrance,1.0,1.0
+RU,Dmitriy Laptev Strait,1.0,1.0
+AQ,Drake Passage,1.0,1.0
+CL,Drake Passage,0.0,0.0
+CN,East China Sea,0.278,0.722
+JP,East China Sea,0.549,0.955
+KR,East China Sea,0.075,0.438
+TW,East China Sea,0.134,0.431
+RU,East Siberian Sea,0.759,1.0
+FR,English Channel,1.0,1.0
+GB,English Channel,0.993,1.0
+GG,English Channel,0.777,1.0
+JE,English Channel,0.693,1.0
+ID,Flores Sea,1.0,1.0
+CA,Fury and Hecla Strait,1.0,1.0
+CA,Goldsmith Channel,1.0,1.0
+ES,Golfe du Lion,1.0,1.0
+FR,Golfe du Lion,1.0,1.0
+CL,Golfo Corcovado,1.0,1.0
+AR,Golfo San Jorge,1.0,1.0
+AR,Golfo San Matias,1.0,1.0
+EC,Golfo de Guayaquil,1.0,1.0
+PE,Golfo de Guayaquil,1.0,1.0
+CL,Golfo de Penas,1.0,1.0
+MX,Golfo de Tehuantepec,1.0,1.0
+CO,Golfo de Uraba,1.0,1.0
+AU,Great Australian Bight,0.516,0.941
+GL,Greenland Sea,0.376,0.854
+IS,Greenland Sea,0.113,0.256
+NO,Greenland Sea,0.072,0.411
+SJ,Greenland Sea,0.118,0.351
+AU,Gulf St. Vincent,1.0,1.0
+DJ,Gulf of Aden,0.175,0.518
+SO,Gulf of Aden,0.724,1.0
+YE,Gulf of Aden,0.794,1.0
+US,Gulf of Alaska,0.872,1.0
+RU,Gulf of Anadyr',1.0,1.0
+EG,Gulf of Aqaba,1.0,1.0
+IL,Gulf of Aqaba,1.0,1.0
+JO,Gulf of Aqaba,1.0,1.0
+SA,Gulf of Aqaba,1.0,1.0
+CA,Gulf of Boothia,1.0,1.0
+AX,Gulf of Bothnia,0.483,0.864
+FI,Gulf of Bothnia,0.982,1.0
+SE,Gulf of Bothnia,0.992,1.0
+ID,Gulf of Buli,1.0,1.0
+MX,Gulf of California,1.0,1.0
+AU,Gulf of Carpentaria,0.911,1.0
+EE,Gulf of Finland,1.0,1.0
+FI,Gulf of Finland,1.0,1.0
+RU,Gulf of Finland,0.943,1.0
+TN,Gulf of Gabes,1.0,1.0
+CI,Gulf of Guinea,0.162,0.367
+CM,Gulf of Guinea,0.095,0.384
+GA,Gulf of Guinea,0.117,0.324
+GH,Gulf of Guinea,0.251,0.589
+GQ,Gulf of Guinea,0.175,0.464
+LR,Gulf of Guinea,0.023,0.115
+NG,Gulf of Guinea,0.185,0.752
+ST,Gulf of Guinea,0.223,0.5
+RU,Gulf of Kamchatka,1.0,1.0
+ID,Gulf of Kau,1.0,1.0
+IN,Gulf of Khambhat,1.0,1.0
+IN,Gulf of Kutch,1.0,1.0
+CA,Gulf of Maine,0.569,1.0
+US,Gulf of Maine,1.0,1.0
+IN,Gulf of Mannar,0.999,1.0
+LK,Gulf of Mannar,0.981,1.0
+MM,Gulf of Martaban,1.0,1.0
+OM,Gulf of Masira,1.0,1.0
+CU,Gulf of Mexico,0.071,0.255
+MX,Gulf of Mexico,0.304,0.708
+US,Gulf of Mexico,0.335,0.712
+RU,Gulf of Ob,1.0,1.0
+RU,Gulf of Olen‘k,1.0,1.0
+AE,Gulf of Oman,0.368,1.0
+IR,Gulf of Oman,0.884,1.0
+OM,Gulf of Oman,0.869,1.0
+PA,Gulf of Panama,1.0,1.0
+PG,Gulf of Papua,1.0,1.0
+EE,Gulf of Riga,1.0,1.0
+LV,Gulf of Riga,1.0,1.0
+CA,Gulf of Saint Lawrence,1.0,1.0
+PM,Gulf of Saint Lawrence,0.122,0.736
+RU,Gulf of Sakhalin,1.0,1.0
+LY,Gulf of Sidra,1.0,1.0
+EG,Gulf of Suez,1.0,1.0
+KH,Gulf of Thailand,0.405,1.0
+MY,Gulf of Thailand,0.175,0.751
+TH,Gulf of Thailand,0.77,1.0
+VN,Gulf of Thailand,0.305,0.989
+ID,Gulf of Tomini,1.0,1.0
+CN,Gulf of Tonkin,0.823,1.0
+VN,Gulf of Tonkin,0.943,1.0
+RU,Gulf of Yana,1.0,1.0
+CA,Hall Basin,1.0,1.0
+GL,Hall Basin,1.0,1.0
+ID,Halmahera Sea,1.0,1.0
+CA,Hecate Strait,1.0,1.0
+US,Hecate Strait,0.836,1.0
+CA,Hudson Bay,0.854,1.0
+CA,Hudson Strait,1.0,1.0
+AU,Indian Ocean,0.019,0.06
+CC,Indian Ocean,0.002,0.013
+CX,Indian Ocean,0.002,0.012
+HM,Indian Ocean,0.002,0.014
+ID,Indian Ocean,0.016,0.041
+IO,Indian Ocean,0.004,0.018
+KE,Indian Ocean,0.002,0.009
+LK,Indian Ocean,0.002,0.007
+MG,Indian Ocean,0.008,0.028
+MU,Indian Ocean,0.007,0.037
+MV,Indian Ocean,0.002,0.01
+MZ,Indian Ocean,0.002,0.01
+NZ,Indian Ocean,0.001,0.005
+RE,Indian Ocean,0.003,0.015
+SC,Indian Ocean,0.011,0.034
+SO,Indian Ocean,0.006,0.018
+TF,Indian Ocean,0.013,0.068
+TZ,Indian Ocean,0.003,0.009
+ZA,Indian Ocean,0.009,0.031
+AL,Ionian Sea,0.329,0.991
+GR,Ionian Sea,0.622,1.0
+IT,Ionian Sea,0.631,0.999
+GB,Irish Sea,1.0,1.0
+IE,Irish Sea,0.988,1.0
+IM,Irish Sea,0.846,1.0
+ID,Java Sea,0.995,1.0
+AU,Joseph Bonaparte Gulf,1.0,1.0
+RU,Kara Sea,0.998,1.0
+RU,Karaginskiy Gulf,1.0,1.0
+RU,Karskiye Strait,1.0,1.0
+DK,Kattegat,1.0,1.0
+SE,Kattegat,1.0,1.0
+CA,Kennedy Channel,1.0,1.0
+GL,Kennedy Channel,1.0,1.0
+RU,Khatanga Gulf,1.0,1.0
+RU,Kronotskiy Gulf,1.0,1.0
+JP,La Perouse Strait,1.0,1.0
+RU,La Perouse Strait,1.0,1.0
+CA,Labrador Sea,0.392,0.769
+GL,Labrador Sea,0.073,0.305
+IN,Laccadive Sea,0.49,0.803
+LK,Laccadive Sea,0.064,0.303
+MV,Laccadive Sea,0.375,0.793
+RU,Laptev Sea,0.862,1.0
+PH,Leyte Gulf,1.0,1.0
+CA,Liddon Gulf,1.0,1.0
+FR,Ligurian Sea,1.0,1.0
+IT,Ligurian Sea,1.0,1.0
+CA,Lincoln Sea,0.783,1.0
+GL,Lincoln Sea,1.0,1.0
+CA,M'Clure Strait,1.0,1.0
+ID,Makassar Strait,1.0,1.0
+RU,Matochkin Shar Strait,1.0,1.0
+CY,Mediterranean Sea,0.113,0.264
+DZ,Mediterranean Sea,0.14,0.331
+EG,Mediterranean Sea,0.139,0.379
+ES,Mediterranean Sea,0.141,0.275
+FR,Mediterranean Sea,0.077,0.219
+GR,Mediterranean Sea,0.143,0.429
+IL,Mediterranean Sea,0.058,0.185
+IT,Mediterranean Sea,0.233,0.48
+LB,Mediterranean Sea,0.059,0.174
+LY,Mediterranean Sea,0.196,0.518
+MC,Mediterranean Sea,0.028,0.111
+MT,Mediterranean Sea,0.074,0.267
+PS,Mediterranean Sea,0.044,0.177
+SY,Mediterranean Sea,0.057,0.165
+TN,Mediterranean Sea,0.122,0.328
+TR,Mediterranean Sea,0.109,0.34
+ID,Molucca Sea,1.0,1.0
+KM,Mozambique Channel,0.112,0.328
+MG,Mozambique Channel,0.286,0.681
+MZ,Mozambique Channel,0.331,0.742
+TF,Mozambique Channel,0.259,0.901
+YT,Mozambique Channel,0.099,0.322
+BR,North Atlantic Ocean,0.01,0.046
+BS,North Atlantic Ocean,0.018,0.035
+CA,North Atlantic Ocean,0.013,0.041
+CI,North Atlantic Ocean,0.003,0.018
+CU,North Atlantic Ocean,0.006,0.017
+CV,North Atlantic Ocean,0.011,0.041
+DO,North Atlantic Ocean,0.005,0.017
+EH,North Atlantic Ocean,0.004,0.026
+ES,North Atlantic Ocean,0.018,0.061
+FO,North Atlantic Ocean,0.003,0.013
+GB,North Atlantic Ocean,0.013,0.038
+GF,North Atlantic Ocean,0.005,0.022
+GL,North Atlantic Ocean,0.009,0.024
+GM,North Atlantic Ocean,0.002,0.017
+GN,North Atlantic Ocean,0.004,0.023
+GW,North Atlantic Ocean,0.005,0.02
+GY,North Atlantic Ocean,0.004,0.014
+HT,North Atlantic Ocean,0.003,0.014
+IE,North Atlantic Ocean,0.008,0.027
+IS,North Atlantic Ocean,0.007,0.025
+LR,North Atlantic Ocean,0.006,0.023
+MA,North Atlantic Ocean,0.015,0.042
+MR,North Atlantic Ocean,0.006,0.032
+PM,North Atlantic Ocean,0.002,0.014
+PR,North Atlantic Ocean,0.003,0.012
+PT,North Atlantic Ocean,0.03,0.105
+SL,North Atlantic Ocean,0.005,0.02
+SN,North Atlantic Ocean,0.006,0.025
+SR,North Atlantic Ocean,0.004,0.018
+ST,North Atlantic Ocean,0.0,0.002
+TC,North Atlantic Ocean,0.006,0.02
+US,North Atlantic Ocean,0.016,0.052
+VE,North Atlantic Ocean,0.003,0.016
+VG,North Atlantic Ocean,0.003,0.011
+CA,North Pacific Ocean,0.004,0.014
+CO,North Pacific Ocean,0.005,0.011
+CR,North Pacific Ocean,0.005,0.018
+EC,North Pacific Ocean,0.003,0.015
+FM,North Pacific Ocean,0.016,0.051
+GT,North Pacific Ocean,0.002,0.008
+HN,North Pacific Ocean,0.001,0.006
+ID,North Pacific Ocean,0.004,0.01
+JP,North Pacific Ocean,0.01,0.035
+KI,North Pacific Ocean,0.008,0.031
+MH,North Pacific Ocean,0.015,0.04
+MX,North Pacific Ocean,0.021,0.051
+NI,North Pacific Ocean,0.002,0.008
+PA,North Pacific Ocean,0.003,0.01
+PW,North Pacific Ocean,0.003,0.009
+RU,North Pacific Ocean,0.007,0.02
+SV,North Pacific Ocean,0.002,0.007
+US,North Pacific Ocean,0.042,0.156
+BE,North Sea,0.088,0.418
+DE,North Sea,0.207,0.658
+DK,North Sea,0.19,0.714
+FR,North Sea,0.07,0.338
+GB,North Sea,0.503,0.951
+NL,North Sea,0.254,0.646
+NO,North Sea,0.232,0.776
+FO,Norwegian Sea,0.057,0.265
+GB,Norwegian Sea,0.051,0.212
+IS,Norwegian Sea,0.042,0.2
+NO,Norwegian Sea,0.292,0.816
+SJ,Norwegian Sea,0.065,0.226
+IN,Palk Strait,1.0,1.0
+LK,Palk Strait,1.0,1.0
+AE,Persian Gulf,0.473,0.825
+BH,Persian Gulf,0.353,0.945
+IQ,Persian Gulf,0.167,0.464
+IR,Persian Gulf,0.86,1.0
+KW,Persian Gulf,0.245,0.563
+OM,Persian Gulf,0.216,0.6
+QA,Persian Gulf,0.458,0.973
+SA,Persian Gulf,0.638,0.995
+FM,Philippine Sea,0.022,0.099
+GU,Philippine Sea,0.016,0.069
+ID,Philippine Sea,0.025,0.07
+JP,Philippine Sea,0.153,0.36
+MP,Philippine Sea,0.042,0.108
+PH,Philippine Sea,0.093,0.234
+PW,Philippine Sea,0.039,0.134
+TW,Philippine Sea,0.015,0.055
+CA,Prince of Wales Strait,1.0,1.0
+CN,Qiongzhou Strait,1.0,1.0
+CA,Queen Charlotte Strait,1.0,1.0
+PH,Ragay Gulf,1.0,1.0
+DJ,Red Sea,0.047,0.224
+EG,Red Sea,0.394,0.615
+ER,Red Sea,0.409,0.669
+SA,Red Sea,0.792,1.0
+SD,Red Sea,0.402,0.856
+YE,Red Sea,0.206,0.469
+AR,Rio de la Plata,0.998,1.0
+UY,Rio de la Plata,1.0,1.0
+CA,Robeson Channel,1.0,1.0
+GL,Robeson Channel,1.0,1.0
+AQ,Ronne Entrance,1.0,1.0
+AQ,Ross Sea,0.558,0.942
+CA,Saint Lawrence River,1.0,1.0
+US,Saint Lawrence River,0.383,1.0
+CA,Salish Sea,1.0,1.0
+US,Salish Sea,0.996,1.0
+PH,Samar Sea,1.0,1.0
+BM,Sargasso Sea,0.046,0.227
+ID,Savu Sea,1.0,1.0
+TL,Savu Sea,0.466,0.936
+AQ,Scotia Sea,1.0,1.0
+RU,Sea of Azov,1.0,1.0
+UA,Sea of Azov,1.0,1.0
+JP,Sea of Japan,0.472,0.89
+KP,Sea of Japan,0.143,0.462
+KR,Sea of Japan,0.202,0.489
+RU,Sea of Japan,0.349,0.722
+TR,Sea of Marmara,1.0,1.0
+JP,Sea of Okhotsk,0.074,0.201
+RU,Sea of Okhotsk,0.699,1.0
+ID,Selat Bali,1.0,1.0
+ID,Selat Dampier,1.0,1.0
+JP,Seto Inland Sea,1.0,1.0
+RU,Shelikhova Gulf,1.0,1.0
+PH,Sibuyan Sea,1.0,1.0
+PG,Solomon Sea,0.683,0.904
+SB,Solomon Sea,0.391,0.78
+AO,South Atlantic Ocean,0.009,0.027
+AQ,South Atlantic Ocean,0.003,0.018
+AR,South Atlantic Ocean,0.016,0.043
+BR,South Atlantic Ocean,0.036,0.104
+BV,South Atlantic Ocean,0.003,0.02
+CD,South Atlantic Ocean,0.002,0.009
+CG,South Atlantic Ocean,0.002,0.011
+CL,South Atlantic Ocean,0.004,0.016
+FK,South Atlantic Ocean,0.007,0.028
+GA,South Atlantic Ocean,0.004,0.013
+GQ,South Atlantic Ocean,0.003,0.013
+GS,South Atlantic Ocean,0.012,0.04
+NA,South Atlantic Ocean,0.009,0.029
+SH,South Atlantic Ocean,0.013,0.07
+ST,South Atlantic Ocean,0.001,0.008
+UY,South Atlantic Ocean,0.003,0.013
+ZA,South Atlantic Ocean,0.005,0.018
+BN,South China Sea,0.03,0.139
+CN,South China Sea,0.104,0.256
+HK,South China Sea,0.027,0.132
+ID,South China Sea,0.202,0.387
+MO,South China Sea,0.022,0.119
+MY,South China Sea,0.152,0.421
+PH,South China Sea,0.127,0.339
+TW,South China Sea,0.03,0.107
+VN,South China Sea,0.125,0.363
+AS,South Pacific Ocean,0.005,0.019
+AU,South Pacific Ocean,0.0,0.003
+CK,South Pacific Ocean,0.01,0.04
+CL,South Pacific Ocean,0.022,0.068
+EC,South Pacific Ocean,0.005,0.016
+FJ,South Pacific Ocean,0.011,0.033
+ID,South Pacific Ocean,0.003,0.004
+KI,South Pacific Ocean,0.015,0.056
+NC,South Pacific Ocean,0.003,0.011
+NF,South Pacific Ocean,0.002,0.01
+NR,South Pacific Ocean,0.001,0.006
+NU,South Pacific Ocean,0.002,0.011
+NZ,South Pacific Ocean,0.016,0.053
+PE,South Pacific Ocean,0.007,0.02
+PF,South Pacific Ocean,0.033,0.08
+PG,South Pacific Ocean,0.007,0.013
+PN,South Pacific Ocean,0.005,0.019
+SB,South Pacific Ocean,0.007,0.02
+TK,South Pacific Ocean,0.003,0.013
+TO,South Pacific Ocean,0.006,0.022
+TV,South Pacific Ocean,0.005,0.019
+US,South Pacific Ocean,0.002,0.012
+VU,South Pacific Ocean,0.003,0.013
+WF,South Pacific Ocean,0.003,0.014
+WS,South Pacific Ocean,0.003,0.013
+AQ,Southern Ocean,0.176,0.482
+CA,Strait of Belle Isle,1.0,1.0
+AR,Strait of Magellan,0.973,1.0
+CL,Strait of Magellan,1.0,1.0
+MY,Sulu Sea,0.31,0.744
+PH,Sulu Sea,1.0,1.0
+PH,Surigao Strait,1.0,1.0
+AU,Tasman Sea,0.134,0.348
+NZ,Tasman Sea,0.145,0.333
+RU,Tatar Strait,1.0,1.0
+CA,The North Western Passages,1.0,1.0
+AU,Timor Sea,0.536,1.0
+ID,Timor Sea,0.417,0.934
+TL,Timor Sea,0.284,0.848
+AU,Torres Strait,1.0,1.0
+PG,Torres Strait,1.0,1.0
+JP,Tsugaru Strait,1.0,1.0
+FR,Tyrrhenian Sea,0.293,0.852
+IT,Tyrrhenian Sea,1.0,1.0
+RU,Vil'kitskogo Strait,1.0,1.0
+PH,Visayan Sea,1.0,1.0
+AQ,Weddell Sea,0.644,0.942
+RU,White Sea,1.0,1.0
+AQ,Wrigley Gulf,1.0,1.0
+CN,Yellow Sea,0.641,1.0
+KP,Yellow Sea,0.308,0.798
+KR,Yellow Sea,0.561,0.99
+RU,Yenisey Gulf,1.0,1.0

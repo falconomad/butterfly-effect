@@ -1,0 +1,250 @@
+iso2,iso3,fips,name,region,subregion,capital,lat,lon,gdp_musd,land_neighbours,coasts,also_called
+AD,AND,AN,Andorra,Europe,Southern Europe,Andorra,42.5,1.52,3154,ES FR,,Principality of Andorra
+AE,ARE,AE,United Arab Emirates,Asia,Western Asia,Abu Dhabi,24.47,54.37,421142,OM SA,Gulf of Oman|Persian Gulf,
+AF,AFG,AF,Afghanistan,Asia,Southern Asia,Kabul,34.52,69.18,19291,CN IR PK TJ TM UZ,,Islamic State of Afghanistan
+AG,ATG,AC,Antigua and Barbuda,Americas,Caribbean,Saint John's,17.12,-61.85,1661,,Caribbean Sea,
+AI,AIA,AV,Anguilla,Americas,Caribbean,,18.22,-63.04,175,,Caribbean Sea,
+AL,ALB,AL,Albania,Europe,Southern Europe,Tirana,41.33,19.82,15279,GR ME MK XK,Adriatic Sea|Ionian Sea,Republic of Albania
+AM,ARM,AM,Armenia,Asia,Western Asia,Yerevan,40.18,44.51,13672,AZ GE IR TR,,Republic of Armenia
+AO,AGO,AO,Angola,Africa,Middle Africa,Luanda,-8.84,13.23,88815,CD CG NA ZM,South Atlantic Ocean,People's Republic of Angola
+AQ,ATA,AY,Antarctica,Antarctica,Antarctica,McMurdo Station,-77.73,166.87,898,,Amundsen Sea|Bellingshausen Sea|Bransfield Strait|Davis Sea|Drake Passage|Ronne Entrance|Ross Sea|Scotia Sea|South Atlantic Ocean|Southern Ocean|Weddell Sea|Wrigley Gulf,
+AR,ARG,AR,Argentina,Americas,South America,Buenos Aires,-34.6,-58.4,445445,BO BR CL PY UY,Golfo San Jorge|Golfo San Matias|Rio de la Plata|South Atlantic Ocean|Strait of Magellan,Argentine Republic
+AS,ASM,AQ,American Samoa,Oceania,Polynesia,Pago Pago,-14.28,-170.71,636,,South Pacific Ocean,
+AT,AUT,AU,Austria,Europe,Western Europe,Vienna,48.2,16.36,445075,CH CZ DE HU IT LI SI SK,,Republic of Austria
+AU,AUS,AS,Australia,Oceania,Australia and New Zealand,Canberra,-35.28,149.13,1396567,,Arafura Sea|Bass Strait|Coral Sea|Great Australian Bight|Gulf St. Vincent|Gulf of Carpentaria|Indian Ocean|Joseph Bonaparte Gulf|South Pacific Ocean|Tasman Sea|Timor Sea|Torres Strait,Commonwealth of Australia
+AW,ABW,AA,Aruba,Americas,Caribbean,Oranjestad,12.53,-70.03,3056,,Caribbean Sea,
+AX,ALA,,Aland Islands,Europe,Northern Europe,Mariehamn,60.1,19.95,1563,,Gulf of Bothnia,Aland
+AZ,AZE,AJ,Azerbaijan,Asia,Western Asia,Baku,40.4,49.86,48047,AM GE IR RU TR,Caspian Sea,Republic of Azerbaijan
+BA,BIH,BK,Bosnia and Herzegovina,Europe,Southern Europe,Sarajevo,43.85,18.38,20164,HR ME RS,Adriatic Sea,
+BB,BRB,BB,Barbados,Americas,Caribbean,Bridgetown,13.1,-59.62,5209,,Caribbean Sea,
+BD,BGD,BG,Bangladesh,Asia,Southern Asia,Dhaka,23.73,90.41,302571,IN MM,Bay of Bengal,People's Republic of Bangladesh
+BE,BEL,BE,Belgium,Europe,Western Europe,Brussels,50.84,4.33,533097,DE FR LU NL,North Sea,Kingdom of Belgium
+BF,BFA,UV,Burkina Faso,Africa,Western Africa,Ouagadougou,12.37,-1.53,15990,BJ CI GH ML NE TG,,
+BG,BGR,BU,Bulgaria,Europe,Eastern Europe,Sofia,42.69,23.31,68558,GR MK RO RS TR,Black Sea,Republic of Bulgaria
+BH,BHR,BA,Bahrain,Asia,Western Asia,Manama,26.24,50.58,38574,,Persian Gulf,Kingdom of Bahrain
+BI,BDI,BY,Burundi,Africa,Eastern Africa,Bujumbura,-3.38,29.36,3012,CD RW TZ,,Republic of Burundi
+BJ,BEN,BN,Benin,Africa,Western Africa,Porto-Novo,6.48,2.62,14390,BF NE NG TG,Bight of Benin,Republic of Benin
+BL,BLM,TB,Saint-Barthelemy,Americas,Caribbean,,17.91,-62.83,255,,Caribbean Sea,Saint Barthelemy
+BM,BMU,BD,Bermuda,Americas,Northern America,Hamilton,32.29,-64.78,7484,,Sargasso Sea,The Bermudas or Somers Isles
+BN,BRN,BX,Brunei Darussalam,Asia,South-Eastern Asia,Bandar Seri Begawan,4.88,114.93,13469,MY,South China Sea,Brunei|Negara Brunei Darussalam
+BO,BOL,BL,Bolivia,Americas,South America,La Paz,-16.5,-68.15,40895,AR BR CL PE PY,,Plurinational State of Bolivia
+BQ,BES,,Caribbean Netherlands,Americas,Caribbean,,12.17,-68.25,1359,,Caribbean Sea,"Bonaire, Sint Eustatius, and Saba|Netherlands"
+BR,BRA,BR,Brazil,Americas,South America,Brasilia,-15.78,-47.92,1839758,AR BO CO GF GY PE PY SR UY VE,Canal Perigoso|Canal do Norte|Canal do Sul|North Atlantic Ocean|South Atlantic Ocean,Federative Republic of Brazil
+BS,BHS,BF,Bahamas,Americas,Caribbean,Nassau,25.08,-77.35,13578,,North Atlantic Ocean,Commonwealth of the Bahamas|The Bahamas
+BT,BTN,BT,Bhutan,Asia,Southern Asia,Thimphu,27.47,89.64,2530,CN IN,,Kingdom of Bhutan
+BV,BVT,BV,Bouvet Island,Antarctica,Antarctica,,-54.43,3.41,0,,South Atlantic Ocean,Norway
+BW,BWA,BC,Botswana,Africa,Southern Africa,Gaborone,-24.65,25.91,18340,NA ZA ZM ZW,,Republic of Botswana
+BY,BLR,BO,Belarus,Europe,Eastern Europe,Minsk,53.9,27.56,63080,LT LV PL RU UA,,Republic of Belarus
+BZ,BLZ,BH,Belize,Americas,Central America,Belmopan,17.25,-88.77,1879,GT MX,Caribbean Sea,
+CA,CAN,CA,Canada,Americas,Northern America,Ottawa,45.42,-75.7,1736425,US,Amundsen Gulf|Arctic Ocean|Baffin Bay|Bay of Fundy|Beaufort Sea|Davis Strait|Dixon Entrance|Fury and Hecla Strait|Goldsmith Channel|Gulf of Boothia|Gulf of Maine|Gulf of Saint Lawrence|Hall Basin|Hecate Strait|Hudson Bay|Hudson Strait|Kennedy Channel|Labrador Sea|Liddon Gulf|Lincoln Sea|M'Clure Strait|North Atlantic Ocean|North Pacific Ocean|Prince of Wales Strait|Queen Charlotte Strait|Robeson Channel|Saint Lawrence River|Salish Sea|Strait of Belle Isle|The North Western Passages,
+CC,CCK,CK,Cocos Islands,Asia,South-Eastern Asia,,-12.18,96.92,7,,Indian Ocean,Cocos|Indian Ocean Territories|Territory of Cocos (Keeling) Islands
+CD,COD,CG,DR Congo,Africa,Middle Africa,Kinshasa,-4.33,15.31,50400,AO BI CF CG RW SS TZ UG ZM,South Atlantic Ocean,Democratic Republic of the Congo
+CF,CAF,CT,Central African Republic,Africa,Middle Africa,Bangui,4.37,18.56,2220,CD CG CM SD SS TD,,
+CG,COG,CF,Congo Republic,Africa,Middle Africa,Brazzaville,-4.26,15.28,12267,AO CD CF CM GA,South Atlantic Ocean,Republic of the Congo
+CH,CHE,SZ,Switzerland,Europe,Western Europe,Bern,46.92,7.47,703082,AT DE FR IT LI,,Swiss Confederation
+CI,CIV,IV,Ivory Coast,Africa,Western Africa,Yamoussoukro,6.82,-5.28,58539,BF GH GN LR ML,Gulf of Guinea|North Atlantic Ocean,Cote d'Ivoire|Republic of Ivory Coast
+CK,COK,CW,Cook Islands,Oceania,Polynesia,Avarua,-21.2,-159.79,244,,South Pacific Ocean,
+CL,CHL,CI,Chile,Americas,South America,Santiago,-33.45,-70.67,282318,AR BO PE,Drake Passage|Golfo Corcovado|Golfo de Penas|South Atlantic Ocean|South Pacific Ocean|Strait of Magellan,Republic of Chile
+CM,CMR,CM,Cameroon,Africa,Middle Africa,Yaounde,3.87,11.51,39007,CF CG GA GQ NG TD,Bight of Biafra|Gulf of Guinea,Republic of Cameroon
+CN,CHN,CH,China,Asia,Eastern Asia,Beijing,39.93,116.39,14342903,AF BT HK IN KG KP KZ LA MM MN MO NP PK RU TJ VN,Bohai Sea|East China Sea|Gulf of Tonkin|Qiongzhou Strait|South China Sea|Yellow Sea,People's Republic of China
+CO,COL,CO,Colombia,Americas,South America,Bogota,4.6,-74.09,323615,BR EC PA PE VE,Caribbean Sea|Golfo de Uraba|North Pacific Ocean,Republic of Colombia
+CR,CRI,CS,Costa Rica,Americas,Central America,San Jose,9.94,-84.09,61801,NI PA,Caribbean Sea|North Pacific Ocean,Republic of Costa Rica
+CU,CUB,CU,Cuba,Americas,Caribbean,Havana,23.13,-82.37,100023,,Caribbean Sea|Gulf of Mexico|North Atlantic Ocean,Republic of Cuba
+CV,CPV,CV,Cape Verde,Africa,Western Africa,Praia,14.92,-23.52,1981,,North Atlantic Ocean,Cabo Verde|Republic of Cabo Verde
+CW,CUW,NT,Curacao,Americas,Caribbean,Willemstad,12.2,-69.02,3101,,Caribbean Sea,
+CX,CXR,KT,Christmas Island,Asia,South-Eastern Asia,,-10.5,105.65,27,,Indian Ocean,Indian Ocean Territories|Territory of Christmas Island
+CY,CYP,CY,Cyprus,Asia,Western Asia,Nicosia,35.17,33.37,24948,,Mediterranean Sea,Republic of Cyprus
+CZ,CZE,EZ,Czechia,Europe,Eastern Europe,Prague,50.09,14.46,250680,AT DE PL SK,,Czech Republic
+DE,DEU,GM,Germany,Europe,Western Europe,Berlin,52.52,13.4,3861123,AT BE CH CZ DK FR LU NL PL,Baltic Sea|North Sea,Federal Republic of Germany
+DJ,DJI,DJ,Djibouti,Africa,Eastern Africa,Djibouti,11.6,43.15,3324,ER ET SO,Gulf of Aden|Red Sea,Republic of Djibouti
+DK,DNK,DA,Denmark,Europe,Northern Europe,Copenhagen,55.68,12.56,350104,DE,Baltic Sea|Kattegat|North Sea,Kingdom of Denmark
+DM,DMA,DO,Dominica,Americas,Caribbean,Roseau,15.3,-61.39,582,,Caribbean Sea,Commonwealth of Dominica
+DO,DOM,DR,Dominican Republic,Americas,Caribbean,Santo Domingo,18.47,-69.9,88941,HT,Caribbean Sea|North Atlantic Ocean,
+DZ,DZA,AG,Algeria,Africa,Northern Africa,Algiers,36.77,3.05,171091,EH LY MA ML MR NE TN,Alboran Sea|Mediterranean Sea,People's Democratic Republic of Algeria
+EC,ECU,EC,Ecuador,Americas,South America,Quito,-0.21,-78.5,107435,CO PE,Golfo de Guayaquil|North Pacific Ocean|South Pacific Ocean,Republic of Ecuador
+EE,EST,EN,Estonia,Europe,Northern Europe,Tallinn,59.43,24.73,31471,LV RU,Baltic Sea|Gulf of Finland|Gulf of Riga,Republic of Estonia
+EG,EGY,EG,Egypt,Africa,Northern Africa,Cairo,30.05,31.25,303092,IL LY PS SD,Gulf of Aqaba|Gulf of Suez|Mediterranean Sea|Red Sea,Arab Republic of Egypt
+EH,ESH,WI,Western Sahara,Africa,Northern Africa,Bir Lehlou,26.12,-9.65,907,DZ MA MR,North Atlantic Ocean,Sahrawi Arab Democratic Republic
+ER,ERI,ER,Eritrea,Africa,Eastern Africa,Asmara,15.33,38.93,2065,DJ ET SD,Red Sea,State of Eritrea
+ES,ESP,SP,Spain,Europe,Southern Europe,Madrid,40.4,-3.69,1393490,AD FR GI MA PT,Alboran Sea|Balearic Sea|Bay of Biscay|Golfe du Lion|Mediterranean Sea|North Atlantic Ocean,Kingdom of Spain
+ET,ETH,ET,Ethiopia,Africa,Eastern Africa,Addis Ababa,9.04,38.7,95912,DJ ER KE SD SO SS,,Federal Democratic Republic of Ethiopia
+FI,FIN,FI,Finland,Europe,Northern Europe,Helsinki,60.18,24.93,269296,NO RU SE,Baltic Sea|Gulf of Bothnia|Gulf of Finland,Republic of Finland
+FJ,FJI,FJ,Fiji,Oceania,Melanesia,Suva,-18.13,178.44,5496,,South Pacific Ocean,Republic of Fiji
+FK,FLK,FK,Falkland Islands / Malvinas,Americas,South America,Stanley,-51.7,-57.85,282,,South Atlantic Ocean,Falkland Islands
+FM,FSM,FM,Micronesia,Oceania,Micronesia,Palikir,6.92,158.15,401,,North Pacific Ocean|Philippine Sea,Federated States of Micronesia
+FO,FRO,FO,Faeroe Islands,Europe,Northern Europe,Torshavn,62.03,-6.82,3116,,North Atlantic Ocean|Norwegian Sea,Faroe Islands|Foroyar Is. (Faeroe Is.)
+FR,FRA,FR,France,Europe,Western Europe,Paris,48.87,2.33,2715518,AD BE CH DE ES IT LU MC,Bay of Biscay|English Channel|Golfe du Lion|Ligurian Sea|Mediterranean Sea|North Sea|Tyrrhenian Sea,French Republic
+GA,GAB,GB,Gabon,Africa,Middle Africa,Libreville,0.39,9.46,16874,CG CM GQ,Gulf of Guinea|South Atlantic Ocean,Gabonese Republic
+GB,GBR,UK,United Kingdom,Europe,Northern Europe,London,51.5,-0.12,2829108,IE,Bristol Channel|English Channel|Irish Sea|North Atlantic Ocean|North Sea|Norwegian Sea,United Kingdom of Great Britain and Northern Ireland
+GD,GRD,GJ,Grenada,Americas,Caribbean,Saint George's,12.05,-61.74,1210,,Caribbean Sea,
+GE,GEO,GG,Georgia,Asia,Western Asia,Tbilisi,41.73,44.79,17477,AM AZ RU TR,Black Sea,
+GF,GUF,FG,French Guiana,Americas,South America,Cayenne,4.93,-52.33,1874,BR SR,North Atlantic Ocean,Department of Guiana|France
+GG,GGY,GK,Guernsey,Europe,Northern Europe,,49.47,-2.57,3465,,English Channel,Bailiwick of Guernsey
+GH,GHA,GH,Ghana,Africa,Western Africa,Accra,5.55,-0.22,66983,BF CI TG,Bight of Benin|Gulf of Guinea,Republic of Ghana
+GI,GIB,GI,Gibraltar,Europe,Southern Europe,Gibraltar,36.13,-5.38,2044,ES,Alboran Sea,
+GL,GRL,GL,Greenland,Americas,Northern America,Nuuk,64.2,-51.73,3051,,Arctic Ocean|Baffin Bay|Davis Strait|Denmark Strait|Greenland Sea|Hall Basin|Kennedy Channel|Labrador Sea|Lincoln Sea|North Atlantic Ocean|Robeson Channel,
+GM,GMB,GA,Gambia,Africa,Western Africa,Banjul,13.45,-16.59,1826,SN,North Atlantic Ocean,Republic of the Gambia|The Gambia
+GN,GIN,GV,Guinea,Africa,Western Africa,Conakry,9.53,-13.68,12296,CI GW LR ML SL SN,North Atlantic Ocean,Republic of Guinea
+GP,GLP,GP,Guadeloupe,Americas,Caribbean,Pointe-a-Pitre,16.24,-61.53,4245,,Caribbean Sea,Department of Guadeloupe|France
+GQ,GNQ,EK,Equatorial Guinea,Africa,Middle Africa,Malabo,3.75,8.78,11026,CM GA,Bight of Biafra|Gulf of Guinea|South Atlantic Ocean,Republic of Equatorial Guinea
+GR,GRC,GR,Greece,Europe,Southern Europe,Athens,37.99,23.73,209852,AL BG MK TR,Adriatic Sea|Aegean Sea|Ionian Sea|Mediterranean Sea,Hellenic Republic
+GS,SGS,SX,South Georgia and the Islands,Americas,Seven seas (open ocean),Grytviken,-54.28,-36.51,0,,South Atlantic Ocean,South Georgia and the South Sandwich Islands
+GT,GTM,GT,Guatemala,Americas,Central America,Guatemala City,14.62,-90.53,76710,BZ HN MX SV,Caribbean Sea|North Pacific Ocean,Republic of Guatemala
+GU,GUM,GQ,Guam,Oceania,Micronesia,Hagatna,13.47,144.75,5920,,Philippine Sea,Territory of Guam
+GW,GNB,PU,Guinea-Bissau,Africa,Western Africa,Bissau,11.87,-15.6,1339,GN SN,North Atlantic Ocean,Republic of Guinea-Bissau
+GY,GUY,GY,Guyana,Americas,South America,Georgetown,6.8,-58.17,5173,BR SR VE,North Atlantic Ocean,Co-operative Republic of Guyana
+HK,HKG,HK,Hong Kong,Asia,Eastern Asia,Hong Kong,22.31,114.18,365711,CN,South China Sea,"Hong Kong S.A.R.|Hong Kong Special Administrative Region, PRC"
+HM,HMD,HM,Heard I. and McDonald Islands,Africa,Seven seas (open ocean),,-53.08,73.52,0,,Indian Ocean,Heard Island and McDonald Islands|Territory of Heard Island and McDonald Islands
+HN,HND,HO,Honduras,Americas,Central America,Tegucigalpa,14.1,-87.22,25095,GT NI SV,Caribbean Sea|North Pacific Ocean,Republic of Honduras
+HR,HRV,HR,Croatia,Europe,Southern Europe,Zagreb,45.8,16.0,60752,BA HU ME RS SI,Adriatic Sea,Republic of Croatia
+HT,HTI,HA,Haiti,Americas,Caribbean,Port-au-Prince,18.54,-72.34,14332,DO,Caribbean Sea|North Atlantic Ocean,Republic of Haiti
+HU,HUN,HU,Hungary,Europe,Eastern Europe,Budapest,47.5,19.08,163469,AT HR RO RS SI SK UA,,Republic of Hungary
+ID,IDN,ID,Indonesia,Asia,South-Eastern Asia,Jakarta,-6.17,106.83,1119190,MY PG TL,Andaman Sea|Arafura Sea|Bali Sea|Banda Sea|Bay of Bengal|Celebes Sea|Ceram Sea|Flores Sea|Gulf of Buli|Gulf of Kau|Gulf of Tomini|Halmahera Sea|Indian Ocean|Java Sea|Makassar Strait|Molucca Sea|North Pacific Ocean|Philippine Sea|Savu Sea|Selat Bali|Selat Dampier|South China Sea|South Pacific Ocean|Timor Sea,Republic of Indonesia
+IE,IRL,EI,Ireland,Europe,Northern Europe,Dublin,53.34,-6.25,388698,GB,Irish Sea|North Atlantic Ocean,
+IL,ISR,IS,Israel,Asia,Western Asia,Jerusalem,31.78,35.21,394652,EG JO LB PS SY,Gulf of Aqaba|Mediterranean Sea,State of Israel
+IM,IMN,IM,Isle of Man,Europe,Northern Europe,Douglas,54.15,-4.48,7491,,Irish Sea,
+IN,IND,IN,India,Asia,Southern Asia,New Delhi,28.6,77.2,2868929,BD BT CN MM NP PK,Andaman Sea|Arabian Sea|Bay of Bengal|Gulf of Khambhat|Gulf of Kutch|Gulf of Mannar|Laccadive Sea|Palk Strait,Republic of India
+IO,IOT,IO,British Indian Ocean Territory,Africa,Seven seas (open ocean),,-6.19,71.35,120,,Indian Ocean,
+IQ,IRQ,IZ,Iraq,Asia,Western Asia,Baghdad,33.34,44.39,234094,IR JO KW SA SY TR,Persian Gulf,Republic of Iraq
+IR,IRN,IR,Iran,Asia,Southern Asia,Tehran,35.67,51.42,453996,AF AM AZ IQ PK TM TR,Arabian Sea|Caspian Sea|Gulf of Oman|Persian Gulf,Islamic Republic of Iran
+IS,ISL,IC,Iceland,Europe,Northern Europe,Reykjavik,64.15,-21.95,24188,,Denmark Strait|Greenland Sea|North Atlantic Ocean|Norwegian Sea,Republic of Iceland
+IT,ITA,IT,Italy,Europe,Southern Europe,Rome,41.9,12.48,2003576,AT CH FR SI SM VA,Adriatic Sea|Ionian Sea|Ligurian Sea|Mediterranean Sea|Tyrrhenian Sea,Italian Republic
+JE,JEY,JE,Jersey,Europe,Northern Europe,,49.22,-2.12,5080,,English Channel,Bailiwick of Jersey
+JM,JAM,JM,Jamaica,Americas,Caribbean,Kingston,17.98,-76.77,16458,,Caribbean Sea,
+JO,JOR,JO,Jordan,Asia,Western Asia,Amman,31.95,35.93,44502,IL IQ PS SA SY,Gulf of Aqaba,Hashemite Kingdom of Jordan
+JP,JPN,JA,Japan,Asia,Eastern Asia,Tokyo,35.69,139.75,5081769,,East China Sea|La Perouse Strait|North Pacific Ocean|Philippine Sea|Sea of Japan|Sea of Okhotsk|Seto Inland Sea|Tsugaru Strait,
+KE,KEN,KE,Kenya,Africa,Eastern Africa,Nairobi,-1.28,36.81,95503,ET SO SS TZ UG,Indian Ocean,Republic of Kenya
+KG,KGZ,KG,Kyrgyzstan,Asia,Central Asia,Bishkek,42.88,74.58,8454,CN KZ TJ UZ,,Kyrgyz Republic
+KH,KHM,CB,Cambodia,Asia,South-Eastern Asia,Phnom Penh,11.55,104.91,27089,LA TH VN,Gulf of Thailand,Kingdom of Cambodia
+KI,KIR,KR,Kiribati,Oceania,Micronesia,Tarawa,1.34,173.02,194,,North Pacific Ocean|South Pacific Ocean,Republic of Kiribati
+KM,COM,CN,Comoros,Africa,Eastern Africa,Moroni,-11.7,43.24,1165,,Mozambique Channel,Union of the Comoros
+KN,KNA,SC,Saint Kitts and Nevis,Americas,Caribbean,Basseterre,17.3,-62.72,1053,,Caribbean Sea,Federation of Saint Kitts and Nevis
+KP,PRK,KN,North Korea,Asia,Eastern Asia,Pyongyang,39.02,125.75,40000,CN KR RU,Sea of Japan|Yellow Sea,Dem. Rep. Korea|Democratic People's Republic of Korea
+KR,KOR,KS,South Korea,Asia,Eastern Asia,Seoul,37.57,127.0,1646739,KP,East China Sea|Sea of Japan|Yellow Sea,Republic of Korea
+KW,KWT,KU,Kuwait,Asia,Western Asia,Kuwait City,29.37,47.98,134628,IQ SA,Persian Gulf,State of Kuwait
+KY,CYM,CJ,Cayman Islands,Americas,Caribbean,George Town,19.28,-81.33,5517,,Caribbean Sea,
+KZ,KAZ,KZ,Kazakhstan,Asia,Central Asia,Astana,51.18,71.43,181665,CN KG RU TM UZ,Caspian Sea,Republic of Kazakhstan
+LA,LAO,LA,Lao PDR,Asia,South-Eastern Asia,Vientiane,17.97,102.6,18173,CN KH MM TH VN,,Lao People's Democratic Republic|Laos
+LB,LBN,LE,Lebanon,Asia,Western Asia,Beirut,33.87,35.51,51991,IL SY,Mediterranean Sea,Lebanese Republic
+LC,LCA,ST,Saint Lucia,Americas,Caribbean,Castries,14.0,-61.0,2122,,Caribbean Sea,
+LI,LIE,LS,Liechtenstein,Europe,Western Europe,Vaduz,47.13,9.52,6876,AT CH,,Principality of Liechtenstein
+LK,LKA,CE,Sri Lanka,Asia,Southern Asia,Colombo,6.93,79.86,84008,,Bay of Bengal|Gulf of Mannar|Indian Ocean|Laccadive Sea|Palk Strait,Democratic Socialist Republic of Sri Lanka
+LR,LBR,LI,Liberia,Africa,Western Africa,Monrovia,6.31,-10.8,3070,CI GN SL,Gulf of Guinea|North Atlantic Ocean,Republic of Liberia
+LS,LSO,LT,Lesotho,Africa,Southern Africa,Maseru,-29.32,27.48,2376,ZA,,Kingdom of Lesotho
+LT,LTU,LH,Lithuania,Europe,Northern Europe,Vilnius,54.68,25.32,54627,BY LV PL RU,Baltic Sea,Republic of Lithuania
+LU,LUX,LU,Luxembourg,Europe,Western Europe,Luxembourg,49.61,6.13,71104,BE DE FR,,Grand Duchy of Luxembourg
+LV,LVA,LG,Latvia,Europe,Northern Europe,Riga,56.95,24.1,34102,BY EE LT RU,Baltic Sea|Gulf of Riga,Republic of Latvia
+LY,LBY,LY,Libya,Africa,Northern Africa,Tripoli,32.89,13.18,52091,DZ EG NE SD TD TN,Gulf of Sidra|Mediterranean Sea,
+MA,MAR,MO,Morocco,Africa,Northern Africa,Rabat,34.03,-6.84,119700,DZ EH ES,Alboran Sea|North Atlantic Ocean,Kingdom of Morocco
+MC,MCO,MN,Monaco,Europe,Western Europe,Monaco,43.74,7.41,7188,FR,Mediterranean Sea,Principality of Monaco
+MD,MDA,MD,Moldova,Europe,Eastern Europe,Chisinau,47.01,28.86,11968,RO UA,,Republic of Moldova
+ME,MNE,MJ,Montenegro,Europe,Southern Europe,Podgorica,42.47,19.27,5542,AL BA HR RS XK,Adriatic Sea,
+MF,MAF,RN,Saint Martin,Americas,Caribbean,,18.08,-63.06,562,SX,Caribbean Sea,Saint-Martin|Saint-Martin (French part)
+MG,MDG,MA,Madagascar,Africa,Eastern Africa,Antananarivo,-18.91,47.51,14114,,Indian Ocean|Mozambique Channel,Republic of Madagascar
+MH,MHL,RM,Marshall Islands,Oceania,Micronesia,Majuro,7.1,171.38,221,,North Pacific Ocean,Republic of the Marshall Islands
+MK,MKD,MK,North Macedonia,Europe,Southern Europe,Skopje,42.0,21.43,12547,AL BG GR RS XK,,Republic of North Macedonia
+ML,MLI,ML,Mali,Africa,Western Africa,Bamako,12.65,-8.0,17279,BF CI DZ GN MR NE SN,,Republic of Mali
+MM,MMR,BM,Myanmar,Asia,South-Eastern Asia,Naypyidaw,19.77,96.12,76085,BD CN IN LA TH,Andaman Sea|Bay of Bengal|Gulf of Martaban,Republic of the Union of Myanmar
+MN,MNG,MG,Mongolia,Asia,Eastern Asia,Ulaanbaatar,47.92,106.91,13996,CN RU,,
+MO,MAC,MC,Macau,Asia,Eastern Asia,Macau,22.2,113.55,53859,CN,South China Sea,"Macao|Macao S.A.R|Macao Special Administrative Region, PRC"
+MP,MNP,CQ,Northern Mariana Islands,Oceania,Micronesia,Capitol Hill,15.21,145.75,1323,,Philippine Sea,Commonwealth of the Northern Mariana Islands
+MQ,MTQ,MB,Martinique,Americas,Caribbean,Fort-de-France,14.61,-61.08,7391,,Caribbean Sea,Department of Martinique|France
+MR,MRT,MR,Mauritania,Africa,Western Africa,Nouakchott,18.09,-15.98,7600,DZ EH ML SN,North Atlantic Ocean,Islamic Republic of Mauritania
+MS,MSR,MH,Montserrat,Americas,Caribbean,,16.75,-62.19,44,,Caribbean Sea,
+MT,MLT,MT,Malta,Europe,Southern Europe,Valletta,35.9,14.51,14989,,Mediterranean Sea,Republic of Malta
+MU,MUS,MP,Mauritius,Africa,Eastern Africa,Port Louis,-20.17,57.5,14048,,Indian Ocean,Republic of Mauritius
+MV,MDV,MV,Maldives,Asia,Southern Asia,Male,4.17,73.5,5642,,Arabian Sea|Indian Ocean|Laccadive Sea,Republic of Maldives
+MW,MWI,MI,Malawi,Africa,Eastern Africa,Lilongwe,-13.98,33.78,7666,MZ TZ ZM,,Republic of Malawi
+MX,MEX,MX,Mexico,Americas,Central America,Mexico City,19.44,-99.13,1268870,BZ GT US,Caribbean Sea|Golfo de Tehuantepec|Gulf of California|Gulf of Mexico|North Pacific Ocean,United Mexican States
+MY,MYS,MY,Malaysia,Asia,South-Eastern Asia,Kuala Lumpur,3.17,101.7,364681,BN ID TH,Celebes Sea|Gulf of Thailand|South China Sea|Sulu Sea,
+MZ,MOZ,MZ,Mozambique,Africa,Eastern Africa,Maputo,-25.95,32.59,15291,MW SZ TZ ZA ZM ZW,Indian Ocean|Mozambique Channel,Republic of Mozambique
+NA,NAM,WA,Namibia,Africa,Southern Africa,Windhoek,-22.57,17.08,12366,AO BW ZA ZM,South Atlantic Ocean,Republic of Namibia
+NC,NCL,NC,New Caledonia,Oceania,Melanesia,Noumea,-22.26,166.44,10770,,Coral Sea|South Pacific Ocean,
+NE,NER,NG,Niger,Africa,Western Africa,Niamey,13.52,2.11,12911,BF BJ DZ LY ML NG TD,,Republic of Niger
+NF,NFK,NF,Norfolk Island,Oceania,Australia and New Zealand,,-29.04,167.96,32,,South Pacific Ocean,Territory of Norfolk Island
+NG,NGA,NI,Nigeria,Africa,Western Africa,Abuja,9.09,7.53,448120,BJ CM NE TD,Bight of Benin|Bight of Biafra|Gulf of Guinea,Federal Republic of Nigeria
+NI,NIC,NU,Nicaragua,Americas,Central America,Managua,12.15,-86.27,12520,CR HN,Caribbean Sea|North Pacific Ocean,Republic of Nicaragua
+NL,NLD,NL,Netherlands,Europe,Western Europe,Amsterdam,52.35,4.91,907050,BE DE,North Sea,Kingdom of the Netherlands
+NO,NOR,NO,Norway,Europe,Northern Europe,Oslo,59.92,10.75,403336,FI RU SE,Barents Sea|Greenland Sea|North Sea|Norwegian Sea,Kingdom of Norway
+NP,NPL,NP,Nepal,Asia,Southern Asia,Kathmandu,27.72,85.31,30641,CN IN,,
+NR,NRU,NR,Nauru,Oceania,Micronesia,,-0.52,166.93,118,,South Pacific Ocean,Republic of Nauru
+NU,NIU,NE,Niue,Oceania,Polynesia,,-19.06,-169.86,10,,South Pacific Ocean,
+NZ,NZL,NZ,New Zealand,Oceania,Australia and New Zealand,Wellington,-41.3,174.78,206928,,Cook Strait|Indian Ocean|South Pacific Ocean|Tasman Sea,
+OM,OMN,MU,Oman,Asia,Western Asia,Muscat,23.61,58.59,76331,AE SA YE,Arabian Sea|Gulf of Masira|Gulf of Oman|Persian Gulf,Sultanate of Oman
+PA,PAN,PM,Panama,Americas,Central America,Panama City,8.97,-79.53,66800,CO CR,Caribbean Sea|Gulf of Panama|North Pacific Ocean,Republic of Panama
+PE,PER,PE,Peru,Americas,South America,Lima,-12.05,-77.05,226848,BO BR CL CO EC,Golfo de Guayaquil|South Pacific Ocean,Republic of Peru
+PF,PYF,FP,French Polynesia,Oceania,Polynesia,Papeete,-17.53,-149.57,5490,,South Pacific Ocean,
+PG,PNG,PP,Papua New Guinea,Oceania,Melanesia,Port Moresby,-9.46,147.19,24829,ID,Arafura Sea|Bismarck Sea|Coral Sea|Gulf of Papua|Solomon Sea|South Pacific Ocean|Torres Strait,Independent State of Papua New Guinea
+PH,PHL,RP,Philippines,Asia,South-Eastern Asia,Manila,14.61,120.98,376795,,Bohol Sea|Celebes Sea|Davao Gulf|Leyte Gulf|Philippine Sea|Ragay Gulf|Samar Sea|Sibuyan Sea|South China Sea|Sulu Sea|Surigao Strait|Visayan Sea,Republic of the Philippines
+PK,PAK,PK,Pakistan,Asia,Southern Asia,Islamabad,33.7,73.16,278221,AF CN IN IR,Arabian Sea,Islamic Republic of Pakistan
+PL,POL,PL,Poland,Europe,Eastern Europe,Warsaw,52.25,21.0,595858,BY CZ DE LT RU SK UA,Baltic Sea,Republic of Poland
+PM,SPM,SB,Saint Pierre and Miquelon,Americas,Northern America,,46.78,-56.19,215,,Gulf of Saint Lawrence|North Atlantic Ocean,
+PN,PCN,PC,Pitcairn Islands,Oceania,Polynesia,,-24.37,-128.32,0,,South Pacific Ocean,"Pitcairn, Henderson, Ducie and Oeno Islands"
+PR,PRI,RQ,Puerto Rico,Americas,Caribbean,San Juan,18.44,-66.13,104988,,Caribbean Sea|North Atlantic Ocean,Commonwealth of Puerto Rico
+PS,PSE,GZ,Palestinian Territories,Asia,Western Asia,Ramallah,31.9,35.21,16276,EG IL JO,Mediterranean Sea,Palestine|West Bank and Gaza
+PT,PRT,PO,Portugal,Europe,Southern Europe,Lisbon,38.72,-9.15,238785,ES,North Atlantic Ocean,Portuguese Republic
+PW,PLW,PS,Palau,Oceania,Micronesia,Melekeok,7.49,134.63,268,,North Pacific Ocean|Philippine Sea,Republic of Palau
+PY,PRY,PA,Paraguay,Americas,South America,Asuncion,-25.29,-57.64,38145,AR BO BR,,Republic of Paraguay
+QA,QAT,QA,Qatar,Asia,Western Asia,Doha,25.29,51.53,175837,SA,Persian Gulf,State of Qatar
+RE,REU,RE,Reunion,Africa,Eastern Africa,St.-Denis,-20.88,55.45,5254,,Indian Ocean,Department of Reunion|France
+RO,ROU,RO,Romania,Europe,Eastern Europe,Bucharest,44.44,26.1,250077,BG HU MD RS UA,Black Sea,
+RS,SRB,RI,Serbia,Europe,Southern Europe,Belgrade,44.82,20.47,51475,BA BG HR HU ME MK RO XK,,Republic of Serbia
+RU,RUS,RS,Russian Federation,Europe,Eastern Europe,Moscow,55.75,37.61,1699876,AZ BY CN EE FI GE KP KZ LT LV MN NO PL UA,Arctic Ocean|Baltic Sea|Barents Sea|Bering Sea|Black Sea|Caspian Sea|Chukchi Sea|Dmitriy Laptev Strait|East Siberian Sea|Gulf of Anadyr'|Gulf of Finland|Gulf of Kamchatka|Gulf of Ob|Gulf of Olen‘k|Gulf of Sakhalin|Gulf of Yana|Kara Sea|Karaginskiy Gulf|Karskiye Strait|Khatanga Gulf|Kronotskiy Gulf|La Perouse Strait|Laptev Sea|Matochkin Shar Strait|North Pacific Ocean|Sea of Azov|Sea of Japan|Sea of Okhotsk|Shelikhova Gulf|Tatar Strait|Vil'kitskogo Strait|White Sea|Yenisey Gulf,Russia
+RW,RWA,RW,Rwanda,Africa,Eastern Africa,Kigali,-1.95,30.06,10354,BI CD TZ UG,,Republic of Rwanda
+SA,SAU,SA,Saudi Arabia,Asia,Western Asia,Riyadh,24.64,46.77,792966,AE IQ JO KW OM QA YE,Gulf of Aqaba|Persian Gulf|Red Sea,Kingdom of Saudi Arabia
+SB,SLB,BP,Solomon Islands,Oceania,Melanesia,Honiara,-9.44,159.95,1589,,Coral Sea|Solomon Sea|South Pacific Ocean,
+SC,SYC,SE,Seychelles,Africa,Eastern Africa,Victoria,-4.62,55.45,1703,,Indian Ocean,Republic of Seychelles
+SD,SDN,SU,Sudan,Africa,Northern Africa,Khartoum,15.59,32.53,30513,CF EG ER ET LY SS TD,Red Sea,Republic of the Sudan
+SE,SWE,SW,Sweden,Europe,Northern Europe,Stockholm,59.35,18.1,530883,FI NO,Baltic Sea|Gulf of Bothnia|Kattegat,Kingdom of Sweden
+SG,SGP,SN,Singapore,Asia,South-Eastern Asia,Singapore,1.29,103.85,372062,,,Republic of Singapore
+SH,SHN,SH,Saint Helena,Africa,Western Africa,,-37.1,-12.27,31,,South Atlantic Ocean,
+SI,SVN,SI,Slovenia,Europe,Southern Europe,Ljubljana,46.06,14.51,54174,AT HR HU IT,Adriatic Sea,Republic of Slovenia
+SJ,SJM,SV,Svalbard Islands,Europe,Northern Europe,Longyearbyen,78.22,15.55,1,,Arctic Ocean|Barents Sea|Greenland Sea|Norwegian Sea,Norway|Svalbard
+SK,SVK,LO,Slovakia,Europe,Eastern Europe,Bratislava,48.15,17.12,105079,AT CZ HU PL UA,,Slovak Republic
+SL,SLE,SL,Sierra Leone,Africa,Western Africa,Freetown,8.47,-13.24,4121,GN LR,North Atlantic Ocean,Republic of Sierra Leone
+SM,SMR,SM,San Marino,Europe,Southern Europe,San Marino,43.94,12.44,1655,IT,,Republic of San Marino
+SN,SEN,SG,Senegal,Africa,Western Africa,Dakar,14.72,-17.48,23578,GM GN GW ML MR,North Atlantic Ocean,Republic of Senegal
+SO,SOM,SO,Somalia,Africa,Eastern Africa,Mogadishu,2.07,45.36,4719,DJ ET KE,Arabian Sea|Gulf of Aden|Indian Ocean,Federal Republic of Somalia
+SR,SUR,NS,Suriname,Americas,South America,Paramaribo,5.84,-55.17,3697,BR GF GY,North Atlantic Ocean,Republic of Suriname
+SS,SSD,OD,South Sudan,Africa,Eastern Africa,Juba,4.83,31.58,11998,CD CF ET KE SD UG,,Republic of South Sudan
+ST,STP,TP,Sao Tome and Principe,Africa,Middle Africa,Sao Tome,0.33,6.73,418,,Gulf of Guinea|North Atlantic Ocean|South Atlantic Ocean,Democratic Republic of Sao Tome and Principe
+SV,SLV,ES,El Salvador,Americas,Central America,San Salvador,13.71,-89.2,27022,GT HN,North Pacific Ocean,Republic of El Salvador
+SX,SXM,NT,Sint Maarten,Americas,Caribbean,,18.04,-63.07,1185,MF,Caribbean Sea,Sint Maarten (Dutch part)
+SY,SYR,SY,Syria,Asia,Western Asia,Damascus,33.5,36.3,98830,IL IQ JO LB TR,Mediterranean Sea,Syrian Arab Republic
+SZ,SWZ,WZ,Eswatini,Africa,Southern Africa,Mbabane,-26.32,31.13,4471,MZ ZA,,Kingdom of eSwatini|eSwatini
+TC,TCA,TK,Turks and Caicos Islands,Americas,Caribbean,Grand Turk,21.47,-71.14,1197,,North Atlantic Ocean,
+TD,TCD,CD,Chad,Africa,Middle Africa,Ndjamena,12.12,15.05,11314,CF CM LY NE NG SD,,Republic of Chad
+TF,ATF,FS,French Southern and Antarctic Lands,Africa,Seven seas (open ocean),,-49.19,70.22,16,,Indian Ocean|Mozambique Channel,Territory of the French Southern and Antarctic Lands
+TG,TGO,TO,Togo,Africa,Western Africa,Lome,6.13,1.22,5490,BF BJ GH,Bight of Benin,Togolese Republic
+TH,THA,TH,Thailand,Asia,South-Eastern Asia,Bangkok,13.75,100.51,543548,KH LA MM MY,Andaman Sea|Gulf of Thailand,Kingdom of Thailand
+TJ,TJK,TI,Tajikistan,Asia,Central Asia,Dushanbe,38.56,68.77,8116,AF CN KG UZ,,Republic of Tajikistan
+TK,TKL,TL,Tokelau,Oceania,Polynesia,,-9.35,-171.19,2,,South Pacific Ocean,New Zealand
+TL,TLS,TT,Timor-Leste,Asia,South-Eastern Asia,Dili,-8.56,125.58,2017,ID,Banda Sea|Savu Sea|Timor Sea,Democratic Republic of Timor-Leste|East Timor
+TM,TKM,TX,Turkmenistan,Asia,Central Asia,Ashgabat,37.95,58.38,40761,AF IR KZ UZ,Caspian Sea,
+TN,TUN,TS,Tunisia,Africa,Northern Africa,Tunis,36.8,10.18,38796,DZ LY,Gulf of Gabes|Mediterranean Sea,Republic of Tunisia
+TO,TON,TN,Tonga,Oceania,Polynesia,Nuku'alofa,-21.14,-175.22,512,,South Pacific Ocean,Kingdom of Tonga
+TR,TUR,TU,Turkey,Asia,Western Asia,Ankara,39.93,32.86,761425,AM AZ BG GE GR IQ IR SY,Aegean Sea|Black Sea|Mediterranean Sea|Sea of Marmara,Republic of Turkey
+TT,TTO,TD,Trinidad and Tobago,Americas,Caribbean,Port-of-Spain,10.65,-61.52,24269,,Caribbean Sea,Republic of Trinidad and Tobago
+TV,TUV,TV,Tuvalu,Oceania,Polynesia,Funafuti,-8.52,179.22,47,,South Pacific Ocean,
+TW,TWN,TW,Taiwan,Asia,Eastern Asia,Taipei,25.04,121.57,1127000,,East China Sea|Philippine Sea|South China Sea,
+TZ,TZA,TZ,Tanzania,Africa,Eastern Africa,Dodoma,-6.18,35.75,63177,BI CD KE MW MZ RW UG ZM,Indian Ocean,United Republic of Tanzania
+UA,UKR,UP,Ukraine,Europe,Eastern Europe,Kyiv,50.44,30.51,153781,BY HU MD PL RO RU SK,Black Sea|Sea of Azov,
+UG,UGA,UG,Uganda,Africa,Eastern Africa,Kampala,0.32,32.58,35165,CD KE RW SS TZ,,Republic of Uganda
+US,USA,US,United States,Americas,Northern America,Washington,38.9,-77.01,21433226,CA MX,Arctic Ocean|Bay of Fundy|Beaufort Sea|Bering Sea|Caribbean Sea|Chesapeake Bay|Chukchi Sea|Dixon Entrance|Gulf of Alaska|Gulf of Maine|Gulf of Mexico|Hecate Strait|North Atlantic Ocean|North Pacific Ocean|Saint Lawrence River|Salish Sea|South Pacific Ocean,United States of America
+UY,URY,UY,Uruguay,Americas,South America,Montevideo,-34.86,-56.17,56045,AR BR,Rio de la Plata|South Atlantic Ocean,Oriental Republic of Uruguay
+UZ,UZB,UZ,Uzbekistan,Asia,Central Asia,Tashkent,41.31,69.29,57921,AF KG KZ TJ TM,,Republic of Uzbekistan
+VA,VAT,VT,Vatican City,Europe,Southern Europe,Vatican City,41.9,12.45,0,IT,,State of the Vatican City|Vatican
+VC,VCT,VC,Saint Vincent and the Grenadines,Americas,Caribbean,Kingstown,13.15,-61.21,824,,Caribbean Sea,
+VE,VEN,VE,Venezuela,Americas,South America,Caracas,10.5,-66.92,482359,BR CO GY,Caribbean Sea|North Atlantic Ocean,Bolivarian Republic of Venezuela
+VG,VGB,VI,British Virgin Islands,Americas,Caribbean,,18.42,-64.64,500,,Caribbean Sea|North Atlantic Ocean,
+VI,VIR,VQ,United States Virgin Islands,Americas,Caribbean,Christiansted,17.75,-64.75,3855,,Caribbean Sea,Virgin Islands of the United States
+VN,VNM,VM,Vietnam,Asia,South-Eastern Asia,Hanoi,21.04,105.85,261921,CN KH LA,Gulf of Thailand|Gulf of Tonkin|South China Sea,Socialist Republic of Vietnam
+VU,VUT,NH,Vanuatu,Oceania,Melanesia,Port Vila,-17.73,168.32,934,,Coral Sea|South Pacific Ocean,Republic of Vanuatu
+WF,WLF,WF,Wallis and Futuna Islands,Oceania,Polynesia,,-14.26,-178.15,60,,South Pacific Ocean,Wallis and Futuna
+WS,WSM,WS,Samoa,Oceania,Polynesia,Apia,-13.84,-171.74,852,,South Pacific Ocean,Independent State of Samoa
+XK,XKX,KV,Kosovo,Europe,Southern Europe,Pristina,42.67,21.17,7926,AL ME MK RS,,Republic of Kosovo
+YE,YEM,YM,Yemen,Asia,Western Asia,Sanaa,15.36,44.2,22581,OM SA,Arabian Sea|Gulf of Aden|Red Sea,Republic of Yemen
+YT,MYT,MF,Mayotte,Africa,Eastern Africa,Dzaoudzi,-12.79,45.28,1152,,Mozambique Channel,Department of Mayotte|France
+ZA,ZAF,SF,South Africa,Africa,Southern Africa,Pretoria,-25.7,28.23,351431,BW LS MZ NA SZ ZW,Indian Ocean|South Atlantic Ocean,Republic of South Africa
+ZM,ZMB,ZA,Zambia,Africa,Eastern Africa,Lusaka,-15.41,28.28,23309,AO BW CD MW MZ NA TZ ZW,,Republic of Zambia
+ZW,ZWE,ZI,Zimbabwe,Africa,Eastern Africa,Harare,-17.82,31.04,21440,BW MZ ZA ZM,,Republic of Zimbabwe

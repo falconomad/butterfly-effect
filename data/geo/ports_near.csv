@@ -1,0 +1,3420 @@
+country,port,port_country,km
+AD,Pasajes,ES,284
+AD,Arcachon,FR,307
+AD,La Pallice,FR,446
+AD,Sete,FR,184
+AD,Ibiza,ES,392
+AD,San Sebastian,ES,289
+AD,Santander,ES,435
+AD,Tarragona,ES,150
+AD,Bayonne,FR,258
+AD,Cannes,FR,440
+AD,La Rochelle,FR,442
+AD,Rochefort,FR,415
+AD,Toulon,FR,343
+AD,Alicante,ES,484
+AD,Bilbao,ES,372
+AD,Valencia,ES,365
+AD,Bordeaux,FR,296
+AD,Monaco,MC,477
+AD,Saint-Tropez,FR,404
+AD,Barcelona,ES,132
+AD,Palma de Mallorca,ES,334
+AD,Marseille,FR,303
+AD,Nice,FR,465
+AE,Mina Sulman Port,BH,225
+AE,Sitrah,BH,219
+AE,Qalhat,OM,383
+AE,Sohar,OM,72
+AE,Jubail,SA,352
+AE,Bandar Abbas,IR,119
+AE,Muscat,OM,251
+AE,Doha,QA,102
+AF,Gwadar,PK,478
+AG,St Thomas,VI,314
+AG,Basseterre,KN,57
+AG,Arecibo,PR,492
+AG,Ponce,PR,467
+AG,Basse-Terre,GP,110
+AG,Pointe-a-Pitre,GP,87
+AG,Plymouth,MS,29
+AG,Fort-de-France,MQ,275
+AG,Kingstown,VC,428
+AG,Philipsburg,SX,128
+AG,Bridgetown,BB,488
+AG,Roseau,DM,191
+AG,San Juan,PR,430
+AI,Saint John's,AG,173
+AI,St Thomas,VI,161
+AI,Basseterre,KN,106
+AI,Aguadilla,PR,394
+AI,Arecibo,PR,345
+AI,Mayaguez,PR,396
+AI,Ponce,PR,343
+AI,Basse-Terre,GP,282
+AI,Pointe-a-Pitre,GP,271
+AI,Plymouth,MS,189
+AI,Fort-de-France,MQ,453
+AI,Philipsburg,SX,20
+AI,Roseau,DM,368
+AI,San Juan,PR,281
+AL,Piraeus,GR,351
+AL,Sibenik,HR,324
+AL,Bagnoli,IT,434
+AL,Barletta,IT,259
+AL,Brindisi,IT,113
+AL,Crotone,IT,235
+AL,Gallipoli,IT,118
+AL,Messina,IT,403
+AL,Molfetta,IT,235
+AL,Monopoli,IT,172
+AL,Taranto,IT,178
+AL,Torre Annunziata,IT,410
+AL,Alexandroupolis,GR,409
+AL,Mali Losinj,HR,467
+AL,Catania,IT,484
+AL,Manfredonia,IT,284
+AL,Corfu,GR,10
+AL,Kavala,GR,285
+AL,Kalamata,GR,336
+AL,Patras,GR,203
+AL,Volos,GR,212
+AL,Split,HR,274
+AL,Ancona,IT,497
+AL,Bari,IT,212
+AL,Pescara,IT,417
+AL,Reggio Calabria,IT,403
+AL,Thessaloniki,GR,159
+AL,Zadar,HR,391
+AL,Katakolon,GR,242
+AL,Ischia,IT,452
+AL,Canakkale,TR,466
+AL,Gythion,GR,381
+AL,Dubrovnik,HR,111
+AM,Poti,GE,189
+AM,Tuapse,RU,488
+AM,Trabzon,TR,310
+AM,Batumi,GE,161
+AO,Pointe Noire,CG,33
+AR,Coronel,CL,173
+AR,Lota,CL,174
+AR,Talcahuano,CL,170
+AR,San Antonio,CL,148
+AR,Pelotas,BR,496
+AR,Ancud,CL,147
+AR,Castro,CL,133
+AR,Chanaral,CL,198
+AR,Puerto Natales,CL,15
+AR,Taltal,CL,188
+AR,Tocopilla,CL,320
+AR,Colonia,UY,38
+AR,Porto Alegre,BR,408
+AR,Antofagasta,CL,220
+AR,Iquique,CL,414
+AR,Puerto Montt,CL,87
+AR,Fox Bay,FK,395
+AR,Montevideo,UY,102
+AR,Punta Arenas,CL,130
+AR,Valdivia,CL,124
+AR,Valparaiso,CL,141
+AS,Apia,WS,114
+AT,Bakar,HR,120
+AT,Rovinj,HR,157
+AT,Sibenik,HR,313
+AT,Imperia,IT,367
+AT,La Spezia,IT,307
+AT,Monfalcone,IT,82
+AT,Pesaro,IT,294
+AT,Ravenna,IT,243
+AT,Calvi,FR,487
+AT,Mali Losinj,HR,205
+AT,Cannes,FR,437
+AT,Pula,HR,176
+AT,Rijeka,HR,117
+AT,Split,HR,351
+AT,Ancona,IT,318
+AT,Pescara,IT,435
+AT,Bastia,FR,464
+AT,Zadar,HR,257
+AT,Trieste,IT,93
+AT,Monaco,MC,404
+AT,Saint-Tropez,FR,480
+AT,Livorno,IT,359
+AT,Szczecin,PL,492
+AT,Nice,FR,413
+AT,Dubrovnik,HR,475
+AT,Savona,IT,309
+AT,Marghera,IT,136
+AU,Daru,PG,59
+AU,Kupang,ID,252
+AU,Port Moresby,PG,479
+AW,Curacao,CW,109
+AW,Santa Marta,CO,475
+AW,Puerto Cabello,VE,299
+AW,La Guaira,VE,379
+AW,Maracaibo,VE,265
+AX,Kotka,FI,320
+AX,Ventspils,LV,281
+AX,Halden,NO,472
+AX,Kronshtadt,RU,481
+AX,Harnosand,SE,268
+AX,Karlskrona,SE,499
+AX,Nynashamn,SE,163
+AX,Oskarshamn,SE,365
+AX,Oxelosund,SE,214
+AX,Sodertalje,SE,151
+AX,Uddevalla,SE,477
+AX,Parnu,EE,262
+AX,Kuopio,FI,439
+AX,Varkaus,FI,414
+AX,Karlstad,SE,347
+AX,Lidkoping,SE,404
+AX,Skelleftea,SE,467
+AX,Umea,SE,374
+AX,Vaasa,FI,292
+AX,Turku,FI,62
+AX,Liepaja,LV,377
+AX,Klaipeda,LT,469
+AX,Gavle,SE,138
+AX,Hudiksvall,SE,207
+AX,Kalmar,SE,428
+AX,Ornskoldsvik,SE,325
+AX,Soderhamn,SE,178
+AX,Vastervik,SE,312
+AX,Visby,SE,281
+AX,Vyborg,RU,417
+AX,Norrkoping,SE,253
+AX,Tallinn,EE,214
+AX,Stockholm,SE,119
+AX,Helsinki,FI,215
+AX,Riga,LV,371
+AX,Oslo,NO,488
+AZ,Poti,GE,295
+AZ,Trabzon,TR,438
+AZ,Batumi,GE,282
+BA,Bakar,HR,98
+BA,Rovinj,HR,166
+BA,Sibenik,HR,52
+BA,Bagnoli,IT,368
+BA,Barletta,IT,207
+BA,Brindisi,IT,216
+BA,Crotone,IT,401
+BA,Gallipoli,IT,281
+BA,La Spezia,IT,472
+BA,Molfetta,IT,206
+BA,Monfalcone,IT,187
+BA,Monopoli,IT,200
+BA,Pesaro,IT,244
+BA,Ravenna,IT,277
+BA,Taranto,IT,251
+BA,Torre Annunziata,IT,354
+BA,Durres,AL,160
+BA,Mali Losinj,HR,103
+BA,Fiumicino,IT,421
+BA,Manfredonia,IT,198
+BA,Corfu,GR,348
+BA,Kavala,GR,499
+BA,Pula,HR,149
+BA,Rijeka,HR,108
+BA,Split,HR,36
+BA,Ancona,IT,219
+BA,Bari,IT,200
+BA,Pescara,IT,247
+BA,Thessaloniki,GR,426
+BA,Zadar,HR,78
+BA,Trieste,IT,167
+BA,Livorno,IT,453
+BA,Ischia,IT,386
+BA,Dubrovnik,HR,4
+BA,Civitavecchia,IT,429
+BA,Marghera,IT,279
+BB,Saint John's,AG,483
+BB,Saint George's,GD,259
+BB,Point Lisas,TT,363
+BB,Basse-Terre,GP,372
+BB,Pointe-a-Pitre,GP,381
+BB,Plymouth,MS,466
+BB,Fort-de-France,MQ,208
+BB,Kingstown,VC,172
+BB,Roseau,DM,289
+BD,Calcutta,IN,63
+BE,Cuxhaven,DE,358
+BE,Eckernforde,DE,456
+BE,Nordenham,DE,316
+BE,Papenburg,DE,239
+BE,Wismar,DE,487
+BE,Deauville,FR,243
+BE,Fecamp,FR,198
+BE,Saint-Malo,FR,412
+BE,Poole,GB,319
+BE,Newport,GB,386
+BE,Sunderland,GB,497
+BE,Teesport,GB,462
+BE,Den Helder,NL,163
+BE,Dordrecht,NL,36
+BE,Delfzijl,NL,243
+BE,Great Yarmouth,GB,171
+BE,Helgoland,DE,357
+BE,Travemunde,DE,461
+BE,Cherbourg,FR,327
+BE,Caen,FR,278
+BE,Bristol,GB,367
+BE,Hull,GB,351
+BE,Rochester,GB,133
+BE,Groningen,NL,221
+BE,Europoort,NL,59
+BE,Emden,DE,255
+BE,Flensburg,DE,471
+BE,Wilhelmshaven,DE,306
+BE,Esbjerg,DK,498
+BE,Sonderborg,DK,494
+BE,Boulogne-sur-Mer,FR,72
+BE,Dieppe,FR,147
+BE,Granville,FR,375
+BE,Liverpool,GB,458
+BE,Plymouth,GB,476
+BE,Portsmouth,GB,256
+BE,Bremen,DE,294
+BE,Hamburg,DE,384
+BE,Calais,FR,49
+BE,Dunkerque,FR,26
+BE,Honfleur,FR,230
+BE,Dover,GB,84
+BE,Rotterdam,NL,52
+BE,Kiel,DE,458
+BE,Southampton,GB,277
+BE,Bremerhaven,DE,325
+BE,Le Havre,FR,230
+BE,London,GB,186
+BE,Amsterdam,NL,102
+BF,Abidjan,CI,481
+BG,Piraeus,GR,378
+BG,Brindisi,IT,409
+BG,Gallipoli,IT,440
+BG,Molfetta,IT,493
+BG,Monopoli,IT,445
+BG,Taranto,IT,475
+BG,Galati,RO,160
+BG,Durres,AL,265
+BG,Alexandroupolis,GR,52
+BG,Paros,GR,461
+BG,Samos,GR,406
+BG,Tulcea,RO,151
+BG,Bandirma,TR,176
+BG,Sevastopol,UA,407
+BG,Corfu,GR,318
+BG,Kavala,GR,56
+BG,Chios,GR,326
+BG,Kalamata,GR,485
+BG,Patras,GR,358
+BG,Volos,GR,219
+BG,Split,HR,477
+BG,Bari,IT,473
+BG,Tekirdag,TR,104
+BG,Kherson,UA,450
+BG,Thessaloniki,GR,78
+BG,Izmir,TR,335
+BG,Odessa,UA,350
+BG,Katakolon,GR,432
+BG,Canakkale,TR,126
+BG,Dubrovnik,HR,352
+BG,Istanbul,TR,134
+BH,Jubail,SA,119
+BH,Ras al Khafji,SA,309
+BH,Al Kuwayt,KW,428
+BH,Bushehr,IR,300
+BH,Abu Dhabi,AE,379
+BH,Doha,QA,84
+BH,Dubai,AE,449
+BJ,Tema,GH,189
+BJ,Tin Can Island,NG,64
+BJ,Takoradi,GH,400
+BJ,Lome,TG,38
+BL,Saint John's,AG,133
+BL,St Thomas,VI,223
+BL,Basseterre,KN,68
+BL,Aguadilla,PR,457
+BL,Arecibo,PR,410
+BL,Mayaguez,PR,455
+BL,Ponce,PR,396
+BL,Basse-Terre,GP,240
+BL,Pointe-a-Pitre,GP,229
+BL,Plymouth,MS,146
+BL,Fort-de-France,MQ,411
+BL,Philipsburg,SX,20
+BL,Roseau,DM,325
+BL,San Juan,PR,345
+BN,Nunukan,ID,255
+BN,Miri,MY,24
+BN,Kota Kinabalu,MY,148
+BN,Pelabuhan Sandakan,MY,340
+BO,Matarani,PE,261
+BO,Chanaral,CL,480
+BO,Taltal,CL,389
+BO,Mollendo,PE,251
+BO,Arica,CL,121
+BO,Tocopilla,CL,215
+BO,Antofagasta,CL,273
+BO,Iquique,CL,142
+BQ,Sint Nicolaas,AW,164
+BQ,Saint John's,AG,123
+BQ,Guanta,VE,444
+BQ,St Thomas,VI,194
+BQ,Basseterre,KN,30
+BQ,Curacao,CW,57
+BQ,Aguadilla,PR,423
+BQ,Arecibo,PR,377
+BQ,Mayaguez,PR,419
+BQ,Cumana,VE,474
+BQ,Ponce,PR,358
+BQ,Puerto Cabello,VE,174
+BQ,Basse-Terre,GP,209
+BQ,Pointe-a-Pitre,GP,204
+BQ,Plymouth,MS,116
+BQ,Fort-de-France,MQ,378
+BQ,La Guaira,VE,213
+BQ,Maracaibo,VE,387
+BQ,Philipsburg,SX,46
+BQ,Roseau,DM,293
+BQ,Oranjestad,AW,179
+BQ,San Juan,PR,313
+BR,Campana,AR,438
+BR,Zarate,AR,437
+BR,Cayenne,GF,93
+BR,New Amsterdam,GY,301
+BR,La Plata,AR,422
+BR,Nieuw Nickerie,SR,344
+BR,Colonia,UY,406
+BR,Kourou,GF,144
+BR,Georgetown,GY,278
+BR,Paramaribo,SR,358
+BR,Montevideo,UY,281
+BR,Buenos Aires,AR,449
+BS,Banes,CU,140
+BS,Caibarien,CU,107
+BS,Isabela de Sagua,CU,79
+BS,Nuevitas,CU,169
+BS,Puerto Plata,DO,286
+BS,Rio Haina,DO,433
+BS,Gonaives,HT,176
+BS,Jacksonville,US,479
+BS,Baracoa,CU,108
+BS,Nicaro,CU,164
+BS,Nueva Gerona,CU,377
+BS,Jacmel,HT,311
+BS,Jeremie,HT,257
+BS,Ocho Rios,JM,443
+BS,Port Antonio,JM,422
+BS,Providenciales,TC,73
+BS,Cienfuegos,CU,178
+BS,Manzanillo,CU,250
+BS,Matanzas,CU,207
+BS,Santiago de Cuba,CU,242
+BS,Barahona,DO,376
+BS,Cabo Rojo,DO,374
+BS,Port Everglades,US,90
+BS,Mariel,CU,329
+BS,Santo Domingo,DO,440
+BS,Port-au-Prince,HT,281
+BS,Kingston,JM,465
+BS,Montego Bay,JM,472
+BS,Miami,US,87
+BS,Tampa,US,366
+BT,Mongla,BD,468
+BT,Calcutta,IN,481
+BY,Kotka,FI,483
+BY,Ventspils,LV,365
+BY,Kronshtadt,RU,437
+BY,Parnu,EE,322
+BY,Gdansk,PL,317
+BY,Gdynia,PL,328
+BY,Liepaja,LV,326
+BY,Klaipeda,LT,246
+BY,Kaliningrad,RU,214
+BY,Tallinn,EE,419
+BY,Helsinki,FI,482
+BY,Sankt-Peterburg,RU,438
+BY,Riga,LV,214
+BZ,Frontera,MX,375
+BZ,Progreso,MX,338
+BZ,La Ceiba,HN,188
+BZ,Tela,HN,125
+BZ,Campeche,MX,256
+BZ,Cozumel,MX,265
+BZ,Playa del Carmen,MX,271
+BZ,Puerto Barrios,GT,38
+BZ,Puerto Cortes,HN,80
+BZ,Corinto,NI,424
+BZ,San Jose,GT,278
+CA,Wilmington,US,448
+CA,Quincy,US,311
+CA,Gloucester City,US,438
+CA,Bayonne,US,399
+CA,Baltimore,US,448
+CA,Alexandria,US,474
+CA,Brownsville,US,99
+CA,Vancouver,US,305
+CA,St Joseph,US,274
+CA,Racine,US,385
+CA,Menominee,US,277
+CA,Escanaba,US,195
+CA,Qaanaaq,GL,165
+CA,Skagway,US,13
+CA,Valdez,US,288
+CA,Annapolis,US,477
+CA,Portland,US,306
+CA,Bremerton,US,107
+CA,Rockland,US,182
+CA,Rouge River,US,1
+CA,Sault Ste Marie,US,1
+CA,Saginaw,US,130
+CA,Cheboygan,US,60
+CA,Muskegon,US,278
+CA,Gary,US,349
+CA,Waukegan,US,385
+CA,Houghton,US,113
+CA,Wrangell,US,37
+CA,Petersburg,US,48
+CA,Cordova,US,260
+CA,Ketchikan,US,88
+CA,Bangor,US,115
+CA,Bridgeport,US,405
+CA,New Haven,US,413
+CA,Newark,US,394
+CA,Astoria,US,236
+CA,Tacoma,US,144
+CA,Olympia,US,148
+CA,Port Angeles,US,22
+CA,Port Townsend,US,53
+CA,Erie,US,27
+CA,Bay City,US,131
+CA,Milwaukee,US,398
+CA,Sitka,US,171
+CA,Juneau,US,58
+CA,Bellingham,US,28
+CA,Longview,US,248
+CA,Buffalo,US,3
+CA,Cleveland,US,48
+CA,Green Bay,US,345
+CA,Duluth,US,149
+CA,Anchorage,US,474
+CA,Philadelphia,US,438
+CA,Newport,US,393
+CA,Boston,US,297
+CA,New York,US,400
+CA,Seattle,US,115
+CA,Chicago,US,368
+CD,Ambriz,AO,209
+CD,Cabinda,AO,22
+CD,Soyo,AO,15
+CD,Pointe Noire,CG,75
+CD,Luanda,AO,316
+CG,Ambriz,AO,329
+CG,Cabinda,AO,62
+CG,Soyo,AO,127
+CG,Owendo,GA,371
+CG,Douala,CM,452
+CG,Libreville,GA,385
+CG,Port Gentil,GA,357
+CG,Bata,GQ,378
+CG,Luanda,AO,433
+CH,Sete,FR,352
+CH,Bakar,HR,345
+CH,Rovinj,HR,295
+CH,Imperia,IT,227
+CH,La Spezia,IT,204
+CH,Monfalcone,IT,253
+CH,Pesaro,IT,337
+CH,Ravenna,IT,258
+CH,Calvi,FR,362
+CH,Propriano,FR,461
+CH,Mali Losinj,HR,384
+CH,Cannes,FR,259
+CH,Toulon,FR,322
+CH,Pula,HR,322
+CH,Rijeka,HR,335
+CH,Ancona,IT,393
+CH,Antwerpen,BE,466
+CH,Ajaccio,FR,434
+CH,Bastia,FR,349
+CH,Zadar,HR,460
+CH,Trieste,IT,273
+CH,Monaco,MC,240
+CH,Saint-Tropez,FR,292
+CH,Livorno,IT,271
+CH,Marseille,FR,315
+CH,Nice,FR,243
+CH,Civitavecchia,IT,470
+CH,Savona,IT,172
+CH,Marghera,IT,184
+CI,Tema,GH,305
+CI,Buchanan,LR,173
+CI,Takoradi,GH,117
+CI,Monrovia,LR,240
+CI,Lome,TG,452
+CL,Matarani,PE,234
+CL,Caleta Olivia,AR,319
+CL,Puerto Deseado,AR,452
+CL,Rio Gallegos,AR,59
+CL,Rio Grande,AR,61
+CL,San Julian,AR,333
+CL,Mollendo,PE,225
+CL,Ushuaia,AR,12
+CL,Comodoro Rivadavia,AR,306
+CM,Calabar,NG,34
+CM,Owendo,GA,215
+CM,Libreville,GA,206
+CM,Port Gentil,GA,346
+CM,Bata,GQ,46
+CM,Port Harcourt,NG,168
+CN,Nakhodka,RU,145
+CN,Keelung,TW,190
+CN,Ishigaki,JP,452
+CN,Gunsan,KR,378
+CN,Samcheok,KR,448
+CN,Sokcho,KR,354
+CN,Hai Phong,VN,107
+CN,Khabarovsk,RU,42
+CN,Vladivostok,RU,56
+CN,Kaohsiung,TW,279
+CN,Taichung,TW,140
+CN,Da Nang,VN,265
+CN,Hong Kong,HK,23
+CN,Taipei,TW,157
+CO,Sint Nicolaas,AW,135
+CO,Moin,CR,314
+CO,Balboa,PA,234
+CO,Cristobal,PA,281
+CO,Pedregal,PA,466
+CO,Curacao,CW,238
+CO,Manta,EC,335
+CO,Esmeraldas,EC,99
+CO,Bocas del Toro,PA,356
+CO,La Palma,PA,73
+CO,Golfito,CR,458
+CO,Bluefields,NI,228
+CO,Puerto Cabello,VE,383
+CO,La Guaira,VE,483
+CO,Maracaibo,VE,91
+CO,Puntarenas,CR,438
+CO,Oranjestad,AW,126
+CO,Guayaquil,EC,406
+CO,Colon,PA,281
+CR,Balboa,PA,335
+CR,Cristobal,PA,293
+CR,Pedregal,PA,47
+CR,Bocas del Toro,PA,42
+CR,Bluefields,NI,119
+CR,Corinto,NI,220
+CR,Colon,PA,294
+CU,Puerto Plata,DO,361
+CU,Rio Haina,DO,475
+CU,Gonaives,HT,171
+CU,Progreso,MX,492
+CU,Freeport,BS,408
+CU,Jacmel,HT,273
+CU,Jeremie,HT,160
+CU,Ocho Rios,JM,164
+CU,Port Antonio,JM,196
+CU,Cozumel,MX,258
+CU,Playa del Carmen,MX,260
+CU,Providenciales,TC,257
+CU,Barahona,DO,388
+CU,Cabo Rojo,DO,362
+CU,Port Everglades,US,323
+CU,Santo Domingo,DO,486
+CU,Port-au-Prince,HT,261
+CU,Kingston,JM,213
+CU,Nassau,BS,301
+CU,Montego Bay,JM,153
+CU,Miami,US,288
+CW,Sint Nicolaas,AW,82
+CW,Guanta,VE,495
+CW,Puerto Cabello,VE,193
+CW,La Guaira,VE,254
+CW,Maracaibo,VE,320
+CW,Oranjestad,AW,96
+CX,Tanjung Priok,ID,499
+CY,Damietta,EG,362
+CY,Mersin,TR,123
+CY,Tripoli,LB,167
+CY,Alexandria,EG,433
+CY,Tel Aviv Yafo,IL,322
+CY,Haifa,IL,253
+CY,Beirut,LB,175
+CY,Port Said,EG,374
+CY,Rhodes,GR,395
+CZ,Cuxhaven,DE,456
+CZ,Eckernforde,DE,485
+CZ,Nordenham,DE,430
+CZ,Papenburg,DE,448
+CZ,Wismar,DE,373
+CZ,Nakskov,DK,472
+CZ,Nykobing Falster,DK,446
+CZ,Rudkobing,DK,496
+CZ,Bakar,HR,363
+CZ,Rovinj,HR,390
+CZ,Monfalcone,IT,313
+CZ,Ravenna,IT,480
+CZ,Delfzijl,NL,485
+CZ,Swinoujscie,PL,319
+CZ,Trelleborg,SE,488
+CZ,Ystad,SE,488
+CZ,Travemunde,DE,398
+CZ,Mali Losinj,HR,447
+CZ,Groningen,NL,497
+CZ,Gdansk,PL,444
+CZ,Gdynia,PL,453
+CZ,Emden,DE,476
+CZ,Wilhelmshaven,DE,449
+CZ,Ronne,DK,452
+CZ,Pula,HR,412
+CZ,Rijeka,HR,359
+CZ,Bremen,DE,385
+CZ,Hamburg,DE,385
+CZ,Zadar,HR,497
+CZ,Trieste,IT,326
+CZ,Kiel,DE,460
+CZ,Szczecin,PL,266
+CZ,Bremerhaven,DE,434
+CZ,Rostock,DE,376
+CZ,Marghera,IT,376
+DE,Zeebrugge,BE,188
+DE,Nyborg,DK,80
+DE,Helsingor,DK,157
+DE,Odense,DK,85
+DE,Frederikshavn,DK,292
+DE,Haderslev,DK,43
+DE,Horsens,DK,111
+DE,Kalundborg,DK,123
+DE,Kolding,DK,70
+DE,Nakskov,DK,33
+DE,Nykobing Falster,DK,50
+DE,Randers,DK,180
+DE,Rudkobing,DK,51
+DE,Svendborg,DK,53
+DE,Vejle,DK,94
+DE,Skagen,DK,323
+DE,Deauville,FR,440
+DE,Fecamp,FR,411
+DE,Bakar,HR,268
+DE,Rovinj,HR,270
+DE,Sibenik,HR,472
+DE,Imperia,IT,408
+DE,La Spezia,IT,355
+DE,Monfalcone,IT,191
+DE,Pesaro,IT,394
+DE,Ravenna,IT,336
+DE,Den Helder,NL,135
+DE,Dordrecht,NL,88
+DE,Delfzijl,NL,6
+DE,Arendal,NO,377
+DE,Halden,NO,485
+DE,Larvik,NO,454
+DE,Sandefjord,NO,464
+DE,Tonsberg,NO,483
+DE,Swinoujscie,PL,5
+DE,Falkenberg,SE,251
+DE,Ahus,SE,149
+DE,Hoganas,SE,176
+DE,Karlshamn,SE,187
+DE,Karlskrona,SE,213
+DE,Oskarshamn,SE,344
+DE,Oxelosund,SE,496
+DE,Trelleborg,SE,77
+DE,Uddevalla,SE,413
+DE,Ystad,SE,85
+DE,Great Yarmouth,GB,300
+DE,Thisted,DK,210
+DE,Caen,FR,473
+DE,Hull,GB,458
+DE,Rochester,GB,362
+DE,Mali Losinj,HR,344
+DE,Groningen,NL,33
+DE,Farsund,NO,351
+DE,Kristiansand,NO,343
+DE,Gdansk,PL,295
+DE,Gdynia,PL,289
+DE,Lidkoping,SE,425
+DE,Europoort,NL,126
+DE,Esbjerg,DK,45
+DE,Sonderborg,DK,12
+DE,Ronne,DK,88
+DE,Boulogne-sur-Mer,FR,302
+DE,Cannes,FR,447
+DE,Dieppe,FR,358
+DE,Portsmouth,GB,488
+DE,Pula,HR,296
+DE,Rijeka,HR,261
+DE,Ancona,IT,429
+DE,Klaipeda,LT,484
+DE,Stavanger,NO,464
+DE,Malmo,SE,108
+DE,Halmstad,SE,222
+DE,Helsingborg,SE,156
+DE,Kalmar,SE,286
+DE,Ronneby,SE,203
+DE,Vastervik,SE,396
+DE,Visby,SE,444
+DE,Antwerpen,BE,113
+DE,Aalborg,DK,243
+DE,Fredericia,DK,78
+DE,Calais,FR,280
+DE,Dunkerque,FR,258
+DE,Honfleur,FR,427
+DE,Dover,GB,317
+DE,Zadar,HR,410
+DE,Trieste,IT,210
+DE,Monaco,MC,425
+DE,Rotterdam,NL,113
+DE,Kaliningrad,RU,414
+DE,Goteborg,SE,344
+DE,Norrkoping,SE,469
+DE,Saint-Tropez,FR,482
+DE,Livorno,IT,413
+DE,Szczecin,PL,15
+DE,Tuborg,DK,126
+DE,Le Havre,FR,430
+DE,Nice,FR,430
+DE,London,GB,415
+DE,Savona,IT,354
+DE,Marghera,IT,229
+DE,Amsterdam,NL,101
+DJ,Assab,ER,44
+DJ,Massawa,ER,470
+DJ,Jizan,SA,469
+DJ,Berbera,SO,225
+DJ,Hodeidah,YE,237
+DJ,Aden,YE,182
+DK,Cuxhaven,DE,110
+DK,Eckernforde,DE,41
+DK,Nordenham,DE,154
+DK,Papenburg,DE,217
+DK,Wismar,DE,80
+DK,Ventspils,LV,468
+DK,Den Helder,NL,333
+DK,Dordrecht,NL,434
+DK,Delfzijl,NL,207
+DK,Arendal,NO,119
+DK,Drammen,NO,222
+DK,Halden,NO,159
+DK,Larvik,NO,148
+DK,Moss,NO,187
+DK,Sandefjord,NO,154
+DK,Tonsberg,NO,169
+DK,Swinoujscie,PL,130
+DK,Falkenberg,SE,54
+DK,Ahus,SE,75
+DK,Hoganas,SE,12
+DK,Karlshamn,SE,95
+DK,Karlskrona,SE,108
+DK,Nynashamn,SE,435
+DK,Oskarshamn,SE,242
+DK,Oxelosund,SE,379
+DK,Sodertalje,SE,430
+DK,Trelleborg,SE,39
+DK,Uddevalla,SE,100
+DK,Ystad,SE,60
+DK,Helgoland,DE,94
+DK,Travemunde,DE,84
+DK,Groningen,NL,230
+DK,Farsund,NO,153
+DK,Kristiansand,NO,119
+DK,Stord,NO,347
+DK,Gdansk,PL,239
+DK,Gdynia,PL,226
+DK,Karlstad,SE,247
+DK,Lidkoping,SE,171
+DK,Liepaja,LV,397
+DK,Europoort,NL,445
+DK,Emden,DE,197
+DK,Flensburg,DE,1
+DK,Wilhelmshaven,DE,156
+DK,Klaipeda,LT,382
+DK,Haugesund,NO,321
+DK,Stavanger,NO,267
+DK,Malmo,SE,21
+DK,Gavle,SE,495
+DK,Halmstad,SE,66
+DK,Helsingborg,SE,4
+DK,Kalmar,SE,180
+DK,Ronneby,SE,101
+DK,Vastervik,SE,296
+DK,Visby,SE,337
+DK,Antwerpen,BE,495
+DK,Bremen,DE,192
+DK,Hamburg,DE,143
+DK,Rotterdam,NL,439
+DK,Bergen,NO,410
+DK,Kaliningrad,RU,342
+DK,Goteborg,SE,57
+DK,Norrkoping,SE,330
+DK,Kiel,DE,57
+DK,Szczecin,PL,176
+DK,Stockholm,SE,462
+DK,Bremerhaven,DE,145
+DK,Rostock,DE,48
+DK,Amsterdam,NL,375
+DK,Oslo,NO,239
+DM,Saint John's,AG,170
+DM,Saint George's,GD,353
+DM,St Thomas,VI,475
+DM,Basseterre,KN,228
+DM,Basse-Terre,GP,49
+DM,Pointe-a-Pitre,GP,67
+DM,Plymouth,MS,143
+DM,Fort-de-France,MQ,74
+DM,Kingstown,VC,226
+DM,Philipsburg,SX,313
+DM,Bridgetown,BB,298
+DO,Banes,CU,429
+DO,Gonaives,HT,98
+DO,St Thomas,VI,360
+DO,Baracoa,CU,292
+DO,Nicaro,CU,407
+DO,Jacmel,HT,69
+DO,Jeremie,HT,221
+DO,Port Antonio,JM,471
+DO,Aguadilla,PR,125
+DO,Arecibo,PR,172
+DO,Mayaguez,PR,130
+DO,Providenciales,TC,217
+DO,Santiago de Cuba,CU,428
+DO,Ponce,PR,194
+DO,Port-au-Prince,HT,35
+DO,San Juan,PR,237
+DZ,Algeciras,ES,310
+DZ,Huelva,ES,484
+DZ,Rota,ES,407
+DZ,Cadiz,ES,397
+DZ,Licata,IT,471
+DZ,Alghero,IT,395
+DZ,La Maddalena,IT,480
+DZ,Marsala,IT,352
+DZ,Porto Torres,IT,427
+DZ,Arrecife,ES,482
+DZ,Ceuta,ES,293
+DZ,Melilla,ES,67
+DZ,Pantelleria,IT,293
+DZ,Lampedusa,IT,379
+DZ,Tripoli,LY,400
+DZ,Agadir,MA,207
+DZ,Al Hoceima,MA,155
+DZ,Tangier,MA,335
+DZ,Bonanza,ES,416
+DZ,Ibiza,ES,261
+DZ,Tunis,TN,143
+DZ,Almeria,ES,181
+DZ,Tarragona,ES,500
+DZ,Cagliari,IT,255
+DZ,Olbia,IT,450
+DZ,Trapani,IT,364
+DZ,Safi,MA,360
+DZ,Alicante,ES,245
+DZ,Valencia,ES,349
+DZ,Casablanca,MA,429
+DZ,Cartagena,ES,194
+DZ,Gibraltar,GI,307
+DZ,Malaga,ES,268
+DZ,Palma de Mallorca,ES,306
+DZ,Palermo,IT,441
+EC,Tumaco,CO,42
+EC,Chimbote,PE,455
+EC,Buenaventura,CO,336
+EC,Talara,PE,88
+EE,Kotka,FI,102
+EE,Ventspils,LV,64
+EE,Kronshtadt,RU,112
+EE,Harnosand,SE,467
+EE,Karlshamn,SE,474
+EE,Karlskrona,SE,434
+EE,Nynashamn,SE,228
+EE,Oskarshamn,SE,336
+EE,Oxelosund,SE,274
+EE,Sodertalje,SE,251
+EE,Kuopio,FI,373
+EE,Joensuu,FI,359
+EE,Varkaus,FI,313
+EE,Gdansk,PL,443
+EE,Gdynia,PL,433
+EE,Karlstad,SE,486
+EE,Vaasa,FI,419
+EE,Turku,FI,153
+EE,Liepaja,LV,168
+EE,Klaipeda,LT,253
+EE,Gavle,SE,333
+EE,Hudiksvall,SE,410
+EE,Kalmar,SE,366
+EE,Ronneby,SE,449
+EE,Soderhamn,SE,380
+EE,Vastervik,SE,311
+EE,Visby,SE,222
+EE,Kaliningrad,RU,370
+EE,Vyborg,RU,141
+EE,Norrkoping,SE,325
+EE,Stockholm,SE,229
+EE,Helsinki,FI,62
+EE,Sankt-Peterburg,RU,134
+EE,Riga,LV,96
+EG,Famagusta,CY,425
+EG,Tripoli,LB,381
+EG,Tel Aviv Yafo,IL,98
+EG,Elat,IL,9
+EG,Larnaca,CY,404
+EG,Limassol,CY,361
+EG,Iraklion,GR,411
+EG,Port Sudan,SD,266
+EG,Canea,GR,442
+EG,Haifa,IL,184
+EG,Beirut,LB,314
+EG,Jeddah,SA,242
+EH,Arrecife,ES,317
+EH,Corralejo,ES,319
+EH,Agadir,MA,317
+EH,Dakhla,MA,196
+EH,Nouadhibou,MR,4
+EH,Nouakchott,MR,322
+EH,Santa Cruz de Tenerife,ES,496
+ER,Jizan,SA,267
+ER,Berbera,SO,325
+ER,Djibouti,DJ,98
+ER,Port Sudan,SD,231
+ER,Hodeidah,YE,151
+ER,Jeddah,SA,389
+ER,Aden,YE,203
+ES,Mostaganem,DZ,199
+ES,Arcachon,FR,151
+ES,La Pallice,FR,311
+ES,Sete,FR,116
+ES,Alghero,IT,346
+ES,Imperia,IT,420
+ES,La Maddalena,IT,454
+ES,Porto Torres,IT,360
+ES,Leixoes,PT,79
+ES,Setubal,PT,127
+ES,Aveiro,PT,138
+ES,Viana do Castelo,PT,22
+ES,Calvi,FR,447
+ES,Propriano,FR,433
+ES,Quimper,FR,499
+ES,Vannes,FR,463
+ES,Agadir,MA,389
+ES,Al Hoceima,MA,4
+ES,Dakhla,MA,452
+ES,Faro,PT,50
+ES,Tangier,MA,30
+ES,Lisboa,PT,159
+ES,Bejaia,DZ,322
+ES,Alger,DZ,247
+ES,Oran,DZ,172
+ES,Bayonne,FR,27
+ES,Cannes,FR,330
+ES,La Rochelle,FR,311
+ES,Lorient,FR,469
+ES,Rochefort,FR,292
+ES,Toulon,FR,228
+ES,Cagliari,IT,416
+ES,Olbia,IT,454
+ES,Sines,PT,125
+ES,Ajaccio,FR,433
+ES,Bordeaux,FR,192
+ES,Casablanca,MA,320
+ES,Monaco,MC,368
+ES,Porto,PT,83
+ES,Saint-Tropez,FR,290
+ES,Gibraltar,GI,0
+ES,Marseille,FR,199
+ES,Nice,FR,357
+ES,Savona,IT,473
+ET,Kismayu,SO,487
+ET,Assab,ER,68
+ET,Massawa,ER,116
+ET,Jizan,SA,359
+ET,Berbera,SO,187
+ET,Djibouti,DJ,71
+ET,Mogadishu,SO,323
+ET,Hodeidah,YE,220
+ET,Aden,YE,286
+FI,Ventspils,LV,277
+FI,Harstad,NO,166
+FI,Kandalaksha,RU,114
+FI,Kronshtadt,RU,122
+FI,Harnosand,SE,160
+FI,Nynashamn,SE,235
+FI,Oskarshamn,SE,427
+FI,Oxelosund,SE,290
+FI,Pitea,SE,136
+FI,Sodertalje,SE,232
+FI,Parnu,EE,177
+FI,Alta,NO,99
+FI,Andenes,NO,181
+FI,Bronnoysund,NO,490
+FI,Namsos,NO,487
+FI,Sandnessjoen,NO,476
+FI,Stokmarknes,NO,235
+FI,Karlstad,SE,443
+FI,Lidkoping,SE,496
+FI,Skelleftea,SE,123
+FI,Umea,SE,71
+FI,Liepaja,LV,381
+FI,Klaipeda,LT,469
+FI,Batsfjord,NO,92
+FI,Bodo,NO,323
+FI,Hammerfest,NO,135
+FI,Kirkenes,NO,36
+FI,Mo i Rana,NO,406
+FI,Mosjoen,NO,472
+FI,Narvik,NO,145
+FI,Vadso,NO,50
+FI,Vardo,NO,108
+FI,Arkhangelsk,RU,478
+FI,Murmansk,RU,156
+FI,Gavle,SE,218
+FI,Hudiksvall,SE,218
+FI,Kalmar,SE,485
+FI,Ornskoldsvik,SE,117
+FI,Soderhamn,SE,226
+FI,Vastervik,SE,378
+FI,Visby,SE,331
+FI,Tromso,NO,93
+FI,Vyborg,RU,28
+FI,Lulea,SE,95
+FI,Norrkoping,SE,335
+FI,Tallinn,EE,61
+FI,Stockholm,SE,201
+FI,Sankt-Peterburg,RU,147
+FI,Riga,LV,318
+FK,Rio Grande,AR,481
+FO,Portmahomack Harbor,GB,427
+FO,Wick,GB,385
+FO,Djupivogur,IS,436
+FO,Faskrudsfjordur,IS,444
+FO,Stornoway Harbor,GB,358
+FO,Inverness,GB,455
+FO,Seydisfjordur,IS,467
+FR,Zeebrugge,BE,55
+FR,Cuxhaven,DE,489
+FR,Nordenham,DE,447
+FR,Papenburg,DE,371
+FR,Aviles,ES,333
+FR,Pasajes,ES,10
+FR,Poole,GB,110
+FR,Falmouth,GB,171
+FR,Newport,GB,217
+FR,Sunderland,GB,487
+FR,Teesport,GB,452
+FR,Bakar,HR,479
+FR,Rovinj,HR,406
+FR,Alghero,IT,115
+FR,Bagnoli,IT,410
+FR,Imperia,IT,34
+FR,La Maddalena,IT,24
+FR,La Spezia,IT,124
+FR,Marsala,IT,484
+FR,Monfalcone,IT,450
+FR,Pesaro,IT,296
+FR,Porto Torres,IT,85
+FR,Ravenna,IT,277
+FR,Torre Annunziata,IT,434
+FR,Den Helder,NL,259
+FR,Dordrecht,NL,156
+FR,Delfzijl,NL,381
+FR,Great Yarmouth,GB,177
+FR,Helgoland,DE,493
+FR,Bristol,GB,205
+FR,Hull,GB,340
+FR,Newcastle upon Tyne,GB,500
+FR,Tyne,GB,497
+FR,Rochester,GB,88
+FR,Mali Losinj,HR,437
+FR,Bantry,IE,472
+FR,Wexford,IE,430
+FR,Fiumicino,IT,226
+FR,Groningen,NL,360
+FR,Europoort,NL,146
+FR,Ibiza,ES,386
+FR,Emden,DE,390
+FR,Wilhelmshaven,DE,438
+FR,Gijon,ES,315
+FR,San Sebastian,ES,16
+FR,Santander,ES,162
+FR,Tarragona,ES,153
+FR,Liverpool,GB,420
+FR,Plymouth,GB,173
+FR,Portsmouth,GB,124
+FR,Pula,HR,407
+FR,Rijeka,HR,473
+FR,Cork,IE,448
+FR,Ancona,IT,333
+FR,Cagliari,IT,241
+FR,Olbia,IT,56
+FR,Pescara,IT,383
+FR,Trapani,IT,467
+FR,Antwerpen,BE,99
+FR,Bremen,DE,424
+FR,Alicante,ES,485
+FR,Bilbao,ES,100
+FR,Valencia,ES,362
+FR,Dover,GB,33
+FR,Zadar,HR,480
+FR,Trieste,IT,451
+FR,Monaco,MC,2
+FR,Rotterdam,NL,151
+FR,Southampton,GB,132
+FR,Dublin,IE,499
+FR,Waterford,IE,443
+FR,Livorno,IT,93
+FR,Ischia,IT,394
+FR,Bremerhaven,DE,456
+FR,Barcelona,ES,112
+FR,Palma de Mallorca,ES,309
+FR,London,GB,135
+FR,Civitavecchia,IT,183
+FR,Savona,IT,68
+FR,Marghera,IT,351
+FR,Amsterdam,NL,216
+GA,Ambriz,AO,478
+GA,Cabinda,AO,208
+GA,Soyo,AO,273
+GA,Calabar,NG,450
+GA,Douala,CM,268
+GA,Pointe Noire,CG,119
+GA,Bata,GQ,84
+GB,Zeebrugge,BE,122
+GB,Cuxhaven,DE,482
+GB,Nordenham,DE,461
+GB,Papenburg,DE,381
+GB,Deauville,FR,154
+GB,Fecamp,FR,110
+GB,La Pallice,FR,486
+GB,Saint-Malo,FR,212
+GB,Sligo,IE,28
+GB,Den Helder,NL,207
+GB,Dordrecht,NL,210
+GB,Delfzijl,NL,357
+GB,Douglas,IM,59
+GB,Helgoland,DE,440
+GB,Cherbourg,FR,106
+GB,Caen,FR,168
+GB,Quimper,FR,233
+GB,Vannes,FR,294
+GB,Bantry,IE,286
+GB,Wexford,IE,93
+GB,Groningen,NL,331
+GB,Floro,NO,320
+GB,Stord,NO,357
+GB,Europoort,NL,170
+GB,Emden,DE,373
+GB,Wilhelmshaven,DE,437
+GB,Boulogne-sur-Mer,FR,48
+GB,Brest,FR,183
+GB,Dieppe,FR,108
+GB,Granville,FR,196
+GB,La Rochelle,FR,489
+GB,Lorient,FR,277
+GB,Morlaix,FR,180
+GB,Cork,IE,213
+GB,Galway,IE,130
+GB,Alesund,NO,409
+GB,Haugesund,NO,359
+GB,Molde,NO,467
+GB,Stavanger,NO,404
+GB,Antwerpen,BE,198
+GB,Bremen,DE,473
+GB,Calais,FR,38
+GB,Dunkerque,FR,56
+GB,Honfleur,FR,148
+GB,Limerick,IE,178
+GB,Rotterdam,NL,182
+GB,Bergen,NO,333
+GB,Dublin,IE,78
+GB,Waterford,IE,131
+GB,Bremerhaven,DE,466
+GB,Le Havre,FR,142
+GB,Amsterdam,NL,207
+GD,Point Lisas,TT,181
+GD,Guanta,VE,363
+GD,Cumana,VE,313
+GD,Basse-Terre,GP,387
+GD,Pointe-a-Pitre,GP,412
+GD,Plymouth,MS,471
+GD,Fort-de-France,MQ,234
+GD,Kingstown,VC,74
+GD,Bridgetown,BB,206
+GD,Roseau,DM,308
+GE,Novorossiysk,RU,223
+GE,Tuapse,RU,100
+GE,Berdyansk,UA,440
+GE,Kerch,UA,348
+GE,Samsun,TR,379
+GE,Sinop,TR,424
+GE,Trabzon,TR,159
+GE,Rostov-Na-Donu,RU,400
+GF,Macapa,BR,318
+GF,New Amsterdam,GY,366
+GF,Nieuw Nickerie,SR,301
+GF,Georgetown,GY,457
+GF,Paramaribo,SR,113
+GG,Zeebrugge,BE,420
+GG,Deauville,FR,166
+GG,Fecamp,FR,183
+GG,La Pallice,FR,372
+GG,Saint-Malo,FR,90
+GG,Poole,GB,110
+GG,Falmouth,GB,188
+GG,Newport,GB,211
+GG,Great Yarmouth,GB,420
+GG,Cherbourg,FR,40
+GG,Caen,FR,146
+GG,Quimper,FR,192
+GG,Vannes,FR,199
+GG,Bristol,GB,200
+GG,Hull,GB,464
+GG,Rochester,GB,277
+GG,Wexford,IE,416
+GG,Boulogne-sur-Mer,FR,289
+GG,Brest,FR,176
+GG,Dieppe,FR,235
+GG,Granville,FR,86
+GG,La Rochelle,FR,374
+GG,Lorient,FR,196
+GG,Morlaix,FR,126
+GG,Rochefort,FR,399
+GG,Liverpool,GB,416
+GG,Plymouth,GB,147
+GG,Portsmouth,GB,142
+GG,Cork,IE,488
+GG,Antwerpen,BE,489
+GG,Calais,FR,317
+GG,Dunkerque,FR,340
+GG,Honfleur,FR,177
+GG,Dover,GB,292
+GG,Southampton,GB,141
+GG,Dublin,IE,488
+GG,Waterford,IE,442
+GG,Le Havre,FR,171
+GG,London,GB,246
+GH,San-Pedro,CI,390
+GH,Tin Can Island,NG,235
+GH,Abidjan,CI,95
+GH,Lome,TG,10
+GH,Cotonou,BJ,138
+GI,Mostaganem,DZ,487
+GI,Algeciras,ES,4
+GI,Huelva,ES,183
+GI,Rota,ES,102
+GI,Cadiz,ES,91
+GI,Setubal,PT,402
+GI,Ceuta,ES,25
+GI,Melilla,ES,237
+GI,Al Hoceima,MA,160
+GI,Faro,PT,249
+GI,Tangier,MA,55
+GI,Lisboa,PT,440
+GI,Bonanza,ES,114
+GI,Oran,DZ,426
+GI,Almeria,ES,268
+GI,Sines,PT,370
+GI,Alicante,ES,494
+GI,Casablanca,MA,346
+GI,Cartagena,ES,419
+GI,Malaga,ES,104
+GL,Raufarhofn,IS,466
+GM,Kaolack,SN,61
+GM,Ziguinchor,SN,63
+GM,St Louis,MR,269
+GM,Nouakchott,MR,478
+GM,Conakry,GN,416
+GM,Bissau,GW,147
+GM,Dakar,SN,153
+GN,San-Pedro,CI,359
+GN,Buchanan,LR,179
+GN,Kaolack,SN,301
+GN,Ziguinchor,SN,208
+GN,St Louis,MR,477
+GN,Banjul,GM,296
+GN,Monrovia,LR,183
+GN,Bissau,GW,100
+GN,Dakar,SN,458
+GN,Freetown,SL,62
+GP,Saint John's,AG,79
+GP,Saint George's,GD,422
+GP,St Thomas,VI,401
+GP,Basseterre,KN,147
+GP,Plymouth,MS,62
+GP,Fort-de-France,MQ,144
+GP,Kingstown,VC,301
+GP,Philipsburg,SX,229
+GP,Bridgetown,BB,354
+GP,Roseau,DM,65
+GQ,Calabar,NG,143
+GQ,Owendo,GA,84
+GQ,Douala,CM,90
+GQ,Libreville,GA,74
+GQ,Port Gentil,GA,213
+GQ,Port Harcourt,NG,218
+GR,Burgas,BG,119
+GR,Bagnoli,IT,478
+GR,Barletta,IT,332
+GR,Brindisi,IT,173
+GR,Crotone,IT,227
+GR,Gallipoli,IT,145
+GR,Messina,IT,391
+GR,Molfetta,IT,304
+GR,Monopoli,IT,239
+GR,Siracusa,IT,462
+GR,Taranto,IT,223
+GR,Torre Annunziata,IT,454
+GR,Galati,RO,437
+GR,Durres,AL,137
+GR,Catania,IT,467
+GR,Manfredonia,IT,375
+GR,Tulcea,RO,434
+GR,Bandirma,TR,151
+GR,Split,HR,477
+GR,Bari,IT,281
+GR,Reggio Calabria,IT,389
+GR,Tekirdag,TR,85
+GR,Varna,BG,204
+GR,Limassol,CY,473
+GR,Izmir,TR,73
+GR,Ischia,IT,495
+GR,Canakkale,TR,64
+GR,Dubrovnik,HR,313
+GR,Istanbul,TR,201
+GT,Frontera,MX,191
+GT,Minatitlan,MX,337
+GT,Pajaritos,MX,329
+GT,Progreso,MX,389
+GT,La Ceiba,HN,157
+GT,Tela,HN,82
+GT,Campeche,MX,222
+GT,Cozumel,MX,378
+GT,Playa del Carmen,MX,381
+GT,Coatzacoalcos,MX,331
+GT,Salina Cruz,MX,335
+GT,Belize City,BZ,101
+GT,Puerto Cortes,HN,32
+GT,Corinto,NI,318
+GU,Saipan,MP,198
+GW,Kaolack,SN,185
+GW,Ziguinchor,SN,16
+GW,St Louis,MR,396
+GW,Banjul,GM,116
+GW,Conakry,GN,216
+GW,Dakar,SN,271
+GW,Freetown,SL,340
+GY,Saint George's,GD,432
+GY,Point Lisas,TT,260
+GY,Cumana,VE,499
+GY,Nieuw Nickerie,SR,16
+GY,Paramaribo,SR,221
+HK,Yantian,CN,3
+HK,Guangzhou,CN,35
+HK,Zhanjiang,CN,373
+HK,Beihai,CN,499
+HK,Jiangmen,CN,91
+HK,Zhuhai,CN,27
+HK,Haikou,CN,442
+HK,Xiamen,CN,432
+HK,Shantou,CN,257
+HN,Cozumel,MX,457
+HN,Playa del Carmen,MX,472
+HN,Puerto Barrios,GT,27
+HN,Bluefields,NI,295
+HN,Belize City,BZ,180
+HN,Corinto,NI,57
+HN,Puntarenas,CR,413
+HN,San Jose,GT,169
+HR,Bagnoli,IT,293
+HR,Barletta,IT,162
+HR,Brindisi,IT,201
+HR,Crotone,IT,388
+HR,Gallipoli,IT,266
+HR,Imperia,IT,463
+HR,La Spezia,IT,318
+HR,Molfetta,IT,170
+HR,Monfalcone,IT,31
+HR,Monopoli,IT,190
+HR,Pesaro,IT,124
+HR,Ravenna,IT,128
+HR,Taranto,IT,240
+HR,Torre Annunziata,IT,286
+HR,Durres,AL,146
+HR,Calvi,FR,478
+HR,Fiumicino,IT,335
+HR,Manfredonia,IT,144
+HR,Corfu,GR,333
+HR,Ancona,IT,119
+HR,Bari,IT,177
+HR,Pescara,IT,162
+HR,Bastia,FR,424
+HR,Thessaloniki,GR,418
+HR,Trieste,IT,21
+HR,Livorno,IT,313
+HR,Ischia,IT,307
+HR,Civitavecchia,IT,336
+HR,Savona,IT,414
+HR,Marghera,IT,99
+HT,Banes,CU,267
+HT,Nuevitas,CU,440
+HT,Puerto Plata,DO,110
+HT,Rio Haina,DO,179
+HT,Baracoa,CU,127
+HT,Nicaro,CU,243
+HT,Ocho Rios,JM,276
+HT,Port Antonio,JM,209
+HT,Aguadilla,PR,479
+HT,Mayaguez,PR,481
+HT,Providenciales,TC,194
+HT,Manzanillo,CU,343
+HT,Santiago de Cuba,CU,216
+HT,Barahona,DO,66
+HT,Cabo Rojo,DO,18
+HT,Santo Domingo,DO,194
+HT,Kingston,JM,251
+HT,Montego Bay,JM,364
+HU,Bakar,HR,203
+HU,Rovinj,HR,274
+HU,Sibenik,HR,273
+HU,Monfalcone,IT,229
+HU,Pesaro,IT,403
+HU,Ravenna,IT,401
+HU,Galati,RO,485
+HU,Durres,AL,500
+HU,Mali Losinj,HR,270
+HU,Manfredonia,IT,487
+HU,Pula,HR,276
+HU,Rijeka,HR,208
+HU,Split,HR,275
+HU,Ancona,IT,398
+HU,Pescara,IT,461
+HU,Zadar,HR,263
+HU,Trieste,IT,225
+HU,Dubrovnik,HR,344
+HU,Marghera,IT,336
+ID,Kemaman,MY,280
+ID,Malacca,MY,48
+ID,Port Dickson,MY,48
+ID,General Santos,PH,170
+ID,Daru,PG,245
+ID,Songkhla,TH,393
+ID,Phuket,TH,304
+ID,Pulau Pinang,MY,244
+ID,Kuching,MY,47
+ID,Miri,MY,182
+ID,Kota Kinabalu,MY,178
+ID,Pelabuhan Sandakan,MY,187
+ID,Davao,PH,199
+ID,Thursday Island,AU,214
+ID,Weipa,AU,408
+ID,Vanimo,PG,35
+ID,Wewak,PG,297
+ID,Singapore,SG,30
+ID,Darwin,AU,458
+IE,Saint-Malo,FR,500
+IE,Greenock,GB,158
+IE,Poole,GB,344
+IE,Falmouth,GB,244
+IE,Leith,GB,251
+IE,Montrose,GB,322
+IE,Newport,GB,241
+IE,Sunderland,GB,323
+IE,Teesport,GB,328
+IE,Dundee,GB,283
+IE,Portmahomack Harbor,GB,344
+IE,Wick,GB,424
+IE,Oban,GB,159
+IE,Douglas,IM,109
+IE,Londonderry,GB,5
+IE,Silloth,GB,199
+IE,Cherbourg,FR,436
+IE,Quimper,FR,493
+IE,Bristol,GB,261
+IE,Hull,GB,382
+IE,Newcastle upon Tyne,GB,310
+IE,Tyne,GB,320
+IE,Rochester,GB,486
+IE,Stornoway Harbor,GB,317
+IE,Brest,FR,444
+IE,Morlaix,FR,438
+IE,Aberdeen,GB,368
+IE,Liverpool,GB,202
+IE,Plymouth,GB,255
+IE,Portsmouth,GB,394
+IE,Belfast,GB,63
+IE,Inverness,GB,300
+IE,Glasgow,GB,180
+IE,Southampton,GB,370
+IE,London,GB,435
+IL,Famagusta,CY,251
+IL,Damietta,EG,238
+IL,Safaga,EG,320
+IL,Mersin,TR,392
+IL,Tripoli,LB,117
+IL,Alexandria,EG,388
+IL,Larnaca,CY,244
+IL,Limassol,CY,259
+IL,Beirut,LB,63
+IL,Port Said,EG,184
+IM,Greenock,GB,172
+IM,Poole,GB,412
+IM,Falmouth,GB,435
+IM,Leith,GB,189
+IM,Montrose,GB,280
+IM,Newport,GB,299
+IM,Sunderland,GB,200
+IM,Teesport,GB,207
+IM,Sligo,IE,241
+IM,Great Yarmouth,GB,441
+IM,Dundee,GB,244
+IM,Portmahomack Harbor,GB,381
+IM,Wick,GB,453
+IM,Oban,GB,232
+IM,Londonderry,GB,188
+IM,Silloth,GB,79
+IM,Bristol,GB,312
+IM,Hull,GB,270
+IM,Newcastle upon Tyne,GB,188
+IM,Tyne,GB,198
+IM,Rochester,GB,459
+IM,Bantry,IE,410
+IM,Wexford,IE,222
+IM,Stornoway Harbor,GB,436
+IM,Aberdeen,GB,335
+IM,Liverpool,GB,123
+IM,Plymouth,GB,412
+IM,Portsmouth,GB,432
+IM,Cork,IE,342
+IM,Galway,IE,294
+IM,Belfast,GB,88
+IM,Inverness,GB,342
+IM,Limerick,IE,299
+IM,Glasgow,GB,160
+IM,Southampton,GB,412
+IM,Dublin,IE,123
+IM,Waterford,IE,253
+IM,London,GB,417
+IN,Galle,LK,353
+IN,Mongla,BD,61
+IN,Lhokseumawe,ID,402
+IN,Bassein,MM,374
+IN,Trincomalee,LK,203
+IN,Colombo,LK,249
+IN,Chittagong,BD,74
+IN,Male,MV,457
+IN,Yangon,MM,422
+IN,Karachi,PK,165
+IQ,Mina Sulman Port,BH,462
+IQ,Sitrah,BH,468
+IQ,Famagusta,CY,485
+IQ,Jubail,SA,341
+IQ,Ras al Khafji,SA,169
+IQ,Khorramshahr,IR,3
+IQ,Tripoli,LB,298
+IQ,Trabzon,TR,480
+IQ,Tel Aviv Yafo,IL,399
+IQ,Elat,IL,492
+IQ,Al Kuwayt,KW,68
+IQ,Batumi,GE,485
+IQ,Bushehr,IR,246
+IQ,Haifa,IL,355
+IQ,Beirut,LB,307
+IR,Mina Sulman Port,BH,207
+IR,Sitrah,BH,209
+IR,Poti,GE,361
+IR,Qalhat,OM,301
+IR,Sohar,OM,166
+IR,Jubail,SA,198
+IR,Ras al Khafji,SA,172
+IR,Al Fujayrah,AE,117
+IR,Gwadar,PK,75
+IR,Trabzon,TR,406
+IR,Al Kuwayt,KW,83
+IR,Batumi,GE,321
+IR,Abu Dhabi,AE,154
+IR,Muscat,OM,209
+IR,Doha,QA,234
+IR,Dubai,AE,69
+IR,Karachi,PK,431
+IT,Sete,FR,275
+IT,Bakar,HR,62
+IT,Rovinj,HR,57
+IT,Sibenik,HR,179
+IT,Durres,AL,139
+IT,Calvi,FR,98
+IT,Propriano,FR,53
+IT,Mali Losinj,HR,126
+IT,Tripoli,LY,292
+IT,Corfu,GR,131
+IT,Tunis,TN,149
+IT,Bejaia,DZ,382
+IT,Cannes,FR,48
+IT,Toulon,FR,150
+IT,Kalamata,GR,449
+IT,Patras,GR,337
+IT,Volos,GR,387
+IT,Pula,HR,79
+IT,Rijeka,HR,53
+IT,Split,HR,178
+IT,Ajaccio,FR,83
+IT,Bastia,FR,45
+IT,Thessaloniki,GR,377
+IT,Zadar,HR,143
+IT,Monaco,MC,10
+IT,Saint-Tropez,FR,91
+IT,Katakolon,GR,350
+IT,Palma de Mallorca,ES,483
+IT,Marseille,FR,166
+IT,Nice,FR,20
+IT,Gythion,GR,498
+IT,Dubrovnik,HR,178
+IT,Marsaxlokk,MT,99
+JE,Zeebrugge,BE,438
+JE,Deauville,FR,152
+JE,Fecamp,FR,182
+JE,La Pallice,FR,340
+JE,Saint-Malo,FR,59
+JE,Poole,GB,161
+JE,Falmouth,GB,225
+JE,Newport,GB,261
+JE,Great Yarmouth,GB,458
+JE,Cherbourg,FR,54
+JE,Caen,FR,122
+JE,Quimper,FR,192
+JE,Vannes,FR,176
+JE,Bristol,GB,251
+JE,Rochester,GB,311
+JE,Wexford,IE,453
+JE,Boulogne-sur-Mer,FR,306
+JE,Brest,FR,187
+JE,Dieppe,FR,237
+JE,Granville,FR,49
+JE,La Rochelle,FR,342
+JE,Lorient,FR,181
+JE,Morlaix,FR,134
+JE,Rochefort,FR,367
+JE,Liverpool,GB,468
+JE,Plymouth,GB,184
+JE,Portsmouth,GB,186
+JE,Bordeaux,FR,491
+JE,Calais,FR,337
+JE,Dunkerque,FR,359
+JE,Honfleur,FR,165
+JE,Dover,GB,317
+JE,Southampton,GB,188
+JE,Waterford,IE,479
+JE,Le Havre,FR,160
+JE,London,GB,287
+JM,Banes,CU,306
+JM,Caibarien,CU,472
+JM,Nuevitas,CU,343
+JM,Gonaives,HT,405
+JM,Baracoa,CU,312
+JM,Nicaro,CU,292
+JM,Jacmel,HT,387
+JM,Jeremie,HT,234
+JM,Cienfuegos,CU,472
+JM,Manzanillo,CU,209
+JM,Santiago de Cuba,CU,208
+JM,Cabo Rojo,DO,480
+JM,Port-au-Prince,HT,413
+JO,Famagusta,CY,313
+JO,Damietta,EG,342
+JO,Safaga,EG,307
+JO,Mersin,TR,462
+JO,Tripoli,LB,190
+JO,Alexandria,EG,485
+JO,Tel Aviv Yafo,IL,72
+JO,Elat,IL,1
+JO,Larnaca,CY,308
+JO,Limassol,CY,324
+JO,Haifa,IL,54
+JO,Beirut,LB,131
+JO,Port Said,EG,285
+JP,Haimen,CN,378
+JP,Kholmsk,RU,170
+JP,Korsakov,RU,138
+JP,Keelung,TW,148
+JP,Zhoushan,CN,478
+JP,Gunsan,KR,288
+JP,Pohang,KR,147
+JP,Samcheok,KR,304
+JP,Sokcho,KR,398
+JP,Ulsan,KR,88
+JP,Wenzhou,CN,360
+JP,Ningbo,CN,485
+JP,Xiamen,CN,498
+JP,Kaohsiung,TW,340
+JP,Taichung,TW,248
+JP,Fuzhou,CN,407
+JP,Taipei,TW,176
+KE,Kismayu,SO,171
+KE,Tanga,TZ,45
+KE,Mogadishu,SO,441
+KE,Dar es Salaam,TZ,240
+KH,Bangkok,TH,188
+KH,Laem Chabang,TH,157
+KH,Sriracha,TH,153
+KH,Sanya,CN,446
+KH,Songkhla,TH,477
+KH,Da Nang,VN,170
+KH,Ho Chi Minh City,VN,59
+KM,Nacala,MZ,405
+KM,Pemba,MZ,327
+KM,Mocambique,MZ,435
+KN,Saint John's,AG,73
+KN,St Thomas,VI,243
+KN,Aguadilla,PR,470
+KN,Arecibo,PR,424
+KN,Mayaguez,PR,465
+KN,Ponce,PR,403
+KN,Basse-Terre,GP,151
+KN,Pointe-a-Pitre,GP,145
+KN,Plymouth,MS,57
+KN,Fort-de-France,MQ,321
+KN,Kingstown,VC,459
+KN,Philipsburg,SX,70
+KN,Roseau,DM,236
+KN,San Juan,PR,362
+KP,Qinhuangdao,CN,395
+KP,Yingkou,CN,192
+KP,Nakhodka,RU,190
+KP,Gunsan,KR,201
+KP,Pohang,KR,281
+KP,Samcheok,KR,136
+KP,Sokcho,KR,38
+KP,Ulsan,KR,335
+KP,Yantai,CN,294
+KP,Vladivostok,RU,125
+KP,Dalian,CN,240
+KP,Qingdao,CN,446
+KR,Qinhuangdao,CN,485
+KR,Yingkou,CN,365
+KR,Omura,JP,234
+KR,Amagasaki,JP,425
+KR,Fushiki,JP,469
+KR,Imabari,JP,362
+KR,Iwakuni,JP,294
+KR,Kainan,JP,457
+KR,Kanazawa,JP,428
+KR,Kokura,JP,207
+KR,Maizuru,JP,372
+KR,Miyazu,JP,353
+KR,Saganoseki,JP,325
+KR,Sasebo,JP,198
+KR,Shimotsu,JP,456
+KR,Wakayama,JP,447
+KR,Nishinoomote,JP,485
+KR,Matsuyama,JP,347
+KR,Takamatsu,JP,376
+KR,Tottori,JP,281
+KR,Yantai,CN,286
+KR,Kagoshima,JP,391
+KR,Kochi,JP,436
+KR,Niihama,JP,385
+KR,Oita,JP,310
+KR,Shimonoseki,JP,207
+KR,Toyama,JP,479
+KR,Hiroshima,JP,299
+KR,Kobe,JP,417
+KR,Nagasaki,JP,246
+KR,Dalian,CN,280
+KR,Qingdao,CN,431
+KR,Shanghai,CN,463
+KR,Kitakyushu,JP,205
+KR,Osaka,JP,432
+KW,Mina Sulman Port,BH,338
+KW,Sitrah,BH,344
+KW,Jubail,SA,207
+KW,Ras al Khafji,SA,17
+KW,Khorramshahr,IR,45
+KW,Bushehr,IR,240
+KW,Doha,QA,475
+KY,Banes,CU,440
+KY,Caibarien,CU,310
+KY,Isabela de Sagua,CU,355
+KY,Nuevitas,CU,328
+KY,Nicaro,CU,449
+KY,Nueva Gerona,CU,314
+KY,Ocho Rios,JM,312
+KY,Port Antonio,JM,386
+KY,Cienfuegos,CU,274
+KY,Manzanillo,CU,279
+KY,Matanzas,CU,403
+KY,Santiago de Cuba,CU,405
+KY,Mariel,CU,426
+KY,Kingston,JM,363
+KY,Montego Bay,JM,235
+LA,Bangkok,TH,422
+LA,Laem Chabang,TH,484
+LA,Sriracha,TH,478
+LA,Sanya,CN,326
+LA,Hai Phong,VN,199
+LA,Beihai,CN,454
+LA,Da Nang,VN,83
+LA,Phnom Penh,KH,281
+LA,Ho Chi Minh City,VN,355
+LB,Famagusta,CY,182
+LB,Damietta,EG,362
+LB,Mersin,TR,268
+LB,Tel Aviv Yafo,IL,119
+LB,Elat,IL,392
+LB,Larnaca,CY,197
+LB,Limassol,CY,240
+LB,Haifa,IL,31
+LB,Port Said,EG,333
+LC,Saint John's,AG,349
+LC,Saint George's,GD,204
+LC,Point Lisas,TT,374
+LC,Basseterre,KN,402
+LC,Basse-Terre,GP,227
+LC,Pointe-a-Pitre,GP,244
+LC,Plymouth,MS,319
+LC,Fort-de-France,MQ,56
+LC,Kingstown,VC,68
+LC,Philipsburg,SX,488
+LC,Bridgetown,BB,158
+LC,Roseau,DM,141
+LI,Bakar,HR,428
+LI,Rovinj,HR,382
+LI,Imperia,IT,372
+LI,La Spezia,IT,330
+LI,Monfalcone,IT,334
+LI,Pesaro,IT,434
+LI,Ravenna,IT,355
+LI,Mali Losinj,HR,470
+LI,Cannes,FR,436
+LI,Pula,HR,408
+LI,Rijeka,HR,418
+LI,Ancona,IT,489
+LI,Bastia,FR,484
+LI,Trieste,IT,355
+LI,Monaco,MC,404
+LI,Saint-Tropez,FR,477
+LI,Livorno,IT,393
+LI,Nice,FR,412
+LI,Savona,IT,316
+LI,Marghera,IT,271
+LK,Alleppey,IN,367
+LK,Tuticorin,IN,170
+LK,Cochin,IN,378
+LK,Madras,IN,364
+LK,Pondicherry,IN,233
+LR,San-Pedro,CI,105
+LR,Abidjan,CI,379
+LR,Conakry,GN,367
+LR,Freetown,SL,252
+LS,East London,ZA,264
+LS,Richards Bay,ZA,262
+LS,Maputo,MZ,472
+LS,Durban,ZA,164
+LS,Port Elizabeth,ZA,423
+LT,Kotka,FI,463
+LT,Ventspils,LV,114
+LT,Swinoujscie,PL,455
+LT,Kronshtadt,RU,487
+LT,Ahus,SE,419
+LT,Karlshamn,SE,384
+LT,Karlskrona,SE,339
+LT,Nynashamn,SE,360
+LT,Oskarshamn,SE,310
+LT,Oxelosund,SE,370
+LT,Sodertalje,SE,393
+LT,Trelleborg,SE,492
+LT,Ystad,SE,449
+LT,Parnu,EE,217
+LT,Gdansk,PL,175
+LT,Gdynia,PL,174
+LT,Turku,FI,448
+LT,Liepaja,LV,37
+LT,Ronne,DK,396
+LT,Kalmar,SE,296
+LT,Ronneby,SE,357
+LT,Vastervik,SE,326
+LT,Visby,SE,243
+LT,Kaliningrad,RU,71
+LT,Norrkoping,SE,404
+LT,Tallinn,EE,336
+LT,Szczecin,PL,459
+LT,Stockholm,SE,395
+LT,Helsinki,FI,413
+LT,Riga,LV,76
+LU,Zeebrugge,BE,233
+LU,Cuxhaven,DE,449
+LU,Nordenham,DE,406
+LU,Papenburg,DE,339
+LU,Deauville,FR,410
+LU,Fecamp,FR,384
+LU,Den Helder,NL,321
+LU,Dordrecht,NL,205
+LU,Delfzijl,NL,356
+LU,Great Yarmouth,GB,400
+LU,Helgoland,DE,464
+LU,Caen,FR,442
+LU,Rochester,GB,393
+LU,Groningen,NL,341
+LU,Europoort,NL,237
+LU,Emden,DE,362
+LU,Wilhelmshaven,DE,400
+LU,Boulogne-sur-Mer,FR,308
+LU,Dieppe,FR,331
+LU,Portsmouth,GB,494
+LU,Antwerpen,BE,172
+LU,Bremen,DE,375
+LU,Hamburg,DE,459
+LU,Calais,FR,299
+LU,Dunkerque,FR,281
+LU,Honfleur,FR,397
+LU,Dover,GB,340
+LU,Rotterdam,NL,228
+LU,Bremerhaven,DE,414
+LU,Le Havre,FR,401
+LU,London,GB,445
+LU,Amsterdam,NL,262
+LV,Kotka,FI,282
+LV,Swinoujscie,PL,495
+LV,Kronshtadt,RU,303
+LV,Ahus,SE,414
+LV,Karlshamn,SE,378
+LV,Karlskrona,SE,333
+LV,Nynashamn,SE,266
+LV,Oskarshamn,SE,281
+LV,Oxelosund,SE,296
+LV,Sodertalje,SE,296
+LV,Trelleborg,SE,498
+LV,Ystad,SE,456
+LV,Parnu,EE,46
+LV,Varkaus,FI,492
+LV,Gdansk,PL,240
+LV,Gdynia,PL,234
+LV,Turku,FI,300
+LV,Ronne,DK,414
+LV,Klaipeda,LT,43
+LV,Gavle,SE,432
+LV,Halmstad,SE,498
+LV,Kalmar,SE,283
+LV,Ronneby,SE,351
+LV,Soderhamn,SE,491
+LV,Vastervik,SE,284
+LV,Visby,SE,190
+LV,Kaliningrad,RU,157
+LV,Vyborg,RU,351
+LV,Norrkoping,SE,339
+LV,Tallinn,EE,157
+LV,Stockholm,SE,288
+LV,Helsinki,FI,232
+LV,Sankt-Peterburg,RU,311
+LY,Licata,IT,468
+LY,Siracusa,IT,494
+LY,Pantelleria,IT,408
+LY,Lampedusa,IT,276
+LY,Alexandria,EG,477
+LY,Tunis,TN,418
+LY,Kalamata,GR,453
+LY,Iraklion,GR,355
+LY,Canea,GR,330
+LY,Gythion,GR,426
+LY,Marsaxlokk,MT,343
+MA,Mostaganem,DZ,213
+MA,Algeciras,ES,25
+MA,Huelva,ES,180
+MA,Rota,ES,99
+MA,Cadiz,ES,86
+MA,Setubal,PT,395
+MA,Arrecife,ES,131
+MA,Corralejo,ES,127
+MA,Ceuta,ES,5
+MA,Melilla,ES,1
+MA,San Sebastian de la Gomera,ES,336
+MA,Santa Cruz de La Palma,ES,427
+MA,Faro,PT,225
+MA,Lisboa,PT,432
+MA,Bonanza,ES,118
+MA,Alger,DZ,490
+MA,Oran,DZ,149
+MA,Almeria,ES,160
+MA,Nouadhibou,MR,57
+MA,Sines,PT,355
+MA,Alicante,ES,390
+MA,Nouakchott,MR,383
+MA,Cartagena,ES,297
+MA,Santa Cruz de Tenerife,ES,304
+MA,Gibraltar,GI,24
+MA,Malaga,ES,124
+MC,Sete,FR,297
+MC,Alghero,IT,359
+MC,Imperia,IT,50
+MC,La Maddalena,IT,324
+MC,La Spezia,IT,197
+MC,Pesaro,IT,439
+MC,Porto Torres,IT,330
+MC,Ravenna,IT,392
+MC,Calvi,FR,168
+MC,Propriano,FR,257
+MC,Fiumicino,IT,450
+MC,Cannes,FR,34
+MC,Toulon,FR,137
+MC,Ancona,IT,487
+MC,Olbia,IT,356
+MC,Ajaccio,FR,228
+MC,Bastia,FR,200
+MC,Saint-Tropez,FR,78
+MC,Livorno,IT,231
+MC,Marseille,FR,169
+MC,Nice,FR,7
+MC,Civitavecchia,IT,398
+MC,Savona,IT,105
+MC,Marghera,IT,425
+MD,Burgas,BG,338
+MD,Galati,RO,9
+MD,Tulcea,RO,43
+MD,Sevastopol,UA,332
+MD,Kherson,UA,191
+MD,Varna,BG,254
+MD,Odessa,UA,47
+MD,Istanbul,TR,499
+ME,Bakar,HR,400
+ME,Rovinj,HR,450
+ME,Sibenik,HR,223
+ME,Bagnoli,IT,402
+ME,Barletta,IT,219
+ME,Brindisi,IT,175
+ME,Crotone,IT,361
+ME,Gallipoli,IT,231
+ME,Molfetta,IT,207
+ME,Monfalcone,IT,494
+ME,Monopoli,IT,190
+ME,Pesaro,IT,459
+ME,Taranto,IT,231
+ME,Torre Annunziata,IT,384
+ME,Durres,AL,61
+ME,Mali Losinj,HR,364
+ME,Manfredonia,IT,228
+ME,Corfu,GR,252
+ME,Kavala,GR,396
+ME,Patras,GR,448
+ME,Volos,GR,410
+ME,Pula,HR,425
+ME,Rijeka,HR,410
+ME,Split,HR,174
+ME,Ancona,IT,407
+ME,Bari,IT,196
+ME,Pescara,IT,346
+ME,Thessaloniki,GR,319
+ME,Zadar,HR,289
+ME,Trieste,IT,473
+ME,Katakolon,GR,496
+ME,Ischia,IT,421
+ME,Dubrovnik,HR,31
+MF,Saint John's,AG,160
+MF,St Thomas,VI,191
+MF,Basseterre,KN,88
+MF,Aguadilla,PR,426
+MF,Arecibo,PR,378
+MF,Mayaguez,PR,424
+MF,Ponce,PR,366
+MF,Basse-Terre,GP,264
+MF,Pointe-a-Pitre,GP,255
+MF,Plymouth,MS,171
+MF,Fort-de-France,MQ,435
+MF,Philipsburg,SX,4
+MF,Roseau,DM,350
+MF,San Juan,PR,313
+MG,Nacala,MZ,445
+MG,Mocambique,MZ,418
+MK,Burgas,BG,376
+MK,Piraeus,GR,365
+MK,Sibenik,HR,433
+MK,Barletta,IT,347
+MK,Brindisi,IT,223
+MK,Crotone,IT,367
+MK,Gallipoli,IT,248
+MK,Molfetta,IT,323
+MK,Monopoli,IT,269
+MK,Taranto,IT,290
+MK,Durres,AL,86
+MK,Alexandroupolis,GR,254
+MK,Paros,GR,497
+MK,Manfredonia,IT,375
+MK,Bandirma,TR,436
+MK,Corfu,GR,159
+MK,Kavala,GR,131
+MK,Chios,GR,424
+MK,Kalamata,GR,430
+MK,Patras,GR,291
+MK,Volos,GR,199
+MK,Split,HR,383
+MK,Bari,IT,302
+MK,Tekirdag,TR,385
+MK,Varna,BG,432
+MK,Thessaloniki,GR,59
+MK,Izmir,TR,483
+MK,Katakolon,GR,357
+MK,Canakkale,TR,325
+MK,Gythion,GR,465
+MK,Dubrovnik,HR,221
+ML,Kaolack,SN,415
+ML,Ziguinchor,SN,468
+ML,St Louis,MR,475
+ML,Banjul,GM,481
+ML,Conakry,GN,380
+ML,Bissau,GW,429
+ML,Freetown,SL,443
+MM,Bangkok,TH,154
+MM,Laem Chabang,TH,170
+MM,Sriracha,TH,177
+MM,Mongla,BD,298
+MM,Songkhla,TH,379
+MM,Calcutta,IN,422
+MM,Phuket,TH,222
+MM,Port Blair,IN,276
+MM,Chittagong,BD,83
+MO,Yantian,CN,84
+MO,Guangzhou,CN,49
+MO,Zhanjiang,CN,340
+MO,Beihai,CN,466
+MO,Jiangmen,CN,63
+MO,Zhuhai,CN,4
+MO,Haikou,CN,411
+MO,Shantou,CN,346
+MO,Hong Kong,HK,63
+MQ,Saint John's,AG,260
+MQ,Saint George's,GD,278
+MQ,Point Lisas,TT,452
+MQ,Basseterre,KN,316
+MQ,Basse-Terre,GP,139
+MQ,Pointe-a-Pitre,GP,156
+MQ,Plymouth,MS,232
+MQ,Kingstown,VC,143
+MQ,Philipsburg,SX,401
+MQ,Bridgetown,BB,196
+MQ,Roseau,DM,53
+MR,Arrecife,ES,365
+MR,Corralejo,ES,355
+MR,Agadir,MA,361
+MR,Dakhla,MA,261
+MR,Kaolack,SN,193
+MR,Ziguinchor,SN,359
+MR,Banjul,GM,263
+MR,Santa Cruz de Tenerife,ES,499
+MR,Bissau,GW,451
+MR,Dakar,SN,158
+MS,Saint John's,AG,49
+MS,St Thomas,VI,334
+MS,Basseterre,KN,78
+MS,Ponce,PR,485
+MS,Basse-Terre,GP,88
+MS,Pointe-a-Pitre,GP,82
+MS,Fort-de-France,MQ,259
+MS,Kingstown,VC,402
+MS,Philipsburg,SX,159
+MS,Bridgetown,BB,481
+MS,Roseau,DM,174
+MS,San Juan,PR,450
+MT,Licata,IT,116
+MT,Crotone,IT,419
+MT,Marsala,IT,247
+MT,Messina,IT,263
+MT,Siracusa,IT,143
+MT,Pantelleria,IT,218
+MT,Catania,IT,175
+MT,Lampedusa,IT,155
+MT,Tripoli,LY,343
+MT,Tunis,TN,361
+MT,Reggio Calabria,IT,258
+MT,Trapani,IT,263
+MT,Palermo,IT,241
+MV,Alleppey,IN,442
+MV,Cochin,IN,471
+MW,Quelimane,MZ,188
+MW,Beira,MZ,301
+MX,Nueva Gerona,CU,412
+MX,La Ceiba,HN,291
+MX,Tela,HN,272
+MX,Puerto Barrios,GT,201
+MX,Corpus Christi,US,198
+MX,Belize City,BZ,84
+MX,Mariel,CU,453
+MX,Puerto Cortes,HN,250
+MX,Houston,US,461
+MX,San Jose,GT,164
+MX,Long Beach,US,168
+MX,Los Angeles,US,170
+MX,San Diego,US,17
+MX,Galveston,US,435
+MY,Lhokseumawe,ID,308
+MY,Nunukan,ID,4
+MY,Songkhla,TH,68
+MY,Phuket,TH,207
+MY,Belawan,ID,218
+MY,Senipah,ID,406
+MY,Zamboanga,PH,353
+MY,Singapore,SG,14
+MZ,Richards Bay,ZA,217
+MZ,Moroni,KM,296
+MZ,Durban,ZA,355
+MZ,Dar es Salaam,TZ,424
+NA,Namibe,AO,217
+NC,Port Vila,VU,343
+NG,Tema,GH,309
+NG,Owendo,GA,492
+NG,Douala,CM,148
+NG,Libreville,GA,478
+NG,Bata,GQ,343
+NG,Lome,TG,159
+NG,Cotonou,BJ,31
+NI,Moin,CR,110
+NI,Balboa,PA,493
+NI,Cristobal,PA,443
+NI,Pedregal,PA,303
+NI,La Ceiba,HN,207
+NI,Tela,HN,237
+NI,Bocas del Toro,PA,226
+NI,Golfito,CR,244
+NI,Puerto Barrios,GT,296
+NI,Belize City,BZ,442
+NI,Puerto Cortes,HN,264
+NI,Puntarenas,CR,107
+NI,San Jose,GT,358
+NI,Colon,PA,443
+NL,Zeebrugge,BE,11
+NL,Cuxhaven,DE,121
+NL,Eckernforde,DE,221
+NL,Nordenham,DE,90
+NL,Papenburg,DE,12
+NL,Wismar,DE,290
+NL,Nyborg,DK,328
+NL,Helsingor,DK,466
+NL,Odense,DK,327
+NL,Haderslev,DK,264
+NL,Horsens,DK,331
+NL,Kalundborg,DK,368
+NL,Kolding,DK,284
+NL,Nakskov,DK,311
+NL,Nykobing Falster,DK,349
+NL,Randers,DK,393
+NL,Rudkobing,DK,296
+NL,Svendborg,DK,301
+NL,Vejle,DK,306
+NL,Deauville,FR,315
+NL,Fecamp,FR,270
+NL,Saint-Malo,FR,483
+NL,Poole,GB,379
+NL,Newport,GB,439
+NL,Sunderland,GB,447
+NL,Teesport,GB,422
+NL,Swinoujscie,PL,473
+NL,Hoganas,SE,475
+NL,Trelleborg,SE,453
+NL,Ystad,SE,493
+NL,Great Yarmouth,GB,166
+NL,Helgoland,DE,107
+NL,Travemunde,DE,255
+NL,Thisted,DK,403
+NL,Cherbourg,FR,396
+NL,Caen,FR,350
+NL,Bristol,GB,420
+NL,Hull,GB,340
+NL,Newcastle upon Tyne,GB,463
+NL,Tyne,GB,455
+NL,Rochester,GB,185
+NL,Emden,DE,8
+NL,Flensburg,DE,226
+NL,Wilhelmshaven,DE,69
+NL,Esbjerg,DK,247
+NL,Sonderborg,DK,250
+NL,Boulogne-sur-Mer,FR,139
+NL,Dieppe,FR,219
+NL,Granville,FR,446
+NL,Liverpool,GB,485
+NL,Portsmouth,GB,316
+NL,Malmo,SE,459
+NL,Helsingborg,SE,470
+NL,Antwerpen,BE,7
+NL,Bremen,DE,104
+NL,Hamburg,DE,186
+NL,Aalborg,DK,449
+NL,Fredericia,DK,300
+NL,Calais,FR,111
+NL,Dunkerque,FR,88
+NL,Honfleur,FR,302
+NL,Dover,GB,143
+NL,Kiel,DE,229
+NL,Southampton,GB,336
+NL,Szczecin,PL,491
+NL,Bremerhaven,DE,96
+NL,Rostock,DE,339
+NL,Tuborg,DK,444
+NL,Le Havre,FR,302
+NL,London,GB,237
+NO,Cuxhaven,DE,468
+NO,Eckernforde,DE,418
+NO,Nyborg,DK,352
+NO,Helsingor,DK,324
+NO,Odense,DK,327
+NO,Frederikshavn,DK,150
+NO,Haderslev,DK,328
+NO,Horsens,DK,272
+NO,Kalundborg,DK,324
+NO,Kolding,DK,302
+NO,Nakskov,DK,408
+NO,Nykobing Falster,DK,435
+NO,Randers,DK,216
+NO,Rudkobing,DK,385
+NO,Svendborg,DK,371
+NO,Vejle,DK,280
+NO,Skagen,DK,131
+NO,Veitsiluoto,FI,320
+NO,Kandalaksha,RU,252
+NO,Falkenberg,SE,229
+NO,Ahus,SE,367
+NO,Harnosand,SE,250
+NO,Hoganas,SE,304
+NO,Karlshamn,SE,360
+NO,Karlskrona,SE,386
+NO,Nynashamn,SE,335
+NO,Oskarshamn,SE,337
+NO,Oxelosund,SE,306
+NO,Pitea,SE,293
+NO,Sodertalje,SE,308
+NO,Trelleborg,SE,403
+NO,Uddevalla,SE,63
+NO,Ystad,SE,408
+NO,Wick,GB,482
+NO,Helgoland,DE,427
+NO,Travemunde,DE,492
+NO,Thisted,DK,132
+NO,Karlstad,SE,94
+NO,Lidkoping,SE,98
+NO,Skelleftea,SE,320
+NO,Umea,SE,300
+NO,Kemi,FI,314
+NO,Vaasa,FI,385
+NO,Flensburg,DE,375
+NO,Esbjerg,DK,288
+NO,Sonderborg,DK,369
+NO,Ronne,DK,461
+NO,Oulu,FI,394
+NO,Aberdeen,GB,480
+NO,Murmansk,RU,106
+NO,Malmo,SE,372
+NO,Gavle,SE,242
+NO,Halmstad,SE,259
+NO,Helsingborg,SE,325
+NO,Hudiksvall,SE,228
+NO,Kalmar,SE,375
+NO,Ornskoldsvik,SE,246
+NO,Ronneby,SE,374
+NO,Soderhamn,SE,224
+NO,Vastervik,SE,318
+NO,Visby,SE,411
+NO,Aalborg,DK,160
+NO,Fredericia,DK,299
+NO,Goteborg,SE,134
+NO,Lulea,SE,304
+NO,Norrkoping,SE,263
+NO,Kiel,DE,438
+NO,Stockholm,SE,325
+NO,Bremerhaven,DE,499
+NO,Tuborg,DK,356
+NP,Mongla,BD,460
+NP,Calcutta,IN,426
+OM,Al Fujayrah,AE,9
+OM,Gwadar,PK,385
+OM,Mukalla,YE,484
+OM,Abu Dhabi,AE,126
+OM,Bandar Abbas,IR,85
+OM,Doha,QA,421
+OM,Dubai,AE,68
+PA,Moin,CR,52
+PA,Cartagena,CO,279
+PA,Tolu,CO,218
+PA,Turbo,CO,51
+PA,Santa Marta,CO,449
+PA,Buenaventura,CO,385
+PA,Golfito,CR,29
+PA,Bluefields,NI,286
+PA,Barranquilla,CO,384
+PA,Puntarenas,CR,212
+PE,Tumaco,CO,408
+PE,Manta,EC,276
+PE,Esmeraldas,EC,461
+PE,Arica,CL,17
+PE,Tocopilla,CL,418
+PE,Buenaventura,CO,471
+PE,Iquique,CL,208
+PE,Guayaquil,EC,133
+PG,Gizo,SB,176
+PG,Viru Harbour,SB,274
+PG,Thursday Island,AU,146
+PG,Weipa,AU,380
+PH,Keelung,TW,456
+PH,Nunukan,ID,208
+PH,Ishigaki,JP,423
+PH,Kota Kinabalu,MY,228
+PH,Pelabuhan Sandakan,MY,133
+PH,Manado,ID,436
+PH,Kaohsiung,TW,234
+PH,Taichung,TW,379
+PH,Taipei,TW,452
+PK,Qalhat,OM,352
+PK,Sohar,OM,498
+PK,Porbandar,IN,272
+PK,Kandla,IN,131
+PK,Bhavnagar,IN,310
+PK,Muscat,OM,367
+PL,Cuxhaven,DE,358
+PL,Eckernforde,DE,289
+PL,Nordenham,DE,377
+PL,Papenburg,DE,453
+PL,Wismar,DE,179
+PL,Nyborg,DK,266
+PL,Helsingor,DK,254
+PL,Odense,DK,292
+PL,Frederikshavn,DK,452
+PL,Haderslev,DK,336
+PL,Horsens,DK,349
+PL,Kalundborg,DK,278
+PL,Kolding,DK,349
+PL,Nakskov,DK,223
+PL,Nykobing Falster,DK,178
+PL,Randers,DK,385
+PL,Rudkobing,DK,252
+PL,Svendborg,DK,263
+PL,Vejle,DK,358
+PL,Skagen,DK,477
+PL,Ventspils,LV,335
+PL,Delfzijl,NL,480
+PL,Falkenberg,SE,346
+PL,Ahus,SE,208
+PL,Hoganas,SE,273
+PL,Karlshamn,SE,208
+PL,Karlskrona,SE,189
+PL,Nynashamn,SE,453
+PL,Oskarshamn,SE,285
+PL,Oxelosund,SE,429
+PL,Sodertalje,SE,483
+PL,Trelleborg,SE,173
+PL,Ystad,SE,166
+PL,Helgoland,DE,411
+PL,Travemunde,DE,216
+PL,Thisted,DK,483
+PL,Parnu,EE,454
+PL,Lidkoping,SE,487
+PL,Liepaja,LV,235
+PL,Emden,DE,465
+PL,Flensburg,DE,322
+PL,Wilhelmshaven,DE,401
+PL,Esbjerg,DK,408
+PL,Sonderborg,DK,305
+PL,Ronne,DK,114
+PL,Klaipeda,LT,144
+PL,Malmo,SE,203
+PL,Halmstad,SE,315
+PL,Helsingborg,SE,252
+PL,Kalmar,SE,221
+PL,Ronneby,SE,196
+PL,Vastervik,SE,335
+PL,Visby,SE,312
+PL,Bremen,DE,361
+PL,Hamburg,DE,281
+PL,Aalborg,DK,436
+PL,Fredericia,DK,339
+PL,Kaliningrad,RU,32
+PL,Goteborg,SE,442
+PL,Norrkoping,SE,433
+PL,Kiel,DE,266
+PL,Bremerhaven,DE,372
+PL,Rostock,DE,137
+PL,Tuborg,DK,225
+PL,Riga,LV,300
+PM,Clarenville,CA,211
+PM,Grand Bank,CA,38
+PM,North Sydney,CA,302
+PM,Corner Brook,CA,234
+PM,Harbour Grace,CA,239
+PM,Springdale,CA,263
+PM,Saint-John's,CA,274
+PM,Port Hawkesbury,CA,405
+PM,Stephenville,CA,225
+PM,Argentia,CA,172
+PM,Sydney,CA,301
+PM,Saint-Anthony,CA,474
+PR,Saint John's,AG,380
+PR,Puerto Plata,DO,347
+PR,Rio Haina,DO,223
+PR,St Thomas,VI,33
+PR,Basseterre,KN,284
+PR,Jacmel,HT,486
+PR,Barahona,DO,333
+PR,Cabo Rojo,DO,393
+PR,Basse-Terre,GP,446
+PR,Pointe-a-Pitre,GP,450
+PR,Plymouth,MS,361
+PR,Philipsburg,SX,235
+PR,Santo Domingo,DO,209
+PR,Port-au-Prince,HT,468
+PS,Famagusta,CY,310
+PS,Damietta,EG,232
+PS,Safaga,EG,498
+PS,Mersin,TR,476
+PS,Tripoli,LB,221
+PS,Alexandria,EG,383
+PS,Tel Aviv Yafo,IL,21
+PS,Elat,IL,197
+PS,Larnaca,CY,301
+PS,Limassol,CY,308
+PS,Haifa,IL,35
+PS,Beirut,LB,155
+PS,Port Said,EG,180
+PT,Algeciras,ES,212
+PT,Aviles,ES,188
+PT,Ferrol,ES,148
+PT,Huelva,ES,41
+PT,Pasajes,ES,402
+PT,Rota,ES,113
+PT,Cadiz,ES,125
+PT,Arrecife,ES,253
+PT,Corralejo,ES,248
+PT,Ceuta,ES,235
+PT,Melilla,ES,454
+PT,San Sebastian de la Gomera,ES,240
+PT,Santa Cruz de La Palma,ES,226
+PT,Al Hoceima,MA,378
+PT,Tangier,MA,208
+PT,Bonanza,ES,104
+PT,A Coruna,ES,135
+PT,Almeria,ES,423
+PT,Gijon,ES,193
+PT,San Sebastian,ES,397
+PT,Santander,ES,281
+PT,Bayonne,FR,443
+PT,Bilbao,ES,326
+PT,Casablanca,MA,374
+PT,Vigo,ES,23
+PT,Santa Cruz de Tenerife,ES,175
+PT,Gibraltar,GI,215
+PT,Malaga,ES,270
+PW,Sorong,ID,430
+QA,Mina Sulman Port,BH,45
+QA,Sitrah,BH,38
+QA,Jubail,SA,175
+QA,Ras al Khafji,SA,362
+QA,Al Fujayrah,AE,477
+QA,Al Kuwayt,KW,479
+QA,Bushehr,IR,316
+QA,Abu Dhabi,AE,284
+QA,Bandar Abbas,IR,481
+QA,Dubai,AE,368
+RE,Port Louis,MU,203
+RO,Burgas,BG,156
+RO,Bakar,HR,452
+RO,Sibenik,HR,431
+RO,Durres,AL,398
+RO,Alexandroupolis,GR,315
+RO,Mali Losinj,HR,484
+RO,Bandirma,TR,378
+RO,Sevastopol,UA,308
+RO,Kavala,GR,313
+RO,Volos,GR,499
+RO,Rijeka,HR,460
+RO,Split,HR,407
+RO,Tekirdag,TR,316
+RO,Kherson,UA,269
+RO,Varna,BG,69
+RO,Thessaloniki,GR,356
+RO,Zadar,HR,452
+RO,Odessa,UA,153
+RO,Canakkale,TR,387
+RO,Dubrovnik,HR,356
+RO,Istanbul,TR,306
+RS,Burgas,BG,373
+RS,Piraeus,GR,499
+RS,Bakar,HR,340
+RS,Rovinj,HR,415
+RS,Sibenik,HR,266
+RS,Barletta,IT,336
+RS,Brindisi,IT,311
+RS,Crotone,IT,496
+RS,Gallipoli,IT,365
+RS,Molfetta,IT,329
+RS,Monfalcone,IT,410
+RS,Monopoli,IT,311
+RS,Pesaro,IT,496
+RS,Taranto,IT,359
+RS,Torre Annunziata,IT,494
+RS,Galati,RO,428
+RS,Durres,AL,184
+RS,Alexandroupolis,GR,331
+RS,Mali Losinj,HR,360
+RS,Manfredonia,IT,336
+RS,Tulcea,RO,482
+RS,Corfu,GR,323
+RS,Kavala,GR,226
+RS,Patras,GR,443
+RS,Volos,GR,333
+RS,Pula,HR,405
+RS,Rijeka,HR,349
+RS,Split,HR,221
+RS,Ancona,IT,457
+RS,Bari,IT,320
+RS,Pescara,IT,418
+RS,Tekirdag,TR,445
+RS,Varna,BG,398
+RS,Thessaloniki,GR,193
+RS,Zadar,HR,311
+RS,Trieste,IT,396
+RS,Canakkale,TR,411
+RS,Dubrovnik,HR,126
+RU,Helsingor,DK,476
+RU,Nykobing Falster,DK,500
+RU,Kotka,FI,40
+RU,Veitsiluoto,FI,233
+RU,Poti,GE,117
+RU,Muroran,JP,396
+RU,Ventspils,LV,235
+RU,Harstad,NO,476
+RU,Swinoujscie,PL,353
+RU,Ahus,SE,372
+RU,Hoganas,SE,486
+RU,Karlshamn,SE,347
+RU,Karlskrona,SE,306
+RU,Nynashamn,SE,441
+RU,Oskarshamn,SE,336
+RU,Oxelosund,SE,441
+RU,Pitea,SE,377
+RU,Sodertalje,SE,475
+RU,Trelleborg,SE,425
+RU,Ystad,SE,385
+RU,Berdyansk,UA,74
+RU,Kerch,UA,14
+RU,Parnu,EE,176
+RU,Kuopio,FI,147
+RU,Joensuu,FI,64
+RU,Varkaus,FI,126
+RU,Hachinohe,JP,479
+RU,Wakkanai,JP,63
+RU,Sokcho,KR,488
+RU,Alta,NO,234
+RU,Andenes,NO,489
+RU,Gdansk,PL,61
+RU,Gdynia,PL,70
+RU,Longyearbyen,SJ,483
+RU,Skelleftea,SE,395
+RU,Umea,SE,466
+RU,Samsun,TR,374
+RU,Sinop,TR,351
+RU,Trabzon,TR,265
+RU,Sevastopol,UA,247
+RU,Kemi,FI,236
+RU,Vaasa,FI,424
+RU,Turku,FI,263
+RU,Liepaja,LV,137
+RU,Ronne,DK,323
+RU,Oulu,FI,194
+RU,Batumi,GE,173
+RU,Hakodate,JP,442
+RU,Kushiro,JP,120
+RU,Tomakomai,JP,330
+RU,Klaipeda,LT,47
+RU,Batsfjord,NO,101
+RU,Hammerfest,NO,265
+RU,Kirkenes,NO,10
+RU,Narvik,NO,447
+RU,Vadso,NO,50
+RU,Vardo,NO,55
+RU,Malmo,SE,441
+RU,Halmstad,SE,483
+RU,Helsingborg,SE,472
+RU,Kalmar,SE,294
+RU,Ronneby,SE,323
+RU,Vastervik,SE,372
+RU,Visby,SE,309
+RU,Kherson,UA,344
+RU,Otaru,JP,312
+RU,Tromso,NO,381
+RU,Lulea,SE,341
+RU,Norrkoping,SE,465
+RU,Odessa,UA,475
+RU,Nome,US,220
+RU,Tallinn,EE,143
+RU,Szczecin,PL,348
+RU,Stockholm,SE,482
+RU,Helsinki,FI,110
+RU,Rostock,DE,487
+RU,Tuborg,DK,469
+RU,Riga,LV,204
+SA,Mina Sulman Port,BH,39
+SA,Sitrah,BH,45
+SA,Famagusta,CY,492
+SA,Damietta,EG,386
+SA,Safaga,EG,158
+SA,Qalhat,OM,396
+SA,Sohar,OM,245
+SA,Al Fujayrah,AE,300
+SA,Khorramshahr,IR,176
+SA,Tripoli,LB,347
+SA,Salalah,OM,286
+SA,Tel Aviv Yafo,IL,217
+SA,Assab,ER,375
+SA,Massawa,ER,281
+SA,Elat,IL,22
+SA,Al Kuwayt,KW,67
+SA,Bushehr,IR,217
+SA,Mukalla,YE,340
+SA,Abu Dhabi,AE,199
+SA,Larnaca,CY,491
+SA,Muscat,OM,335
+SA,Doha,QA,76
+SA,Port Sudan,SD,261
+SA,Hodeidah,YE,172
+SA,Haifa,IL,235
+SA,Beirut,LB,301
+SA,Aden,YE,461
+SA,Dubai,AE,285
+SA,Port Said,EG,330
+SB,Buka,PG,207
+SB,Kieta,PG,82
+SB,Rabaul,PG,496
+SC,Moroni,KM,412
+SD,Massawa,ER,250
+SD,Jizan,SA,436
+SD,Jeddah,SA,197
+SE,Cuxhaven,DE,315
+SE,Eckernforde,DE,216
+SE,Nordenham,DE,351
+SE,Papenburg,DE,436
+SE,Wismar,DE,187
+SE,Nyborg,DK,128
+SE,Helsingor,DK,5
+SE,Odense,DK,146
+SE,Frederikshavn,DK,75
+SE,Haderslev,DK,211
+SE,Horsens,DK,168
+SE,Kalundborg,DK,107
+SE,Kolding,DK,206
+SE,Nakskov,DK,125
+SE,Nykobing Falster,DK,92
+SE,Randers,DK,149
+SE,Rudkobing,DK,144
+SE,Svendborg,DK,145
+SE,Vejle,DK,192
+SE,Skagen,DK,61
+SE,Kotka,FI,439
+SE,Veitsiluoto,FI,26
+SE,Ventspils,LV,145
+SE,Delfzijl,NL,444
+SE,Arendal,NO,142
+SE,Drammen,NO,83
+SE,Halden,NO,3
+SE,Harstad,NO,72
+SE,Larvik,NO,62
+SE,Moss,NO,50
+SE,Sandefjord,NO,53
+SE,Tonsberg,NO,49
+SE,Swinoujscie,PL,164
+SE,Kandalaksha,RU,367
+SE,Helgoland,DE,344
+SE,Travemunde,DE,203
+SE,Thisted,DK,199
+SE,Parnu,EE,300
+SE,Kuopio,FI,346
+SE,Joensuu,FI,448
+SE,Varkaus,FI,383
+SE,Groningen,NL,471
+SE,Alta,NO,143
+SE,Andenes,NO,120
+SE,Bronnoysund,NO,104
+SE,Farsund,NO,261
+SE,Floro,NO,378
+SE,Kristiansand,NO,190
+SE,Namsos,NO,80
+SE,Rorvik,NO,119
+SE,Sandnessjoen,NO,87
+SE,Stokmarknes,NO,107
+SE,Stord,NO,329
+SE,Gdansk,PL,247
+SE,Gdynia,PL,229
+SE,Kemi,FI,21
+SE,Vaasa,FI,71
+SE,Turku,FI,185
+SE,Liepaja,LV,160
+SE,Emden,DE,430
+SE,Flensburg,DE,225
+SE,Wilhelmshaven,DE,368
+SE,Esbjerg,DK,267
+SE,Sonderborg,DK,201
+SE,Ronne,DK,46
+SE,Oulu,FI,106
+SE,Klaipeda,LT,223
+SE,Alesund,NO,304
+SE,Batsfjord,NO,366
+SE,Bodo,NO,77
+SE,Hammerfest,NO,215
+SE,Haugesund,NO,336
+SE,Kirkenes,NO,321
+SE,Kristiansund,NO,214
+SE,Mo i Rana,NO,28
+SE,Molde,NO,251
+SE,Mosjoen,NO,65
+SE,Narvik,NO,29
+SE,Stavanger,NO,308
+SE,Vadso,NO,329
+SE,Vardo,NO,390
+SE,Murmansk,RU,399
+SE,Bremen,DE,367
+SE,Hamburg,DE,278
+SE,Aalborg,DK,120
+SE,Fredericia,DK,188
+SE,Bergen,NO,359
+SE,Tromso,NO,84
+SE,Trondheim,NO,82
+SE,Kaliningrad,RU,283
+SE,Kiel,DE,207
+SE,Tallinn,EE,317
+SE,Szczecin,PL,219
+SE,Helsinki,FI,328
+SE,Bremerhaven,DE,343
+SE,Rostock,DE,144
+SE,Tuborg,DK,21
+SE,Riga,LV,303
+SE,Oslo,NO,62
+SG,Kemaman,MY,314
+SG,Malacca,MY,197
+SG,Port Dickson,MY,245
+SI,Bakar,HR,24
+SI,Rovinj,HR,42
+SI,Sibenik,HR,197
+SI,Barletta,IT,464
+SI,Imperia,IT,474
+SI,La Spezia,IT,334
+SI,Molfetta,IT,482
+SI,Monfalcone,IT,3
+SI,Pesaro,IT,181
+SI,Ravenna,IT,155
+SI,Mali Losinj,HR,104
+SI,Fiumicino,IT,427
+SI,Manfredonia,IT,427
+SI,Pula,HR,62
+SI,Rijeka,HR,17
+SI,Split,HR,232
+SI,Ancona,IT,203
+SI,Bari,IT,495
+SI,Pescara,IT,329
+SI,Bastia,FR,453
+SI,Zadar,HR,145
+SI,Trieste,IT,6
+SI,Livorno,IT,338
+SI,Dubrovnik,HR,381
+SI,Civitavecchia,IT,402
+SI,Savona,IT,422
+SI,Marghera,IT,104
+SJ,Hammerfest,NO,437
+SK,Bakar,HR,360
+SK,Rovinj,HR,421
+SK,Sibenik,HR,471
+SK,Monfalcone,IT,366
+SK,Mali Losinj,HR,437
+SK,Pula,HR,431
+SK,Rijeka,HR,362
+SK,Split,HR,483
+SK,Zadar,HR,450
+SK,Trieste,IT,366
+SK,Marghera,IT,467
+SL,Buchanan,LR,195
+SL,Monrovia,LR,97
+SL,Conakry,GN,70
+SL,Bissau,GW,400
+SM,Bakar,HR,219
+SM,Rovinj,HR,152
+SM,Sibenik,HR,274
+SM,Bagnoli,IT,371
+SM,Barletta,IT,424
+SM,Imperia,IT,349
+SM,La Maddalena,IT,387
+SM,La Spezia,IT,204
+SM,Molfetta,IT,451
+SM,Monfalcone,IT,218
+SM,Pesaro,IT,33
+SM,Porto Torres,IT,474
+SM,Ravenna,IT,56
+SM,Torre Annunziata,IT,386
+SM,Calvi,FR,330
+SM,Propriano,FR,378
+SM,Mali Losinj,HR,169
+SM,Fiumicino,IT,238
+SM,Manfredonia,IT,380
+SM,Cannes,FR,434
+SM,Pula,HR,146
+SM,Rijeka,HR,214
+SM,Split,HR,320
+SM,Ancona,IT,88
+SM,Bari,IT,473
+SM,Olbia,IT,407
+SM,Pescara,IT,213
+SM,Ajaccio,FR,371
+SM,Bastia,FR,274
+SM,Zadar,HR,219
+SM,Trieste,IT,211
+SM,Monaco,MC,399
+SM,Saint-Tropez,FR,469
+SM,Livorno,IT,172
+SM,Ischia,IT,370
+SM,Nice,FR,410
+SM,Dubrovnik,HR,474
+SM,Civitavecchia,IT,206
+SM,Savona,IT,314
+SM,Marghera,IT,164
+SN,St Louis,MR,0
+SN,Nouadhibou,MR,494
+SN,Banjul,GM,16
+SN,Nouakchott,MR,166
+SN,Conakry,GN,336
+SN,Bissau,GW,65
+SN,Freetown,SL,434
+SO,Lamu,KE,95
+SO,Assab,ER,176
+SO,Malindi,KE,230
+SO,Tanga,TZ,462
+SO,Mukalla,YE,328
+SO,Djibouti,DJ,17
+SO,Hodeidah,YE,372
+SO,Mombasa,KE,337
+SO,Aden,YE,227
+SR,Cayenne,GF,212
+SR,Macapa,BR,460
+SR,New Amsterdam,GY,60
+SR,Kourou,GF,164
+SR,Georgetown,GY,156
+ST,Calabar,NG,379
+ST,Owendo,GA,271
+ST,Douala,CM,361
+ST,Libreville,GA,258
+ST,Port Gentil,GA,250
+ST,Bata,GQ,254
+ST,Port Harcourt,NG,344
+SV,La Ceiba,HN,237
+SV,Tela,HN,211
+SV,Puerto Barrios,GT,158
+SV,Bluefields,NI,446
+SV,Belize City,BZ,356
+SV,Puerto Cortes,HN,203
+SV,Corinto,NI,95
+SV,Puntarenas,CR,474
+SV,San Jose,GT,79
+SX,Saint John's,AG,160
+SX,St Thomas,VI,194
+SX,Basseterre,KN,87
+SX,Aguadilla,PR,429
+SX,Arecibo,PR,381
+SX,Mayaguez,PR,427
+SX,Ponce,PR,369
+SX,Basse-Terre,GP,264
+SX,Pointe-a-Pitre,GP,254
+SX,Plymouth,MS,170
+SX,Fort-de-France,MQ,434
+SX,Roseau,DM,349
+SX,San Juan,PR,317
+SY,Famagusta,CY,169
+SY,Damietta,EG,402
+SY,Mersin,TR,148
+SY,Tripoli,LB,25
+SY,Samsun,TR,498
+SY,Trabzon,TR,443
+SY,Tel Aviv Yafo,IL,121
+SY,Elat,IL,343
+SY,Batumi,GE,483
+SY,Larnaca,CY,203
+SY,Limassol,CY,262
+SY,Haifa,IL,69
+SY,Beirut,LB,45
+SY,Port Said,EG,365
+SZ,Richards Bay,ZA,165
+SZ,Maputo,MZ,49
+SZ,Durban,ZA,290
+TC,Banes,CU,343
+TC,Nuevitas,CU,492
+TC,Puerto Plata,DO,176
+TC,Rio Haina,DO,345
+TC,Gonaives,HT,230
+TC,Baracoa,CU,253
+TC,Nicaro,CU,334
+TC,Jacmel,HT,352
+TC,Jeremie,HT,373
+TC,Santiago de Cuba,CU,395
+TC,Barahona,DO,345
+TC,Cabo Rojo,DO,374
+TC,Santo Domingo,DO,344
+TC,Port-au-Prince,HT,310
+TF,Antalaha,MG,467
+TF,Morondava,MG,392
+TF,Nacala,MZ,356
+TF,Quelimane,MZ,496
+TF,Mocambique,MZ,311
+TF,Moroni,KM,441
+TG,Tema,GH,121
+TG,Tin Can Island,NG,168
+TG,Takoradi,GH,325
+TG,Cotonou,BJ,71
+TH,Kemaman,MY,247
+TH,Sanya,CN,499
+TH,Lhokseumawe,ID,271
+TH,Bassein,MM,335
+TH,Malacca,MY,390
+TH,Port Dickson,MY,351
+TH,Hai Phong,VN,399
+TH,Pulau Pinang,MY,80
+TH,Belawan,ID,311
+TH,Da Nang,VN,279
+TH,Phnom Penh,KH,217
+TH,Yangon,MM,197
+TH,Ho Chi Minh City,VN,421
+TL,Kupang,ID,99
+TN,Licata,IT,250
+TN,Alghero,IT,377
+TN,Bagnoli,IT,493
+TN,La Maddalena,IT,431
+TN,Marsala,IT,146
+TN,Messina,IT,416
+TN,Porto Torres,IT,405
+TN,Siracusa,IT,370
+TN,Propriano,FR,487
+TN,Pantelleria,IT,72
+TN,Catania,IT,357
+TN,Lampedusa,IT,134
+TN,Tripoli,LY,159
+TN,Bejaia,DZ,277
+TN,Alger,DZ,457
+TN,Cagliari,IT,213
+TN,Olbia,IT,398
+TN,Reggio Calabria,IT,420
+TN,Trapani,IT,164
+TN,Ischia,IT,478
+TN,Palermo,IT,235
+TN,Marsaxlokk,MT,313
+TO,Apia,WS,457
+TR,Burgas,BG,45
+TR,Famagusta,CY,114
+TR,Poti,GE,73
+TR,Piraeus,GR,228
+TR,Galati,RO,378
+TR,Novorossiysk,RU,364
+TR,Tuapse,RU,332
+TR,Kerch,UA,381
+TR,Alexandroupolis,GR,17
+TR,Paros,GR,163
+TR,Samos,GR,8
+TR,Tripoli,LB,154
+TR,Tulcea,RO,363
+TR,Sevastopol,UA,289
+TR,Corfu,GR,494
+TR,Tel Aviv Yafo,IL,437
+TR,Batumi,GE,18
+TR,Kavala,GR,138
+TR,Chios,GR,13
+TR,Kalamata,GR,389
+TR,Patras,GR,393
+TR,Volos,GR,248
+TR,Varna,BG,132
+TR,Larnaca,CY,135
+TR,Limassol,CY,154
+TR,Iraklion,GR,249
+TR,Thessaloniki,GR,239
+TR,Canea,GR,328
+TR,Katakolon,GR,436
+TR,Haifa,IL,349
+TR,Beirut,LB,220
+TR,Gythion,GR,364
+TR,Rhodes,GR,21
+TT,Saint George's,GD,138
+TT,Guanta,VE,292
+TT,Cumana,VE,252
+TT,Georgetown,GY,482
+TT,Fort-de-France,MQ,366
+TT,Kingstown,VC,216
+TT,Bridgetown,BB,219
+TT,Roseau,DM,449
+TW,Haimen,CN,378
+TW,Yantian,CN,457
+TW,Ishigaki,JP,229
+TW,Wenzhou,CN,309
+TW,Xiamen,CN,27
+TW,Fuzhou,CN,191
+TW,Shantou,CN,199
+TW,Hong Kong,HK,480
+TZ,Lamu,KE,314
+TZ,Nacala,MZ,405
+TZ,Pemba,MZ,239
+TZ,Mocambique,MZ,458
+TZ,Malindi,KE,190
+TZ,Moroni,KM,335
+TZ,Mombasa,KE,84
+UA,Burgas,BG,322
+UA,Galati,RO,10
+UA,Novorossiysk,RU,113
+UA,Tuapse,RU,234
+UA,Gdansk,PL,452
+UA,Gdynia,PL,468
+UA,Tulcea,RO,5
+UA,Samsun,TR,392
+UA,Sinop,TR,280
+UA,Rostov-Na-Donu,RU,72
+UA,Klaipeda,LT,474
+UA,Tekirdag,TR,483
+UA,Varna,BG,235
+UA,Kaliningrad,RU,401
+UA,Istanbul,TR,469
+US,Chatham,CA,177
+US,Comox,CA,143
+US,Esquimalt,CA,22
+US,Caraquet,CA,232
+US,Chicoutimi,CA,172
+US,Digby,CA,99
+US,Pictou,CA,346
+US,Shelburne,CA,177
+US,Sorel,CA,115
+US,Banes,CU,287
+US,Caibarien,CU,288
+US,Isabela de Sagua,CU,223
+US,Nuevitas,CU,419
+US,Puerto Plata,DO,478
+US,Gonaives,HT,268
+US,Santa Rosalia,MX,459
+US,Freeport,BS,130
+US,Trenton,CA,53
+US,Goderich,CA,36
+US,Midland,CA,154
+US,Campbell River,CA,186
+US,Masset,CA,77
+US,Matane,CA,172
+US,New Richmond,CA,190
+US,Port Hardy,CA,327
+US,Port Hawkesbury,CA,447
+US,Squamish,CA,77
+US,Stewart,CA,2
+US,Tahsis,CA,220
+US,Sandspit,CA,160
+US,Tuktoyaktuk,CA,312
+US,Baracoa,CU,222
+US,Nicaro,CU,261
+US,Nueva Gerona,CU,302
+US,Jacmel,HT,261
+US,Jeremie,HT,98
+US,Ocho Rios,JM,219
+US,Port Antonio,JM,152
+US,Puerto Penasco,MX,83
+US,Providenciales,TC,470
+US,Hamilton,CA,60
+US,Windsor,CA,3
+US,Owen Sound,CA,113
+US,Ocean Falls,CA,333
+US,Bathurst,CA,174
+US,Gaspe,CA,317
+US,Port Alberni,CA,94
+US,Powell River,CA,140
+US,Sept-Iles,CA,345
+US,Yarmouth,CA,124
+US,Rimouski,CA,124
+US,Riviere-du-Loup,CA,50
+US,Summerside,CA,295
+US,Cienfuegos,CU,290
+US,Manzanillo,CU,307
+US,Matanzas,CU,168
+US,Santiago de Cuba,CU,196
+US,Barahona,DO,414
+US,Cabo Rojo,DO,358
+US,Ensenada,MX,80
+US,Guaymas,MX,379
+US,Charlottetown,CA,335
+US,Halifax,CA,270
+US,Nanaimo,CA,64
+US,Quebec,CA,92
+US,Victoria,CA,21
+US,Prince Rupert,CA,55
+US,Saint-John,CA,83
+US,Mariel,CU,183
+US,Tampico,MX,403
+US,Ottawa,CA,71
+US,Montreal,CA,60
+US,Port-au-Prince,HT,281
+US,Kingston,JM,195
+US,Detroit,CA,1
+US,Nassau,BS,292
+US,Vancouver,CA,34
+US,Liverpool,CA,200
+US,Montego Bay,JM,307
+US,Toronto,CA,23
+UY,Campana,AR,56
+UY,Zarate,AR,58
+UY,Pelotas,BR,126
+UY,La Plata,AR,43
+UY,Rio Grande,BR,121
+UY,Mar del Plata,AR,365
+UY,Porto Alegre,BR,331
+UY,Buenos Aires,AR,48
+VA,Bakar,HR,413
+VA,Rovinj,HR,366
+VA,Sibenik,HR,346
+VA,Alghero,IT,377
+VA,Bagnoli,IT,188
+VA,Barletta,IT,325
+VA,Brindisi,IT,481
+VA,Imperia,IT,422
+VA,La Maddalena,IT,265
+VA,La Spezia,IT,322
+VA,Marsala,IT,457
+VA,Messina,IT,489
+VA,Molfetta,IT,353
+VA,Monfalcone,IT,441
+VA,Monopoli,IT,417
+VA,Pesaro,IT,227
+VA,Porto Torres,IT,359
+VA,Ravenna,IT,285
+VA,Taranto,IT,426
+VA,Torre Annunziata,IT,210
+VA,Calvi,FR,313
+VA,Propriano,FR,296
+VA,Mali Losinj,HR,335
+VA,Fiumicino,IT,24
+VA,Manfredonia,IT,290
+VA,Cannes,FR,481
+VA,Pula,HR,348
+VA,Rijeka,HR,413
+VA,Split,HR,371
+VA,Ancona,IT,209
+VA,Bari,IT,376
+VA,Cagliari,IT,412
+VA,Olbia,IT,268
+VA,Pescara,IT,159
+VA,Trapani,IT,433
+VA,Ajaccio,FR,307
+VA,Bastia,FR,262
+VA,Zadar,HR,334
+VA,Trieste,IT,429
+VA,Monaco,MC,458
+VA,Livorno,IT,255
+VA,Ischia,IT,178
+VA,Nice,FR,466
+VA,Dubrovnik,HR,470
+VA,Civitavecchia,IT,60
+VA,Palermo,IT,427
+VA,Savona,IT,418
+VA,Marghera,IT,395
+VC,Saint John's,AG,422
+VC,Saint George's,GD,68
+VC,Point Lisas,TT,244
+VC,Guanta,VE,429
+VC,Basseterre,KN,465
+VC,Cumana,VE,380
+VC,Basse-Terre,GP,297
+VC,Pointe-a-Pitre,GP,319
+VC,Plymouth,MS,385
+VC,Fort-de-France,MQ,136
+VC,Bridgetown,BB,164
+VC,Roseau,DM,215
+VE,Sint Nicolaas,AW,29
+VE,Saint John's,AG,247
+VE,Saint George's,GD,146
+VE,Point Lisas,TT,54
+VE,St Thomas,VI,323
+VE,Basseterre,KN,199
+VE,Curacao,CW,73
+VE,Cartagena,CO,270
+VE,Tolu,CO,244
+VE,Turbo,CO,386
+VE,New Amsterdam,GY,320
+VE,Aguadilla,PR,481
+VE,Arecibo,PR,448
+VE,Mayaguez,PR,467
+VE,Santa Marta,CO,169
+VE,Ponce,PR,404
+VE,Nieuw Nickerie,SR,385
+VE,Barranquilla,CO,210
+VE,Basse-Terre,GP,206
+VE,Pointe-a-Pitre,GP,232
+VE,Georgetown,GY,236
+VE,Plymouth,MS,188
+VE,Fort-de-France,MQ,302
+VE,Kingstown,VC,278
+VE,Philipsburg,SX,264
+VE,Bridgetown,BB,358
+VE,Roseau,DM,244
+VE,Oranjestad,AW,36
+VE,San Juan,PR,400
+VG,Saint John's,AG,304
+VG,St Thomas,VI,21
+VG,Basseterre,KN,215
+VG,Aguadilla,PR,252
+VG,Arecibo,PR,203
+VG,Mayaguez,PR,253
+VG,Ponce,PR,201
+VG,Basse-Terre,GP,392
+VG,Pointe-a-Pitre,GP,389
+VG,Plymouth,MS,300
+VG,Philipsburg,SX,147
+VG,Roseau,DM,474
+VG,San Juan,PR,139
+VI,Saint John's,AG,296
+VI,Basseterre,KN,199
+VI,Aguadilla,PR,224
+VI,Arecibo,PR,176
+VI,Mayaguez,PR,224
+VI,Ponce,PR,171
+VI,Basse-Terre,GP,359
+VI,Pointe-a-Pitre,GP,363
+VI,Plymouth,MS,275
+VI,Philipsburg,SX,163
+VI,Roseau,DM,434
+VI,San Juan,PR,111
+VN,Laem Chabang,TH,440
+VN,Sriracha,TH,445
+VN,Sanya,CN,261
+VN,Zhanjiang,CN,251
+VN,Songkhla,TH,482
+VN,Beihai,CN,111
+VN,Haikou,CN,275
+VN,Phnom Penh,KH,72
+VU,Noumea,NC,412
+WF,Savusavu,FJ,390
+WF,Apia,WS,476
+WS,Pago Pago,AS,84
+XK,Burgas,BG,466
+XK,Sibenik,HR,353
+XK,Barletta,IT,340
+XK,Brindisi,IT,257
+XK,Crotone,IT,425
+XK,Gallipoli,IT,296
+XK,Molfetta,IT,324
+XK,Monopoli,IT,287
+XK,Taranto,IT,322
+XK,Durres,AL,112
+XK,Alexandroupolis,GR,392
+XK,Mali Losinj,HR,490
+XK,Manfredonia,IT,356
+XK,Corfu,GR,255
+XK,Kavala,GR,278
+XK,Patras,GR,409
+XK,Volos,GR,335
+XK,Split,HR,304
+XK,Bari,IT,308
+XK,Pescara,IT,476
+XK,Thessaloniki,GR,211
+XK,Zadar,HR,417
+XK,Katakolon,GR,470
+XK,Canakkale,TR,469
+XK,Dubrovnik,HR,159
+YE,Salalah,OM,102
+YE,Assab,ER,59
+YE,Massawa,ER,332
+YE,Jizan,SA,60
+YE,Berbera,SO,255
+YE,Djibouti,DJ,119
+YT,Pemba,MZ,496
+YT,Moroni,KM,225
+ZA,Luderitz,NA,235
+ZA,Beira,MZ,466
+ZA,Maputo,MZ,61
+ZW,Quelimane,MZ,409
+ZW,Beira,MZ,188
+ZW,Maputo,MZ,418

@@ -1,0 +1,2351 @@
+{
+ "components": {
+  "schemas": {
+   "Answer_CompanyDetail_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/CompanyDetail"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Answer[CompanyDetail]",
+    "type": "object"
+   },
+   "Answer_Overview_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/Overview"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Answer[Overview]",
+    "type": "object"
+   },
+   "Answer_PriceLine_": {
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/PriceLine"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Answer[PriceLine]",
+    "type": "object"
+   },
+   "Answer_list_Snapshot__": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/Snapshot"
+      },
+      "title": "Data",
+      "type": "array"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "Answer[list[Snapshot]]",
+    "type": "object"
+   },
+   "Company": {
+    "properties": {
+     "distribution": {
+      "$ref": "#/components/schemas/Count",
+      "description": "Of the window, or of 28 days without a score"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "level": {
+      "description": "How much was read, not how right it is",
+      "enum": [
+       "too few",
+       "low",
+       "medium",
+       "high"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "move_30": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 30"
+     },
+     "move_7": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 7"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "newest_article": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Newest Article"
+     },
+     "publishers_7": {
+      "title": "Publishers 7",
+      "type": "integer"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "sector": {
+      "title": "Sector",
+      "type": "string"
+     },
+     "speed": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "move_7 divided by its error",
+      "title": "Speed"
+     },
+     "texts": {
+      "description": "Different headlines in the window",
+      "title": "Texts",
+      "type": "integer"
+     },
+     "texts_7": {
+      "title": "Texts 7",
+      "type": "integer"
+     },
+     "ticker": {
+      "title": "Ticker",
+      "type": "string"
+     },
+     "window": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Days that the score covers: 7, or 28 when 7 days had too few headlines",
+      "title": "Window"
+     }
+    },
+    "required": [
+     "ticker",
+     "name",
+     "sector",
+     "score",
+     "error",
+     "level",
+     "window",
+     "texts",
+     "texts_7",
+     "publishers_7",
+     "move_7",
+     "move_30",
+     "speed",
+     "newest_article",
+     "distribution"
+    ],
+    "title": "Company",
+    "type": "object"
+   },
+   "CompanyDetail": {
+    "properties": {
+     "average_sureness": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Sureness"
+     },
+     "distribution": {
+      "$ref": "#/components/schemas/Count",
+      "description": "Of the window, or of 28 days without a score"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "languages": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Languages",
+      "type": "object"
+     },
+     "left_out_7": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "description": "Headlines that name it and do not count, by reason",
+      "title": "Left Out 7",
+      "type": "object"
+     },
+     "level": {
+      "description": "How much was read, not how right it is",
+      "enum": [
+       "too few",
+       "low",
+       "medium",
+       "high"
+      ],
+      "title": "Level",
+      "type": "string"
+     },
+     "move_1": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 1"
+     },
+     "move_30": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 30"
+     },
+     "move_7": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 7"
+     },
+     "move_90": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 90"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "newest_article": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Newest Article"
+     },
+     "publishers_7": {
+      "title": "Publishers 7",
+      "type": "integer"
+     },
+     "same_as": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Another share class of the same company. The news is the same",
+      "title": "Same As"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "sector": {
+      "title": "Sector",
+      "type": "string"
+     },
+     "sources": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Sources",
+      "type": "object"
+     },
+     "speed": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "move_7 divided by its error",
+      "title": "Speed"
+     },
+     "texts": {
+      "description": "Different headlines in the window",
+      "title": "Texts",
+      "type": "integer"
+     },
+     "texts_7": {
+      "title": "Texts 7",
+      "type": "integer"
+     },
+     "ticker": {
+      "title": "Ticker",
+      "type": "string"
+     },
+     "unsure_today": {
+      "description": "Headlines that name it, but it is not clear that they are about it",
+      "title": "Unsure Today",
+      "type": "integer"
+     },
+     "window": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Days that the score covers: 7, or 28 when 7 days had too few headlines",
+      "title": "Window"
+     }
+    },
+    "required": [
+     "ticker",
+     "name",
+     "sector",
+     "score",
+     "error",
+     "level",
+     "window",
+     "texts",
+     "texts_7",
+     "publishers_7",
+     "move_7",
+     "move_30",
+     "speed",
+     "newest_article",
+     "distribution",
+     "move_1",
+     "move_90",
+     "unsure_today",
+     "left_out_7",
+     "same_as",
+     "average_sureness",
+     "sources",
+     "languages"
+    ],
+    "title": "CompanyDetail",
+    "type": "object"
+   },
+   "Count": {
+    "properties": {
+     "negative": {
+      "title": "Negative",
+      "type": "integer"
+     },
+     "neutral": {
+      "title": "Neutral",
+      "type": "integer"
+     },
+     "positive": {
+      "title": "Positive",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "positive",
+     "neutral",
+     "negative"
+    ],
+    "title": "Count",
+    "type": "object"
+   },
+   "ErrorAnswer": {
+    "properties": {
+     "error": {
+      "$ref": "#/components/schemas/ErrorBody"
+     }
+    },
+    "required": [
+     "error"
+    ],
+    "title": "ErrorAnswer",
+    "type": "object"
+   },
+   "ErrorBody": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "details": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Details",
+      "type": "array"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "ErrorBody",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "Health": {
+    "properties": {
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model"
+     },
+     "news_until": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "News Until"
+     },
+     "problems": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+     },
+     "state": {
+      "enum": [
+       "good",
+       "problems",
+       "no data"
+      ],
+      "title": "State",
+      "type": "string"
+     }
+    },
+    "required": [
+     "state",
+     "problems",
+     "news_until",
+     "model"
+    ],
+    "title": "Health",
+    "type": "object"
+   },
+   "Market": {
+    "properties": {
+     "articles": {
+      "title": "Articles",
+      "type": "integer"
+     },
+     "companies": {
+      "description": "Companies with a score",
+      "title": "Companies",
+      "type": "integer"
+     },
+     "distribution": {
+      "$ref": "#/components/schemas/Count"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "move_30": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 30"
+     },
+     "move_7": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 7"
+     },
+     "publishers": {
+      "title": "Publishers",
+      "type": "integer"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Mean of all companies with a score, each counted once",
+      "title": "Score"
+     },
+     "texts": {
+      "title": "Texts",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "score",
+     "error",
+     "companies",
+     "move_7",
+     "move_30",
+     "texts",
+     "articles",
+     "publishers",
+     "distribution"
+    ],
+    "title": "Market",
+    "type": "object"
+   },
+   "Meta": {
+    "properties": {
+     "figures": {
+      "description": "Version of the arithmetic",
+      "title": "Figures",
+      "type": "string"
+     },
+     "made_at": {
+      "description": "When the figures were made, UTC",
+      "title": "Made At",
+      "type": "string"
+     },
+     "model": {
+      "title": "Model",
+      "type": "string"
+     },
+     "news_until": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Newest news file that was read, UTC",
+      "title": "News Until"
+     },
+     "old": {
+      "description": "The news is more than 30 hours old",
+      "title": "Old",
+      "type": "boolean"
+     },
+     "problems": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Problems",
+      "type": "array"
+     },
+     "rules": {
+      "description": "Version of the rules that say which company is meant",
+      "title": "Rules",
+      "type": "string"
+     }
+    },
+    "required": [
+     "made_at",
+     "news_until",
+     "old",
+     "model",
+     "rules",
+     "figures",
+     "problems"
+    ],
+    "title": "Meta",
+    "type": "object"
+   },
+   "Overview": {
+    "properties": {
+     "better": {
+      "description": "Clearest rises over 7 days, strongest first",
+      "items": {
+       "type": "string"
+      },
+      "title": "Better",
+      "type": "array"
+     },
+     "day": {
+      "title": "Day",
+      "type": "string"
+     },
+     "fast": {
+      "description": "Changes of more than twice their error",
+      "items": {
+       "type": "string"
+      },
+      "title": "Fast",
+      "type": "array"
+     },
+     "market": {
+      "$ref": "#/components/schemas/Market"
+     },
+     "worse": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Worse",
+      "type": "array"
+     }
+    },
+    "required": [
+     "day",
+     "market",
+     "better",
+     "worse",
+     "fast"
+    ],
+    "title": "Overview",
+    "type": "object"
+   },
+   "Page": {
+    "properties": {
+     "limit": {
+      "title": "Limit",
+      "type": "integer"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "limit",
+     "next_cursor"
+    ],
+    "title": "Page",
+    "type": "object"
+   },
+   "Pages_Company_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/Company"
+      },
+      "title": "Data",
+      "type": "array"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     },
+     "page": {
+      "$ref": "#/components/schemas/Page"
+     }
+    },
+    "required": [
+     "data",
+     "page",
+     "meta"
+    ],
+    "title": "Pages[Company]",
+    "type": "object"
+   },
+   "Pages_Reading_": {
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/Reading"
+      },
+      "title": "Data",
+      "type": "array"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     },
+     "page": {
+      "$ref": "#/components/schemas/Page"
+     }
+    },
+    "required": [
+     "data",
+     "page",
+     "meta"
+    ],
+    "title": "Pages[Reading]",
+    "type": "object"
+   },
+   "PriceLine": {
+    "properties": {
+     "against_middle": {
+      "description": "change_30 less that of the middle company",
+      "title": "Against Middle",
+      "type": "number"
+     },
+     "apart": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Wording and price went different ways. An observation, not a signal",
+      "title": "Apart"
+     },
+     "change_30": {
+      "title": "Change 30",
+      "type": "number"
+     },
+     "dates": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Dates",
+      "type": "array"
+     },
+     "prices": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "title": "Prices",
+      "type": "array"
+     },
+     "until": {
+      "title": "Until",
+      "type": "string"
+     }
+    },
+    "required": [
+     "until",
+     "dates",
+     "prices",
+     "change_30",
+     "against_middle",
+     "apart"
+    ],
+    "title": "PriceLine",
+    "type": "object"
+   },
+   "Reading": {
+    "properties": {
+     "article_id": {
+      "title": "Article Id",
+      "type": "integer"
+     },
+     "backfilled": {
+      "title": "Backfilled",
+      "type": "boolean"
+     },
+     "company_id": {
+      "title": "Company Id",
+      "type": "string"
+     },
+     "firm_sureness": {
+      "title": "Firm Sureness",
+      "type": "number"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "enum": [
+         "negative",
+         "neutral",
+         "positive"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "language": {
+      "title": "Language",
+      "type": "string"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model"
+     },
+     "negative": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Negative"
+     },
+     "neutral": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Neutral"
+     },
+     "part": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The words that count for this company",
+      "title": "Part"
+     },
+     "positive": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Positive"
+     },
+     "published_at": {
+      "title": "Published At",
+      "type": "string"
+     },
+     "read_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Read At"
+     },
+     "rules": {
+      "title": "Rules",
+      "type": "string"
+     },
+     "same_text_as": {
+      "description": "Articles with the same number have the same text",
+      "title": "Same Text As",
+      "type": "integer"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "ticker": {
+      "title": "Ticker",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     },
+     "use": {
+      "description": "about, unsure, or why it does not count",
+      "title": "Use",
+      "type": "string"
+     },
+     "why": {
+      "title": "Why",
+      "type": "string"
+     }
+    },
+    "required": [
+     "article_id",
+     "url",
+     "ticker",
+     "company_id",
+     "title",
+     "part",
+     "language",
+     "source",
+     "published_at",
+     "same_text_as",
+     "backfilled",
+     "use",
+     "firm_sureness",
+     "why",
+     "label",
+     "positive",
+     "negative",
+     "neutral",
+     "model",
+     "rules",
+     "read_at"
+    ],
+    "title": "Reading",
+    "type": "object"
+   },
+   "Snapshot": {
+    "properties": {
+     "articles": {
+      "title": "Articles",
+      "type": "integer"
+     },
+     "average": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average"
+     },
+     "coverage": {
+      "title": "Coverage",
+      "type": "number"
+     },
+     "day": {
+      "title": "Day",
+      "type": "string"
+     },
+     "figures": {
+      "title": "Figures",
+      "type": "string"
+     },
+     "made_at": {
+      "title": "Made At",
+      "type": "string"
+     },
+     "model": {
+      "title": "Model",
+      "type": "string"
+     },
+     "move_1": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 1"
+     },
+     "move_30": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 30"
+     },
+     "move_7": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 7"
+     },
+     "move_90": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move 90"
+     },
+     "negative": {
+      "title": "Negative",
+      "type": "integer"
+     },
+     "neutral": {
+      "title": "Neutral",
+      "type": "integer"
+     },
+     "positive": {
+      "title": "Positive",
+      "type": "integer"
+     },
+     "publishers": {
+      "title": "Publishers",
+      "type": "integer"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "rules": {
+      "title": "Rules",
+      "type": "string"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "score_error": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score Error"
+     },
+     "speed": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed"
+     },
+     "texts": {
+      "title": "Texts",
+      "type": "integer"
+     },
+     "unsure": {
+      "title": "Unsure",
+      "type": "integer"
+     },
+     "week_publishers": {
+      "title": "Week Publishers",
+      "type": "integer"
+     },
+     "week_texts": {
+      "title": "Week Texts",
+      "type": "integer"
+     },
+     "weighted": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weighted"
+     },
+     "window": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Window"
+     },
+     "window_texts": {
+      "title": "Window Texts",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "day",
+     "revision",
+     "made_at",
+     "model",
+     "rules",
+     "figures",
+     "positive",
+     "negative",
+     "neutral",
+     "texts",
+     "articles",
+     "unsure",
+     "average",
+     "weighted",
+     "week_texts",
+     "week_publishers",
+     "score",
+     "score_error",
+     "window",
+     "window_texts",
+     "move_1",
+     "move_7",
+     "move_30",
+     "move_90",
+     "speed",
+     "publishers",
+     "coverage"
+    ],
+    "title": "Snapshot",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  },
+  "securitySchemes": {
+   "ApiKey": {
+    "description": "`Authorization: Bearer KEY`",
+    "scheme": "bearer",
+    "type": "http"
+   }
+  }
+ },
+ "info": {
+  "description": "How news about S&P 500 companies is worded. Read-only.\n\n- A score goes from -1 (all negative) to 1 (all positive). It describes wording. It is **not** a price\n  forecast, not a chance and no advice to trade.\n- `null` means that there was too little to read. It never means neutral.\n- Look at `level`, `error` and `meta.problems` before you use a score. The model reads about two of three\n  headlines right.\n- This API shares nothing with `/api/v1`: no score there uses a figure from here.\n",
+  "title": "Cascata sentiment API",
+  "version": "1.0.0-preview.1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/sentiment/v1/articles": {
+   "get": {
+    "description": "Articles and how each was read for a company, newest day first. One that is about two companies comes twice.",
+    "operationId": "list_articles_api_sentiment_v1_articles_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "ticker",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,9}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Ticker"
+      }
+     },
+     {
+      "in": "query",
+      "name": "language",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^[a-z]{2}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Language"
+      }
+     },
+     {
+      "in": "query",
+      "name": "label",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "negative",
+          "neutral",
+          "positive"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Label"
+      }
+     },
+     {
+      "description": "Site, such as reuters.com",
+      "in": "query",
+      "name": "source",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Site, such as reuters.com",
+       "title": "Source"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Since"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Until"
+      }
+     },
+     {
+      "description": "Of the tone. A high value is not a promise",
+      "in": "query",
+      "name": "min_sureness",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 1,
+         "minimum": 0,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Of the tone. A high value is not a promise",
+       "title": "Min Sureness"
+      }
+     },
+     {
+      "description": "any: also headlines that do not count",
+      "in": "query",
+      "name": "use",
+      "required": false,
+      "schema": {
+       "default": "about",
+       "description": "any: also headlines that do not count",
+       "enum": [
+        "about",
+        "unsure",
+        "any"
+       ],
+       "title": "Use",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "`page.next_cursor` of the page before. Keep all filters.",
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 300,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "`page.next_cursor` of the page before. Keep all filters.",
+       "title": "Cursor"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Pages_Reading_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "There are no figures yet"
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "List Articles",
+    "tags": [
+     "Sentiment"
+    ]
+   }
+  },
+  "/api/sentiment/v1/companies": {
+   "get": {
+    "description": "Every company in the S&P 500. One without a score is in the list too, with null.",
+    "operationId": "list_companies_api_sentiment_v1_companies_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "sector",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 60,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sector"
+      }
+     },
+     {
+      "in": "query",
+      "name": "level",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "too few",
+          "low",
+          "medium",
+          "high"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Level"
+      }
+     },
+     {
+      "description": "Over 7 days, by more than the error",
+      "in": "query",
+      "name": "direction",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "better",
+          "worse"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Over 7 days, by more than the error",
+       "title": "Direction"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "ticker",
+       "enum": [
+        "ticker",
+        "score",
+        "-score",
+        "move_7",
+        "-move_7",
+        "-texts_7"
+       ],
+       "title": "Sort",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "`page.next_cursor` of the page before. Keep all filters.",
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 300,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "`page.next_cursor` of the page before. Keep all filters.",
+       "title": "Cursor"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Pages_Company_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "There are no figures yet"
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "List Companies",
+    "tags": [
+     "Sentiment"
+    ]
+   }
+  },
+  "/api/sentiment/v1/companies/{ticker}": {
+   "get": {
+    "description": "One company today.",
+    "operationId": "get_company_api_sentiment_v1_companies__ticker__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ticker",
+      "required": true,
+      "schema": {
+       "examples": [
+        "AAPL"
+       ],
+       "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,9}$",
+       "title": "Ticker",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Answer_CompanyDetail_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "There are no figures yet"
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "Get Company",
+    "tags": [
+     "Sentiment"
+    ]
+   }
+  },
+  "/api/sentiment/v1/companies/{ticker}/history": {
+   "get": {
+    "description": "The stored snapshot of each finished day, oldest first. A day on which nothing was read is missing.",
+    "operationId": "get_history_api_sentiment_v1_companies__ticker__history_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ticker",
+      "required": true,
+      "schema": {
+       "examples": [
+        "AAPL"
+       ],
+       "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,9}$",
+       "title": "Ticker",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Since"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Until"
+      }
+     },
+     {
+      "description": "Also older counts of the same day",
+      "in": "query",
+      "name": "revisions",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "Also older counts of the same day",
+       "title": "Revisions",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Answer_list_Snapshot__"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "There are no figures yet"
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "Get History",
+    "tags": [
+     "Sentiment"
+    ]
+   }
+  },
+  "/api/sentiment/v1/companies/{ticker}/prices": {
+   "get": {
+    "description": "Share prices next to the wording. They may not be shown to others (docs/prices.md).",
+    "operationId": "get_prices_api_sentiment_v1_companies__ticker__prices_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ticker",
+      "required": true,
+      "schema": {
+       "examples": [
+        "AAPL"
+       ],
+       "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,9}$",
+       "title": "Ticker",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Answer_PriceLine_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "There are no figures yet"
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "Get Prices",
+    "tags": [
+     "Owner only"
+    ]
+   }
+  },
+  "/api/sentiment/v1/health": {
+   "get": {
+    "description": "Is it working? No key is needed.",
+    "operationId": "get_health_api_sentiment_v1_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Health",
+    "tags": [
+     "Health"
+    ]
+   }
+  },
+  "/api/sentiment/v1/overview": {
+   "get": {
+    "description": "All companies together, and the clearest changes.",
+    "operationId": "get_overview_api_sentiment_v1_overview_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Answer_Overview_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests"
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "There are no figures yet"
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "Get Overview",
+    "tags": [
+     "Sentiment"
+    ]
+   }
+  }
+ }
+}

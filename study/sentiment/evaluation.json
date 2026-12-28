@@ -1,0 +1,641 @@
+{
+ "headlines": 302,
+ "attribution": {
+  "right": 258,
+  "of": 302,
+  "by_language": {
+   "it": [
+    19,
+    24
+   ],
+   "de": [
+    25,
+    26
+   ],
+   "en": [
+    136,
+    163
+   ],
+   "ja": [
+    13,
+    14
+   ],
+   "nl": [
+    10,
+    11
+   ],
+   "pt": [
+    19,
+    20
+   ],
+   "fr": [
+    18,
+    22
+   ],
+   "es": [
+    18,
+    22
+   ]
+  }
+ },
+ "models": {
+  "model.onnx": {
+   "all": {
+    "n": 258,
+    "accuracy": 0.64,
+    "negative": {
+     "precision": 0.746,
+     "recall": 0.589,
+     "f1": 0.658,
+     "n": 90
+    },
+    "neutral": {
+     "precision": 0.591,
+     "recall": 0.75,
+     "f1": 0.661,
+     "n": 100
+    },
+    "positive": {
+     "precision": 0.617,
+     "recall": 0.544,
+     "f1": 0.578,
+     "n": 68
+    },
+    "macro_f1": 0.632
+   },
+   "test half": {
+    "n": 132,
+    "accuracy": 0.667,
+    "negative": {
+     "precision": 0.769,
+     "recall": 0.625,
+     "f1": 0.69,
+     "n": 48
+    },
+    "neutral": {
+     "precision": 0.596,
+     "recall": 0.723,
+     "f1": 0.654,
+     "n": 47
+    },
+    "positive": {
+     "precision": 0.667,
+     "recall": 0.649,
+     "f1": 0.658,
+     "n": 37
+    },
+    "macro_f1": 0.667
+   },
+   "same as the first file": 1.0,
+   "headlines_a_second": 128.0,
+   "opposite": 16,
+   "language": {
+    "de": {
+     "n": 25,
+     "accuracy": 0.64,
+     "macro_f1": 0.625
+    },
+    "en": {
+     "n": 136,
+     "accuracy": 0.64,
+     "macro_f1": 0.634
+    },
+    "es": {
+     "n": 18,
+     "accuracy": 0.5,
+     "macro_f1": 0.506
+    },
+    "fr": {
+     "n": 18,
+     "accuracy": 0.722,
+     "macro_f1": 0.71
+    },
+    "it": {
+     "n": 19,
+     "accuracy": 0.684,
+     "macro_f1": 0.655
+    },
+    "ja": {
+     "n": 13,
+     "accuracy": 0.692,
+     "macro_f1": 0.695
+    },
+    "nl": {
+     "n": 10,
+     "accuracy": 0.9,
+     "macro_f1": 0.841
+    },
+    "pt": {
+     "n": 19,
+     "accuracy": 0.474,
+     "macro_f1": 0.472
+    }
+   },
+   "topic": {
+    "earnings": {
+     "n": 24,
+     "accuracy": 0.708,
+     "macro_f1": 0.705
+    },
+    "rules and courts": {
+     "n": 28,
+     "accuracy": 0.571,
+     "macro_f1": 0.538
+    },
+    "world politics": {
+     "n": 29,
+     "accuracy": 0.517,
+     "macro_f1": 0.454
+    },
+    "share price": {
+     "n": 65,
+     "accuracy": 0.723,
+     "macro_f1": 0.721
+    }
+   },
+   "good and bad news in one": {
+    "n": 14,
+    "accuracy": 0.5
+   },
+   "calibration": [
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "n": 12,
+     "sure": 0.539,
+     "right": 0.25
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "n": 28,
+     "sure": 0.732,
+     "right": 0.464
+    },
+    {
+     "from": 0.8,
+     "to": 1.0,
+     "n": 218,
+     "sure": 0.978,
+     "right": 0.683
+    }
+   ],
+   "calibration_gap": 0.291,
+   "limit of sureness": {
+    "choose": {
+     "0": [
+      1.0,
+      0.611
+     ],
+     "0.5": [
+      1.0,
+      0.611
+     ],
+     "0.6": [
+      0.96,
+      0.628
+     ],
+     "0.7": [
+      0.93,
+      0.641
+     ],
+     "0.8": [
+      0.87,
+      0.661
+     ],
+     "0.9": [
+      0.79,
+      0.677
+     ]
+    },
+    "test": {
+     "0": [
+      1.0,
+      0.667
+     ],
+     "0.5": [
+      0.99,
+      0.672
+     ],
+     "0.6": [
+      0.95,
+      0.688
+     ],
+     "0.7": [
+      0.91,
+      0.683
+     ],
+     "0.8": [
+      0.83,
+      0.706
+     ],
+     "0.9": [
+      0.74,
+      0.714
+     ]
+    }
+   }
+  },
+  "model_fp16.onnx": {
+   "all": {
+    "n": 258,
+    "accuracy": 0.64,
+    "negative": {
+     "precision": 0.746,
+     "recall": 0.589,
+     "f1": 0.658,
+     "n": 90
+    },
+    "neutral": {
+     "precision": 0.591,
+     "recall": 0.75,
+     "f1": 0.661,
+     "n": 100
+    },
+    "positive": {
+     "precision": 0.617,
+     "recall": 0.544,
+     "f1": 0.578,
+     "n": 68
+    },
+    "macro_f1": 0.632
+   },
+   "test half": {
+    "n": 132,
+    "accuracy": 0.667,
+    "negative": {
+     "precision": 0.769,
+     "recall": 0.625,
+     "f1": 0.69,
+     "n": 48
+    },
+    "neutral": {
+     "precision": 0.596,
+     "recall": 0.723,
+     "f1": 0.654,
+     "n": 47
+    },
+    "positive": {
+     "precision": 0.667,
+     "recall": 0.649,
+     "f1": 0.658,
+     "n": 37
+    },
+    "macro_f1": 0.667
+   },
+   "same as the first file": 1.0,
+   "headlines_a_second": 98.5,
+   "opposite": 16,
+   "language": {
+    "de": {
+     "n": 25,
+     "accuracy": 0.64,
+     "macro_f1": 0.625
+    },
+    "en": {
+     "n": 136,
+     "accuracy": 0.64,
+     "macro_f1": 0.634
+    },
+    "es": {
+     "n": 18,
+     "accuracy": 0.5,
+     "macro_f1": 0.506
+    },
+    "fr": {
+     "n": 18,
+     "accuracy": 0.722,
+     "macro_f1": 0.71
+    },
+    "it": {
+     "n": 19,
+     "accuracy": 0.684,
+     "macro_f1": 0.655
+    },
+    "ja": {
+     "n": 13,
+     "accuracy": 0.692,
+     "macro_f1": 0.695
+    },
+    "nl": {
+     "n": 10,
+     "accuracy": 0.9,
+     "macro_f1": 0.841
+    },
+    "pt": {
+     "n": 19,
+     "accuracy": 0.474,
+     "macro_f1": 0.472
+    }
+   },
+   "topic": {
+    "earnings": {
+     "n": 24,
+     "accuracy": 0.708,
+     "macro_f1": 0.705
+    },
+    "rules and courts": {
+     "n": 28,
+     "accuracy": 0.571,
+     "macro_f1": 0.538
+    },
+    "world politics": {
+     "n": 29,
+     "accuracy": 0.517,
+     "macro_f1": 0.454
+    },
+    "share price": {
+     "n": 65,
+     "accuracy": 0.723,
+     "macro_f1": 0.721
+    }
+   },
+   "good and bad news in one": {
+    "n": 14,
+    "accuracy": 0.5
+   },
+   "calibration": [
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "n": 12,
+     "sure": 0.539,
+     "right": 0.25
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "n": 29,
+     "sure": 0.735,
+     "right": 0.483
+    },
+    {
+     "from": 0.8,
+     "to": 1.0,
+     "n": 217,
+     "sure": 0.979,
+     "right": 0.682
+    }
+   ],
+   "calibration_gap": 0.291,
+   "limit of sureness": {
+    "choose": {
+     "0": [
+      1.0,
+      0.611
+     ],
+     "0.5": [
+      1.0,
+      0.611
+     ],
+     "0.6": [
+      0.96,
+      0.628
+     ],
+     "0.7": [
+      0.93,
+      0.641
+     ],
+     "0.8": [
+      0.87,
+      0.661
+     ],
+     "0.9": [
+      0.79,
+      0.677
+     ]
+    },
+    "test": {
+     "0": [
+      1.0,
+      0.667
+     ],
+     "0.5": [
+      0.99,
+      0.672
+     ],
+     "0.6": [
+      0.95,
+      0.688
+     ],
+     "0.7": [
+      0.91,
+      0.683
+     ],
+     "0.8": [
+      0.82,
+      0.704
+     ],
+     "0.9": [
+      0.74,
+      0.714
+     ]
+    }
+   }
+  },
+  "model_int8.onnx": {
+   "all": {
+    "n": 258,
+    "accuracy": 0.589,
+    "negative": {
+     "precision": 0.8,
+     "recall": 0.356,
+     "f1": 0.492,
+     "n": 90
+    },
+    "neutral": {
+     "precision": 0.54,
+     "recall": 0.81,
+     "f1": 0.648,
+     "n": 100
+    },
+    "positive": {
+     "precision": 0.574,
+     "recall": 0.574,
+     "f1": 0.574,
+     "n": 68
+    },
+    "macro_f1": 0.571
+   },
+   "test half": {
+    "n": 132,
+    "accuracy": 0.591,
+    "negative": {
+     "precision": 0.818,
+     "recall": 0.375,
+     "f1": 0.514,
+     "n": 48
+    },
+    "neutral": {
+     "precision": 0.5,
+     "recall": 0.745,
+     "f1": 0.598,
+     "n": 47
+    },
+    "positive": {
+     "precision": 0.625,
+     "recall": 0.676,
+     "f1": 0.649,
+     "n": 37
+    },
+    "macro_f1": 0.587
+   },
+   "same as the first file": 0.814,
+   "headlines_a_second": 252.1,
+   "opposite": 18,
+   "language": {
+    "de": {
+     "n": 25,
+     "accuracy": 0.76,
+     "macro_f1": 0.758
+    },
+    "en": {
+     "n": 136,
+     "accuracy": 0.596,
+     "macro_f1": 0.576
+    },
+    "es": {
+     "n": 18,
+     "accuracy": 0.389,
+     "macro_f1": 0.365
+    },
+    "fr": {
+     "n": 18,
+     "accuracy": 0.722,
+     "macro_f1": 0.683
+    },
+    "it": {
+     "n": 19,
+     "accuracy": 0.526,
+     "macro_f1": 0.516
+    },
+    "ja": {
+     "n": 13,
+     "accuracy": 0.615,
+     "macro_f1": 0.648
+    },
+    "nl": {
+     "n": 10,
+     "accuracy": 0.7,
+     "macro_f1": 0.694
+    },
+    "pt": {
+     "n": 19,
+     "accuracy": 0.368,
+     "macro_f1": 0.316
+    }
+   },
+   "topic": {
+    "earnings": {
+     "n": 24,
+     "accuracy": 0.708,
+     "macro_f1": 0.688
+    },
+    "rules and courts": {
+     "n": 28,
+     "accuracy": 0.5,
+     "macro_f1": 0.478
+    },
+    "world politics": {
+     "n": 29,
+     "accuracy": 0.31,
+     "macro_f1": 0.348
+    },
+    "share price": {
+     "n": 65,
+     "accuracy": 0.769,
+     "macro_f1": 0.757
+    }
+   },
+   "good and bad news in one": {
+    "n": 14,
+    "accuracy": 0.286
+   },
+   "calibration": [
+    {
+     "from": 0.2,
+     "to": 0.4,
+     "n": 1,
+     "sure": 0.374,
+     "right": 1.0
+    },
+    {
+     "from": 0.4,
+     "to": 0.6,
+     "n": 12,
+     "sure": 0.517,
+     "right": 0.583
+    },
+    {
+     "from": 0.6,
+     "to": 0.8,
+     "n": 31,
+     "sure": 0.703,
+     "right": 0.323
+    },
+    {
+     "from": 0.8,
+     "to": 1.0,
+     "n": 214,
+     "sure": 0.966,
+     "right": 0.626
+    }
+   ],
+   "calibration_gap": 0.333,
+   "limit of sureness": {
+    "choose": {
+     "0": [
+      1.0,
+      0.587
+     ],
+     "0.5": [
+      0.99,
+      0.592
+     ],
+     "0.6": [
+      0.94,
+      0.585
+     ],
+     "0.7": [
+      0.88,
+      0.604
+     ],
+     "0.8": [
+      0.83,
+      0.635
+     ],
+     "0.9": [
+      0.72,
+      0.648
+     ]
+    },
+    "test": {
+     "0": [
+      1.0,
+      0.591
+     ],
+     "0.5": [
+      0.98,
+      0.597
+     ],
+     "0.6": [
+      0.96,
+      0.591
+     ],
+     "0.7": [
+      0.91,
+      0.6
+     ],
+     "0.8": [
+      0.83,
+      0.618
+     ],
+     "0.9": [
+      0.7,
+      0.641
+     ]
+    }
+   }
+  }
+ }
+}

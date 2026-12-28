@@ -121,6 +121,17 @@ def world(events: list[dict], reached: dict[str, dict], now: datetime) -> list[d
     return out
 
 
+def sentiment(out: Path, home: Path) -> bool:
+    """Copies the finished files of the sentiment module, which is apart from this page. Without them the page
+    says that they are missing. An hourly run has none, and leaves those of the daily run as they are."""
+    made = home / "out"
+    if not (made / "overview.json").exists():
+        return False
+    shutil.rmtree(out / "sentiment", ignore_errors=True)
+    shutil.copytree(made, out / "sentiment")
+    return True
+
+
 def build(data: Path, out: Path) -> dict:
     cards = json.loads((data / "site" / "scorecards.json").read_text(encoding="utf-8"))
     about = json.loads((data / "site" / "relations.json").read_text(encoding="utf-8")
@@ -164,8 +175,9 @@ def build(data: Path, out: Path) -> dict:
         "world": world(news, events, now),
         "countries": {c["iso2"]: c["name"] for c in about.get("countries", [])}}),
         encoding="utf-8")
-    for file in (HERE / "index.html", *sorted((HERE / "icons").iterdir())):
+    for file in (HERE / "index.html", HERE / "sentiment.js", *sorted((HERE / "icons").iterdir())):
         shutil.copy(file, out / file.name)
+    sentiment(out, data.parent / "sentiment")
     return {"companies": len(rows), "events": len(events),
             "bytes": sum(p.stat().st_size for p in out.rglob("*") if p.is_file())}
 

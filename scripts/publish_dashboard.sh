@@ -16,6 +16,7 @@ FROM="$DATA/out/network"
 
 git pull --ff-only --quiet
 rm -rf dashboard/cards
+[ -s "$FROM/sentiment/overview.json" ] && rm -rf dashboard/sentiment    # an hourly run has none: keep the old
 mkdir -p dashboard
 cp -r "$FROM/." dashboard/
 git add -A dashboard

@@ -81,7 +81,7 @@ first look. 1 would mean that the engine is right on average, 0 that it says not
   often pass that. We saw this afterwards: with a cut at 100% the figure is 0.77, with one at 300% it is 1.14. So the
   size is open. There are only 8 such companies with quarterly figures. Many oil companies do not report this line.
 - **Users.** Higher material prices do not show as lower profit. In 2020 and 2021 demand and prices fell and rose
-  together, which turns the sign. Without these two years the figure is 0.45, still unproven. Companies may also raise
+  together, which turns the sign. Without these two years, and with the cut at 100%, the figure is 0.45, still unproven. Companies may also raise
   their prices. Read the cost of users as what they must cope with, not as what they will lose.
 - **Currencies.** The sign and rough size hold, with a wide range.
 - We did not change the score after this. The result does not give a better number, only less certainty about users.

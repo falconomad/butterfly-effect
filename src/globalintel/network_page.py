@@ -56,6 +56,17 @@ def links(event: dict) -> list[list[str]]:
             if s.get("language") == "en" and s["url"].startswith(("https://", "http://"))][:4]
 
 
+def press(event: dict) -> dict:
+    """How the press follows it, and how well it is proven. Apart from every score."""
+    told = event.get("attention") or {}
+    names = {"speed": "speed", "now": "publishers_last_day", "before": "publishers_day_before",
+             "spread": "spread", "lands": "countries_of_publishers", "days": "days_with_reports",
+             "of": "days_since_start", "gap": "longest_gap"}
+    texts = sum(t.get("text_confirms", 0) for t in (event.get("reading") or {}).get("touches", []))
+    return {"lvl": event.get("evidence_level"), "texts": texts,
+            "press": {short: told.get(name) for short, name in names.items()} if told else None}
+
+
 def describe(events: dict[str, dict], news: list[dict], data: Path, now: datetime) -> None:
     """Adds to each event what its page shows: a short name, a summary, dates and sources."""
     names = json.loads((HERE / "names.json").read_text(encoding="utf-8"))
@@ -67,7 +78,7 @@ def describe(events: dict[str, dict], news: list[dict], data: Path, now: datetim
         if key in found:
             event = found[key]
             held |= {"since": event["first_seen"][:10], "pub": event["independent_sources"],
-                     "src": links(event)}
+                     "src": links(event)} | press(event)
             continue
         paths = (data / "shocks" / f"{key}.json", SHOCKS / f"{key}.json")
         path = next((p for p in paths if p.exists()), None)
@@ -77,7 +88,8 @@ def describe(events: dict[str, dict], news: list[dict], data: Path, now: datetim
                  "src": [[urlsplit(s["url"]).netloc.removeprefix("www."), s["what it shows"], s["url"]]
                          for s in about.get("sources", [])[:4]]}
         if key in latest:
-            held |= {"head": latest[key]["title"], "pub": latest[key]["independent_sources"]}
+            held |= {"head": latest[key]["title"], "pub": latest[key]["independent_sources"]
+                     } | press(latest[key])
 
 
 def age(event: dict, field: str, now: datetime) -> timedelta:
@@ -100,7 +112,7 @@ def world(events: list[dict], reached: dict[str, dict], now: datetime) -> list[d
                     "pub": event["independent_sources"], "new": age(event, "first_seen", now) <= FRESH,
                     "since": event["first_seen"][:10], "at": event["countries"][:4],
                     "why": None if n else why_none(event, words),
-                    "src": links(event)})
+                    "src": links(event)} | press(event))
     return out
 
 

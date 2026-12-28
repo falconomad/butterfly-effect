@@ -358,10 +358,18 @@ const id = (tag, i, cls) => { const e = make(tag, cls); e.id = i; return e; };
 const back = () => tap("back", () => inside > 1 ? history.back() : go(view), "‹ Back");
 
 /* ---- one event ---- */
+const PROOF = ["", "Confirmed by an official source", "Reported by several independent publishers", "Reported by one publisher only", "Claimed or disputed, not confirmed"];
+function pressBox(x) {   // attention only: it never changes a score
+  if (!x || !x.press) return "";
+  const p = x.press, dl = make("dl", "facts"), many = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const pace = p.speed === null ? "Too few reports to tell" : p.speed >= 60 ? "Growing" : p.speed <= 40 ? "Slowing" : "Steady";
+  for (const [k, v] of [["Coverage", pace], ["News sites, last 24 hours", `${p.now} (day before: ${p.before})`], ["News sites come from", p.lands === 1 ? "1 country" : p.lands ? `${p.lands} countries` : "unknown"], ["In the news", `${many(p.days, "day")} of ${p.of}`]]) dl.append(make("div", "", make("dt", "", k), make("dd", "", v)));
+  return make("section", "", h(2, "How the press follows it"), soft("This is attention, not damage. It does not change any score."), dl);
+}
 function eventPage(eid) {
   const w = S.world.find(w => w.id === eid), e = S.events[eid], src = (e && e.src) || (w && w.src) || [], links = () => { const d = make("details", "", make("summary", "", "Sources")); d.append(...src.map(([who, t, url]) => { const a = make("a", "", t); if (/^https:/.test(url)) a.href = url; a.target = "_blank"; a.rel = "noopener"; return make("p", "", a, ` (${who})`); })); return src.length ? d : ""; };
-  const meta = `${e ? e.k : "News"}, since ${day(e ? e.since : w.since)}` + (w ? `, ${w.pub} publishers` : "");
-  if (!e) return main.replaceChildren(wrap(back(), h(1, w.t), soft(meta), make("section", "", h(2, "No company effect found"), make("p", "", w.why || "")), links()));
+  const meta = `${e ? e.k : "News"}, since ${day(e ? e.since : w.since)}` + (w ? `, ${w.pub} publishers` : ""), x = [e, w].find(o => o && o.press), proof = PROOF[(e && e.lvl) || (w && w.lvl) || 0] || "", known = proof ? soft(proof + "." + (x && x.texts ? " The text of articles says the same as the headlines." : "")) : "";
+  if (!e) return main.replaceChildren(wrap(back(), h(1, w.t), soft(meta), known, make("section", "", h(2, "No company effect found"), make("p", "", w.why || "")), pressBox(x), links()));
   const n = e.hit.length, dl = make("dl", "facts");
   for (const [k, v, c] of [["Clearly hurt", e.hurt, "bad"], ["Clearly helped", e.help, "good"], ["Largest cost", e.hit[0][1] < 0 ? signed(e.hit[0][1]) : "none"], ["Largest gain", e.hit[n - 1][1] > 0 ? signed(e.hit[n - 1][1]) : "none"]]) dl.append(make("div", "", make("dt", "", k), make("dd", c || "", v instanceof Node ? v : String(v))));
   const strong = [...e.hit].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])), gains = strong.filter(x => x[1] > 0).slice(0, 5), show = [...strong.filter(x => x[1] < 0).slice(0, 10 - gains.length), ...gains], root = "event", mids = [...new Set(show.map(x => by[x[0]][2]))], eds = [];
@@ -375,8 +383,8 @@ function eventPage(eid) {
     for (const [t, l] of [["Hurt", bad], ["Helped", good]]) if (l.length) two.append(make("div", "", h(3, `${t}, ${l.length}`), short(l.map(line), 8)));
     list.replaceChildren(h(2, sector ? "Companies in " + sector : "All companies it reaches"), two);
   }; draw();
-  main.replaceChildren(wrap(back(), h(1, e.t), soft(meta), e.head && e.head !== e.t ? make("p", "", make("b", "", "Latest: "), e.head) : "", e.sum ? make("p", "", e.sum) : "", dl, soft(`Clearly means at least ${CLEAR}% of a year's sales.`), links()),
-    netBox("How it spreads"), wrap(make("section", "", h(2, "Average effect by sector"), soft("Tap a sector to filter the companies below."), bars), list));
+  main.replaceChildren(wrap(back(), h(1, e.t), soft(meta), known, e.head && e.head !== e.t ? make("p", "", make("b", "", "Latest: "), e.head) : "", e.sum ? make("p", "", e.sum) : "", dl, soft(`Clearly means at least ${CLEAR}% of a year's sales.`), links()),
+    netBox("How it spreads"), wrap(make("section", "", h(2, "Average effect by sector"), soft("Tap a sector to filter the companies below."), bars), list, pressBox(x)));
   draw2([[{ id: root, name: e.t, big: true }], mids.map(s => ({ id: "s:" + s, name: s })), show.map(([t, v]) => ({ id: "company:" + t, name: t, note: (v > 0 ? "good " : "bad ") + pct(Math.abs(v)), go: () => openCompany(t) }))], eds,
     c => c && c.startsWith("s:") ? [`${show.filter(x => "s:" + by[x[0]][2] === c).map(x => by[x[0]][1]).join(", ")}.`] : [`The ${show.length} largest effects. Tap a company to open it.`], "start");
 }

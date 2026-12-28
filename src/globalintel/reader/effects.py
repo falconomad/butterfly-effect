@@ -23,6 +23,8 @@ if TYPE_CHECKING:
     from .parse import Draft
 
 TABLE = Path(__file__).resolve().parents[3] / "data" / "reader" / "effects.npz"
+TABLE_MEANING = TABLE.with_name("effects_meaning.npz")    # the weights where meaning.py has a say
+FITS = 3.0    # about the spread of the answers of meaning.py, so that they weigh like other signs
 TRADE = frozenset({"sanction", "tariff", "export_control", "trade_limit"})
 CARRIES = {  # effect: the kinds of events that can have it
     "force": frozenset({"attack", "clash", "unrest", "route_closed", "cyber"}),
@@ -66,7 +68,8 @@ def candidates(draft: Draft, frames: list[Frame]) -> list[Effect]:
     return [(c, name) for c in dict.fromkeys(named) if c != "US" for name in open_]
 
 
-def signs(draft: Draft, frames: list[Frame], country: str, effect: str) -> dict[str, float]:
+def signs(draft: Draft, frames: list[Frame], country: str, effect: str,
+          fits: float | None = None) -> dict[str, float]:
     s, out = draft.sentence, {f"class={effect}": 1.0, "length": len(draft.sentence.words) / 20}
     for n, f in enumerate(frames):
         p = "first " if n == 0 else "later "
@@ -104,6 +107,8 @@ def signs(draft: Draft, frames: list[Frame], country: str, effect: str) -> dict[
         if at := next((x for x in s.names if country in x.codes), None):
             out |= {"side=before" if at.start < m.start else "side=after": 1.0,
                     "near": 1 / (1 + abs(at.start - m.start)), f"name={at.type}": 1.0}
+    if fits is not None:
+        out |= {"fits": fits / FITS, f"{effect} fits": fits / FITS, "fits well": max(0.0, fits / FITS)}
     return out
 
 
@@ -117,10 +122,13 @@ class Effects:
         with np.load(path) as data:
             return cls(data["names"].tolist(), data["weights"], data["bias"])
 
-    def judge(self, draft: Draft, frames: list[Frame]) -> dict[Effect, float]:
+    def judge(self, draft: Draft, frames: list[Frame],
+              fits: dict[Effect, float] | None = None) -> dict[Effect, float]:
+        """fits: the answers of meaning.py, only with the weights of TABLE_MEANING."""
         out = {}
         for country, effect in candidates(draft, frames):
             z = self.bias + sum(self.weights.get(name, 0.0) * value for name, value in
-                                signs(draft, frames, country, effect).items())
+                                signs(draft, frames, country, effect,
+                                      fits and fits[country, effect]).items())
             out[country, effect] = 1 / (1 + math.exp(-z))
         return out

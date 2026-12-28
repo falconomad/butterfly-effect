@@ -24,6 +24,14 @@ fi
 command -v tesseract >/dev/null || say "note: no tesseract, so lists that are pictures stay unread"
 command -v pdftotext >/dev/null || say "note: no pdftotext, so lists in PDF files stay unread"
 
+# The model of meaning (docs/reader.md) is too large for the repo. Without it the reader works as before.
+export CASCATA_MEANING=${CASCATA_MEANING:-$(dirname "$DATA")/models/meaning}
+KEPT=$(dirname "${SHARED:-/none}")/cascata-data/models/meaning
+if [ ! -s "$CASCATA_MEANING/model.onnx" ] && [ -s "$KEPT/model.onnx" ]; then
+    mkdir -p "$CASCATA_MEANING" && cp "$KEPT"/* "$CASCATA_MEANING/" || rm -f "$CASCATA_MEANING/model.onnx"
+fi
+[ -s "$CASCATA_MEANING/model.onnx" ] || say "note: no model of meaning, so the reader works without it"
+
 run() { PYTHONPATH=src .venv/bin/python -m "globalintel.$1" "${@:2}"; }
 
 # Never start from an empty state: that would lose the history of the events.

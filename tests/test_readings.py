@@ -3,11 +3,16 @@
 import pytest
 
 from globalintel import scorecard
+from globalintel.reader.meaning import SAYS, Meaning, statement
 from globalintel.readings import FULL, LEAST, Stories, grown
 
 
-@pytest.fixture(scope="module")
-def stories():
+@pytest.fixture(scope="module", params=["alone", "with the model of meaning"])
+def stories(request):
+    if request.param == "alone":
+        return Stories(fast=True)
+    if not Meaning.ready():
+        pytest.skip("the model of meaning is not on this machine")
     return Stories()
 
 
@@ -67,3 +72,26 @@ def test_a_good_is_lost_only_if_most_headlines_say_it_is_done(stories):
     done = ["Zimbabwe bans lithium exports", "Zimbabwe halts all lithium exports"]
     assert "lithium" in stories.story(done)["loss"]
     assert stories.story(["Zimbabwe weighs delay to lithium export ban"])["loss"] == {}
+
+
+def test_every_effect_has_a_statement():
+    from globalintel.reader.effects import CARRIES
+    assert SAYS.keys() == CARRIES.keys()
+    assert statement("IR", "force") == "There was an attack, fighting or violent unrest in Iran."
+
+
+def test_without_the_model_the_reader_works_as_before(monkeypatch):
+    monkeypatch.setattr(Meaning, "ready", staticmethod(lambda: False))
+    alone = Stories()
+    assert alone.meaning is None
+    assert places(alone, "U.S. launches military strike on Cuba") == {("CU", -1)}
+
+
+@pytest.mark.skipif(not Meaning.ready(), reason="the model of meaning is not on this machine")
+def test_a_statement_follows_from_other_words():
+    model = Meaning()
+    pairs = [("Missiles rain on Isfahan, Iran", statement("IR", "force")),
+             ("Iran wins the volleyball final", statement("IR", "force"))]
+    yes, no = model.fit(pairs)
+    assert yes > 0 > no
+    assert model.fit(pairs[::-1]) == pytest.approx([no, yes], abs=0.05)    # the order does not matter

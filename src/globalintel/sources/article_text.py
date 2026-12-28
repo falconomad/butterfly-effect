@@ -63,7 +63,7 @@ def collect(store, db, client: Client, start: datetime, end: datetime, stories=N
     if stories is None:
         if not Stories.ready():
             return {"skipped": "the reader is not installed"}
-        stories = Stories()
+        stories = Stories(fast=True)
     db.executescript(TABLE)
     done = {name for (name,) in db.execute("SELECT name FROM slot WHERE name LIKE '%/text'")}
     since = (start - timedelta(days=1)).isoformat()

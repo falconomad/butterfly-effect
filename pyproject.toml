@@ -14,7 +14,7 @@ dependencies = [
 [project.optional-dependencies]
 api = ["fastapi>=0.115", "uvicorn>=0.30"]
 # The headline reader. Apart from the API, which does not read headlines and stays small.
-reader = ["en-core-web-sm", "numpy>=2", "spacy>=3.8,<3.9"]
+reader = ["en-core-web-sm", "numpy>=2", "onnxruntime>=1.20", "spacy>=3.8,<3.9", "tokenizers>=0.20,<1"]
 
 [dependency-groups]
 dev = [

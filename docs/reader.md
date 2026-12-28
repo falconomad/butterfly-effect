@@ -1,7 +1,7 @@
 # How the engine reads a headline
 
 `src/globalintel/reader/` turns a headline into frames: what happened, who did it, to whom, where,
-and whether it is real yet. No AI service and no language model is used. Everything runs locally.
+and whether it is real yet. No AI service is used and nothing writes text. Everything runs locally.
 
 ```python
 from globalintel.reader.parse import Reader
@@ -42,6 +42,7 @@ The fields are described in `src/globalintel/reader/frame.py`. Install with `uv 
 | towns.csv | 73,000 smaller towns and provinces, taken only after "in", "near" and the like | GeoNames and Natural Earth, `study/reader/make_towns.py` |
 | firms.csv | company names | our own company list |
 | lower.txt | words seen in lower case | counted in our own news collection |
+| effects.npz, effects_meaning.npz | weights of the second check, without and with the model of meaning | `study/reader/train_effects.py` |
 | second.npz | weights of the confidence model | `study/reader/train.py` |
 
 The idea of verb patterns with an actor and a target comes from PETRARCH2, PLOVER and NGEC. None of
@@ -53,6 +54,10 @@ their dictionaries was copied. spaCy and `en_core_web_sm` have the MIT licence.
    "Goldfish found in Hurricane pond" is no disaster. For each country in a headline and each effect that a
    word can carry (force, disaster, truce, trade made harder, trade made easier), a linear model gives a
    sureness from 0 to 1. It learned from 1,721 labelled headlines (`study/reader/train_effects.py`).
+   One of its signs is an answer from `meaning.py`: does "There was an attack, fighting or violent unrest in
+   Iran" follow from the headline? A small open model says how well (DeBERTa v3 base, zero-shot version of
+   Moritz Laurer, MIT licence). It compares two sentences and does nothing else. Its answer never decides
+   alone: alone it is much worse than the rules.
 10. **Vote.** The mean sureness over all English headlines of the story decides, or that over its newest half
     if it is higher, because stories turn. The same text counts once. Up
     to 0.3 an effect does not count, from 0.6 it counts in full, and it grows in between. One more headline
@@ -79,6 +84,20 @@ Later on 28 December the reader learned towns, provinces and several misread wor
 chance: 0.72 right and 0.65 found for 2026, 0.76 and 0.45 for the older ones. They hold only 102
 effects, too few to see it. On 9,000 other headlines 80 effects of about 900 changed. By our own look
 at them, about two thirds of the 46 new ones are right, and most of the 34 that went away were wrong.
+
+With the model of meaning, measured the same day on the same two sets, 102 effects together:
+
+| Sureness over | Without: right | finds | With: right | finds |
+| --- | --- | --- | --- | --- |
+| 0.3 | 0.68 | 0.58 | 0.72 | 0.64 |
+| 0.5 | 0.71 | 0.50 | 0.77 | 0.55 |
+
+The gain in average precision is 0.05, with 95% of the redrawn samples between 0.02 and 0.09. It was
+chosen among five models on the training headlines only. A smaller one (DeBERTa v3 small) gained half as
+much, and teaching that one with our own headlines gave nothing more. The model is made once with
+`study/reader/export_meaning.py` and lies in the folder `CASCATA_MEANING`. Without it the engine takes the
+weights `effects.npz` and works as before. It answers about 33 questions a second on four processors, some
+two minutes for each run. The texts of articles are read without it, because they are too many.
 
 Tried and left out: teaching with whole stories of unlabelled headlines (no gain), and decision trees
 in place of the linear model (a gain within chance, none on older news).

@@ -60,7 +60,9 @@ def grown(sure: float) -> float:
 class Stories:
     """Reads headlines once and joins them by story."""
 
-    def __init__(self) -> None:
+    def __init__(self, fast: bool = False) -> None:
+        """fast: without the model of meaning, for very many short texts."""
+        self.fast = fast
         self.read: dict[str, tuple] = {}
         self.confirmed: dict[str, set] = {}  # headline -> effects that the text of its page tells too
 
@@ -71,8 +73,13 @@ class Stories:
 
     @cached_property
     def effects(self):
-        from .reader.effects import Effects
-        return Effects.load()
+        from .reader.effects import TABLE, TABLE_MEANING, Effects
+        return Effects.load(TABLE_MEANING if self.meaning else TABLE)
+
+    @cached_property
+    def meaning(self):
+        from .reader.meaning import Meaning
+        return None if self.fast or not Meaning.ready() else Meaning()
 
     @staticmethod
     def ready() -> bool:
@@ -85,9 +92,20 @@ class Stories:
 
     def learn(self, titles: Iterable[str]) -> None:
         new = sorted(set(titles) - self.read.keys())
-        for title, draft in zip(new, self.reader.drafts(new), strict=True):
-            frames = self.reader.second.judge(draft)
-            self.read[title] = frames, self.effects.judge(draft, frames)
+        if not new:
+            return
+        read = [(d, self.reader.second.judge(d)) for d in self.reader.drafts(new)]
+        fits: list[dict | None] = [None] * len(new)
+        if self.meaning:
+            from .reader.effects import candidates
+            from .reader.meaning import statement
+            asked = [(n, e) for n, one in enumerate(read) for e in candidates(*one)]
+            answers = self.meaning.fit([(new[n], statement(*e)) for n, e in asked])
+            fits = [{} for _ in new]
+            for (n, effect), answer in zip(asked, answers, strict=True):
+                fits[n][effect] = answer
+        for title, (draft, frames), fit in zip(new, read, fits, strict=True):
+            self.read[title] = frames, self.effects.judge(draft, frames, fit)
 
     def lifted(self, title: str) -> bool:
         """Does the headline say that a measure is lifted, dropped or refused?"""

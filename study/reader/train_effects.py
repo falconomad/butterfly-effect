@@ -1,11 +1,11 @@
 """Fits data/reader/effects.npz and says how good it is on headlines that it did not see.
 
     uv run --with scikit-learn python study/reader/train_effects.py --train T.jsonl:L.jsonl ... \
-        [--test T.jsonl:L.jsonl ...] [--save]
+        [--test T.jsonl:L.jsonl ...] [--meaning] [--save]
 
 --train: cross-validated by story, then fitted on all. --test: only measured. An effect counts as
 right if the label says it, also as the second thing that the headline tells. It counts as missed
-only if it is the main one.
+only if it is the main one. --meaning: with the answers of meaning.py, saved as effects_meaning.npz.
 """
 
 from __future__ import annotations
@@ -23,7 +23,16 @@ from train import stories
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from globalintel.reader.effects import TABLE, Effects, candidates, effects, of_frame, signs
+from globalintel.reader.effects import (
+    TABLE,
+    TABLE_MEANING,
+    Effects,
+    candidates,
+    effects,
+    of_frame,
+    signs,
+)
+from globalintel.reader.meaning import Meaning, statement
 from globalintel.reader.parse import Reader
 
 FOLDS, LEVELS = 5, (0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
@@ -55,8 +64,20 @@ def main() -> None:
     ask.add_argument("--train", nargs="+", required=True)
     ask.add_argument("--test", nargs="*", default=[])
     ask.add_argument("--save", action="store_true")
+    ask.add_argument("--meaning", action="store_true")
     args = ask.parse_args()
     reader = Reader()
+    meaning = Meaning() if args.meaning else None
+
+    def fitting(titles: list[str], drafts: list) -> list[dict | None]:
+        if not meaning:
+            return [None] * len(titles)
+        asked = [(n, e) for n, one in enumerate(drafts) for e in candidates(*one)]
+        out: list[dict | None] = [{} for _ in titles]
+        answers = meaning.fit([(titles[n], statement(*e)) for n, e in asked])
+        for (n, e), answer in zip(asked, answers, strict=True):
+            out[n][e] = answer
+        return out
 
     def read(titles: list[str]) -> list:
         return [(d, reader.second.judge(d)) for d in reader.drafts(titles)]
@@ -64,17 +85,18 @@ def main() -> None:
     data = [x for t, y in pairs(args.train) for x in load(t, y)]
     titles, labels = [t for t, _ in data], [g for _, g in data]
     drafts = read(titles)
+    fits = fitting(titles, drafts)
     rows = [(n, e) for n, (d, f) in enumerate(drafts) for e in candidates(d, f)]
     truth = np.array([e in told(labels[n])[1] for n, e in rows])
     names = DictVectorizer(sparse=True)
-    signs_ = names.fit_transform([signs(*drafts[n], *e) for n, e in rows]).tocsr()
+    signs_ = names.fit_transform([signs(*drafts[n], *e, fits[n] and fits[n][e]) for n, e in rows]).tocsr()
     group = stories(titles)
     order = dict(zip(np.random.default_rng(0).permutation(np.unique(group)), range(len(group)),
                      strict=False))
     fold = np.array([order[group[n]] % FOLDS for n, _ in rows])
 
     def fit(keep: np.ndarray) -> LogisticRegression:
-        return LogisticRegression(max_iter=600).fit(signs_[keep], truth[keep])
+        return LogisticRegression(max_iter=3000).fit(signs_[keep], truth[keep])
 
     sure = np.zeros(len(rows))
     for k in range(FOLDS):
@@ -102,11 +124,12 @@ def main() -> None:
         drafts = read([t for t, _ in data])
         print(f"{t.name}: {len(data)} headlines, not used above")
         measure("rules", [of_frame(f[0]) for _, f in drafts], labels)
-        judged = [model.judge(d, f) for d, f in drafts]
+        judged = [model.judge(*one, fit) for one, fit in
+                  zip(drafts, fitting([t for t, _ in data], drafts), strict=True)]
         for level in LEVELS:
             measure(f"over {level}", [{e for e, p in j.items() if p > level} for j in judged], labels)
     if args.save:
-        np.savez_compressed(TABLE, names=listed.astype(str), weights=weights[keep].astype(np.float32),
+        np.savez_compressed(TABLE_MEANING if meaning else TABLE, names=listed.astype(str), weights=weights[keep].astype(np.float32),
                             bias=model.bias)
         print("saved", keep.sum(), "weights")
 

@@ -1,0 +1,23 @@
+name,kind,lat,lon,countries,exit_of,in_sea,also_called
+Strait of Hormuz,strait,26.57,56.25,IR OM AE,Persian Gulf,,Hormuz
+Bab el-Mandeb,strait,12.58,43.33,YE DJ ER,Red Sea,,Bab al-Mandab|Bab al-Mandeb|Bab el Mandeb|Bab-el-Mandeb|Bab al Mandab
+Suez Canal,canal,30.6,32.33,EG,Red Sea,,Suez
+Panama Canal,canal,9.1,-79.7,PA,,,
+Strait of Malacca,strait,2.5,101.3,MY SG ID,,,Malacca Strait|Straits of Malacca|Singapore Strait|Strait of Singapore
+Sunda Strait,strait,-5.92,105.88,ID,,,
+Lombok Strait,strait,-8.77,115.73,ID,,,
+Taiwan Strait,strait,24.3,119.5,TW CN,,,Strait of Taiwan
+Luzon Strait,strait,20.6,121.0,TW PH,,,Bashi Channel
+Korea Strait,strait,34.6,129.6,KR JP,,,Tsushima Strait
+Turkish Straits,strait,41.12,29.07,TR,Black Sea,,Bosporus|Bosphorus|Dardanelles|Bosporus Strait|Bosphorus Strait|Dardanelles Strait
+Kerch Strait,strait,45.3,36.5,UA RU,Sea of Azov,,Strait of Kerch|Kerch Bridge|Crimean Bridge
+Danish Straits,strait,55.5,10.9,DK SE,Baltic Sea|Gulf of Bothnia|Gulf of Finland|Gulf of Riga,,Oresund|Great Belt|Danish Strait
+Kiel Canal,canal,54.1,9.6,DE,Baltic Sea|Gulf of Bothnia|Gulf of Finland|Gulf of Riga,,
+Strait of Gibraltar,strait,35.95,-5.6,ES MA GI,,,Gibraltar Strait|Straits of Gibraltar
+Strait of Dover,strait,51.0,1.45,GB FR,,,Dover Strait
+Cape of Good Hope,cape,-34.8,18.5,ZA,,,
+Straits of Florida,strait,24.2,-81.5,US CU BS,Gulf of Mexico,,Florida Straits|Strait of Florida|Florida Strait
+Yucatan Channel,strait,21.7,-85.8,CU MX,Gulf of Mexico,,Yucatan Strait
+Windward Passage,strait,20.0,-73.8,CU HT,,,
+Mona Passage,strait,18.4,-67.9,DO PR,,,
+US Gulf ports,ports,29.2,-89.4,US,,Gulf of Mexico,Gulf Coast ports|US Gulf Coast

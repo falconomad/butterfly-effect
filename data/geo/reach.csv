@@ -1,0 +1,32 @@
+kind,reach_km,country,airspace,sea,why
+war,500,0.6,0.9,0.9,fighting closes the air and the sea around it
+attack,500,0.5,0.8,0.8,airlines and ships stay away from a strike
+truce,500,0.5,0.8,0.8,the air and the sea around it open again
+clash,200,0.4,0.6,0.6,fighting without a new attack keeps ships and planes away from the front
+threat,500,0.2,0.2,0.4,insurers and airlines act before a shot is fired
+military_move,500,0.1,0.1,0.3,ships and planes watch the area
+route_closed,200,0.2,0.2,1,the way itself is shut
+unrest,200,0.1,0,0.1,trouble mostly stays inside the border
+disaster,200,0.3,0.1,0.2,a disaster of no named type
+flood,200,0.2,0,0,water stays in its river basin: sea and air stay open
+storm,500,0.5,0.4,0.7,ports and airports close along its track
+quake,200,0.3,0.1,0.1,shaking crosses the border
+volcano,500,0.2,0.9,0.1,ash closes the air
+drought,500,0.4,0,0,dry weather covers whole regions
+wildfire,200,0.2,0.2,0,smoke crosses the border
+outbreak,500,0.4,0.2,0.1,people and animals carry it over the border
+accident,200,0.05,0.05,0.2,the damage is local
+supply,0,0,0,0,no reach by distance
+sanction,0,0,0,0,no reach by distance
+tariff,0,0,0,0,no reach by distance
+export_control,0,0,0,0,no reach by distance
+trade_limit,0,0,0,0,no reach by distance
+trade_deal,0,0,0,0,no reach by distance
+price,0,0,0,0,no reach by distance
+cyber,0,0,0,0,no reach by distance
+policy,0,0,0,0,no reach by distance
+central_bank,0,0,0,0,no reach by distance
+politics,0,0,0,0,no reach by distance
+diplomacy,0,0,0,0,no reach by distance
+aid,0,0,0,0,no reach by distance
+other,0,0,0,0,no reach by distance

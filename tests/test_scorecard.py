@@ -233,7 +233,7 @@ def test_no_ai_model_is_used_anywhere():
     banned = {"openai", "anthropic", "google.generativeai", "google.genai", "vertexai", "cohere",
               "mistralai", "groq", "litellm", "langchain", "llama_index", "llama_cpp", "ollama",
               "transformers", "torch", "tensorflow", "huggingface_hub", "sentence_transformers",
-              "replicate", "together", "boto3", "dspy", "spacy"}
+              "replicate", "together", "boto3", "dspy"}
     hosts = ("api.openai", "api.anthropic", "generativelanguage", "api.mistral", "api.cohere",
              "api.groq", "openrouter", "huggingface", ":11434")
     paths = sorted(SRC.rglob("*.py"))

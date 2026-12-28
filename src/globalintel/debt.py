@@ -29,7 +29,12 @@ WHOLE = ["DebtLongtermAndShorttermCombinedAmount", "LongTermDebt", "SeniorNotes"
 NEXT_YEAR = ["LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"]
 INTEREST = ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt",
             "InterestExpenseOperating", "InterestPaidNet"]
-COLUMNS = ["ticker", "total_debt", "debt_due_1y", "interest_expense", "as_of", "bank", "tags"]
+CASH_ALL = ["CashCashEquivalentsAndShortTermInvestments"]
+CASH = ["CashAndCashEquivalentsAtCarryingValue",
+        "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"]
+PAPERS = ["ShortTermInvestments", "MarketableSecuritiesCurrent",
+          "AvailableForSaleSecuritiesDebtSecuritiesCurrent"]  # what it could sell within a year
+COLUMNS = ["ticker", "total_debt", "debt_due_1y", "cash", "interest_expense", "as_of", "bank", "tags"]
 
 
 def frame(client: Client, tag: str, period: str, cache: Path) -> dict[int, tuple[float, str]]:
@@ -84,9 +89,18 @@ def balance(held: dict[str, dict], cik: int) -> dict | None:
             "tags": "+".join(dict.fromkeys(tags))}
 
 
+def money(held: dict[str, dict], cik: int) -> float | None:
+    """Cash and short-term investments of one quarter."""
+    if found := pick(held, CASH_ALL, cik):
+        return found[0]
+    cash, papers = pick(held, CASH, cik), pick(held, PAPERS, cik)
+    return cash[0] + (papers[0] if papers else 0.0) if cash else None
+
+
 def collect(client: Client, companies: list[dict], cache: Path) -> list[dict]:
     cache.mkdir(parents=True, exist_ok=True)
-    stock = [*SOON_ALL, *SOON_LONG, *SOON_SHORT, *LATER, *WHOLE, *NEXT_YEAR]
+    stock = [*SOON_ALL, *SOON_LONG, *SOON_SHORT, *LATER, *WHOLE, *NEXT_YEAR,
+             *CASH_ALL, *CASH, *PAPERS]
     quarters = [{t: frame(client, t, q, cache) for t in stock} for q in QUARTERS]
     years = [{t: frame(client, t, y, cache) for t in INTEREST} for y in YEARS]
     rows = []
@@ -95,8 +109,9 @@ def collect(client: Client, companies: list[dict], cache: Path) -> list[dict]:
         found = [b for q in quarters if (b := balance(q, cik))]
         best = next((b for b in found if b["debt_due_1y"] != ""), found[0] if found else {})
         paid = next((p for y in years if (p := pick(y, INTEREST, cik))), None)
+        cash = next((m for q in quarters if (m := money(q, cik)) is not None), "")
         rows.append(dict.fromkeys(COLUMNS, "") | best | {
-            "ticker": c["ticker"], "interest_expense": abs(paid[0]) if paid else "",
+            "ticker": c["ticker"], "cash": cash, "interest_expense": abs(paid[0]) if paid else "",
             "bank": "yes" if is_bank(c["sub_industry"]) else ""})
     return rows
 

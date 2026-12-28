@@ -51,7 +51,12 @@ simplified, in the Equal Earth projection. Natural Earth is in the public domain
 
 ## The network page
 
-`python -m globalintel.network_page --data DATA` writes `DATA/out/network`: one small page that draws
-the events that reach a company, or the companies that an event reaches. It reads only
-`site/scorecards.json`, the same file that the API serves. Lines are orange for bad and blue for good,
-and thicker for larger effects.
+`python -m globalintel.network_page --data DATA` writes `DATA/out/network`, the public dashboard. It opens
+on the news: headlines first, then the events with a clear effect as cards, then small signals. A second
+view draws all large events, the sectors and one dot per company. Every event and every company has its
+own page with a network. Links: `#news`, `#network`, `#e-EVENT`, `#c-TICKER` (a dot in a ticker becomes `-`).
+
+It reads `site/scorecards.json`, the same file that the API serves, `site/events.json` for headlines and
+sources, and `shocks/` for the summary of a measure. Short names of measures are in `network/names.json`;
+without one, the full title is shown. "Clear" means at least 0.1% of a year's sales. Lines are orange for
+bad and blue for good, and thicker for larger effects.

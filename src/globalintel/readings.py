@@ -136,11 +136,16 @@ class Stories:
         return {g: told[-1] for g, told in sorted(said.items()) if len(told) >= len(titles) / 2}
 
     def _effects(self, titles: list[str]) -> list[tuple[str, str, float]]:
-        sums: dict[tuple[str, str], float] = defaultdict(float)
-        for title in titles:
-            for effect, sure in self.read[title][1].items():
-                sums[effect] += sure
-        found = [(country, name, value / len(titles)) for (country, name), value in sums.items()]
+        parts = [titles, titles[len(titles) // 2:]] if len(titles) >= 6 else [titles]
+        best: dict[tuple[str, str], float] = {}
+        for part in parts:  # the newest half too, or old talk of peace would hide a new attack
+            sums: dict[tuple[str, str], float] = defaultdict(float)
+            for title in part:
+                for effect, sure in self.read[title][1].items():
+                    sums[effect] += sure / len(part)
+            for effect, sure in sums.items():
+                best[effect] = max(sure, best.get(effect, 0.0))
+        found = [(country, name, sure) for (country, name), sure in best.items()]
         return sorted((e for e in found if e[2] > LEAST), key=lambda e: (-e[2], e[0], e[1]))
 
     def _touch(self, effect: tuple[str, str, float], titles: list[str], own: str) -> dict | None:

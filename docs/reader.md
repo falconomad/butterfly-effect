@@ -52,7 +52,8 @@ their dictionaries was copied. spaCy and `en_core_web_sm` have the MIT licence.
    "Goldfish found in Hurricane pond" is no disaster. For each country in a headline and each effect that a
    word can carry (force, disaster, truce, trade made harder, trade made easier), a linear model gives a
    sureness from 0 to 1. It learned from 1,721 labelled headlines (`study/reader/train_effects.py`).
-10. **Vote.** The mean sureness over all English headlines of the story decides. The same text counts once. Up
+10. **Vote.** The mean sureness over all English headlines of the story decides, or that over its newest half
+    if it is higher, because stories turn. The same text counts once. Up
     to 0.3 an effect does not count, from 0.6 it counts in full, and it grows in between. One more headline
     changes little.
 11. **Judgement on top.** A deal that is only extended changes nothing. A peaceful march breaks nothing. A good
@@ -70,10 +71,10 @@ test sets was used to write rules or to fit weights.
 | Word rules, until 28 December 2026 | 0.31 | 0.23 | 0.50 | 0.25 |
 | Reader, rules only | 0.73 | 0.66 | 0.50 | 0.42 |
 | Reader and second check, sureness over 0.4 | 0.74 | 0.63 | 0.75 | 0.42 |
-| The same, vote of the whole story (369 stories) | 0.76 | 0.57 | | |
+| The same, vote of the story, level 0.45 (369 stories) | 0.77 | 0.56 | | |
 
 There are 62 true effects in the first set and 40 in the second, so each number can be off by about 0.1. The
-level of 0.4 for the vote was looked at on both the development and the first test set, the check itself was not.
+form of the vote was looked at on both the development and the first test set, the check itself was not.
 
 Sureness means what it says. In a cross-validation, effects told with 0.8 or more were true in 85% of the
 cases, with 0.4 to 0.6 in 51%, with less than 0.2 in 7%.

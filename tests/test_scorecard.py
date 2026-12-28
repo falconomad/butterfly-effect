@@ -258,15 +258,35 @@ def test_the_network_page_holds_what_the_scorecards_say(tmp_path):
         (data / "site" / "scorecards.json").read_text())["cards"]}
     start = json.loads((out / "start.json").read_text())
     assert made["companies"] == len(cards) == len(start["companies"])
-    for ticker, _, _, score, part in start["companies"]:
+    for ticker, _, _, score, part, top in start["companies"]:
         card = json.loads((out / "cards" / f"{part}.json").read_text())[ticker]
         assert score == card["score"] == cards[ticker]["score"]
         assert len(card["drivers"]) == len(cards[ticker]["drivers"])
+        assert top in {d["id"] for d in card["drivers"]} | {None}
+        for d in card["drivers"]:   # an event names every company that it has an effect on
+            if d["up"] != d["down"]:
+                hit = dict(map(tuple, start["events"][d["id"]]["hit"]))
+                assert hit[ticker] == pytest.approx(d["up"] - d["down"], abs=1e-5)
     listed = {w["id"]: w for w in start["world"]}
     assert all(w["why"] is None if w["n"] else w["why"] for w in listed.values())
     assert all(w["n"] == start["events"][k]["n"] for k, w in listed.items() if w["n"])
     page = (out / "index.html").read_text()
     assert "innerHTML" not in page and "Not a probability" in page
+
+
+def test_the_page_of_a_measure_has_a_short_name_a_summary_and_its_latest_news(tmp_path):
+    from globalintel.network_page import describe
+    now, oil = NOW, "hormuz-oil-shock-2026"
+    held = {oil: {"t": "Long title"}, "ev-1": {"t": "Port hit"}, "new-measure": {"t": "Its own title"}}
+    told = [news(n, t, "conflict", ["IR"], independent_sources=v, first_seen=now.isoformat(),
+                 latest_development=(now - timedelta(days=d)).isoformat(), impact_id=i)
+            for n, t, v, d, i in [("ev-1", "Port hit", 9, 0, None), ("ev-2", "Tanker hit", 50, 0, oil),
+                                  ("ev-3", "Less told", 5, 0, oil), ("ev-4", "Old", 99, 9, oil)]]
+    describe(held, told, tmp_path, now)
+    assert held[oil]["t"] != "Long title" == held[oil]["full"] and held[oil]["sum"]
+    assert held[oil]["head"] == "Tanker hit" and held[oil]["since"] == "2026-02-28"
+    assert held["ev-1"]["since"] == now.date().isoformat() and held["ev-1"]["pub"] == 9
+    assert held["new-measure"]["t"] == "Its own title"     # no short name yet: the full one is used
 
 
 def test_world_news_that_reaches_nobody_is_still_listed():

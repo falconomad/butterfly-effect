@@ -300,11 +300,14 @@ def test_world_news_that_reaches_nobody_is_still_listed():
     def made(name, title, voices, **more):
         return news(name, title, "conflict", ["CU", "US"], independent_sources=voices,
                     latest_development=now.isoformat(), first_seen=now.isoformat()) | more
-    old = (now - timedelta(days=9)).isoformat()
-    rows = world([made("a", "US strikes Cuba", 200), made("b", "War goes on", 900, first_seen=old),
-                  made("c", "Tanker hit", 50, impact_id="oil"),
+    hours = lambda n: (now - timedelta(hours=n)).isoformat()
+    old = hours(9 * 24)
+    rows = world([made("a", "US strikes Cuba", 200), made("b", "War goes on", 900, first_seen=old,
+                                                                      latest_development=hours(5)),
+                  made("c", "Tanker hit", 50, impact_id="oil", latest_development=hours(2)),
                   made("d", "Quiet since", 999, latest_development=old)], {"oil": {"n": 7}}, now)
-    assert [r["id"] for r in rows] == ["a", "oil", "b"]     # new matters first, old news not at all
+    assert [r["id"] for r in rows] == ["a", "oil", "b"]     # latest report first, old news not at all
+    assert rows[1]["last"] == hours(2)
     assert rows[0]["n"] == 0 and "No company in our data" in rows[0]["why"]
     assert rows[1]["n"] == 7 and rows[1]["why"] is None
     assert "no clear effect" in rows[2]["why"]

@@ -46,7 +46,8 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 /* today: the events on the left, the cascade on the right */
 .today { display: grid; grid-template-columns: minmax(340px, 5fr) 8fr; gap: 0 56px; align-items: start; padding-top: 20px }
 .today .lead { grid-column: 1 } .lead p { margin-top: 14px; font-size: 1.0625rem }
-.stage { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 76px }
+.today .fresh, .today .list { grid-column: 1; padding-top: 30px } .today h2 + p { margin-top: 4px } .when { white-space: nowrap } .rows small.sure { color: var(--ink); font-weight: 650 }
+.stage { grid-column: 2; grid-row: 1 / 5; position: sticky; top: 76px }
 .fall { position: relative } .fall canvas { display: block; width: 100%; cursor: pointer; touch-action: pan-y }
 .fall .tag { position: absolute; font-size: .8125rem; line-height: 1.2; color: var(--soft); white-space: nowrap; padding: 4px } .fall .tag:hover { color: var(--ink); text-decoration: underline } .fall.tiny .tag { writing-mode: vertical-rl; padding: 6px 2px }
 .tip { position: absolute; z-index: 4; padding: 8px 12px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .875rem; line-height: 1.3; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none } .tip.on { pointer-events: auto } .tip b { display: block; font-weight: 650 }
@@ -61,9 +62,6 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .events button { position: relative; padding-left: 0; transition: padding .2s } .events button.on { padding-left: 16px } .events button.on::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 2px; background: var(--ink) }
 .pair { display: flex; gap: 10px } .more { min-height: 48px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px }
 
-.news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 22px } .news li { border-top: 1px solid var(--hair) }
-.news button { display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%; padding: 16px 0 24px } .news h3 { font-size: 1.1875rem; line-height: 1.22 } .news button:hover h3 { text-decoration: underline; text-underline-offset: 3px } .news .out { margin-top: 4px; font-weight: 650 } .news .none { font-weight: 400; color: var(--soft) }
-.new { display: inline-block; background: var(--ink); color: var(--bg); font-weight: 650; border-radius: 5px; padding: 0 6px; margin-right: 6px }
 .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; margin-top: 22px } .how p { margin-top: 6px; color: var(--soft) }
 
 .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 6px 0 10px -4px; color: var(--soft); font-weight: 600 } .back:hover { color: var(--ink) }
@@ -96,14 +94,14 @@ dialog { width: min(620px, calc(100vw - 24px)); max-height: min(600px, 80dvh); m
 footer { margin-top: 72px; border-top: 1px solid var(--hair); padding: 24px 0 48px; color: var(--soft); font-size: .875rem }
 
 @media (max-width: 899px) {
-  .today, .top { display: flex; flex-direction: column; align-items: stretch; gap: 18px } .today .lead { order: 0 } .stage { position: static; order: 1 } .today .list { order: 2 }
-  .news, .how { grid-template-columns: 1fr 1fr } .two, .firms { grid-template-columns: 1fr }
+  .today, .top { display: flex; flex-direction: column; align-items: stretch; gap: 18px } .stage { position: static; padding-top: 20px } .today .fresh, .today .list { padding-top: 12px }
+  .how { grid-template-columns: 1fr 1fr } .two, .firms { grid-template-columns: 1fr }
 }
 @media (max-width: 640px) {
   header { position: static } header .wrap { height: 58px } .ask { display: none }
   nav { position: fixed; z-index: 20; inset: auto 0 0; justify-content: space-around; gap: 0; background: var(--bg); border-top: 1px solid var(--hair); padding: 4px 12px calc(4px + env(safe-area-inset-bottom)) } nav button { flex: 1; display: grid; justify-items: center; gap: 1px; padding: 5px 0; font-size: .8125rem } nav svg.i { display: block; width: 23px; height: 23px }
   footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)) }
-  .news, .how { grid-template-columns: 1fr } .news button { padding: 14px 0 18px }
+  .how { grid-template-columns: 1fr }
   .ends { gap: 0 20px } .ends button { min-height: 48px; font-size: .9375rem }
   .bars button { grid-template-columns: 8.2em 1fr 6.2em; gap: 10px; font-size: .9375rem; line-height: 1.2; min-height: 44px } .seg { width: 100% } .seg button { flex: 1; padding: 0 6px; text-align: center; font-size: .9375rem }
   .firms button { grid-template-columns: 1fr 26% 2em } .note { margin-inline: -8px; padding: 18px } dialog { margin-top: 12px; max-height: 62dvh } .spread svg { height: 150px }
@@ -220,36 +218,37 @@ const legend = all => { const k = (c, t) => { const i = make("i"); if (c) i.styl
 const pressure = () => S.companies.filter(c => c[3] != null && c[3] < 42).length, support = () => S.companies.filter(c => c[3] > 58).length, counts = e => make("span", "v pair num", e.hurt ? make("span", "cost", String(e.hurt)) : "", e.help ? make("span", "gain", "+" + e.help) : "");
 const kindOf = e => `${e.k} since ${day(e.since)}`;
 function todayPage() {
-  const pic = cascade(), cap = make("div", "cap"), clear = ranked.filter(e => e.clear), tiny = ranked.filter(e => !e.clear), scored = S.companies.filter(c => c[3] != null).length, n = pressure(), up = support();
-  const list = [null, ...clear], line = []; let at = 0; const key = make("div"), ends = make("div", "ends");
-  const pick = i => {
-    at = (i + list.length) % list.length; const e = list[at]; line.forEach((b, j) => b.classList.toggle("on", j === at)); key.replaceChildren(legend(!e));
-    const text = e ? `Costs ${many(e.hurt, "company", "companies")}` + (e.help ? `, brings money to ${e.help}` : "") : `${n} under pressure, ${up} supported, ${scored - n - up} close to neutral`;
-    pic.fall(e ? oneSource(e, CLEAR) : clear.map(x => oneSource(x, CLEAR)[0]), e ? eventDots(e) : scoreDots(), (e ? e.t : "All events together") + ". " + text);
+  const pic = cascade(), cap = make("div", "cap"), clear = ranked.filter(e => e.clear), scored = S.companies.filter(c => c[3] != null).length, n = pressure(), up = support(), key = make("div"), ends = make("div", "ends");
+  const steps = [null, ...clear], lines = []; let now;
+  const pick = e => {   // null is all events together
+    now = e; for (const [x, b] of lines) b.classList.toggle("on", x === e); key.replaceChildren(legend(!e));
+    const text = !e ? `${n} under pressure, ${up} supported, ${scored - n - up} close to neutral` : e.clear ? `Costs ${many(e.hurt, "company", "companies")}` + (e.help ? `, brings money to ${e.help}` : "") : `Tiny effect on ${many(e.hit.length, "company", "companies")}`;
+    pic.fall(e ? oneSource(e, e.clear ? CLEAR : 0) : clear.map(x => oneSource(x, CLEAR)[0]), e ? eventDots(e) : scoreDots(), (e ? e.t : "All events together") + ". " + text);
     const sorted = e ? e.hit.map(([t, v]) => [t, v, signed(v)]) : S.companies.filter(c => c[3] != null).map(c => [c[0], c[3] - 50, make("span", "num " + (c[3] < 50 ? "cost" : "gain"), String(c[3]))]).sort((a, b) => a[1] - b[1]);
     ends.replaceChildren(...[[e ? "Pays the most" : "Most pressure", sorted.filter(x => x[1] < 0).slice(0, 3)], [e ? "Gains the most" : "Most support", sorted.filter(x => x[1] > 0).slice(-3).reverse()]].filter(x => x[1].length).map(([t, l]) => make("div", "", h(3, t), ...l.map(([k, , v]) => tap("", () => openCompany(k), make("span", "", by[k][1]), v)))));
-    cap.replaceChildren(h(2, e ? e.t : "All events together"), p("soft", text), make("div", "step", ...[[-1, "Event before", "M15 5l-7 7 7 7"], [1, "Next event", "M9 5l7 7-7 7"]].map(([d, l, s]) => { const b = tap("round", () => pick(at + d), icon(s)); b.setAttribute("aria-label", l); return b; })));
+    const step = d => pick(steps[(Math.max(0, steps.indexOf(now)) + d + steps.length) % steps.length]);
+    cap.replaceChildren(h(2, e ? e.t : "All events together"), p("soft", text), make("div", "step", ...[[-1, "Event before", "M15 5l-7 7 7 7"], [1, "Next event", "M9 5l7 7-7 7"]].map(([d, l, s]) => { const b = tap("round", () => step(d), icon(s)); b.setAttribute("aria-label", l); return b; })));
   };
-  list.forEach((e, i) => {
-    const b = e ? tap("", () => openEvent(e.id), make("b", "", e.t), counts(e), make("small", "", kindOf(e))) : tap("", () => { pick(0); if (matchMedia("(max-width: 899px)").matches) cap.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }, make("b", "", "All events together"), make("span", "v pair num", make("span", "cost", String(n)), make("span", "gain", "+" + up)), make("small", "", "The score of every company"));
-    b.onpointerenter = ev => { if (ev.pointerType === "mouse" && at !== i) pick(i); }; b.onfocus = () => { if (b.matches(":focus-visible")) pick(i); }; line.push(b);
-  });
-  const more = make("div"); if (tiny.length) more.append(tap("more", () => more.replaceChildren(rows(tiny.map(e => tap("", () => openEvent(e.id), make("b", "", e.t), make("span", "soft small", `${e.hit.length} touched`), make("small", "", kindOf(e)))))), `${tiny.length} more with tiny effects`));
+  const live = (e, b) => { lines.push([e, b]); b.onpointerenter = ev => { if (ev.pointerType === "mouse" && now !== e) pick(e); }; b.onfocus = () => { if (b.matches(":focus-visible")) pick(e); }; return b; };
+  const all = live(null, tap("", () => { pick(null); if (matchMedia("(max-width: 899px)").matches) cap.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }, make("b", "", "All events together"), make("span", "v pair num", make("span", "cost", String(n)), make("span", "gain", "+" + up)), make("small", "", "The score of every company")));
+  const row = e => live(e, tap("", () => openEvent(e.id), make("b", "", e.t), e.clear ? counts(e) : make("span", "soft small", `${e.hit.length} touched`), make("small", "", kindOf(e))));
+  const told = latest(), seen = new Set(told.map(w => w.id)), rest = ranked.filter(e => !e.clear && !seen.has(e.id)), more = make("div"); if (rest.length) more.append(tap("more", () => more.replaceChildren(rows(rest.map(row), "events")), `${rest.length} more with tiny effects`));
   main.replaceChildren(wrap(make("div", "today",
     make("div", "lead", h(1, `World events weigh on ${n} of ${scored} companies`), ranked[0] ? p("soft", `${ranked[0].t} reaches the most. ${up} companies come out ahead.`) : ""),
+    told.length ? make("div", "fresh", h(2, "Latest news"), p("soft small", `Newest report first. Updated ${ago(S.at)}.`), short(told.map(w => { const b = newsRow(w); return S.events[w.id] ? live(S.events[w.id], b) : b; }), 6, "events")) : "",
     make("div", "stage", cap, pic.box, key, ends),
-    make("div", "list", rows(line, "events"), p("soft small", `Companies that pay or gain at least ${CLEAR}% of a year's sales.`), more)),
-    newsPart(), howPart()));
-  pick(0);
+    make("div", "list", h(2, "Largest effects"), p("soft small", `Companies that pay or gain at least ${CLEAR}% of a year's sales.`), rows([all, ...clear.map(row)], "events"), more)), howPart()));
+  pick(null);
 }
-function newsPart() {
-  const u = make("ul", "news");
-  for (const w of S.world) {
-    const e = S.events[w.id], pace = w.press && w.press.speed != null ? (w.press.speed >= 60 ? ", growing" : w.press.speed <= 40 ? ", slowing" : "") : "", where = w.at.map(land).slice(0, 2).join(", ");
-    const out = e && e.clear ? p("out", `${many(e.clear, "company", "companies")} clearly affected`) : e ? p("out none", `Tiny effect on ${many(e.hit.length, "company", "companies")}`) : p("out none", "No company effect found");
-    u.append(make("li", "", tap("", () => openEvent(w.id), make("span", "soft small", w.new ? make("span", "new", "New") : "", where || "World"), h(3, w.t), make("span", "soft small", `${many(w.pub, "publisher")}${pace}`), out)));
-  }
-  return S.world.length ? make("section", "", h(2, "What the world is reporting"), p("soft", "The most covered news right now, also when it reaches no company."), u) : "";
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 2 ? "just now" : m < 60 ? `${m} minutes ago` : m < 1440 ? many(Math.round(m / 60), "hour") + " ago" : m < 2880 ? "yesterday" : "on " + day(new Date(t).toISOString().slice(0, 10)); };
+/* All news: the most reported, and what reaches a company. The latest report comes first. */
+function latest() {
+  const all = new Map(Object.values(S.events).filter(e => e.k === "News").map(e => [e.id, e])); for (const w of S.world) all.set(w.id, w);
+  const at = w => w.last ? +new Date(w.last) : +new Date(w.since); return [...all.values()].sort((a, b) => at(b) - at(a));
+}
+function newsRow(w) {
+  const e = S.events[w.id], where = (w.at || []).map(land).slice(0, 2).join(", "), out = !e ? "No company effect found" : e.clear ? `${many(e.clear, "company", "companies")} clearly affected` : `Tiny effect on ${many(e.hit.length, "company", "companies")}`;
+  return tap("", () => openEvent(w.id), make("b", "", w.t), make("span", "soft small when", w.last ? ago(w.last) : day(w.since)), make("small", "", [where, w.pub ? many(w.pub, "publisher") : "", `since ${day(w.since)}`].filter(Boolean).join(" · ")), make("small", e && e.clear ? "sure" : "", out));
 }
 const howPart = () => { const d = make("div", "how"); for (const [t, x] of [["What the score says", "Every event becomes a share of a company's yearly sales, good or bad. All of them together give a score from 0 to 100. 50 is neutral."], ["What it does not say", "It is not a probability and not a forecast of the share price. We have not yet shown that it predicts profits."], ["Where it comes from", "Duties, oil and freight use trade tables and company reports. News is read by our own rules, without AI. They miss much of the news and misread some."]]) d.append(make("div", "", h(3, t), p("", x))); return make("section", "", h(2, "How to read this"), d); };
 

@@ -80,7 +80,7 @@ def describe(events: dict[str, dict], news: list[dict], data: Path, now: datetim
     for key, held in events.items():
         if key in found:
             event = found[key]
-            held |= {"since": event["first_seen"][:10], "pub": event["independent_sources"],
+            held |= {"since": event["first_seen"][:10], "last": event["latest_development"], "pub": event["independent_sources"],
                      "src": links(event)} | press(event)
             continue
         paths = (data / "shocks" / f"{key}.json", SHOCKS / f"{key}.json")
@@ -91,8 +91,8 @@ def describe(events: dict[str, dict], news: list[dict], data: Path, now: datetim
                  "src": [[urlsplit(s["url"]).netloc.removeprefix("www."), s["what it shows"], s["url"]]
                          for s in about.get("sources", [])[:4]]}
         if key in latest:
-            held |= {"head": latest[key]["title"], "pub": latest[key]["independent_sources"]
-                     } | press(latest[key])
+            held |= {"head": latest[key]["title"], "pub": latest[key]["independent_sources"],
+                     "last": latest[key]["latest_development"]} | press(latest[key])
         if any(OFFICIAL.search(urlsplit(s["url"]).netloc) for s in about.get("sources", [])):
             held["lvl"] = 1    # the measure itself has official papers, whatever the news says
 
@@ -103,11 +103,11 @@ def age(event: dict, field: str, now: datetime) -> timedelta:
 
 
 def world(events: list[dict], reached: dict[str, dict], now: datetime) -> list[dict]:
-    """The main world news: what most independent publishers reported on lately, new matters first."""
+    """The main world news: what most independent publishers reported on lately, latest report first."""
     words = scorecard.goods_words()
     rows = sorted((e for e in events if age(e, "latest_development", now) <= RECENT),
                   key=lambda e: (-e["independent_sources"], e["event_id"]))[:WORLD]
-    rows.sort(key=lambda e: age(e, "first_seen", now) > FRESH)
+    rows.sort(key=lambda e: age(e, "latest_development", now))
     out = []
     for event in rows:
         # News on a measure is counted there, with real figures. So the list leads to the measure.
@@ -115,7 +115,7 @@ def world(events: list[dict], reached: dict[str, dict], now: datetime) -> list[d
         n = reached.get(leads, {}).get("n", 0)
         out.append({"id": leads, "t": event["title"], "n": n,
                     "pub": event["independent_sources"], "new": age(event, "first_seen", now) <= FRESH,
-                    "since": event["first_seen"][:10], "at": event["countries"][:4],
+                    "since": event["first_seen"][:10], "last": event["latest_development"], "at": event["countries"][:4],
                     "why": None if n else why_none(event, words),
                     "src": links(event)} | press(event))
     return out

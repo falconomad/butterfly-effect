@@ -1090,7 +1090,9 @@ def main() -> None:
         report = collect(args.data, hours=args.hours, days=args.days, every=args.every)
         print(json.dumps(report, indent=1))
         failed = [k for k, v in report["feeds"].items() if v.startswith("FAILED")]
-        if "error" in report["gdelt"] or not report["gdelt"]["files_read"]:
+        # Nothing read and nothing missing: the last run was minutes ago and no new file was due.
+        if "error" in report["gdelt"] or (
+                not report["gdelt"]["files_read"] and report["gdelt"]["files_missing"]):
             failed.append("gdelt")
         if failed:
             raise SystemExit(f"failed: {', '.join(failed)}")

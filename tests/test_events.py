@@ -383,3 +383,18 @@ def test_an_attack_that_really_happens_gets_its_own_event():
     assert made(done[:6]).turns() == []               # too few publishers
     assert made([f"US could strike Cuba, {n} say" for n in range(18)]).turns() == []
     assert made([t.replace("strikes Cuba", "strikes deal with Cuba") for t in done]).turns() == []
+
+
+@pytest.mark.parametrize(("gdelt", "fails"), [
+    ({"files_read": 2, "files_missing": []}, False),
+    ({"files_read": 0, "files_missing": []}, False),       # the last run was a few minutes ago
+    ({"files_read": 0, "files_missing": ["20261229134500/english"]}, True),
+    ({"error": "TimeoutError"}, True)])
+def test_a_collection_fails_only_if_a_due_file_was_not_read(gdelt, fails, monkeypatch, tmp_path):
+    monkeypatch.setattr(events, "collect", lambda *a, **k: {"feeds": {}, "gdelt": gdelt})
+    monkeypatch.setattr("sys.argv", ["events", "collect", "--data", str(tmp_path)])
+    if fails:
+        with pytest.raises(SystemExit, match="failed: gdelt"):
+            events.main()
+    else:
+        events.main()

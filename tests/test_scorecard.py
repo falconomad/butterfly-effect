@@ -276,7 +276,7 @@ def test_the_network_page_holds_what_the_scorecards_say(tmp_path):
     assert "innerHTML" not in page and "Not a probability" in page
     named = set(re.findall(r'<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"', page))
     named |= {i["src"] for i in json.loads((out / "site.webmanifest").read_text())["icons"]}
-    assert len(named) == 6 and all((out / name).is_file() for name in named)
+    assert len(named) == 7 and all((out / name).is_file() for name in named)
 
 
 def test_the_page_of_a_measure_has_a_short_name_a_summary_and_its_latest_news(tmp_path):

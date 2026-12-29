@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cascata</title>
+<title>kaibo-intel</title>
 <meta name="description" content="What world events cost or bring each S&amp;P 500 company, as a share of its yearly sales.">
 <meta name="claude:search" content="A dashboard of world events and what they do to S&amp;P 500 companies. Effects fall like water from the events to one dot per company, in columns by sector. Every event and every company has its own page, with a score from 0 to 100. Not a probability and not a price forecast.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -38,7 +38,7 @@ main { min-height: 80vh } section { padding-top: clamp(44px, 6vw, 80px) } sectio
 /* top bar, and on a phone a bar at the thumb */
 header { position: sticky; top: 0; z-index: 10; background: var(--bg) }
 header .wrap { display: flex; align-items: center; gap: 28px; height: 68px }
-.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 1.125rem; letter-spacing: -.02em } .brand img { width: 30px; height: 30px; border-radius: 7px }
+.brand { display: flex; align-items: center; min-height: 44px; color: var(--ink) } .brand svg { height: 28px; width: auto; fill: currentColor; overflow: visible } .brand .b { fill: var(--gain) } .brand .tag { fill: var(--bg); stroke: var(--bg); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round } .brand .tag path { fill: none } .brand .tag circle { stroke: none }
 nav { display: flex; gap: 24px } nav button { min-height: 44px; color: var(--soft); font-weight: 600 } nav button[aria-current=page], nav button:hover { color: var(--ink) } nav svg { display: none }
 .ask { margin-left: auto; width: 300px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--fill); color: var(--soft); display: flex; align-items: center; gap: 10px } .ask:hover { color: var(--ink) }
 svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
@@ -112,7 +112,7 @@ footer { margin-top: 72px; border-top: 1px solid var(--hair); padding: 24px 0 48
 </head>
 <body>
 <header><div class="wrap">
-  <button type="button" class="brand" id="home"><img src="icon.svg" alt="">Cascata</button>
+  <button type="button" class="brand" id="home" aria-label="kaibo-intel, to the start page"><svg viewBox="0 -92 480 104" aria-hidden="true"><path class="b" d="M32.48 -20.08L57.98 -47.38A7.5 7.5 0 0 0 47.02 -57.62L21.52 -30.32A7.5 7.5 0 0 0 32.48 -20.08z"/><path d="M23.04 -18.83L51.54 -1.13A7.5 7.5 0 0 0 59.46 -13.87L30.96 -31.57A7.5 7.5 0 0 0 23.04 -18.83z"/><path d="M0 -80.5L0 -7.5A7.5 7.5 0 0 0 15 -7.5L15 -80.5A7.5 7.5 0 0 0 0 -80.5z"/><path fill-rule="evenodd" d="M70.15 -30a30 30 0 1 0 60 0a30 30 0 1 0 -60 0zM85.15 -30a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z"/><path d="M115.15 -52.5L115.15 -7.5A7.5 7.5 0 0 0 130.15 -7.5L130.15 -52.5A7.5 7.5 0 0 0 115.15 -52.5z"/><path d="M143.15 -52.5L143.15 -7.5A7.5 7.5 0 0 0 158.15 -7.5L158.15 -52.5A7.5 7.5 0 0 0 143.15 -52.5z"/><path class="b" d="M141.65 -76.5a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z"/><path d="M171.15 -80.5L171.15 -7.5A7.5 7.5 0 0 0 186.15 -7.5L186.15 -80.5A7.5 7.5 0 0 0 171.15 -80.5z"/><path fill-rule="evenodd" d="M171.15 -30a30 30 0 1 0 60 0a30 30 0 1 0 -60 0zM186.15 -30a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z"/><path fill-rule="evenodd" d="M241.55 -30a30 30 0 1 0 60 0a30 30 0 1 0 -60 0zM256.55 -30a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z"/><rect class="b" x="322" y="-83" width="158" height="86" rx="24"/><g class="tag" transform="translate(338 -16) scale(.565)"><path d="M7.5 -52.5V-7.5M35.5 -52.5V-7.5M35.5 -30a20 22.5 0 0 1 40 0V-7.5M107 -72V-24Q107 -7.5 123 -7.5M94 -52.5H123M148 -31H193A22.5 22.5 0 1 0 181.7 -10.5M218 -80V-7.5"/><circle cx="7.5" cy="-76" r="9"/></g></svg></button>
   <nav aria-label="Pages">
     <button type="button" data-view="today"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v12M15 4v7M20 4v2"/></svg>Today</button>
     <button type="button" data-view="companies"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>Companies</button>
@@ -382,7 +382,7 @@ function route() {
   const t = at.startsWith("c-") ? S.companies.find(c => key(c[0]) === at.slice(2)) : by[at], id = at.replace(/^(event-|e-)/, ""), e = id !== at && (S.events[id] || S.world.some(w => w.id === id)), firms = at.startsWith("companies"), mood = /^(sentiment|s-)/.test(at);
   if (!t && !e) view = mood ? "sentiment" : firms ? "companies" : "today";
   for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-current", !t && !e && b.dataset.view === view ? "page" : "false");
-  document.title = (t ? `${t[1]} ${t[3] ?? ""} · ` : e ? `${(S.events[id] || S.world.find(w => w.id === id)).t} · ` : mood ? `${by[at.slice(2).replace("-", ".")]?.[1] ?? ""} Sentiment · `.trimStart() : firms ? "Companies · " : "") + "Cascata";
+  document.title = (t ? `${t[1]} ${t[3] ?? ""} · ` : e ? `${(S.events[id] || S.world.find(w => w.id === id)).t} · ` : mood ? `${by[at.slice(2).replace("-", ".")]?.[1] ?? ""} Sentiment · `.trimStart() : firms ? "Companies · " : "") + "kaibo-intel";
   if (mood) sentimentPage(at); else if (t) companyPage(t[0]).catch(() => main.replaceChildren(wrap(back(), p("", "This company could not be loaded. Please try again.")))); else if (e) eventPage(id); else if (firms) { const s = at.slice(10); firmsPage(sectors.includes(s) ? s : ""); } else todayPage();
   scrollTo(0, 0);
 }

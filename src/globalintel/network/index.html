@@ -38,15 +38,17 @@ main { min-height: 80vh } section { padding-top: clamp(44px, 6vw, 80px) } sectio
 /* top bar, and on a phone a bar at the thumb */
 header { position: sticky; top: 0; z-index: 10; background: var(--bg) }
 header .wrap { display: flex; align-items: center; gap: 28px; height: 68px }
-.brand { display: flex; align-items: center; min-height: 44px; color: var(--ink) } .brand svg { height: 28px; width: auto; fill: currentColor; overflow: visible } .brand .b { fill: var(--gain) } .brand .tag { fill: var(--bg); stroke: var(--bg); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round } .brand .tag path { fill: none } .brand .tag circle { stroke: none }
-nav { display: flex; gap: 24px } nav button { min-height: 44px; color: var(--soft); font-weight: 600 } nav button[aria-current=page], nav button:hover { color: var(--ink) } nav svg { display: none }
-.ask { margin-left: auto; width: 300px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--fill); color: var(--soft); display: flex; align-items: center; gap: 10px } .ask:hover { color: var(--ink) }
+.brand { flex: none; display: flex; align-items: center; min-height: 44px; color: var(--ink) } .brand svg { height: 28px; width: auto; fill: currentColor; overflow: visible } .brand .b { fill: var(--gain) } .brand .tag { fill: var(--bg); stroke: var(--bg); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round } .brand .tag path { fill: none } .brand .tag circle { stroke: none }
+nav { display: flex; gap: 24px } nav button { min-height: 44px; white-space: nowrap; color: var(--soft); font-weight: 600 } nav button[aria-current=page], nav button:hover { color: var(--ink) } nav svg { display: none }
+.ask { margin-left: auto; flex: 0 1 300px; min-width: 0; white-space: nowrap; overflow: hidden; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--fill); color: var(--soft); display: flex; align-items: center; gap: 10px } .ask:hover { color: var(--ink) }
 svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none }
 
 /* today: the events on the left, the cascade on the right */
 .today { display: grid; grid-template-columns: minmax(340px, 5fr) 8fr; gap: 0 56px; align-items: start; padding-top: 20px }
 .today .lead { grid-column: 1 } .lead p { margin-top: 14px; font-size: 1.0625rem }
 .today .fresh, .today .list { grid-column: 1; padding-top: 30px } .today h2 + p { margin-top: 4px } .when { white-space: nowrap } .rows small.sure { color: var(--ink); font-weight: 650 }
+.news button { padding: 16px 0 } .news b { font-size: 1.125rem } .dev { grid-column: 1 / -1; display: grid; gap: 5px; margin: 7px 0 5px; padding-left: 14px; border-left: 2px solid var(--hair); font-size: .9375rem; line-height: 1.35 } .dev span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+.story { display: grid; grid-template-columns: 7fr 5fr; gap: 0 64px; align-items: start } .story .picks { margin: 12px -20px 0 } .story h1 ~ h2 { margin-top: 32px } section.day { margin-top: 24px; padding: 0 }  .story section > p + p { margin-top: 8px } .day h3 { padding-bottom: 8px; border-bottom: 1px solid var(--hair) } .day li { display: grid; gap: 3px; padding: 13px 0; border-bottom: 1px solid var(--hair); line-height: 1.35 } .day a, .day li > span { font-weight: 650; font-size: 1.0625rem } .day small { color: var(--soft); font-size: .875rem }
 .stage { grid-column: 2; grid-row: 1 / 5; position: sticky; top: 76px }
 .fall { position: relative } .fall canvas { display: block; width: 100%; cursor: pointer; touch-action: pan-y }
 .fall .tag { position: absolute; font-size: .8125rem; line-height: 1.2; color: var(--soft); white-space: nowrap; padding: 4px } .fall .tag:hover { color: var(--ink); text-decoration: underline } .fall.tiny .tag { writing-mode: vertical-rl; padding: 6px 2px }
@@ -95,7 +97,7 @@ footer { margin-top: 72px; border-top: 1px solid var(--hair); padding: 24px 0 48
 
 @media (max-width: 899px) {
   .today, .top { display: flex; flex-direction: column; align-items: stretch; gap: 18px } .stage { position: static; padding-top: 20px } .today .fresh, .today .list { padding-top: 12px }
-  .how { grid-template-columns: 1fr 1fr } .two, .firms { grid-template-columns: 1fr }
+  .how { grid-template-columns: 1fr 1fr } .two, .firms, .story { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 640px) {
   header { position: static } header .wrap { height: 58px } .ask { display: none }
@@ -232,23 +234,46 @@ function todayPage() {
   const live = (e, b) => { lines.push([e, b]); b.onpointerenter = ev => { if (ev.pointerType === "mouse" && now !== e) pick(e); }; b.onfocus = () => { if (b.matches(":focus-visible")) pick(e); }; return b; };
   const all = live(null, tap("", () => { pick(null); if (matchMedia("(max-width: 899px)").matches) cap.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); }, make("b", "", "All events together"), make("span", "v pair num", make("span", "cost", String(n)), make("span", "gain", "+" + up)), make("small", "", "The score of every company")));
   const row = e => live(e, tap("", () => openEvent(e.id), make("b", "", e.t), e.clear ? counts(e) : make("span", "soft small", `${e.hit.length} touched`), make("small", "", kindOf(e))));
-  const told = latest(), seen = new Set(told.map(w => w.id)), rest = ranked.filter(e => !e.clear && !seen.has(e.id)), more = make("div"); if (rest.length) more.append(tap("more", () => more.replaceChildren(rows(rest.map(row), "events")), `${rest.length} more with tiny effects`));
+  const told = latest(), seen = new Set(told.flatMap(s => [...s.ids, ...s.effect])), alone = e => e.k !== "News" || !seen.has(e.id), rest = ranked.filter(e => !e.clear && alone(e)), more = make("div"); if (rest.length) more.append(tap("more", () => more.replaceChildren(rows(rest.map(row), "events")), `${rest.length} more with tiny effects`));
   main.replaceChildren(wrap(make("div", "today",
     make("div", "lead", h(1, `World events weigh on ${n} of ${scored} companies`), ranked[0] ? p("soft", `${ranked[0].t} reaches the most. ${up} companies come out ahead.`) : ""),
-    told.length ? make("div", "fresh", h(2, "Latest news"), p("soft small", `Newest report first. Updated ${ago(S.at)}.`), short(told.map(w => { const b = newsRow(w); return S.events[w.id] ? live(S.events[w.id], b) : b; }), 6, "events")) : "",
+    told.length ? make("div", "fresh", h(2, "Latest news"), p("soft small", `Latest report first. Updated ${ago(S.at)}.`), short(told.map(s => { const b = newsRow(s), e = S.events[s.effect[0]]; return e ? live(e, b) : b; }), 6, "events news")) : "",
     make("div", "stage", cap, pic.box, key, ends),
-    make("div", "list", h(2, "Largest effects"), p("soft small", `Companies that pay or gain at least ${CLEAR}% of a year's sales.`), rows([all, ...clear.map(row)], "events"), more)), howPart()));
+    make("div", "list", h(2, "Largest effects"), p("soft small", `Companies that pay or gain at least ${CLEAR}% of a year's sales.`), rows([all, ...clear.filter(alone).map(row)], "events"), more)), howPart()));
   pick(null);
 }
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 2 ? "just now" : m < 60 ? `${m} minutes ago` : m < 1440 ? many(Math.round(m / 60), "hour") + " ago" : m < 2880 ? "yesterday" : "on " + day(new Date(t).toISOString().slice(0, 10)); };
-/* All news: the most reported, and what reaches a company. The latest report comes first. */
-function latest() {
-  const all = new Map(Object.values(S.events).filter(e => e.k === "News").map(e => [e.id, e])); for (const w of S.world) all.set(w.id, w);
-  const at = w => w.last ? +new Date(w.last) : +new Date(w.since); return [...all.values()].sort((a, b) => at(b) - at(a));
+/* One row per story: what it is about, the two latest developments that more than one site reports, and what it does to companies. The story with the latest report comes first. */
+const NAMED = 2, stories = () => S.stories || [], whole = s => "e-" + s.id;
+const latest = () => [...stories()].sort((a, b) => b.last > a.last ? 1 : -1);
+const about = s => [s.at.map(land).slice(0, 2).join(", "), many(s.pub.toLocaleString("en-GB"), "publisher", s.pub === 1 ? "publisher" : "publishers"), `since ${day(s.since)}`].filter(Boolean).join(" · ");
+function reach(s) {   // companies its events touch, each counted once, and how many clearly
+  const all = new Set(), clear = new Set(); for (const id of s.effect) for (const [t, v] of (S.events[id] || { hit: [] }).hit) { all.add(t); if (Math.abs(v) >= CLEAR) clear.add(t); }
+  return [clear.size, !all.size ? "No company effect found" : clear.size ? `${many(clear.size, "company", "companies")} clearly affected` : `Tiny effect on ${many(all.size, "company", "companies")}`];
 }
-function newsRow(w) {
-  const e = S.events[w.id], where = (w.at || []).map(land).slice(0, 2).join(", "), out = !e ? "No company effect found" : e.clear ? `${many(e.clear, "company", "companies")} clearly affected` : `Tiny effect on ${many(e.hit.length, "company", "companies")}`;
-  return tap("", () => openEvent(w.id), make("b", "", w.t), make("span", "soft small when", w.last ? ago(w.last) : day(w.since)), make("small", "", [where, w.pub ? many(w.pub, "publisher") : "", `since ${day(w.since)}`].filter(Boolean).join(" · ")), make("small", e && e.clear ? "sure" : "", out));
+function newsRow(s) {
+  const [n, text] = reach(s), other = s.dev.filter(d => d.t !== s.t), wide = other.filter(d => d.pub > 1), dev = (wide.length < NAMED ? other : wide).slice(0, NAMED), list = make("span", "dev"); for (const d of dev) list.append(make("span", "", d.t));
+  return tap("", () => go(whole(s)), make("b", "", s.t), make("span", "soft small when", ago(s.last)), make("small", "", about(s)), dev.length ? list : "", make("small", n ? "sure" : "", text));
+}
+function storyPage(s) {
+  const [, text] = reach(s), parts = [...new Set(s.dev.map(d => d.part))], line = make("div"), picks = make("div", "picks"); let only = "";
+  const fill = () => {
+    const days = new Map(); for (const d of s.dev) if (!only || d.part === only) { const k = new Date(d.at).toLocaleDateString("en-CA", { timeZone: "Europe/Berlin" }); days.set(k, [...(days.get(k) || []), d]); }
+    line.replaceChildren(...[...days].map(([k, l]) => make("section", "day", h(3, day(k)), make("ul", "", ...l.map(d => {
+      const a = make(/^https?:/.test(d.url) ? "a" : "span", "", d.t); if (a.tagName === "A") { a.href = d.url; a.target = "_blank"; a.rel = "noopener"; }
+      return make("li", "", make("small", "kind", (d.who ? land(d.who) + " · " : "") + d.part), a, make("small", "", [new Date(d.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }), d.by, d.pub > 1 ? `and ${many(d.pub - 1, "other site")}` : ""].filter(Boolean).join(" · ")));
+    })))));
+    picks.replaceChildren(...["", ...parts].map(x => { const b = tap("", () => { only = x; fill(); }, x || "All"); b.setAttribute("aria-pressed", x === only); return b; }));
+  }; fill();
+  const hit = s.effect.map(id => S.events[id]).filter(Boolean), direct = hit.filter(e => e.k === "News"), effect = make("section", "", h(2, "What it does to companies"), hit.length ? p("soft", text + ". Tap to see which.") : p("soft", s.why || text), hit.length ? rows(hit.map(e => tap("", () => openEvent(e.id), make("b", "", e.k === "News" && direct.length === 1 ? "The news itself" : e.t), e.clear ? counts(e) : make("span", "soft small", `${e.hit.length} touched`), make("small", "", kindOf(e))))) : "");
+  main.replaceChildren(wrap(back(), make("div", "story", make("div", "", h(1, s.t), p("meta", about(s)), h(2, "What happened"), parts.length > 1 ? picks : "", line), make("div", "", effect, known(s)))));
+}
+/* How sure it is, and how much it is reported. Attention only: it never changes a score */
+function known(x, ...more) {
+  const proof = PROOF[x.lvl || 0] || "", box = make("section", "", h(2, "How well it is known"), proof ? p("", proof + "." + (x.texts ? " The text of articles says the same as the headlines." : "")) : x.pub ? p("", `${many(x.pub, "independent publisher")} reported it.`) : "");
+  if (x.press) { const a = x.press, pace = a.speed == null ? "" : a.speed >= 60 ? "Coverage is growing: " : a.speed <= 40 ? "Coverage is slowing: " : "Coverage is steady: ";
+    box.append(p("soft", `${pace}${many(a.now, "news site")} in the last 24 hours, ${a.before} the day before${a.lands ? `, from ${many(a.lands, "country", "countries")}` : ""}. In the news on ${a.days} of ${many(a.of, "day")}. This is attention, not damage, and changes no score.`)); }
+  box.append(...more); return box;
 }
 const howPart = () => { const d = make("div", "how"); for (const [t, x] of [["What the score says", "Every event becomes a share of a company's yearly sales, good or bad. All of them together give a score from 0 to 100. 50 is neutral."], ["What it does not say", "It is not a probability and not a forecast of the share price. We have not yet shown that it predicts profits."], ["Where it comes from", "Duties, oil and freight use trade tables and company reports. News is read by our own rules, without AI. They miss much of the news and misread some."]]) d.append(make("div", "", h(3, t), p("", x))); return make("section", "", h(2, "How to read this"), d); };
 
@@ -270,16 +295,10 @@ function firmsPage(sector) {
 
 /* ---- one event ---- */
 function eventPage(id) {
-  const w = S.world.find(w => w.id === id), e = S.events[id], src = (e && e.src) || (w && w.src) || [], x = [e, w].find(o => o && o.press), proof = PROOF[(e && e.lvl) || (w && w.lvl) || 0] || "";
-  const left = make("div", "", h(1, e ? e.t : w.t), p("meta", e ? kindOf(e) : `News since ${day(w.since)}`)), sources = make("ul", "src");
-  for (const [who, t, url] of src) { const a = make("a", "", t); if (/^https?:/.test(url)) a.href = url; a.target = "_blank"; a.rel = "noopener"; sources.append(make("li", "", a, " ", make("small", "", who))); }
-  if (e && e.head && e.head !== e.t) left.append(p("sum", make("b", "", "Latest: "), e.head)); if (e && e.sum) left.append(p("sum", e.sum));
-  const known = make("section", "", h(2, "How well it is known"), proof ? p("", proof + "." + (x && x.texts ? " The text of articles says the same as the headlines." : "")) : (w || e).pub ? p("", `${many((w || e).pub, "independent publisher")} reported it.`) : "", sources);
-  if (x && x.press) {   // attention only: it never changes a score
-    const a = x.press, pace = a.speed == null ? "" : a.speed >= 60 ? "Coverage is growing: " : a.speed <= 40 ? "Coverage is slowing: " : "Coverage is steady: ";
-    sources.before(p("soft", `${pace}${many(a.now, "news site")} in the last 24 hours, ${a.before} the day before${a.lands ? `, from ${many(a.lands, "country", "countries")}` : ""}. In the news on ${a.days} of ${many(a.of, "day")}. This is attention, not damage, and changes no score.`));
-  }
-  if (!e) return main.replaceChildren(wrap(back(), make("div", "top", left, make("div", "note", h(2, "No company effect found"), p("", w.why || ""))), known));
+  const e = S.events[id], mine = stories().find(s => s.effect.includes(id) || s.ids.includes(id)), sources = make("ul", "src"), left = make("div", "", h(1, e.t), p("meta", kindOf(e)));
+  for (const [who, t, url] of e.src || []) { const a = make("a", "", t); if (/^https?:/.test(url)) a.href = url; a.target = "_blank"; a.rel = "noopener"; sources.append(make("li", "", a, " ", make("small", "", who))); }
+  if (mine) left.append(make("div", "", tap("more", () => go(whole(mine)), `Part of: ${mine.t}`)));
+  if (e.head && e.head !== e.t) left.append(p("sum", make("b", "", "Latest: "), e.head)); if (e.sum) left.append(p("sum", e.sum));
   const big = make("div", "big"), low = e.hit[0], high = e.hit.at(-1), fact = (v, t) => big.append(make("div", "", make("b", "", v), make("span", "", t)));
   if (e.clear) { if (e.hurt) fact(make("span", "cost", String(e.hurt)), e.hurt === 1 ? "company pays" : "companies pay"); if (e.help) fact(make("span", "gain", String(e.help)), e.help === 1 ? "company gains" : "companies gain"); }
   if (low[1] < 0) fact(signed(low[1]), "largest cost, " + by[low[0]][1]); if (high[1] > 0) fact(signed(high[1]), "largest gain, " + by[high[0]][1]);
@@ -293,7 +312,7 @@ function eventPage(id) {
     for (const [t, l] of [["Who pays", hit.filter(x => x[1] < 0)], ["Who gains", hit.filter(x => x[1] > 0).reverse()]]) if (l.length) two.append(make("section", "", h(2, t), p("soft", `${many(l.length, "company", "companies")}${only ? " in " + only : ""}, largest first.`), short(l.map(line), 8)));
     firms.replaceChildren(two);
   }; fill();
-  main.replaceChildren(wrap(back(), make("div", "top", left, make("div", "", pic.box, legend())), make("div", "two", make("section", "", h(2, "By sector"), p("soft", "Average effect. Tap one to filter the companies below."), bars), known), firms));
+  main.replaceChildren(wrap(back(), make("div", "top", left, make("div", "", pic.box, legend())), make("div", "two", make("section", "", h(2, "By sector"), p("soft", "Average effect. Tap one to filter the companies below."), bars), known(e, sources)), firms));
   pic.fall(oneSource(e, e.clear ? CLEAR : 0), dots, `${e.t}: costs ${e.hurt} companies, brings money to ${e.help}.`);
 }
 
@@ -337,7 +356,7 @@ function routes(ds) {   // the same for a phone: grouped by how it reaches the c
 }
 async function companyPage(t) {
   const r = by[t], mine = ++turn; if (!parts[r[4]]) parts[r[4]] = await get(`cards/${r[4]}.json`); if (mine !== turn) return;
-  const c = parts[r[4]][t], ds = c.drivers.filter(d => d.up !== d.down).map(d => ({ ...d, v: d.up - d.down, n: S.events[d.id].t, m: d.path[0] || "other:direct" })).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)), sum = ds.reduce((a, d) => a + d.v, 0);
+  const c = parts[r[4]][t], ds = c.drivers.filter(d => d.up !== d.down).map(d => ({ ...d, v: d.up - d.down, n: S.events[d.id]?.t ?? "A newer event. Reload the page to see it", m: d.path[0] || "other:direct" })).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)), sum = ds.reduce((a, d) => a + d.v, 0);
   const left = make("div", "", h(1, r[1]), p("meta", `${t}, ${r[2]}`), make("div", "score", make("b", "", String(c.score ?? "?")), make("div", "", h(2, verdict(c.score)), c.score == null ? "" : p("", `${c.confidence === "medium" ? "Medium" : "Low"} confidence, likely ${c.score_low} to ${c.score_high}` + (c.change ? `. ${c.change > 0 ? "Up" : "Down"} ${Math.abs(c.change)} since the last run` : "")))));
   if (ds.length) left.append(p("sum", `${many(ds.length, "event reaches", "events reach")} it. The largest is "${ds[0].n}", which ${ds[0].v < 0 ? "costs" : "brings"} it about ${pct(Math.abs(ds[0].v))} of a year's sales.`));
   const words = tap("soft", () => go("s-" + key(t)), "How the news is worded"); words.style.cssText = "min-height:44px;text-decoration:underline;text-underline-offset:3px"; left.append(words);
@@ -357,8 +376,8 @@ async function companyPage(t) {
   const mark = () => [...hits.querySelectorAll("button")].forEach((b, i) => { b.classList.toggle("on", i === at); b.setAttribute("aria-selected", i === at); });
   const look = () => {
     const v = q.value.trim().toLowerCase(), rank = c => c[0].toLowerCase() === v ? 0 : c[1].toLowerCase().startsWith(v) ? 1 : c[0].toLowerCase().startsWith(v) ? 2 : c[1].toLowerCase().includes(" " + v) ? 3 : 9;
-    const firm = c => [c[1], c[0] + (c[3] == null ? "" : `, score ${c[3]}`), () => openCompany(c[0])], event = e => [e.t, "Event", () => openEvent(e.id)];
-    const list = !v ? [...ranked.slice(0, 5).map(event), ...["AAPL", "NVDA", "XOM"].filter(t => by[t]).map(t => firm(by[t]))] : [...S.companies.map(c => [rank(c), c]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 7).map(x => firm(x[1])), ...(v.length > 2 ? [...ranked, ...S.world.filter(w => !S.events[w.id])].filter(e => `${e.t} ${e.head || ""} ${e.full || ""}`.toLowerCase().includes(v)).slice(0, 6).map(event) : [])];
+    const firm = c => [c[1], c[0] + (c[3] == null ? "" : `, score ${c[3]}`), () => openCompany(c[0])], event = e => [e.t, e.dev ? "Story" : "Event", () => openEvent(e.id)];
+    const list = !v ? [...ranked.slice(0, 5).map(event), ...["AAPL", "NVDA", "XOM"].filter(t => by[t]).map(t => firm(by[t]))] : [...S.companies.map(c => [rank(c), c]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 7).map(x => firm(x[1])), ...(v.length > 2 ? [...latest(), ...ranked].filter(e => `${e.t} ${e.head || ""} ${e.full || ""} ${(e.dev || []).map(d => d.t).join(" ")}`.toLowerCase().includes(v)).slice(0, 6).map(event) : [])];
     at = 0; hits.replaceChildren(...list.map(([t, s, act]) => { const b = tap("", () => { box.close(); act(); }, make("span", "", t), make("small", "", s)); b.setAttribute("role", "option"); return b; })); if (!list.length) hits.append(p("", "Nothing found among the S&P 500 companies and today's events.")); mark();
   };
   const open = () => { if (!S || box.open) return; q.value = ""; look(); box.showModal(); q.focus(); };
@@ -379,11 +398,11 @@ function sentimentPage(at) {
 /* ---- routes: #sentiment, #sentiment-companies, #sentiment-news, #s-AAPL, #today, #companies, #companies-SECTOR, #c-AAPL, #e-event. #news, #network, #AAPL and #event-id are links from before ---- */
 function route() {
   let at = location.hash.slice(1); try { at = decodeURIComponent(at); } catch { at = ""; } for (const f of undo.splice(0)) f(); turn++; inside++;
-  const t = at.startsWith("c-") ? S.companies.find(c => key(c[0]) === at.slice(2)) : by[at], id = at.replace(/^(event-|e-)/, ""), e = id !== at && (S.events[id] || S.world.some(w => w.id === id)), firms = at.startsWith("companies"), mood = /^(sentiment|s-)/.test(at);
+  const t = at.startsWith("c-") ? S.companies.find(c => key(c[0]) === at.slice(2)) : by[at], id = at.replace(/^(event-|e-)/, ""), story = id !== at && !S.events[id] && stories().find(s => s.id === id || s.ids.includes(id)), e = story || (id !== at && S.events[id]), firms = at.startsWith("companies"), mood = /^(sentiment|s-)/.test(at);
   if (!t && !e) view = mood ? "sentiment" : firms ? "companies" : "today";
   for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-current", !t && !e && b.dataset.view === view ? "page" : "false");
-  document.title = (t ? `${t[1]} ${t[3] ?? ""} · ` : e ? `${(S.events[id] || S.world.find(w => w.id === id)).t} · ` : mood ? `${by[at.slice(2).replace("-", ".")]?.[1] ?? ""} Sentiment · `.trimStart() : firms ? "Companies · " : "") + "kaibo-intel";
-  if (mood) sentimentPage(at); else if (t) companyPage(t[0]).catch(() => main.replaceChildren(wrap(back(), p("", "This company could not be loaded. Please try again.")))); else if (e) eventPage(id); else if (firms) { const s = at.slice(10); firmsPage(sectors.includes(s) ? s : ""); } else todayPage();
+  document.title = (t ? `${t[1]} ${t[3] ?? ""} · ` : e ? `${e.t} · ` : mood ? `${by[at.slice(2).replace("-", ".")]?.[1] ?? ""} Sentiment · `.trimStart() : firms ? "Companies · " : "") + "kaibo-intel";
+  if (mood) sentimentPage(at); else if (t) companyPage(t[0]).catch(() => main.replaceChildren(wrap(back(), p("", "This company could not be loaded. Please try again.")))); else if (story) storyPage(story); else if (e) eventPage(id); else if (firms) { const s = at.slice(10); firmsPage(sectors.includes(s) ? s : ""); } else todayPage();
   scrollTo(0, 0);
 }
 (async () => {

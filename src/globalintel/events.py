@@ -23,7 +23,7 @@ from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from . import attention, places
+from . import attention, places, storylines
 from . import event_rules as rules
 from . import events_auto as auto
 from .events_collect import collect, index
@@ -1045,6 +1045,10 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
         "evidence_levels": attention.LEVELS, "companies_together": attention.together(kept)[:200],
         "moved": gone, "events": kept}      # moved: ids shown earlier, and where they are now
     _write(path, result)
+    lines = storylines.build(kept, grouper.events)
+    _write(path.with_name("storylines.json"), {
+        "generated_at": result["generated_at"], "method": "fixed rules", "storylines": lines})
+    result["coverage"]["storylines"] = len(lines)
     return result
 
 

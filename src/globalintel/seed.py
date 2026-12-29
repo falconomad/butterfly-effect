@@ -20,6 +20,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 SITE = ("companies.json", "links.json", "chains.json", "relations.json", "impacts.json", "events.json",
+        "storylines.json",
         "market_view.json")    # market_view.json holds words and ranks only, as the public page
 FILES = ("event_edits.json", "score_history.json")
 BESIDE = ("members.csv", "names.json")    # in the folder impact next to DATA

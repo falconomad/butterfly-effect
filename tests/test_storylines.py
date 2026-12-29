@@ -1,0 +1,99 @@
+"""Storylines: which events are parts of one matter, how it is named, and what is listed under it."""
+
+import json
+from collections import Counter
+from datetime import timedelta
+
+import pytest
+from test_events import NOW, item
+
+from globalintel import network_page as page
+from globalintel import storylines as lines
+from globalintel.events_group import Event, Story
+
+SITES = ("a.com", "b.com", "c.com", "d.com")
+
+
+def made(key, category, *titles, sources=30, hours=0):
+    """An event as the page gets it, and its stories."""
+    stories = []
+    for n, title in enumerate(titles):
+        first = item(title, SITES[n % 4], hours + n, category=category)
+        story = Story([first], key, Counter())
+        story.vector = {w: 1 / len(title.split()) ** 0.5 for w in title.lower().split()}
+        stories.append(story)
+    event = Event(key, stories, stories[-1].first.seen)
+    return {"event_id": key, "title": titles[0], "category": category, "independent_sources": sources,
+            "countries": stories[0].first.countries, "first_seen": stories[0].first.seen.isoformat(),
+            "latest_development": event.last.isoformat(), "impact_id": None, "status": "developing"}, event
+
+
+def build(*pairs):
+    return lines.build([e for e, _ in pairs], {e["event_id"]: held for e, held in pairs})
+
+
+CUBA = [
+    made("ev-1", "conflict", "US launches airstrikes on Cuba", "US bombs shipyard in Havana, Cuba", sources=900),
+    made("ev-2", "diplomacy", "Cuba offers US talks and cites its sovereignty", sources=5, hours=9),
+    made("ev-3", "politics", "US Democrats push war powers vote on Cuba", sources=9, hours=5),
+    made("ev-4", "sanctions", "Sanctions on Cuba questioned again by experts", sources=4)]
+
+
+def test_one_conflict_is_one_storyline_across_categories():
+    other = made("ev-5", "central_bank", "US Federal Reserve raises rates by a quarter point")
+    found = build(*CUBA, other)
+    assert [set(s["events"]) for s in found if len(s["events"]) > 1] == [{"ev-1", "ev-2", "ev-3", "ev-4"}]
+    held = next(s for s in found if len(s["events"]) > 1)
+    assert held["storyline_id"] == "line-dispute-cu-us" and held["title"].startswith("Cuba and US: ")
+    # Every event is in exactly one storyline.
+    assert sorted(i for s in found for i in s["events"]) == ["ev-1", "ev-2", "ev-3", "ev-4", "ev-5"]
+
+
+def test_a_tariff_is_not_part_of_a_conflict_of_the_same_countries():
+    trade = made("ev-6", "tariff", "US raises tariff on Cuba cigars", sources=5)
+    assert ["ev-6"] in [s["events"] for s in build(*CUBA, trade)]
+
+
+def test_two_matters_of_one_country_stay_apart():
+    found = build(made("ev-1", "disaster", "Ebola epidemic in Congo kills hundreds more"),
+                  made("ev-2", "disaster", "Floods in Congo kill hundreds more"))
+    assert len(found) == 2
+
+
+def test_developments_are_newest_first_and_do_not_repeat():
+    event = made("ev-1", "conflict", "US launches airstrikes on Cuba", "US launches airstrikes on Cuba today",
+                 "Cuba vows defiance after the strikes on Havana shipyard")
+    found = build(event)[0]["developments"]
+    assert len(found) == 2 and found == sorted(found, key=lambda d: d["at"], reverse=True)
+    assert found[0]["speaker"] == "CU" and all(d["url"].startswith("https://") for d in found)
+
+
+@pytest.mark.parametrize(("title", "who"), [
+    ("Cuba vows defiance after U.S. military strikes", "CU"),
+    ("Trump says US launched strikes on Cuba", "US"),
+    ("Cuban Americans urge US to intervene", None),
+    ("Democrats vow war powers vote on Cuba", None),
+    ("Cuba strikes: what we know", None)])
+def test_who_acts_in_a_headline(title, who):
+    assert lines.speaker(title) == who
+
+
+@pytest.mark.parametrize(("title", "kind", "part"), [
+    ("US launches airstrikes on Cuba", "conflict", "Military"),
+    ("Thousands protest against US strikes on Cuba", "conflict", "Protests and opinion"),
+    ("House Democrats push war powers resolution on Cuba", "conflict", "Politics at home"),
+    ("UN Security Council to hold emergency meeting on Cuba", "diplomacy", "Talks and diplomacy"),
+    ("US bans US airlines from Cuban airspace", "conflict", "Business and travel"),
+    ("Death toll rises to 42 at coal mine", "disaster", "What happened")])
+def test_the_part_that_a_headline_shows(title, kind, part):
+    assert lines.part_of(title, kind) == part
+
+
+def test_the_page_shows_a_storyline_once_with_the_companies_of_all_its_events():
+    news = [e | {"sources": [], "dimensions": {}} for e, _ in CUBA]
+    reached = {"ev-1": {"n": 2, "hit": [["CCL", -0.1], ["RCL", -0.1]]},
+               "ev-2": {"n": 2, "hit": [["CCL", -0.1], ["DAL", -0.1]]}}
+    rows = page.stories(build(*CUBA), news, reached, NOW - timedelta(days=1))
+    assert len(rows) == 1 and rows[0]["n"] == 3 and rows[0]["effect"] == ["ev-1", "ev-2"]
+    assert set(rows[0]["ids"]) == {"ev-1", "ev-2", "ev-3", "ev-4"} and rows[0]["why"] is None
+    assert json.dumps(rows)

@@ -24,6 +24,7 @@ from .health import DATA
 HERE = Path(__file__).parent / "network"
 PARTS = 24  # files with full cards, so that a phone loads one small file per company
 WORLD = 12  # world events in the list of the main news
+LINES = 24  # storylines in the list of the news
 RECENT, FRESH = timedelta(days=2), timedelta(days=3)    # last report, and first report, not older
 
 
@@ -121,6 +122,33 @@ def world(events: list[dict], reached: dict[str, dict], now: datetime) -> list[d
     return out
 
 
+def stories(lines: list[dict], news: list[dict], reached: dict[str, dict], now: datetime) -> list[dict]:
+    """The main storylines, latest report first. Each holds all of its events, so that none is repeated."""
+    words, found = scorecard.goods_words(), {e["event_id"]: e for e in news}
+    rows = sorted((s for s in lines if age(s, "latest_development", now) <= RECENT),
+                  key=lambda s: (-s["independent_sources"], s["storyline_id"]))[:LINES]
+    rows.sort(key=lambda s: (age(s, "latest_development", now), s["storyline_id"]))
+    out = []
+    for line in rows:
+        inside = [found[i] for i in line["events"] if i in found]
+        # News on a measure is counted there, with real figures. So the list leads to the measure.
+        leads = {e["event_id"]: e["impact_id"] if e.get("impact_id") in reached else e["event_id"]
+                 for e in inside}
+        effect = sorted((i for i in dict.fromkeys(leads.values()) if i in reached),
+                        key=lambda i: -reached[i]["n"])
+        out.append({
+            "id": line["storyline_id"], "t": line["title"], "kind": line["kind"],
+            "last": line["latest_development"], "since": line["first_seen"][:10],
+            "new": age(line, "first_seen", now) <= FRESH, "pub": line["independent_sources"],
+            "at": line["countries"], "ids": line["events"], "effect": effect,
+            "n": len({ticker for i in effect for ticker, _ in reached[i]["hit"]}),
+            "why": None if effect or not inside else why_none(inside[0], words),
+            "dev": [{"at": d["at"], "t": d["title"], "by": d["publisher"], "url": d["url"],
+                     "part": d["part"], "who": d["speaker"], "id": leads.get(d["event_id"]),
+                     "pub": d["sources"]} for d in line["developments"]]} | press(inside[0]))
+    return out
+
+
 def sentiment(out: Path, home: Path) -> bool:
     """Copies the finished files of the sentiment module, which is apart from this page. Without them the page
     says that they are missing. An hourly run has none, and leaves those of the daily run as they are."""
@@ -143,6 +171,8 @@ def build(data: Path, out: Path) -> dict:
     if out.exists():
         shutil.rmtree(out / "cards", ignore_errors=True)
     (out / "cards").mkdir(parents=True, exist_ok=True)
+    lines = data / "site" / "storylines.json"
+    lines = json.loads(lines.read_text(encoding="utf-8"))["storylines"] if lines.exists() else []
     rows, parts, events = [], defaultdict(dict), {}
     for n, card in enumerate(sorted(cards["cards"], key=lambda c: c["ticker"])):
         rows.append([card["ticker"], card["name"], card["sector"], card["score"], n % PARTS])
@@ -172,7 +202,7 @@ def build(data: Path, out: Path) -> dict:
     (out / "start.json").write_text(tight({
         "at": cards["generated_at"], "compared_with": cards["compared_with"],
         "coverage": cards["coverage"], "companies": rows, "events": events,
-        "world": world(news, events, now),
+        "world": world(news, events, now), "stories": stories(lines, news, events, now),
         "countries": {c["iso2"]: c["name"] for c in about.get("countries", [])}}),
         encoding="utf-8")
     for file in (HERE / "index.html", HERE / "sentiment.js", *sorted((HERE / "icons").iterdir())):

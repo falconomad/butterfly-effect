@@ -120,7 +120,7 @@ def _page_args(c: Context) -> list:
 STEPS = [
     Step("official collect", "cli", lambda c: ["daily", "--db", c.db], 20, "collect"),
     Step("events collect", "events", _plain("collect"), 30, "collect"),
-    Step("events build", "events", _plain("build"), 45, makes=("events.json",)),
+    Step("events build", "events", _plain("build"), 45, makes=("events.json", "storylines.json")),
     Step("markets collect", "markets", _plain("collect"), 30, "collect"),
     Step("markets site", "markets", _plain("site"), 5, makes=("series.json",)),
     Step("geopolitics collect", "geopolitics", _plain("collect"), 30, "collect"),

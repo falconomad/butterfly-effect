@@ -26,7 +26,7 @@ from . import geo, industry_paths, places
 from .health import DATA, stamp, utcnow
 from .readings import FEW, LOCAL, WIDE
 
-VERSION = "4"      # 4: wars, disasters and truces have their size from past trade (docs/event-sizes.md)
+VERSION = "5"      # 5: a storyline counts once at each place. 4: sizes of wars from past trade
 TABLES = Path(__file__).resolve().parents[2] / "data"
 STAKE = 2.0        # percent of the reached business that news of full weight puts at stake: our guess
 # The size of an effect against STAKE, from US trade with the country after 47 wars and 14 earthquakes.
@@ -362,16 +362,27 @@ def driver(event: dict, kind: str, up: list, down: list, path: list, why: str, *
             "path": path, "why": why, "group": group, "confidence": sure}
 
 
-def fade(drivers: list[dict]) -> None:
+def fade(drivers: list[dict], line_of: dict[str, str] | None = None) -> None:
     """News of the same kind at the same place is often one story. The largest counts in full,
-    the next one half, then a quarter. So a loud story cannot add up without end."""
+    the next one half, then a quarter. So a loud story cannot add up without end.
+
+    Events of one storyline are parts of one matter: of these only the largest stays."""
+    line_of = line_of or {}
     groups = defaultdict(list)
     for d in drivers:
         if d["kind"] == "news":
             groups[d["group"]].append(d)
     for group in groups.values():
         group.sort(key=lambda d: (-max(d["up"][1], d["down"][1]), d["event_id"]))
-        for n, d in enumerate(group):
+        told, kept = set(), []
+        for d in group:
+            line = line_of.get(d["event_id"], d["event_id"])
+            if line in told:
+                drivers.remove(d)
+            else:
+                told.add(line)
+                kept.append(d)
+        for n, d in enumerate(kept):
             part = FADE ** n
             d["counted"] = part
             for side in ("up", "down"):
@@ -403,6 +414,8 @@ def build(data: Path, now: datetime | None = None) -> dict:
         raise SystemExit("companies.json is missing. Run the step graph build first.")
     listed = read(site / "impacts.json").get("impacts", [])
     news_file, chain_file = read(site / "events.json"), read(site / "chains.json")
+    line_of = {e: s["storyline_id"] for s in read(site / "storylines.json").get("storylines", [])
+               for e in s["events"]}
     homes = {r["name"]: r["country"] for r in table("supplier_homes.csv")}
     words = goods_words()
     mine = defaultdict(list)
@@ -493,7 +506,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
                     basis="Rule for news, share from a filing or its industry" if known else
                     "Rule for news, share assumed", group=f"{why}:{node}", sure="low"))
     for drivers in found.values():
-        fade(drivers)
+        fade(drivers, line_of)
 
     # One step further: what hits a company in the news also reaches its customers and suppliers.
     first = {t: [d for d in drivers if d["kind"] == "news"

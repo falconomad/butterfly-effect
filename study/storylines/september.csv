@@ -1,0 +1,177 @@
+event_id,countries,category,title,label,storyline
+ev-20260907-2392f0dfa0,LV RU BY,tariff,"News on tariffs: Latvia, Russia, Belarus",baltic,119
+ev-20260901-887ed125f5,YE,conflict,Yemeni forces say Houthis fired 14 ballistic missiles in attacks on Hodeidah and Taiz,d125f5,23
+ev-20260906-00eb6c4dbd,US LT,diplomacy,US envoy urges Lithuania to halt development at Vilnius Jewish cemetery,6c4dbd,115
+ev-20260901-f551790799,CA US,trade_agreement,Carney rejects U.S. claim that Canadian politics ended trade talks,canada,4
+ev-20260907-beb3b2acab,CU US,sanctions,Cuba denounces 'record' economic damage from US embargo,cuba,20
+ev-20260903-1bebbc8638,DE,election,AfD win in Germany election fuels alarm over far-right in Europe,afd,19
+ev-20260907-c70606c01d,LV RU BY,tariff,"News on tariffs: Latvia, Russia, Belarus",baltic,122
+ev-20260907-29c03634df,UA RU US,diplomacy,"Talks reported: Ukraine, Russia, United States",ukraine,1
+ev-20260904-394c07170d,US,regulation,US safety regulator probes Tesla's Cybercab,07170d,107
+ev-20260907-e774d6c3bb,RU DE,sanctions,"News on sanctions: Russia, Germany",?,7
+ev-20260904-f51590aabb,RS,election,Serbia's ruling populists propose President Vucic switch to prime minister after election,90aabb,28
+ev-20260904-4b0ddf529a,IN,economic_policy,ISRO refutes reports of privatisation,df529a,40
+ev-20260901-bf47543357,NG,macro_data,"Nigeria's GDP growth is creating output, not enough jobs",543357,35
+ev-20260902-2dd0f0b837,NG,disaster,Plateau shuts schools over suspected diphtheria outbreak,f0b837,57
+ev-20260907-eec86413bb,OM,macro_data,Oman's trade surplus jumps 51% to $12.2bn in Q1,6413bb,123
+ev-20260902-00af4d64b2,IL LB,conflict,IDF strikes southern Lebanon after Hezbollah drone launch targets troops,4d64b2,3
+ev-20260907-5ce01cb2d3,RU LY SY,shipping,"Attack on ships reported: Russia, Libya, Syria",?,121
+ev-20260904-d6b56370b8,IR US,conflict,"Trump calls Iran conflict 'Small Potatoes,' plays down war despite ongoing global issues",iran,0
+ev-20260901-98bf354d0c,US CA,tariff,Trump's new tariffs and the new trade order,canada,4
+ev-20260901-51e0d5c997,NP,disaster,Death toll from Nepal-Tibet floods rises to over 450 as rescuers continue search for those missing,d5c997,13
+ev-20260901-e73de2c764,EU DE,central_bank,Eurozone inflation surge strengthens case for ECB September rate hike,e2c764,31
+ev-20260907-3a37637080,IN,macro_data,"Auto retail sales hit record in Aug at 2.42 mn units, rise 18%: Fada",637080,120
+ev-20260904-98d8103b0d,RO,macro_data,Romania Retail Sales Fall 6.1% In July,103b0d,110
+ev-20260901-657639fbe2,IR US,shipping,Iran warns South Korea over military deployment in Strait of Hormuz,iran,0
+ev-20260907-a01b965ffe,IN,infrastructure_attack,Amritsar airport diverts 7 flights to Delhi after suspected drone movement,965ffe,64
+ev-20260906-27cdb7fcab,US IN,diplomacy,"Ambassador Gor Launches TRUST Fellowship, Champions India-US Partnership at Bengaluru Freedom 250 celebration",b7fcab,116
+ev-20260906-b726635e8c,US IR RU,conflict,"Trump, Putin and Exiting the War",iran,0
+ev-20260901-a8b128e307,CD,disaster,WHO Announces New Ebola Vaccine Guidelines for the DRC,28e307,18
+ev-20260906-5d671de3e6,IN RU,sanctions,"'India Buys Oil For Itself, Not To Help Us': Russian Envoy Amid Sanctions",rusind,106
+ev-20260905-f9d1a60aad,BD,disaster,"Bangladesh measles outbreak nears 1,000 child deaths as hospital wards overflow",a60aad,114
+ev-20260904-eebd0c8ad8,NG,resource_disruption,Dangote Refinery Launches $1.4 Bn-Plus IPO in Landmark Nigerian Listing,0c8ad8,43
+ev-20260906-384d36cafe,IR US,diplomacy,Energy secretary says US might not reach nuclear agreement with Iran,iran,0
+ev-20260901-70f4d8995a,US,macro_data,Inflation is a drug and Washington is high on it,d8995a,22
+ev-20260901-1044580b41,JP,central_bank,Takaichi's reflationist aide projects Bank of Japan rate hike in September,580b41,47
+ev-20260906-c9202ef573,IR OM US,conflict,"Missiles reported: Iran, Oman, United States",iran,0
+ev-20260906-ae93014cbb,FR,diplomacy,"Lee arrives in France, set for summit with Macron in Paris",014cbb,117
+ev-20260903-fbece37654,US RU UA,diplomacy,Putin meets with US envoys at Kremlin in new Ukraine peace talks,ukraine,1
+ev-20260901-238dfcbe72,NG US,economic_policy,2027: Trump supports my fuel subsidy plan,fcbe72,82
+ev-20260906-fb09aca4eb,UA US RU,sanctions,"Ukraine Counts on US Passing New Russia Sanctions, Zelensky Says",ukraine,1
+ev-20260902-524696c936,UA US,conflict,"Ukraine, US Plan Winter Aid and Post-War Guarantees in Kyiv",ukraine,1
+ev-20260906-b8f312a898,DE,election,German chancellor laments 'most devastating election defeat in decades' after CDU loss in Saxony-Anhalt election,afd,46
+ev-20260901-b5d320eb34,PS IL,conflict,"Two Palestinians, including a child, were killed in an Israeli airstrike on vehicle in neighborhood of western Gaza City",westbank,34
+ev-20260904-04684fcfde,SV,economic_policy,"IMF, El Salvador Finalize Agreement on Fund Reviews",4fcfde,61
+ev-20260901-71a85a63fc,IR US,shipping,US forces redirected 92 commercial vessels during Iran blockade: Centcom,iran,0
+ev-20260906-05ab35c0f5,RU UA,infrastructure_attack,Ukraine Restarts Attacks on Refineries Deep Inside Russia,ukraine,1
+ev-20260901-5b81603f0e,US IR,resource_disruption,Gas prices hit record high during Labor Day travels,?,16
+ev-20260901-d05401acc2,US,central_bank,Strong U.S. Jobs Report Raises Fed Rate-Hike Bets as MoneySimpler Launches Free AI Automated Trading,?,15
+ev-20260902-ea2b927078,AR GB,sanctions,Milei announces sanctions over Falklands oil drilling,falkland,14
+ev-20260904-16f46128c0,GR,election,"Greek PM rules out snap elections after unveiling tax cuts, wage hikes",6128c0,104
+ev-20260902-152d61f691,CN,infrastructure_attack,"31 dead, 531 missing after mudslide hits border port in China's Xizang",61f691,92
+ev-20260903-e758dae1f8,PA,shipping,Panama Canal begins reducing crossings due to El Niño,dae1f8,100
+ev-20260906-e4088806c4,RU UA,infrastructure_attack,"Attack on a refinery reported: Russia, Ukraine",ukraine,1
+ev-20260901-51987546ce,IR US,resource_disruption,Oil Holds Steady Amid US-Iran War Escalation,iran,0
+ev-20260904-9824ea4c7f,IQ IR SA SY,resource_disruption,Iraq boosts oil exports after talks with Iran,?,77
+ev-20260906-b6d2165a5a,PK,conflict,Defence and Martyrs Day is being observed in Pakistan,165a5a,118
+ev-20260905-c37e84cc80,NO DE,conflict,"Missiles reported: Norway, Germany",?,29
+ev-20260901-a7751cda3a,US IR IL PS,conflict,"Iran's warning: ""severe consequences"" for US military strikes",iran,0
+ev-20260901-e3b4ed5032,CO VE,conflict,Colombian government reports three killed in rebel attack on military post,ed5032,24
+ev-20260905-1335f30577,US IL PS,diplomacy,US ambassador calls violent Israeli settlers 'terrorists',westbank,79
+ev-20260905-c158ee8ba6,US IR,conflict,Pentagon Gives Polygraph Tests to About 50 Staffers in Iran War Leak Probe,iran,0
+ev-20260902-41f0ccfe3f,US TH IR,conflict,US aircraft carrier Abraham Lincoln departs Thailand after port call,?,0
+ev-20260905-cd6c61bd98,AR US,shipping,"Shipping news: Argentina, United States",61bd98,14
+ev-20260901-f8593ba979,RU ID LK US,diplomacy,Prabowo Offers Indonesia as Russia's Gateway to Asean,3ba979,90
+ev-20260901-f1d7156c54,IN,macro_data,India's growth outlook faces credibility test as GDP data questions deepen: Systematix,156c54,17
+ev-20260904-dee8b9f5a3,PA EC US,trade_agreement,"News on a trade deal: Panama, Ecuador, United States",b9f5a3,12
+ev-20260901-3b295ecba1,UA RU US,conflict,Russia and Ukraine agree to short-term ceasefire during US delegation visit,ukraine,1
+ev-20260905-593ffa6b63,NE FR GN RU,politics,"Niger: Failed Coup - Niger Blames France, Neighbouring Countries, Threatens International Action",niger,63
+ev-20260901-d972090be7,RU UA DE,conflict,6 Killed in Ukrainian Drone Strikes Across Russia and Crimea,ukraine,1
+ev-20260902-6ebb951d36,CN,conflict,Anthony Albanese rejects China-US missile test comparison as Pacific leaders divided,951d36,32
+ev-20260901-e5043ee9ac,IR US,resource_disruption,Oil prices rise to 6-week high amid U.S.-Iran strikes,iran,0
+ev-20260905-b206e1c5d9,US PS IL,diplomacy,US ambassador to Israel says there is no plan to force Palestinians out of Gaza,westbank,79
+ev-20260905-005d3feac3,BE US,tariff,"Belgian PM takes veiled dig at Trump's tariffs: 'They decide, revoke, reinstall arbitrarily'",3feac3,9
+ev-20260901-132c8429c1,IR US,conflict,US military carries out new strikes on Iranian targets as hostilities flare,iran,0
+ev-20260903-2b07f7a221,MY,election,Malaysia PM Anwar to consider calling general election on an earlier date,f7a221,125
+ev-20260904-31b42f5867,IN PK,conflict,Army kills one terrorist in forest area of J&K's Budgam,2f5867,45
+ev-20260901-63045e8c73,US,politics,Trump Signs Stopgap Bill To Avert Government Shutdown,5e8c73,33
+ev-20260901-dc56525617,GB JP,macro_data,Britain's shop price inflation hits two-year high in August: BRC,525617,37
+ev-20260902-65fa4c4f20,RS BA,conflict,Crowds gather for war criminal Ratko Mladic's funeral in Belgrade,4c4f20,27
+ev-20260905-df5ccfb28e,DE,tariff,News on tariffs: Germany,?,113
+ev-20260903-66da5228b7,PH CA,politics,Philippines Vice President Sara Duterte posts bail after arrest for alleged threats against Marcos,5228b7,99
+ev-20260904-2d7fe3ed1f,US TR IR,sanctions,"US sanctions Turkish bank over alleged Iran, IRGC financial ties",iran,0
+ev-20260904-fe6da72d27,GB CN,resource_disruption,Britain is preparing for food shortages before they happen,a72d27,112
+ev-20260904-8be458f832,BY TR,shipping,"Shipping news: Belarus, Türkiye",58f832,62
+ev-20260903-1ffe22481b,RU US,conflict,"Putin not looking to attack Nato territory, says Trump despite drone strike bid",?,54
+ev-20260904-94c2026eb8,US IR,conflict,The US says the Iran conflict isn't a 'war' - but can't say when it'll end,iran,0
+ev-20260901-79526a6c52,CN RU IR KZ,macro_data,August inflation data takes center stage in the week ahead,6a6c52,85
+ev-20260901-0293755c7d,IN US,conflict,India to assemble Javelin anti-tank missiles,755c7d,65
+ev-20260902-2dcf7ceda5,US IN CA,trade_agreement,India-US trade deal hinges on preferential terms from Washington: Goyal,7ceda5,5
+ev-20260902-e1c9856a41,SA US,diplomacy,"US-Saudi nuclear deal 'glide path' to bomb, senior House Dem tells JNS",856a41,60
+ev-20260904-045cd4435b,NO US,economic_policy,Norway's sovereign wealth fund weighs reducing bond investments,d4435b,103
+ev-20260904-045a0b6b5a,US IR,diplomacy,"US, allies push IAEA to report Iran to UN Security Council",iran,0
+ev-20260903-03b91b8411,IN UA RU,conflict,EAM Jaishankar says India 'ready to help' end Russia-Ukraine war,ukraine,1
+ev-20260904-7b1bef2546,EU AM,tariff,European Parliament Trade Committee Backs Temporary Tariff Relief for Armenian Goods • MassisPost,ef2546,11
+ev-20260901-a07437eecc,CA,central_bank,Bank of Canada Holds Interest Rates at 2.25%,37eecc,26
+ev-20260903-db31972b99,OM GB US IR,diplomacy,King Charles to welcome Sultan of Oman for State Visit as he returns to work after Balmoral break,972b99,0
+ev-20260904-4b792290e9,ES,shipping,Shipping news: Spain,2290e9,108
+ev-20260903-990e646441,NG NE,politics,Nigeria denies backing military coup in Niger Republic,niger,63
+ev-20260904-af21d4a916,IN,central_bank,RBI absorbs ₹6.02 trillion via VRRR auctions amid record liquidity surplus,d4a916,111
+ev-20260901-2c8e7dba47,KR,economic_policy,"South Korea to double 2027 budget for farm solar, agrivoltaics",7dba47,66
+ev-20260904-a244375eed,LK,politics,"Namal, rormer Sri Lankan President Rajapaksa's son, arrested over Airbus deal",375eed,78
+ev-20260901-c498c2636e,RU UA,conflict,Zelenskyy warns airlines to avoid Russian airspace as drone war grows,ukraine,1
+ev-20260904-eb33093580,RU UA IR EU,resource_disruption,Russian August crude exports fall on month amid Black Sea attacks,ukraine,1
+ev-20260902-386c3b6309,ES US,politics,Thousands protest in Ceuta as Spain rallies over enclave's migrant crisis,3b6309,58
+ev-20260904-2a7a75d75f,GB RU,conflict,Putin will be roaring with laughter as the British army is too broke to prepare for war,?,105
+ev-20260901-653c716dc7,US,conflict,Army Secretary Dan Driscoll resigns after clashes with Defense Secretary Hegseth,716dc7,53
+ev-20260901-38afc74d1e,BR,tariff,News on tariffs: Brazil,?,83
+ev-20260904-a0b9a15a1f,US,macro_data,US nonfarm payrolls surge in August; unemployment rate steady at 4.1%,?,52
+ev-20260904-9397bd001e,KR,macro_data,S. Korea extends current account surplus in July amid strong exports,bd001e,109
+ev-20260904-3f5985fe8d,GB NO,resource_disruption,UK Government to greenlight Jackdaw gas field in weeks,85fe8d,76
+ev-20260903-f7c242158b,US IR UA,infrastructure_attack,"Attack on oil sites reported: United States, Iran, Ukraine",?,0
+ev-20260901-68d806c39e,JP,economic_policy,Japan's 2027 budget requests hit record high for 4th consecutive year: Report,06c39e,69
+ev-20260901-84faec6767,CN CH US PE,trade_agreement,Peru prepares to update China free trade agreement,ec6767,56
+ev-20260903-0f5e6bb9e8,NZ IR,macro_data,Business confidence rises in Q3 despite cost pressures,?,98
+ev-20260903-f2c167933d,NG,resource_disruption,Thirty-seven dead in Nigeria pipeline incident: group,67933d,101
+ev-20260902-408cd7100c,SA IR US YE,shipping,Saudi oil exports hit nine-year low as tanker attacks threaten recovery,?,0
+ev-20260902-30e6d56066,RU UA NL CN,sanctions,Ukraine renews push for Russia's frozen assets,ukraine,1
+ev-20260902-9bf630ef00,IR US UA,conflict,US Diesel Prices Hit New High amid Iran War Disruption,iran,0
+ev-20260903-f96c2f5eaa,RU SK EU HU,sanctions,"News on sanctions: Russia, Slovakia, European Union",?,1
+ev-20260901-c2365f5b80,RU,shipping,Shipping news: Russia,5f5b80,70
+ev-20260901-d597136dd8,US,election,Voting begins in crucial US midterm elections,136dd8,48
+ev-20260904-336be408a9,RU IN,sanctions,"Russian envoy slams secondary oil sanctions, says they reflect 'pressure tactics' over honest cooperation",rusind,106
+ev-20260903-e9b59cf1e5,EE UA EU IN,politics,Estonian defence minister resigns in €70m EU-funded procurement scandal for Ukraine,?,75
+ev-20260903-2c147e4a18,CA,macro_data,Canada's trade surplus narrowed in July as energy and metal exports fell,7e4a18,55
+ev-20260901-c3a236625a,AR GB IL,shipping,"Shipping news: Argentina, United Kingdom, Israel",falkland,36
+ev-20260903-9c0a101f33,CN US,regulation,Automakers urge Congress to quickly ban Chinese vehicles in U.S.,101f33,74
+ev-20260903-4e60799ce6,US,regulation,Trump administration asks Supreme Court to lift new block on mail-voting restrictions,799ce6,50
+ev-20260903-fbbd52a34f,RU IR,infrastructure_attack,"Attack on a refinery reported: Russia, Iran",?,102
+ev-20260902-2235dbb7bc,NL US GB CA,central_bank,Dutch central bank moves gold out of US and Canada,dbb7bc,38
+ev-20260903-edcd24cf9f,LY,infrastructure_attack,Libya arrests five people in connection with drone strikes on refinery,24cf9f,51
+ev-20260902-28caa5a95f,US,regulation,DOJ expands beef price investigation to major retailers,a5a95f,49
+ev-20260903-ae9e23cd7b,CU US,sanctions,US hits Cuba with new sanctions as island's crises multiply,cuba,20
+ev-20260902-aac824797c,MX US CA,tariff,"News on tariffs: Mexico, United States, Canada",?,10
+ev-20260903-9a95ddffb9,RU DE GB,infrastructure_attack,Britain summons Russian charge d'affaires over Leipzig airport attack,leipzig,7
+ev-20260903-2ffc2dec6d,AR BR IT,trade_agreement,"News on a trade deal: Argentina, Brazil, Italy",?,73
+ev-20260903-ad093a4985,IL IR,infrastructure_attack,Tel Aviv threatens Iran with strikes on energy facilities if it attacks Israel,?,0
+ev-20260903-728488acd7,GB,economic_policy,UK Government lists employers not paying minimum wage,88acd7,25
+ev-20260902-87e03e98b1,EE,politics,Estonia names ombudsman Ülle Madise as president,3e98b1,93
+ev-20260902-41e03b3130,RU UA,shipping,Russia strikes arms-carrying cargo ship in Black Sea: defense ministry,ukraine,1
+ev-20260903-c5a4271064,US CN UA,tariff,Trump puts tariffs of up to 100% on foreign-made drones,271064,4
+ev-20260902-c0db2e5c37,VE,resource_disruption,Chevron To Double Oil Production In Venezuela,2e5c37,71
+ev-20260902-dd0bc5859c,UG,resource_disruption,Uganda: Museveni to Name Uganda's Crude Oil Blend,c5859c,72
+ev-20260902-9a41a2f83b,EU RU UA DE,sanctions,"News on sanctions: European Union, Russia, Ukraine",ukraine,1
+ev-20260902-e51bd42afa,US IN,economic_policy,"Nirmala Sitharaman meets IMF chief, Discuss India's growth",d42afa,97
+ev-20260902-127da34162,US,regulation,Google avoids breakup of ad tech business in US antitrust case,a34162,91
+ev-20260901-9ffa5cd621,IR RU US,conflict,Putin Pledges Support For Iran Amid U.S. Airstrikes,iran,0
+ev-20260901-37727b4ab8,RU EU DE,sanctions,EU threatens Russia with new sanctions after Leipzig drone attack,leipzig,7
+ev-20260902-660abbf807,US JP,tariff,"News on tariffs: United States, Japan",bbf807,6
+ev-20260901-0d261f5c49,CA US,election,Carney's Liberals win 3 special elections in Canada amid trade clash with US,canada,81
+ev-20260901-36f00e7baa,RU NO UA IL,shipping,"Shipping news: Russia, Norway, Ukraine",?,1
+ev-20260902-b4b538b3b7,US,resource_disruption,U.S. LNG exports rose 23% in the first half of 2026 because of higher capacity,38b3b7,95
+ev-20260901-5f6e068b20,ZM,politics,"Zambia's president, Hichilema, sworn in for second term",068b20,68
+ev-20260901-bf63f13c64,BR,trade_agreement,News on a trade deal: Brazil,?,88
+ev-20260902-b5b24fff86,EG,shipping,Bus crash on Egypt's Red Sea coast kills 16,4fff86,96
+ev-20260902-c48720311a,DE,infrastructure_attack,German power grid sabotage suspect a climate activist,sabotage,59
+ev-20260901-8e9955dea8,US,resource_disruption,Gary's Two-Week Blackout Is a Warning for America,55dea8,86
+ev-20260902-695b801264,TR,shipping,Turkey launches search for cargo ship after vessels collide off Istanbul's coast,801264,42
+ev-20260901-2ce6861d05,RU DE IE UA,sanctions,"News on sanctions: Russia, Germany, Ireland",?,7
+ev-20260901-759ecb645e,US IR,resource_disruption,U.S. Crude Spikes on Iran Tensions,iran,0
+ev-20260902-aeed319339,NZ HK JP GB,central_bank,"New Zealand central bank raises rates by 25 bps, flags gradual tightening path",319339,94
+ev-20260901-c25d62e5bf,RU UA DE IE,sanctions,"News on sanctions: Russia, Ukraine, Germany",ukraine,1
+ev-20260902-3df2702c52,RU,central_bank,News on interest rates: Russia,702c52,41
+ev-20260901-ed53e5ce12,JP US,central_bank,Bessent and Ueda Meet as U.S. Backs Decisive Monetary Policy Measures,e5ce12,89
+ev-20260901-25f35ba1bd,KG UA RU CN,infrastructure_attack,"Attack on energy sites reported: Kyrgyzstan, Ukraine, Russia",?,1
+ev-20260901-b78e28d4da,EG,politics,Coup reported: Egypt,28d4da,44
+ev-20260901-2e2e448158,GB,politics,Ousted UK Prime Minister Starmer quits parliament to focus on international affairs,448158,39
+ev-20260901-9db00acb05,US,regulation,"FTC sues Amazon, alleging it overcharged advertisers",0acb05,87
+ev-20260901-56df25a93a,TR RU UA,shipping,"Attack on ships reported: Türkiye, Russia, Ukraine",ukraine,1
+ev-20260901-c41b451992,DE,infrastructure_attack,Explosives used in sabotage attack on German power lines,sabotage,21
+ev-20260901-091a3f8d3d,IN,economic_policy,"India cuts diesel export levy to Rs 1/litre from Rs 3, windfall tax to Rs 19",3f8d3d,80
+ev-20260901-34280d0f31,IR EU,central_bank,"Iran war could keep inflation high, ECB policymaker Rehn warns, FT reports",?,67
+ev-20260901-433e132818,CO,resource_disruption,News on raw materials: Colombia,132818,84
+ev-20260901-7ab4b6c631,RU UA US,sanctions,"Bessent tells Russian minister U.S. sanctions will remain until Ukraine war ends, source says",ukraine,1
+ev-20260901-2fb1ca7c3a,IN,disaster,House of Kaushambi cracker factory blast accused razed,ca7c3a,124
+ev-20260901-2c983e895f,RU,sanctions,Russia Sanctions Bill: India gets a breather as Trump's 100% tariff weapon stalls in US House,ukraine,30
+ev-20260901-ccfbe0a4b7,BR US MX SE,tariff,"News on tariffs: Brazil, United States, Mexico",?,8
+ev-20260901-c140b23955,VE US,shipping,"Shipping news: Venezuela, United States",b23955,2

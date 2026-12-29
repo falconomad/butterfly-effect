@@ -31,6 +31,7 @@ Rules that keep it honest:
 - A measure that is only proposed, passed, signed or suspended is not in the score. It is in `could_come_next`, with the score that it would give.
 - News that belongs to a measure is not counted again.
 - News of the same kind at the same place counts 1, then 1/2, 1/4 and so on. A loud story cannot grow without end.
+- Events of one storyline (docs/news.md) are parts of one matter. Of those with the same rule at the same place only the largest counts (since version 5).
 - The reader decides what a story tells, from all its English headlines together (`docs/reader.md`). It must have happened. Plans, threats, talk and history do not count.
 - A story without an English headline gets a title from us. That title lists countries and does not say in which of them something happened, so it is not counted.
 - If a source tells only the direction for an industry, or the company does not report its share of the region, it is in `direction_only`. That never changes the score.

@@ -21,6 +21,7 @@ translation service, no paid data and no AI model is used. The file says `"metho
 | `events_auto.py` | What an editor did before: noise, repeats, category, title, summary, link to a measure |
 | `../../data/event_measures.csv` | One row per measure: the words and countries that link an event to it |
 | `events.py` | History, status, dimensions, choice, edits, the command |
+| `storylines.py` | Which events are one matter, its name and its developments |
 
 Nobody has to read or edit. A person may correct the list: `docs/daily-review.md`.
 
@@ -76,6 +77,44 @@ are from general knowledge: check them before you sell or republish anything.
    `moved` in the output file gives the present id for an id that was shown earlier and was merged.
    `--restart` forgets all earlier grouping. Use it only after a change of the rules, because it can
    change ids.
+
+## Storylines
+
+An event is one thing, such as the closing of an airspace. A storyline is the matter that it belongs to,
+such as "Cuba and US: military conflict". The page lists storylines, with their developments below them, so
+that one matter is not shown many times. `storylines.py` makes them after the events, and writes
+`site/storylines.json`. Every shown event is in exactly one storyline.
+
+1. **Disputes.** Two countries that events of force (conflict, attacks, shipping) name together, with enough
+   publishers, are a dispute. The pairs are found in the news of the window. There is no list of wars.
+2. **Members.** An event joins a dispute if a quarter of its stories name both sides. One side is enough if
+   that country is in the news mostly for this dispute, such as Cuba. That is how sanctions, talks, votes and
+   oil prices come under the same storyline as the strikes.
+3. **Trade.** Tariffs, trade deals and export controls between two countries are a storyline of their own.
+4. **The rest** is joined only if the leading countries fit and the words agree. A flood and an epidemic in
+   one country stay two.
+5. **Name.** The two countries and what is between them. The order follows the reports and does not say who
+   started. Other storylines carry the best headline of their largest event.
+6. **Developments.** Up to 14 headlines, newest first, each unlike the others. The part ("Military",
+   "Talks and diplomacy", "Politics at home" and so on) comes from the words of the headline. The speaker is
+   set only if a headline opens with a country and a verb of saying or acting follows.
+
+**Measured** with labels made by hand (`study/storylines`). On the week in December on which the rules were
+written, 89% of the pairs put together belong together, and 87% of the pairs that belong together were found.
+On a week of September that was grouped once, after the rules were fixed: 93% and 92%. The labels were made by
+one reader, an AI helper, and 27 of 176 events in September were left out as unclear. Pairs
+of the two largest wars weigh most in these figures.
+
+**Limits.** Small storylines are missed more often than large ones: two reports on one sabotage in Germany
+stayed apart. A third country can pull an event into the wrong matter. A state visit of the Sultan of Oman
+came under the conflict of the US and Iran.
+
+**Where the idea comes from.** News services do the same in two steps, first the event and then the story.
+Google News says that it organises news "into storylines" by the people, places and things in them
+(https://blog.google/products-and-platforms/products/news/new-google-news-ai-meets-human-intelligence/).
+Story Forest puts documents into events and events into story trees, by shared key words and title words
+(https://sites.ualberta.ca/~dniu/Homepage/Publications_files/bliu-TKDD20.pdf). We use countries first, because
+our news is about dealings between states.
 
 ## What the fixed rules do instead of an editor
 

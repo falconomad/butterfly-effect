@@ -80,6 +80,14 @@ def test_repeated_news_fades(tmp_path):
     assert sum(d["down"][1] for d in found) < 2 * found[0]["down"][1]
 
 
+def test_events_of_one_storyline_count_once():
+    def driver(key, size):
+        return {"event_id": key, "kind": "news", "group": "g", "up": [0, 0, 0], "down": [0, size, size]}
+    drivers = [driver("a", 0.2), driver("b", 0.4), driver("c", 0.3)]
+    sc.fade(drivers, {"a": "line-1", "b": "line-1", "c": "line-2"})
+    assert {d["event_id"]: d["down"][1] for d in drivers} == {"b": 0.4, "c": 0.15}
+
+
 @pytest.mark.parametrize("title", [
     "China could be hit by an earthquake", "China denies that a blast hit its port",
     "Anniversary of the China quake that killed thousands", "China plans for a strike on its ports",

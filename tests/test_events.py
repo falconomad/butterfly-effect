@@ -388,7 +388,8 @@ def test_an_attack_that_really_happens_gets_its_own_event():
 @pytest.mark.parametrize(("gdelt", "fails"), [
     ({"files_read": 2, "files_missing": []}, False),
     ({"files_read": 0, "files_missing": []}, False),       # the last run was a few minutes ago
-    ({"files_read": 0, "files_missing": ["20261229134500/english"]}, True),
+    ({"files_read": 0, "files_missing": ["29991229134500/english"]}, False),    # not there yet
+    ({"files_read": 0, "files_missing": ["20200101000000/english"]}, True),
     ({"error": "TimeoutError"}, True)])
 def test_a_collection_fails_only_if_a_due_file_was_not_read(gdelt, fails, monkeypatch, tmp_path):
     monkeypatch.setattr(events, "collect", lambda *a, **k: {"feeds": {}, "gdelt": gdelt})

@@ -184,6 +184,7 @@ BY_CATEGORY = {
     "election": "Politics at home", "tariff": "Sanctions and trade", "trade_agreement": "Sanctions and trade",
     "export_control": "Sanctions and trade", "resource_disruption": "Business and travel",
     "disaster": "What happened"}
+CLEAR = _c(r"security council|diplomats?|embass\w+|peace talks|flights?|airlines?|faa")    # beside "strikes"
 HIT = _c(r"strikes?|struck|bomb\w*|missiles?|drones?|airstrikes?|attack(?:s|ed)?|troops|warships?|killed|kills")
 SAYS = (r"says?|said|warns?|warned|vows?|vowed|rejects?|rejected|calls?|offers?|offered|denies|denied"
         r"|condemns?|condemned|urges?|tells?|told|cuts?|threatens?|threatened|declares?|declared|accuses?"
@@ -198,7 +199,7 @@ MATTER = {      # what two countries are in the news for, by the topic that most
 def part_of(title: str, category: str) -> str:
     """Which side of a storyline a headline shows: the fighting, talks, politics, and so on."""
     if category in FORCE and HIT.search(title) and not PARTS[0][1].search(title) and not (
-            PARTS[1][1].search(title)):
+            PARTS[1][1].search(title) or CLEAR.search(title)):
         return "Military" if category != "shipping" else "Business and travel"
     return next((label for label, rule in PARTS if rule.search(title)),
                 BY_CATEGORY.get(category, "Economy"))

@@ -84,6 +84,8 @@ def test_who_acts_in_a_headline(title, who):
     ("House Democrats push war powers resolution on Cuba", "conflict", "Politics at home"),
     ("UN Security Council to hold emergency meeting on Cuba", "diplomacy", "Talks and diplomacy"),
     ("US bans US airlines from Cuban airspace", "conflict", "Business and travel"),
+    ("FAA halts US flights in Cuban airspace after strikes on Havana", "conflict", "Business and travel"),
+    ("U.N. Security Council to meet on Trump's Cuba attack", "conflict", "Talks and diplomacy"),
     ("Death toll rises to 42 at coal mine", "disaster", "What happened")])
 def test_the_part_that_a_headline_shows(title, kind, part):
     assert lines.part_of(title, kind) == part

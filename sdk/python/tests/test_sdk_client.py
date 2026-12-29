@@ -13,11 +13,11 @@ import pytest
 from fault_server import FaultServer, http
 from sample_answers import age, aggregate, company, health, meta, pages, refusal, reply
 
-import cascata_client as sdk
-from cascata_client import Client
-from cascata_client import models as m
+import kaibo_intel_client as sdk
+from kaibo_intel_client import Client
+from kaibo_intel_client import models as m
 
-KEY = "csc_dev_abcdefghijkl_this-is-the-secret-part"
+KEY = "kbi_dev_abcdefghijkl_this-is-the-secret-part"
 EVENT = {"event_id": "e1", "type": "news", "title": "T", "category": "tariff", "summary": "S",
          "status": "new", "evidence_class": "fact", "verification": "official",
          "confidence": "high", "countries": ["US"], "regions": ["europe"], "dimensions": {},
@@ -60,10 +60,10 @@ def test_https_and_this_machine_are_allowed(url):
 
 
 def test_key_comes_from_the_parameter_or_the_environment(monkeypatch):
-    monkeypatch.delenv("CASCATA_API_KEY", raising=False)
-    with pytest.raises(ValueError, match="CASCATA_API_KEY"):
+    monkeypatch.delenv("KAIBO_INTEL_API_KEY", raising=False)
+    with pytest.raises(ValueError, match="KAIBO_INTEL_API_KEY"):
         Client("https://example.test")
-    monkeypatch.setenv("CASCATA_API_KEY", KEY)
+    monkeypatch.setenv("KAIBO_INTEL_API_KEY", KEY)
     client = Client("https://example.test", transport=httpx.MockTransport(
         lambda r: reply(aggregate([])) if r.headers["authorization"] == f"Bearer {KEY}" else None))
     assert client.get_company_impact("TSTA").data.impacts == []

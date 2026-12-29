@@ -60,10 +60,10 @@ Start with `docs/api/README.md`. It is a preview, not validated, and not hosted 
 ### In a container
 
 ```
-docker build -t cascata-api .
-docker run -d --name cascata-api --read-only --tmpfs /tmp \
-  -v DATA:/data:ro -v cascata-state:/state -p 127.0.0.1:8321:8321 cascata-api
-docker exec cascata-api python -m globalintel.webapi keys create --service kaibo
+docker build -t kaibo-intel-api .
+docker run -d --name kaibo-intel-api --read-only --tmpfs /tmp \
+  -v DATA:/data:ro -v kaibo-intel-state:/state -p 127.0.0.1:8321:8321 kaibo-intel-api
+docker exec kaibo-intel-api python -m globalintel.webapi keys create --service kaibo
 ```
 
 - It runs as user 10001, not as root. `DATA` must be readable for that user. If `STATE` is a folder of the host, that user must own it.

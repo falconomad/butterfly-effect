@@ -1,4 +1,4 @@
-# Cascata
+# Kaibo Intel
 
 Follows world events and official trade actions, and estimates what each one costs, brings or puts at
 risk for every S&P 500 company, in dollars and in percent of sales. It does not forecast share

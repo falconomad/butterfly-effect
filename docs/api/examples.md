@@ -5,8 +5,8 @@ Real answers over the data of 26 December 2026, asked from a test server on one 
 In all of them:
 
 ```
-export CASCATA_API_KEY=...
-api() { curl -sS -H "Authorization: Bearer $CASCATA_API_KEY" "http://127.0.0.1:8321/api/v1$1"; }
+export KAIBO_INTEL_API_KEY=...
+api() { curl -sS -H "Authorization: Bearer $KAIBO_INTEL_API_KEY" "http://127.0.0.1:8321/api/v1$1"; }
 ```
 
 ## One scorecard
@@ -161,9 +161,9 @@ The figures are for one full year, before the company raises prices. The scoreca
 ## With the Python client
 
 ```python
-from cascata_client import Client
+from kaibo_intel_client import Client
 
-with Client("http://127.0.0.1:8321") as client:  # reads the key from CASCATA_API_KEY
+with Client("http://127.0.0.1:8321") as client:  # reads the key from KAIBO_INTEL_API_KEY
     card = client.get_scorecard("DAL")
     print(card.data.score, card.data.confidence, card.meta.freshness.state)
 ```

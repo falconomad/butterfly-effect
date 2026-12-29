@@ -95,7 +95,7 @@ With the model of meaning, measured the same day on the same two sets, 102 effec
 The gain in average precision is 0.05, with 95% of the redrawn samples between 0.02 and 0.09. It was
 chosen among five models on the training headlines only. A smaller one (DeBERTa v3 small) gained half as
 much, and teaching that one with our own headlines gave nothing more. The model is made once with
-`study/reader/export_meaning.py` and lies in the folder `CASCATA_MEANING`. Without it the engine takes the
+`study/reader/export_meaning.py` and lies in the folder `KAIBO_INTEL_MEANING`. Without it the engine takes the
 weights `effects.npz` and works as before. It answers about 33 questions a second on four processors, some
 two minutes for each run. The texts of articles are read without it, because they are too many.
 

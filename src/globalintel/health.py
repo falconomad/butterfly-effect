@@ -100,7 +100,7 @@ def safe(text: object, most: int = 300) -> str:
 def engine_version(root: Path = ROOT) -> dict:
     """Package version, git commit and whether files differ from that commit."""
     try:
-        package = version("cascata")
+        package = version("kaibo-intel")
     except PackageNotFoundError:
         package = "0"
 

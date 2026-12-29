@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from cascata_client import Client
+from kaibo_intel_client import Client
 
 
 def latest_significant_events(api: Client, least: float = 0.5) -> list[dict[str, Any]]:

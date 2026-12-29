@@ -12,9 +12,9 @@ import pytest
 from pydantic import BaseModel
 from sample_answers import reply
 
-from cascata_client import Client
-from cascata_client import models as m
-from cascata_client.errors import ApiError
+from kaibo_intel_client import Client
+from kaibo_intel_client import models as m
+from kaibo_intel_client.errors import ApiError
 
 SPEC = json.loads((Path(__file__).resolve().parents[3] / "openapi" / "v1.json").read_text())
 SHAPES = SPEC["components"]["schemas"]

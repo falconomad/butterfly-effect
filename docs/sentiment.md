@@ -1,7 +1,7 @@
 # Market sentiment
 
 How news headlines about each S&P 500 company are worded: negative, neutral or positive. It is a module of its
-own. It is not part of the Cascata score, it is no price forecast, and nothing trades on it.
+own. It is not part of the Kaibo Intel score, it is no price forecast, and nothing trades on it.
 
 - What was reused and why it is apart: `docs/sentiment-architecture.md`
 - The model, how right it is and how fast: `docs/sentiment-model.md`

@@ -8,7 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DATA=$1
 SEED=$2
-export CASCATA_MEANING=${CASCATA_MEANING:-$(dirname "$DATA")/models/meaning}
+export KAIBO_INTEL_MEANING=${KAIBO_INTEL_MEANING:-$(dirname "$DATA")/models/meaning}
 
 say() { echo "$(date -u +%FT%TZ)  $*"; }
 run() { say "$*"; PYTHONPATH=src .venv/bin/python -m "globalintel.$1" "${@:2}" --data "$DATA" | tail -c 1500; }
@@ -16,7 +16,7 @@ run() { say "$*"; PYTHONPATH=src .venv/bin/python -m "globalintel.$1" "${@:2}" -
 if [ ! -e "$DATA/engine.db" ]; then
     PYTHONPATH=src .venv/bin/python -m globalintel.seed unpack "$SEED" "$DATA"
 fi
-[ -s "$CASCATA_MEANING/model.onnx" ] || say "note: no model of meaning, so the reader works without it"
+[ -s "$KAIBO_INTEL_MEANING/model.onnx" ] || say "note: no model of meaning, so the reader works without it"
 run events collect
 run events build
 run scorecard build

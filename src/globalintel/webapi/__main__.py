@@ -98,7 +98,7 @@ def openapi(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--state", type=Path, help="folder for keys and webhooks, never shared"
-                        " (default: CASCATA_STATE, or the folder api next to DATA)")
+                        " (default: KAIBO_INTEL_STATE, or the folder api next to DATA)")
     commands = parser.add_subparsers(dest="command", required=True)
 
     run = commands.add_parser("serve")
@@ -130,13 +130,13 @@ def main(argv: list[str] | None = None) -> int:
 
     for sub in (run, key, hook):
         sub.add_argument("--environment", choices=ENVIRONMENTS,
-                         default=os.environ.get("CASCATA_ENVIRONMENT", "development"))
+                         default=os.environ.get("KAIBO_INTEL_ENVIRONMENT", "development"))
     spec = commands.add_parser("openapi")
     spec.add_argument("--write", action="store_true", help="update openapi/v1.json")
     spec.add_argument("--publish", action="store_true",
                       help="also make it the promise, unless it breaks the one before")
     args = parser.parse_args(argv)
-    state = args.state or Path(os.environ.get("CASCATA_STATE") or (
+    state = args.state or Path(os.environ.get("KAIBO_INTEL_STATE") or (
         getattr(args, "data", DATA).resolve().parent / "api"))
     try:
         if args.command == "serve":

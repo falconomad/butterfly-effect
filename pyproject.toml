@@ -1,5 +1,5 @@
 [project]
-name = "cascata"
+name = "kaibo-intel"
 version = "0.1.0"
 description = "Official events to measured stock reactions. Research only: no orders, no trading keys."
 requires-python = ">=3.12"
@@ -20,7 +20,7 @@ reader = ["en-core-web-sm", "numpy>=2", "onnxruntime>=1.20", "spacy>=3.8,<3.9", 
 dev = [
     "pytest>=8",
     "ruff>=0.6",
-    "cascata[api,reader]",
+    "kaibo-intel[api,reader]",
     "scikit-learn>=1.5",
 ]
 

@@ -1,4 +1,4 @@
-/* Cascata. One file, no library. Each view is a function that returns page parts.
+/* Kaibo Intel. One file, no library. Each view is a function that returns page parts.
    Everything that comes from a data file goes into the page as text, never as markup. */
 'use strict';
 {
@@ -597,7 +597,7 @@ async function viewToday() {
   const soon = T.calendar.filter(c => new Date(c.time_utc || c.date + 'T23:59Z') > Date.now());
   const top = hero(has('events') ? `${many(fresh, 'new event')} and ${moved} with news since yesterday` : 'The news did not arrive', null,
     h('p', { class: 'lead' }, 'See what happens in the world, and what it may cost or bring each S&P 500 company.'), asOf('events', 'News'));
-  top.prepend(h('div', { class: 'brand-small' }, document.querySelector('.brand svg').cloneNode(true), 'Cascata'));
+  top.prepend(h('div', { class: 'brand-small' }, document.querySelector('.brand svg').cloneNode(true), 'Kaibo Intel'));
   if (events.length) top.append(mapBox, p('Each spot counts active events that name the country. Tap one to filter. Map: Natural Earth.'));
   return [top, wrap(h('div', { class: 'cols two' },
     h('div', { class: 'side' },
@@ -1282,7 +1282,7 @@ async function show() {
   main.removeAttribute('aria-busy');
   for (const on of main.querySelectorAll('.seg > [aria-current]')) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.clientWidth / 2;
   const title = main.querySelector('h1');
-  document.title = hash === 'today' ? 'Cascata' : `${title.textContent} | Cascata`;
+  document.title = hash === 'today' ? 'Kaibo Intel' : `${title.textContent} | Kaibo Intel`;
   if (before === null || before === hash) return;
   if (subject(before) === subject(hash)) {
     const bar = main.querySelector('nav.seg');

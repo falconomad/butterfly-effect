@@ -7,7 +7,8 @@ import sys
 import fixture_data as data
 import pytest
 from api_process import CLIENT_PATHS
-from cascata_client import (
+from kaibo_client import questions as q
+from kaibo_intel_client import (
     Client,
     ContextReader,
     DataChanged,
@@ -15,7 +16,6 @@ from cascata_client import (
     NotFound,
     Status,
 )
-from kaibo_client import questions as q
 
 
 @pytest.fixture(scope="module")
@@ -225,7 +225,7 @@ def test_the_program_prints_all_answers(api, key):
     done = subprocess.run(
         [sys.executable, "-m", "kaibo_client", "--url", api.url, "--ticker", "TSTA", "--event",
          data.FUEL], check=False, capture_output=True, text=True, timeout=30,
-        env={"CASCATA_API_KEY": key, "PYTHONPATH": ":".join(map(str, CLIENT_PATHS))})
+        env={"KAIBO_INTEL_API_KEY": key, "PYTHONPATH": ":".join(map(str, CLIENT_PATHS))})
     assert done.returncode == 0, done.stderr
     assert done.stdout.count("\n# ") == 13
     assert key not in done.stdout + done.stderr

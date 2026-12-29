@@ -1,7 +1,7 @@
 [project]
-name = "cascata-client"
+name = "kaibo-intel-client"
 version = "0.1.0"
-description = "Read-only client for the Cascata API. Context for research, never for orders."
+description = "Read-only client for the Kaibo Intel API. Context for research, never for orders."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -14,7 +14,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cascata_client"]
+packages = ["src/kaibo_intel_client"]
 
 [tool.ruff]
 line-length = 100

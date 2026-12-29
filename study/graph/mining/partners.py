@@ -2,7 +2,7 @@
 # Rules that proposed sentences to the reader. Kept as they ran; see docs/graph.md.
 import sys,gzip,re,csv,json,collections
 from pathlib import Path
-sys.path.insert(0,'/tmp/graph_mining'); sys.path.insert(0,'/home/user/cascata/src')
+sys.path.insert(0,'/tmp/graph_mining'); sys.path.insert(0,'/home/user/kaibo-intel/src')
 from text import latest,G,D,X
 A={}  # alias regex text -> canonical id
 def add(cid,*names):

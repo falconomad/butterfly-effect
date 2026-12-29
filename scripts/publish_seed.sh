@@ -6,7 +6,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-DATA=${1:-${CASCATA_DATA:-/home/user/kgi-data/live}}
+DATA=${1:-${KAIBO_INTEL_DATA:-/home/user/kgi-data/live}}
 OUT=$(mktemp -d)
 trap 'rm -rf "$OUT"' EXIT
 
@@ -17,13 +17,13 @@ mkdir -p dashboard
 echo '{"git": {"deploymentEnabled": false}}' > dashboard/vercel.json
 cp dashboard/vercel.json vercel.json
 cat > README.md <<'TEXT'
-State for the hourly news run of Cascata. Made by a program and replaced each day. See docs/hourly.md on
+State for the hourly news run of Kaibo Intel. Made by a program and replaced each day. See docs/hourly.md on
 the branch main. News metadata: The GDELT Project, https://www.gdeltproject.org
 TEXT
 git init --quiet --initial-branch=engine-state
 git add -A
-git -c user.name="$(git -C "$OLDPWD" config user.name || echo cascata)" \
-    -c user.email="$(git -C "$OLDPWD" config user.email || echo cascata@users.noreply.github.com)" \
+git -c user.name="$(git -C "$OLDPWD" config user.name || echo kaibo-intel)" \
+    -c user.email="$(git -C "$OLDPWD" config user.email || echo kaibo-intel@users.noreply.github.com)" \
     commit --quiet -m "State for the hourly run, $(date -u +%FT%TZ)"
 git push --quiet --force "$(git -C "$OLDPWD" remote get-url origin)" engine-state
 echo "The state for the hourly run was sent."

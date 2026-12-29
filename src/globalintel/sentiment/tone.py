@@ -3,7 +3,7 @@
 permissive-models/multilingual-financial-sentiment-small, Apache-2.0, made from mmBERT-small. It runs
 on this machine and calls no service. It hears a tone and nothing else: not what happened, not
 which company is meant, and not what a share will do. mentions.py decides whose tone it is.
-Made ready by study/sentiment/prepare_model.py. Folder: CASCATA_TONE.
+Made ready by study/sentiment/prepare_model.py. Folder: KAIBO_INTEL_TONE.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-FOLDER = Path(os.environ.get("CASCATA_TONE", "/home/user/kgi-data/models/tone"))
+FOLDER = Path(os.environ.get("KAIBO_INTEL_TONE", "/home/user/kgi-data/models/tone"))
 LABELS = ("negative", "neutral", "positive")
 MOST_WORDS, AT_ONCE = 96, 32
 
@@ -56,7 +56,7 @@ class ToneModel:
         if threads:
             options.intra_op_num_threads = threads
         options.enable_cpu_mem_arena = False    # gives memory back between batches of unlike length
-        wanted = os.environ.get("CASCATA_TONE_PROVIDER", "CPUExecutionProvider")
+        wanted = os.environ.get("KAIBO_INTEL_TONE_PROVIDER", "CPUExecutionProvider")
         found = [p for p in (wanted, "CPUExecutionProvider") if p in onnxruntime.get_available_providers()]
         self.model = onnxruntime.InferenceSession(str(folder / file), options, providers=list(dict.fromkeys(found)))
         self.order = [about["labels"].index(name) for name in LABELS]

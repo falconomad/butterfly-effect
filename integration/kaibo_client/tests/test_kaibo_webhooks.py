@@ -9,7 +9,7 @@ from typing import Self
 import fixture_data as data
 import httpx
 import pytest
-from cascata_client.webhooks import DuplicateEvent, SeenIds, WebhookError, verify
+from kaibo_intel_client.webhooks import DuplicateEvent, SeenIds, WebhookError, verify
 
 from globalintel.webapi.domain import Store
 from globalintel.webapi.webhooks import Hooks
@@ -138,10 +138,10 @@ def test_a_failed_note_comes_again_with_the_same_ids(world):
     assert world.receiver.answers == [500, 200]
     (first, body), (second, again) = world.receiver.raw
     assert body == again
-    for name in ("X-Cascata-Delivery-Id", "X-Cascata-Event-Id"):
+    for name in ("X-Kaibo-Intel-Delivery-Id", "X-Kaibo-Intel-Event-Id"):
         assert first[name] == second[name]
-    assert int(second["X-Cascata-Timestamp"]) - int(first["X-Cascata-Timestamp"]) == 600
-    assert first["X-Cascata-Signature"] != second["X-Cascata-Signature"]
+    assert int(second["X-Kaibo-Intel-Timestamp"]) - int(first["X-Kaibo-Intel-Timestamp"]) == 600
+    assert first["X-Kaibo-Intel-Signature"] != second["X-Kaibo-Intel-Signature"]
     assert len(world.receiver.events) == 1
 
 
@@ -159,8 +159,8 @@ def test_a_double_and_a_changed_note_are_refused(world):
 
     assert post(headers, body) == 200  # so that the sender stops, but nothing is done twice
     assert post(headers, body.replace(b"test-new-one", b"test-new-two")) == 400
-    assert post(headers | {"X-Cascata-Event-Id": "chg_other"}, body) == 400
-    assert post(headers | {"X-Cascata-Delivery-Id": "dlv_other"}, body) == 400
+    assert post(headers | {"X-Kaibo-Intel-Event-Id": "chg_other"}, body) == 400
+    assert post(headers | {"X-Kaibo-Intel-Delivery-Id": "dlv_other"}, body) == 400
     assert len(world.receiver.events) == 1
     world.clock.later(minutes=6)
     assert post(headers, body) == 400

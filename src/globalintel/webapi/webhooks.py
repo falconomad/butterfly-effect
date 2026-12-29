@@ -304,10 +304,10 @@ class Hooks:
             with client.stream("POST", to.copy_with(host=ip), content=body, extensions={
                     "sni_hostname": host}, headers={
                     "Host": to.netloc.decode(), "Content-Type": "application/json",
-                    "User-Agent": "cascata-webhooks/1",
-                    "X-Cascata-Event-Id": row["event_id"], "X-Cascata-Delivery-Id": row["delivery_id"],
-                    "X-Cascata-Timestamp": str(sent), "X-Cascata-Schema-Version": SCHEMA_VERSION,
-                    "X-Cascata-Signature": ",".join(signs)}) as answer:
+                    "User-Agent": "kaibo-intel-webhooks/1",
+                    "X-Kaibo-Intel-Event-Id": row["event_id"], "X-Kaibo-Intel-Delivery-Id": row["delivery_id"],
+                    "X-Kaibo-Intel-Timestamp": str(sent), "X-Kaibo-Intel-Schema-Version": SCHEMA_VERSION,
+                    "X-Kaibo-Intel-Signature": ",".join(signs)}) as answer:
                 return 200 <= answer.status_code < 300, f"status {answer.status_code}"
         except (httpx.HTTPError, ValueError) as exc:
             return False, type(exc).__name__

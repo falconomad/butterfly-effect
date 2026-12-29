@@ -104,4 +104,4 @@ u('LNG','natural_gas',r'to cover the cost of natural gas purchases, transportati
 u('SO','coal',r'The traditional electric operating companies are also dependent on coal, and related coal supply contracts, for a portion of their electric generating capacity')
 u('WM','natural_gas diesel_and_fuel',r'Fluctuations in the price and supply of natural gas or diesel fuel could substantially increase our operating expenses')
 import sys
-s=H+'\n'.join(R)+'\n'; open('/home/user/cascata/study/graph/round2/extra_links.tsv','w').write(s)
+s=H+'\n'.join(R)+'\n'; open('/home/user/kaibo-intel/study/graph/round2/extra_links.tsv','w').write(s)

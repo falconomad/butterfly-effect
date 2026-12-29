@@ -1307,7 +1307,7 @@
  },
  "info": {
   "description": "How news about S&P 500 companies is worded. Read-only.\n\n- A score goes from -1 (all negative) to 1 (all positive). It describes wording. It is **not** a price\n  forecast, not a chance and no advice to trade.\n- `null` means that there was too little to read. It never means neutral.\n- Look at `level`, `error` and `meta.problems` before you use a score. The model reads about two of three\n  headlines right.\n- This API shares nothing with `/api/v1`: no score there uses a figure from here.\n",
-  "title": "Cascata sentiment API",
+  "title": "Kaibo Intel sentiment API",
   "version": "1.0.0-preview.1"
  },
  "openapi": "3.1.0",

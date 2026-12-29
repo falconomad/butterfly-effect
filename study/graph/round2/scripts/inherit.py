@@ -1,4 +1,4 @@
-import sys,json,re,csv,gzip,difflib,collections; sys.path.insert(0,'/home/user/cascata/src')
+import sys,json,re,csv,gzip,difflib,collections; sys.path.insert(0,'/home/user/kaibo-intel/src')
 from globalintel import graph_links as L
 S=L.STUDY; old=collections.defaultdict(list)
 V={'partner':L.verdicts(S/'partner_accepts.txt'),'commodity':L.verdicts(S/'commodity_verdicts.txt'),'plant':L.verdicts(S/'plant_accepts.txt')}

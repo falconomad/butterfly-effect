@@ -19,8 +19,8 @@ from sample_answers import (
     scorecard,
 )
 
-from cascata_client import Client, ContextReader, Status
-from cascata_client import context as c
+from kaibo_intel_client import Client, ContextReader, Status
+from kaibo_intel_client import context as c
 
 BOTH = [exposure("negative", -5e6), exposure("positive", 2e6, "gain")]
 

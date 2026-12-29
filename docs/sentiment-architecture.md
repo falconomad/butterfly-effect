@@ -2,7 +2,7 @@
 
 ## What was there
 
-| Need | What Cascata already had | Used? |
+| Need | What Kaibo Intel already had | Used? |
 | --- | --- | --- |
 | News | The engine reads GDELT's 15-minute files, English and translated | The format readers in `sources/gdelt.py` are used. The engine keeps only about 4% of the headlines, those on world events, and drops nearly all company news. So the module reads the files itself |
 | Cleaning titles, dropping old pages | `event_rules.clean`, `event_rules.strip_site`, `gdelt.stale` | Yes |
@@ -16,7 +16,7 @@
 | Page | One HTML file without a build step, JSON files, Vercel | Yes: one more script file and one more folder |
 | Share prices | A private table without a licence for showing it | Only in the owner's private copy |
 
-There is no Postgres or Supabase in Cascata. Kaibo has one, and it stays untouched.
+There is no Postgres or Supabase in Kaibo Intel. Kaibo has one, and it stays untouched.
 
 ## What was built
 

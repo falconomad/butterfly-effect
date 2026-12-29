@@ -26,7 +26,7 @@ MORE=dict(x.split(':') for x in '''SO:513 EXC:464 XEL:742 DTE:227 VST:705 MDT:26
 for t,i in MORE.items():
     w=PAT.get(t); q=[a for a in sents(T.lines(t)[int(i)]) if (w in a if w else re.search(R3[t],a))][0]; put(t,'regulation',int(i),q)
 o.sort(); assert len({(a[0],a[1]) for a in o})==len(o)
-with open('/home/user/cascata/study/graph/round2/quotes.tsv','w') as f:
+with open('/home/user/kaibo-intel/study/graph/round2/quotes.tsv','w') as f:
     f.write('ticker\tmeasure\tline\tquote\n'); [f.write('\t'.join(map(str,x))+'\n') for x in o]
 from collections import Counter; print(Counter(x[1] for x in o),len({x[0] for x in o if x[1]=='regulation'}),max(len(x[3]) for x in o))
 for x in o:

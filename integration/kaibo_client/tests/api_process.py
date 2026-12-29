@@ -33,7 +33,7 @@ class Api:
 
     @property
     def env(self) -> dict[str, str]:
-        clean = {k: v for k, v in os.environ.items() if not k.startswith("CASCATA_")}
+        clean = {k: v for k, v in os.environ.items() if not k.startswith("KAIBO_INTEL_")}
         return clean | {"PYTHONPATH": str(ROOT / "src")}
 
     def key(self, *args: str) -> tuple[str, str]:

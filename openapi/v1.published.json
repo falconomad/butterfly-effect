@@ -3802,7 +3802,7 @@
  },
  "info": {
   "description": "Economic impact of world events and trade measures on S&P 500 companies. Read-only.\n\n**Preview.** The engine has not passed its own validation. Use it as context, never to trade.\n\n- Start with `/companies/{ticker}/scorecard`: one score from 0 to 100 per company.\n- Figures are yearly dollars before a company reacts. They are not price forecasts.\n- Magnitudes from 0 to 100 are sizes, never probabilities.\n- Gains and losses are always shown apart. `unknown` is not zero.\n- Look at `meta.freshness` and `meta.gaps` in every answer.\n",
-  "title": "Cascata API",
+  "title": "Kaibo Intel API",
   "version": "1.0.0-preview.1"
  },
  "openapi": "3.1.0",

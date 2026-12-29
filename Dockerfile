@@ -18,7 +18,7 @@ COPY --from=build /app /app
 COPY schemas ./schemas
 COPY data ./data
 ENV PATH=/app/.venv/bin:$PATH PYTHONPATH=/app/src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
-    CASCATA_STATE=/state CASCATA_ENVIRONMENT=production
+    KAIBO_INTEL_STATE=/state KAIBO_INTEL_ENVIRONMENT=production
 USER 10001
 VOLUME ["/state"]
 EXPOSE 8321

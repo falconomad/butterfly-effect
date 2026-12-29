@@ -4,7 +4,7 @@
 though no word is the same. The model is DeBERTa v3 base, taught to compare two sentences by Moritz
 Laurer (MIT licence). It writes no text and calls no service. Its answer is one more sign for the
 second check (effects.py), never the decision. Without its file the engine works as before.
-Made by study/reader/export_meaning.py. Folder: CASCATA_MEANING.
+Made by study/reader/export_meaning.py. Folder: KAIBO_INTEL_MEANING.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-FOLDER = Path(os.environ.get("CASCATA_MEANING", "/home/user/kgi-data/models/meaning"))
+FOLDER = Path(os.environ.get("KAIBO_INTEL_MEANING", "/home/user/kgi-data/models/meaning"))
 SAYS = {
     "force": "There was an attack, fighting or violent unrest in {}.",
     "disaster": "A natural disaster hit {}.",

@@ -2,7 +2,7 @@
 
     uv run python study/sentiment/speed.py --home HOME [--files model.onnx model_fp16.onnx] [--only-model] [--out FILE]
 
-On a Mac: CASCATA_TONE_PROVIDER=CoreMLExecutionProvider runs the same model on Apple's own chip parts.
+On a Mac: KAIBO_INTEL_TONE_PROVIDER=CoreMLExecutionProvider runs the same model on Apple's own chip parts.
 Each model file is measured in a process of its own, so that the memory of one does not count for another.
 The headlines are real ones from HOME/sentiment.db. The whole measurement takes about two minutes.
 """

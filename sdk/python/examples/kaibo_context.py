@@ -1,6 +1,6 @@
 """Prints what we know about some companies. Context only: nothing here is a reason to trade.
 
-    export CASCATA_API_KEY=...
+    export KAIBO_INTEL_API_KEY=...
     python sdk/python/examples/kaibo_context.py https://HOST DAL XOM AAPL
 """
 
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import sys
 
-from cascata_client import Client, ContextReader
+from kaibo_intel_client import Client, ContextReader
 
 
 def money(usd: float | None) -> str:

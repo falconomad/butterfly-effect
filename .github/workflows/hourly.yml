@@ -15,11 +15,11 @@ concurrency:
 
 env:
   DATA: /home/user/kgi-data/live
-  CASCATA_MEANING: /home/user/kgi-data/models/meaning
+  KAIBO_INTEL_MEANING: /home/user/kgi-data/models/meaning
 
 jobs:
   news:
-    if: github.repository == 'falconomad/cascata'    # not in copies of this repo
+    if: contains(fromJSON('["falconomad/cascata", "falconomad/kaibo-intel"]'), github.repository)    # old and new name, not copies
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -42,7 +42,7 @@ jobs:
         id: model
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ env.CASCATA_MEANING }}
+          path: ${{ env.KAIBO_INTEL_MEANING }}
           key: meaning-${{ hashFiles('study/reader/export_meaning.py') }}
       - name: Make the model of meaning
         if: steps.model.outputs.cache-hit != 'true'
@@ -50,7 +50,7 @@ jobs:
           uv run --no-project --python 3.12 --index https://download.pytorch.org/whl/cpu
           --index-strategy unsafe-best-match --with torch --with transformers --with onnx
           --with onnxscript --with onnxruntime
-          python study/reader/export_meaning.py "$CASCATA_MEANING"
+          python study/reader/export_meaning.py "$KAIBO_INTEL_MEANING"
 
       # The work of the hours since the last daily run. A new daily run starts from its own state.
       - name: Load the last hour

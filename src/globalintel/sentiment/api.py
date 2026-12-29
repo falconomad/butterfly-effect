@@ -300,7 +300,7 @@ ERRORS: dict[int | str, dict] = {n: {"model": ErrorAnswer, "description": text} 
 
 def create_app(home: Path, keys: Keys, audit: Audit | None = None, limiter: Limiter | None = None) -> FastAPI:
     store, limiter, audit = Store(home), limiter or Limiter(), audit or Audit(None)
-    app = FastAPI(title="Cascata sentiment API", version=VERSION, description=ABOUT, docs_url="/docs", redoc_url=None,
+    app = FastAPI(title="Kaibo Intel sentiment API", version=VERSION, description=ABOUT, docs_url="/docs", redoc_url=None,
                   openapi_url=f"{BASE}/openapi.json")
 
     def refuse(status: int, code: str, text: str, details: list[str] | None = None, headers: dict | None = None) -> JSONResponse:

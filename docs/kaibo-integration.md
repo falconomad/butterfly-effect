@@ -25,10 +25,10 @@ Kaibo already has a place for this: the nightly collector of extra data. A reade
 
 | Step | File in kaibo | Change |
 | --- | --- | --- |
-| Fetch | new `src/kaibot/ingest/alt/cascata.py`, next to `gdelt.py` | GET, check, store. Either with the client in `sdk/python` or with `common/http.py`. Both have time and size limits and want HTTPS |
+| Fetch | new `src/kaibot/ingest/alt/kaibo_intel.py`, next to `gdelt.py` | GET, check, store. Either with the client in `sdk/python` or with `common/http.py`. Both have time and size limits and want HTTPS |
 | Start | `scripts/collect_alt.py`, one more entry in `RUNNERS` | Runs at night, in its own process. The installed nightly job passes `--source listings` only (`docs/ops/alt_data.md`), so its arguments change too |
 | Limit and licence | `config/sources.yaml`, one entry with `engine: no` | At most 20 requests a day |
-| Store | `data/alt/cascata/date=.../`, through `ingest/alt/store.py` | Append-only, with `available_ts` = the time kaibo received it |
+| Store | `data/alt/kaibo-intel/date=.../`, through `ingest/alt/store.py` | Append-only, with `available_ts` = the time kaibo received it |
 | Read for research | `features/alt.py`, one more function using `read_pit` | The only door. Trading code may not import it |
 | Test | `config/ablation.yaml`, as an amendment | See section 6 |
 

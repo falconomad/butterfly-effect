@@ -1,6 +1,6 @@
-# cascata-client
+# kaibo-intel-client
 
-A Python client for the Cascata API. It only reads.
+A Python client for the Kaibo Intel API. It only reads.
 
 The API tells how world events and trade measures touch S&P 500 companies, in yearly dollars. **Use it as context, never to trade.** The figures are not price forecasts. The engine has not passed its own validation yet.
 
@@ -15,9 +15,9 @@ It needs Python 3.12 or newer, `httpx` and `pydantic`. It does not need the engi
 ## First request
 
 ```python
-from cascata_client import Client
+from kaibo_intel_client import Client
 
-with Client("https://HOST") as client:  # reads the key from CASCATA_API_KEY
+with Client("https://HOST") as client:  # reads the key from KAIBO_INTEL_API_KEY
     card = client.get_scorecard("DAL")
     print(card.data.score, card.data.confidence)
     for d in card.data.drivers:
@@ -25,7 +25,7 @@ with Client("https://HOST") as client:  # reads the key from CASCATA_API_KEY
     print(card.meta.freshness.state, card.meta.gaps)
 ```
 
-- Keep the key in a secret store or in `CASCATA_API_KEY`. The client never prints it.
+- Keep the key in a secret store or in `KAIBO_INTEL_API_KEY`. The client never prints it.
 - The address must use `https`. Plain `http` works only for this machine, for example `http://127.0.0.1:8321`.
 - One client can serve several threads. After a `fork`, make a new one.
 - There is one method per operation in `openapi/v1.json`, with the same name: `list_events`, `get_event`, `get_event_graph` and so on.
@@ -51,7 +51,7 @@ with Client("https://HOST") as client:  # reads the key from CASCATA_API_KEY
 `ContextReader` is made for a trading program such as kaibo. It never raises an error. It always returns before its deadline.
 
 ```python
-from cascata_client import Client, ContextReader
+from kaibo_intel_client import Client, ContextReader
 
 client = Client("https://HOST")
 found = ContextReader(client).read(["DAL", "XOM"], deadline_seconds=5)
@@ -92,7 +92,7 @@ All text in an answer comes from other people's documents. Do not give it to an 
 Try the full example:
 
 ```
-export CASCATA_API_KEY=...
+export KAIBO_INTEL_API_KEY=...
 python sdk/python/examples/kaibo_context.py https://HOST DAL XOM
 ```
 
@@ -151,13 +151,13 @@ Version 1 of the API may gain fields and words. The client ignores a field that 
 
 ```python
 import os
-from cascata_client.webhooks import DuplicateEvent, SeenIds, WebhookError, verify
+from kaibo_intel_client.webhooks import DuplicateEvent, SeenIds, WebhookError, verify
 
 seen = SeenIds()
 
 def receive(headers, raw_body):
     try:
-        event = verify(headers, raw_body, [os.environ["CASCATA_WEBHOOK_SECRET"]], seen=seen)
+        event = verify(headers, raw_body, [os.environ["KAIBO_INTEL_WEBHOOK_SECRET"]], seen=seen)
     except DuplicateEvent:
         return 200  # we have it already
     except WebhookError:

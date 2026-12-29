@@ -1,6 +1,6 @@
 """Asks all questions and prints the answers.
 
-    CASCATA_API_KEY=... python -m kaibo_client --url http://127.0.0.1:8321 --ticker DAL \\
+    KAIBO_INTEL_API_KEY=... python -m kaibo_client --url http://127.0.0.1:8321 --ticker DAL \\
         --event hormuz-oil-shock-2026
 """
 
@@ -10,7 +10,7 @@ import argparse
 import json
 import sys
 
-from cascata_client import ApiError, Client
+from kaibo_intel_client import ApiError, Client
 
 from . import questions as q
 

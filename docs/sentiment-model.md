@@ -82,7 +82,7 @@ copy is in memory, only during the run.
 
 **On a Mac this was not measured.** The program runs there without a change. To try Apple's own chip parts:
 
-    CASCATA_TONE_PROVIDER=CoreMLExecutionProvider uv run python study/sentiment/speed.py --home HOME --only-model
+    KAIBO_INTEL_TONE_PROVIDER=CoreMLExecutionProvider uv run python study/sentiment/speed.py --home HOME --only-model
 
 ONNX Runtime falls back to the processor for parts that CoreML does not know. FP16 may win there, so
 measure it before you choose. The version in the database names the size, so readings of two sizes never mix.

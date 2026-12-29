@@ -1,4 +1,4 @@
-"""Downloads the tone model once and writes it in three sizes, for the folder CASCATA_TONE.
+"""Downloads the tone model once and writes it in three sizes, for the folder KAIBO_INTEL_TONE.
 
     uv run --with onnx python study/sentiment/prepare_model.py FOLDER [--raw DIR]
 

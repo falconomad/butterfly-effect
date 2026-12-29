@@ -101,7 +101,7 @@ wheels = [
 ]
 
 [[package]]
-name = "cascata"
+name = "kaibo-intel"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
@@ -127,7 +127,7 @@ reader = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "cascata", extra = ["api", "reader"] },
+    { name = "kaibo-intel", extra = ["api", "reader"] },
     { name = "pytest" },
     { name = "ruff" },
     { name = "scikit-learn" },
@@ -152,7 +152,7 @@ provides-extras = ["api", "reader"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "cascata", extras = ["api", "reader"] },
+    { name = "kaibo-intel", extras = ["api", "reader"] },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.6" },
     { name = "scikit-learn", specifier = ">=1.5" },

@@ -15,7 +15,7 @@ It imports only the client from `sdk/python`.
 ## Run it
 
 ```
-export CASCATA_API_KEY=... PYTHONPATH=sdk/python/src:integration/kaibo_client
+export KAIBO_INTEL_API_KEY=... PYTHONPATH=sdk/python/src:integration/kaibo_client
 python -m kaibo_client --url http://127.0.0.1:8321 --ticker DAL --event hormuz-oil-shock-2026
 python -m kaibo_client.reader --url http://127.0.0.1:8321 --out context.jsonl DAL XOM
 ```

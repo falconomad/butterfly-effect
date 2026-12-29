@@ -54,9 +54,11 @@ simplified, in the Equal Earth projection. Natural Earth is in the public domain
 `python -m globalintel.network_page --data DATA` writes `DATA/out/network`, the public dashboard. It has two
 main pages. **Today** shows a cascade: events at the top, and lines that fall to one dot per company, in one column per
 sector. It shows all events together or one event. Beside it, and first on a phone, is
-the news with the latest report on top (`last` in `start.json`). Under that are the events ranked by effect.
+the news, one row per story (`stories` in `start.json`), with the latest report on top and its two newest developments that
+more than one site reports. A story has its own page with all developments by day and the events that reach companies.
+Under the news are the events ranked by effect; news that belongs to a story is not repeated there.
 **Companies** lists all of them by score, with a filter by sector. Every event and every company has its own
-page. Links: `#today`, `#companies`, `#companies-SECTOR`, `#e-EVENT`, `#c-TICKER` (a dot in a ticker becomes
+page. Links: `#today`, `#companies`, `#companies-SECTOR`, `#e-EVENT` or `#e-STORY`, `#c-TICKER` (a dot in a ticker becomes
 `-`). The place of a dot depends on the score, so it is the same for all events of a day. The icon files are
 in `network/icons/` and are copied next to the page.
 

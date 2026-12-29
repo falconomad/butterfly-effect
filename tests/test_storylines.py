@@ -99,3 +99,16 @@ def test_the_page_shows_a_storyline_once_with_the_companies_of_all_its_events():
     assert len(rows) == 1 and rows[0]["n"] == 3 and rows[0]["effect"] == ["ev-1", "ev-2"]
     assert set(rows[0]["ids"]) == {"ev-1", "ev-2", "ev-3", "ev-4"} and rows[0]["why"] is None
     assert json.dumps(rows)
+
+
+def test_a_side_remark_is_not_a_development_of_a_trade_storyline():
+    first = made("ev-1", "trade_agreement", "India and US sign interim trade deal", "US and India agree on tariffs",
+                 "India says trade deal with US helps exporters", "India and Taiwan hope for a free trade deal")
+    second = made("ev-2", "tariff", "US cuts tariff on goods from India")
+    found = build(first, second)[0]["developments"]
+    assert found and not [d for d in found if "Taiwan" in d["title"]]
+
+
+def test_a_masked_word_does_not_become_a_title():
+    from globalintel import event_rules as rules
+    assert rules.MASKED.search("Tr*mp Just Launched a Strike") and not rules.MASKED.search("5* hotel hit in Kyiv")

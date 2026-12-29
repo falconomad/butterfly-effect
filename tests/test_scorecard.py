@@ -277,9 +277,10 @@ def test_the_network_page_holds_what_the_scorecards_say(tmp_path):
             if d["up"] != d["down"]:
                 hit = dict(map(tuple, start["events"][d["id"]]["hit"]))
                 assert hit[ticker] == pytest.approx(d["up"] - d["down"], abs=1e-5)
-    listed = {w["id"]: w for w in start["world"]}
-    assert all(w["why"] is None if w["n"] else w["why"] for w in listed.values())
-    assert all(w["n"] == start["events"][k]["n"] for k, w in listed.items() if w["n"])
+    assert "world" not in start
+    for told in start["stories"]:
+        assert told["why"] is None if told["n"] else told["why"]
+        assert told["n"] == len({t for i in told["effect"] for t, _ in start["events"][i]["hit"]})
     page = (out / "index.html").read_text()
     assert "innerHTML" not in page and "Not a probability" in page
     named = set(re.findall(r'<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"', page))
@@ -302,22 +303,25 @@ def test_the_page_of_a_measure_has_a_short_name_a_summary_and_its_latest_news(tm
     assert held["new-measure"]["t"] == "Its own title"     # no short name yet: the full one is used
 
 
-def test_world_news_that_reaches_nobody_is_still_listed():
-    from globalintel.network_page import world
+def test_a_story_that_reaches_nobody_is_still_listed():
+    from globalintel.network_page import stories
     now = NOW
-    def made(name, title, voices, **more):
-        return news(name, title, "conflict", ["CU", "US"], independent_sources=voices,
-                    latest_development=now.isoformat(), first_seen=now.isoformat()) | more
-    hours = lambda n: (now - timedelta(hours=n)).isoformat()
-    old = hours(9 * 24)
-    rows = world([made("a", "US strikes Cuba", 200), made("b", "War goes on", 900, first_seen=old,
-                                                                      latest_development=hours(5)),
-                  made("c", "Tanker hit", 50, impact_id="oil", latest_development=hours(2)),
-                  made("d", "Quiet since", 999, latest_development=old)], {"oil": {"n": 7}}, now)
-    assert [r["id"] for r in rows] == ["a", "oil", "b"]     # latest report first, old news not at all
-    assert rows[1]["last"] == hours(2)
+    def hours(n):
+        return (now - timedelta(hours=n)).isoformat()
+    titles = {"a": "US strikes Cuba", "b": "War goes on", "c": "Tanker hit", "d": "Quiet since"}
+    def made(name, voices, last, **more):
+        return news(name, titles[name], "conflict", ["CU", "US"], independent_sources=voices,
+                    latest_development=last, first_seen=hours(200)) | more
+    told = [made("a", 200, hours(0)), made("b", 900, hours(5)),
+            made("c", 50, hours(2), impact_id="oil"), made("d", 999, hours(9 * 24))]
+    lines = [{"storyline_id": e["event_id"], "title": e["title"], "kind": "topic", "countries": e["countries"],
+              "first_seen": e["first_seen"], "latest_development": e["latest_development"],
+              "independent_sources": e["independent_sources"], "events": [e["event_id"]], "developments": []}
+             for e in told]
+    rows = stories(lines, told, {"oil": {"n": 7, "hit": [[str(i), 1] for i in range(7)]}}, now)
+    assert [r["id"] for r in rows] == ["a", "c", "b"]     # latest report first, old news not at all
     assert rows[0]["n"] == 0 and "No company in our data" in rows[0]["why"]
-    assert rows[1]["n"] == 7 and rows[1]["why"] is None
+    assert rows[1]["n"] == 7 and rows[1]["effect"] == ["oil"] and rows[1]["why"] is None
     assert "no clear effect" in rows[2]["why"]
 
 

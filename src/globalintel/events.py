@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import os
 import re
 from collections import Counter
@@ -180,7 +181,8 @@ def _title_score(story: Story, others: list[Story], weights: Weights, last: date
     score -= 0.25 * item.commentary + 0.10 * item.title.isupper() + 0.10 * ("!" in item.title)
     score -= 0.08 * bool(re.match(r"[\"'\[(]|urgent|breaking|watch|live", item.title, re.IGNORECASE))
     score -= 0.10 * ("|" in item.title or "::" in item.title or item.title.endswith("..."))
-    score -= 0.30 * bool(UNCLEAR.search(item.title))
+    score -= 0.30 * bool(UNCLEAR.search(item.title)) + 0.50 * bool(rules.MASKED.search(item.title))
+    score += 0.02 * min(6.0, math.log2(len(story.voices) or 1))     # carried by many sites
     score -= 0.10 * (len(item.title) > 130 or len(item.title) < 30)
     return score - 0.03 * max(0.0, (last - item.seen) / timedelta(days=1))
 

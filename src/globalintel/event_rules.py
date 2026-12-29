@@ -610,6 +610,9 @@ def publisher_kind(domain: str) -> str:
     return "established newsroom" if names & ESTABLISHED else "other"
 
 
+# A word with a letter hidden, such as "Tr*mp". Sites that write so do not report plainly.
+MASKED = re.compile(r"[^\W\d_]\*+[^\W\d_]")
+
 # A headline that says that an attack happened, and words that make it a fear, a plan or a claim.
 ATTACK_DONE = re.compile(
     r"\b(?:strikes?|struck|attack(?:s|ed)?|hits?|bomb(?:s|ed|ings?)?|airstrikes?|invad(?:es?|ed)"

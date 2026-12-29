@@ -3,7 +3,7 @@
     python -m globalintel.network_page --data DATA --out OUT
 
 The network comes from DATA/site/scorecards.json, the same file that the API serves. The list of the
-main world news comes from DATA/site/events.json. It also names what reaches no company, and says so.
+main stories comes from DATA/site/storylines.json. It also names what reaches no company, and says so.
 """
 
 from __future__ import annotations
@@ -23,7 +23,6 @@ from .health import DATA
 
 HERE = Path(__file__).parent / "network"
 PARTS = 24  # files with full cards, so that a phone loads one small file per company
-WORLD = 12  # world events in the list of the main news
 LINES = 24  # storylines in the list of the news
 RECENT, FRESH = timedelta(days=2), timedelta(days=3)    # last report, and first report, not older
 
@@ -101,25 +100,6 @@ def describe(events: dict[str, dict], news: list[dict], data: Path, now: datetim
 def age(event: dict, field: str, now: datetime) -> timedelta:
     when = datetime.fromisoformat(event[field])
     return now - (when if when.tzinfo else when.replace(tzinfo=now.tzinfo))
-
-
-def world(events: list[dict], reached: dict[str, dict], now: datetime) -> list[dict]:
-    """The main world news: what most independent publishers reported on lately, latest report first."""
-    words = scorecard.goods_words()
-    rows = sorted((e for e in events if age(e, "latest_development", now) <= RECENT),
-                  key=lambda e: (-e["independent_sources"], e["event_id"]))[:WORLD]
-    rows.sort(key=lambda e: age(e, "latest_development", now))
-    out = []
-    for event in rows:
-        # News on a measure is counted there, with real figures. So the list leads to the measure.
-        leads = event["impact_id"] if event.get("impact_id") in reached else event["event_id"]
-        n = reached.get(leads, {}).get("n", 0)
-        out.append({"id": leads, "t": event["title"], "n": n,
-                    "pub": event["independent_sources"], "new": age(event, "first_seen", now) <= FRESH,
-                    "since": event["first_seen"][:10], "last": event["latest_development"], "at": event["countries"][:4],
-                    "why": None if n else why_none(event, words),
-                    "src": links(event)} | press(event))
-    return out
 
 
 def stories(lines: list[dict], news: list[dict], reached: dict[str, dict], now: datetime) -> list[dict]:
@@ -202,7 +182,7 @@ def build(data: Path, out: Path) -> dict:
     (out / "start.json").write_text(tight({
         "at": cards["generated_at"], "compared_with": cards["compared_with"],
         "coverage": cards["coverage"], "companies": rows, "events": events,
-        "world": world(news, events, now), "stories": stories(lines, news, events, now),
+        "stories": stories(lines, news, events, now),
         "countries": {c["iso2"]: c["name"] for c in about.get("countries", [])}}),
         encoding="utf-8")
     for file in (HERE / "index.html", HERE / "sentiment.js", *sorted((HERE / "icons").iterdir())):

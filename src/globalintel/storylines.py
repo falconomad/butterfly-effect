@@ -252,11 +252,25 @@ def _points(story: Story, event: dict, middle: dict[str, float]) -> float:
     score += auto.title_points(story.first, event["category"], event["countries"])
     score -= 0.5 * bool(rules.COMMENTARY.search(title) or rules.NOT_NEWS.search(title))
     score -= 0.3 * story.first.commentary + 0.3 * title.isupper()
+    score -= 0.6 * bool(rules.MASKED.search(title))
     score -= 0.3 * (title.endswith(("...", "\u2026", "?")) or not 30 <= len(title) <= 130)
     return score + 0.15 * (rules.publisher_kind(story.first.publisher) == "established newsroom")
 
 
-def developments(line: list[dict], found: dict[str, Event], limit: int = SHOWN) -> list[dict]:
+def on_matter(title: str, category: str, key: tuple | None, known: dict) -> bool:
+    """Whether a headline is about the storyline itself: both countries, or enough of a sign of them."""
+    if not key:
+        return True
+    kind, pair = key
+    here = set(pair) & set(places.in_title(title))
+    if kind == "trade":
+        return len(here) == 2
+    # In a dispute one side is enough if it is known for it, or if the event is one of force.
+    return len(here) == 2 or any(known.get(c) == pair for c in here) or bool(here and category in FORCE)
+
+
+def developments(line: list[dict], found: dict[str, Event], limit: int = SHOWN,
+                 key: tuple | None = None, known: dict | None = None) -> list[dict]:
     """What happened in a storyline, newest first, without repeats: one headline for each thing."""
     pool, last = [], max(utc(e["latest_development"]) for e in line)
     for event in line:
@@ -268,6 +282,9 @@ def developments(line: list[dict], found: dict[str, Event], limit: int = SHOWN) 
                         key=lambda p: (p[0], p[1]))[:40]
         pool += [(score + 0.6 * (n == 0) + 0.4 * (last - story.first.published <= timedelta(days=1)), key, story, event)
                  for n, (score, key, story) in enumerate(ranked)]
+    if len(line) > 1:
+        close = [p for p in pool if on_matter(p[2].first.title, p[3]["category"], key, known or {})]
+        pool = close if len(close) >= 3 else pool
     pool.sort(key=lambda p: (-p[0], p[1]))
     kept: list[tuple[Story, dict]] = []
     days: Counter = Counter()
@@ -294,6 +311,8 @@ def developments(line: list[dict], found: dict[str, Event], limit: int = SHOWN) 
 def build(events: list[dict], found: dict[str, Event]) -> list[dict]:
     """The storylines of the events that are shown, the one with the latest news first."""
     out = []
+    shared = {e["event_id"]: named(found[e["event_id"]]) for e in events}
+    known = known_for(events, shared, disputes(events, shared))
     for key, line in group(events, found):
         first = min(line, key=lambda e: (e["first_seen"], e["event_id"]))
         shares: Counter = Counter()
@@ -313,5 +332,5 @@ def build(events: list[dict], found: dict[str, Event]) -> list[dict]:
             "independent_sources": line[0]["independent_sources"] if len(line) == 1 else independent(
                 [s for e in line for s in found[e["event_id"]].stories]),
             "events": [e["event_id"] for e in line],
-            "developments": developments(line, found)})
+            "developments": developments(line, found, key=key, known=known)})
     return sorted(out, key=lambda s: (s["latest_development"], s["storyline_id"]), reverse=True)

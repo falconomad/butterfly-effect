@@ -95,7 +95,8 @@ that one matter is not shown many times. `storylines.py` makes them after the ev
    one country stay two.
 5. **Name.** The two countries and what is between them. The order follows the reports and does not say who
    started. Other storylines carry the best headline of their largest event.
-6. **Developments.** Up to 14 headlines, newest first, each unlike the others. The part ("Military",
+6. **Developments.** Up to 14 headlines, newest first, each unlike the others. In a trade storyline a headline
+   must name both sides, so that a side remark of one of them is left out. The part ("Military",
    "Talks and diplomacy", "Politics at home" and so on) comes from the words of the headline. The speaker is
    set only if a headline opens with a country and a verb of saying or acting follows.
 

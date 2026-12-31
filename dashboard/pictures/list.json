@@ -608,9 +608,6 @@
 "words": [
 "treasury"
 ],
-"cat": [
-"economic_policy"
-],
 "only": "US"
 },
 "ballot": {
@@ -656,7 +653,7 @@
 "date": "2011-10-10",
 "what": "The US Supreme Court in Washington",
 "words": [
-"supreme court"
+"(the |u\\.?s\\.? )supreme court"
 ],
 "cat": [
 "regulation"
@@ -811,8 +808,119 @@
 "date": "2018-04-15 00:05:32",
 "what": "Apple Park in Cupertino, United States",
 "words": [
-"apple\\b",
+"apple\\b(?! (sauce|pie|juice))",
 "iphone"
+]
+},
+"place-gb": {
+"f": "place-gb.webp",
+"title": "File:Palace of Westminster as seen from Westminster Bridge.jpg",
+"by": "ThatsTheBoss",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_as_seen_from_Westminster_Bridge.jpg",
+"date": "2026-07-25 08:54:06",
+"what": "The Palace of Westminster in London, United Kingdom",
+"at": [
+"GB"
+]
+},
+"place-kr": {
+"f": "place-kr.webp",
+"title": "File:Seoul-National.Assembly-02.jpg",
+"by": "frakorea",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Seoul-National.Assembly-02.jpg",
+"date": "2006-09-17",
+"what": "The National Assembly in Seoul, South Korea",
+"at": [
+"KR"
+]
+},
+"place-jp": {
+"f": "place-jp.webp",
+"title": "File:National Diet Building 02.jpg",
+"by": "Kakidai",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:National_Diet_Building_02.jpg",
+"date": "2019-01",
+"what": "The National Diet in Tokyo, Japan",
+"at": [
+"JP"
+]
+},
+"place-tr": {
+"f": "place-tr.webp",
+"title": "File:Bosphorus Bridge (1973) in Istanbul.jpg",
+"by": "Huseyinakbas63",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge_(1973)_in_Istanbul.jpg",
+"date": "2024-07-22",
+"what": "The Bosphorus Bridge in Istanbul, Turkey",
+"at": [
+"TR"
+]
+},
+"place-pk": {
+"f": "place-pk.webp",
+"title": "File:Parliament House, Islamabad by Usman Ghani.jpg",
+"by": "Usman.pg",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Parliament_House,_Islamabad_by_Usman_Ghani.jpg",
+"date": "2004-12-06 17:07:06",
+"what": "Parliament House in Islamabad, Pakistan",
+"at": [
+"PK"
+]
+},
+"place-tw": {
+"f": "place-tw.webp",
+"title": "File:Taipei Taiwan Presidential-Office-Building-01.jpg",
+"by": "CEphoto, Uwe Aranas",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Presidential-Office-Building-01.jpg",
+"date": "2014-05-18",
+"what": "The Presidential Office in Taipei, Taiwan",
+"at": [
+"TW"
+]
+},
+"port-la": {
+"f": "port-la.webp",
+"title": "File:Port of Los Angeles (2501768235).jpg",
+"by": "Rennett Stowe from USA",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Port_of_Los_Angeles_(2501768235).jpg",
+"date": "2008-05-18 11:04",
+"what": "The Port of Los Angeles, United States",
+"words": [
+"tariff",
+"ports?\\b",
+"dockworker"
+],
+"cat": [
+"tariff"
+],
+"only": "US"
+},
+"un": {
+"f": "un.webp",
+"title": "File:United Nations General Assembly Building.jpg",
+"by": "Superbass",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:United_Nations_General_Assembly_Building.jpg",
+"date": "2024-11-18",
+"what": "The United Nations in New York",
+"words": [
+"united nations",
+"u\\.?n\\.? (general|security|chief|envoy)"
 ]
 },
 "place-cu-2": {
@@ -839,6 +947,1251 @@
 "what": "The Congo River near Kisangani, DR Congo",
 "at": [
 "CD"
+]
+},
+"place-et": {
+"f": "place-et.webp",
+"title": "File:Addis in night.jpg",
+"by": "Abshewaga",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Addis_in_night.jpg",
+"date": "2022-02-26",
+"what": "Addis Ababa, Ethiopia",
+"at": [
+"ET"
+]
+},
+"place-fr-2": {
+"f": "place-fr-2.webp",
+"title": "File:La Défense Juin 2025.jpg",
+"by": "Vincevinss",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:La_D%C3%A9fense_Juin_2025.jpg",
+"date": "2025-06-18 10:44:00",
+"what": "La Défense, the business district of Paris, France",
+"at": [
+"FR"
+]
+},
+"place-gb-2": {
+"f": "place-gb-2.webp",
+"title": "File:Bank junction - 2020-09-20 (2).jpg",
+"by": "The wub",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bank_junction_-_2020-09-20_(2).jpg",
+"date": "2020-09-20 17:43:31",
+"what": "Bank junction in the City of London, United Kingdom",
+"at": [
+"GB"
+]
+},
+"place-au": {
+"f": "place-au.webp",
+"title": "File:Parliament House at dusk, Canberra ACT.jpg",
+"by": "Thennicke",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Parliament_House_at_dusk,_Canberra_ACT.jpg",
+"date": "2017-04-07 19:21:49",
+"what": "Parliament House in Canberra, Australia",
+"at": [
+"AU"
+]
+},
+"place-au-2": {
+"f": "place-au-2.webp",
+"title": "File:Sydney Harbour Bridge-16 October 2025.jpg",
+"by": "Servite et contribuere",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge-16_October_2025.jpg",
+"date": "2025-10-16 16:13:48",
+"what": "The Sydney Harbour Bridge, Australia",
+"at": [
+"AU"
+]
+},
+"place-jp-2": {
+"f": "place-jp-2.webp",
+"title": "File:Tokyo Marunouchi in autumn.jpg",
+"by": "Kakidai",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Tokyo_Marunouchi_in_autumn.jpg",
+"date": "2016-11-20",
+"what": "Marunouchi in Tokyo, Japan",
+"at": [
+"JP"
+]
+},
+"place-ng": {
+"f": "place-ng.webp",
+"title": "File:Aso Rock as seen from the IBB golf course in Abuja, Nigeria.jpg",
+"by": "Mark Fischer",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Aso_Rock_as_seen_from_the_IBB_golf_course_in_Abuja,_Nigeria.jpg",
+"date": "2015-02-15",
+"what": "Aso Rock in Abuja, Nigeria",
+"at": [
+"NG"
+]
+},
+"place-de": {
+"f": "place-de.webp",
+"title": "File:Bundeskanzleramt Berlin 2010.jpg",
+"by": "Tischbeinahe",
+"lic": "CC BY 3.0",
+"lurl": "https://creativecommons.org/licenses/by/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bundeskanzleramt_Berlin_2010.jpg",
+"date": "2010-06-05",
+"what": "The Federal Chancellery in Berlin, Germany",
+"at": [
+"DE"
+]
+},
+"place-de-2": {
+"f": "place-de-2.webp",
+"title": "File:Brandenburger Tor abends.jpg",
+"by": "Thomas Wolf , www.foto-tw.de",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg",
+"date": "2008-05-03",
+"what": "The Brandenburg Gate in Berlin, Germany",
+"at": [
+"DE"
+]
+},
+"place-es": {
+"f": "place-es.webp",
+"title": "File:Congreso de los Diputados (España) 17.jpg",
+"by": "Luis García ( Zaqarbal )",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Congreso_de_los_Diputados_(Espa%C3%B1a)_17.jpg",
+"date": "Taken on 29 September 2018",
+"what": "The Congress of Deputies in Madrid, Spain",
+"at": [
+"ES"
+]
+},
+"place-pl": {
+"f": "place-pl.webp",
+"title": "File:Warszawa Pałac Prezydencki 2011.jpg",
+"by": "Marcin Białek",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Warszawa_Pa%C5%82ac_Prezydencki_2011.jpg",
+"date": "2011-09-25",
+"what": "The Presidential Palace in Warsaw, Poland",
+"at": [
+"PL"
+]
+},
+"place-br": {
+"f": "place-br.webp",
+"title": "File:Fachada do Palácio do Planalto - 49727772326.jpg",
+"by": "Senado Federal",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Fachada_do_Pal%C3%A1cio_do_Planalto_-_49727772326.jpg",
+"date": "2020-04-02 12:00:44",
+"what": "The Planalto Palace in Brasília, Brazil",
+"at": [
+"BR"
+]
+},
+"place-it": {
+"f": "place-it.webp",
+"title": "File:Quirinale palazzo e obelisco con dioscuri Roma.jpg",
+"by": "Wolfgang Moroder",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Quirinale_palazzo_e_obelisco_con_dioscuri_Roma.jpg",
+"date": "2017-05-14",
+"what": "The Quirinal Palace in Rome, Italy",
+"at": [
+"IT"
+]
+},
+"place-ph": {
+"f": "place-ph.webp",
+"title": "File:Bonifacio Global City, South Cembo, Guadalupe drone (Taguig City; 12-31-2025).jpg",
+"by": "Patrickroque01",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bonifacio_Global_City,_South_Cembo,_Guadalupe_drone_(Taguig_City;_12-31-2025).jpg",
+"date": "12-31-2025",
+"what": "Manila, Philippines",
+"at": [
+"PH"
+]
+},
+"place-se": {
+"f": "place-se.webp",
+"title": "File:Stockholm Sweden Exterior-view-of-Riksdag-02.jpg",
+"by": "CEphoto, Uwe Aranas",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Stockholm_Sweden_Exterior-view-of-Riksdag-02.jpg",
+"date": "2016-08-22",
+"what": "The Riksdag in Stockholm, Sweden",
+"at": [
+"SE"
+]
+},
+"place-iq": {
+"f": "place-iq.webp",
+"title": "File:5628442718 b10fc2c47f o.jpg",
+"by": "USACE HQ , JIM GORDAN, CIV, USACE",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:5628442718_b10fc2c47f_o.jpg",
+"date": "2005-07-21",
+"what": "Baghdad, Iraq",
+"at": [
+"IQ"
+]
+},
+"place-ie": {
+"f": "place-ie.webp",
+"title": "File:Leinster House in Dublin, seat of the Oireachtas.jpg",
+"by": "David Kernan",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Leinster_House_in_Dublin,_seat_of_the_Oireachtas.jpg",
+"date": "2025-10-18 12:00:39",
+"what": "Leinster House in Dublin, Ireland",
+"at": [
+"IE"
+]
+},
+"place-ro": {
+"f": "place-ro.webp",
+"title": "File:Ateneo Rumano, Bucarest, Rumanía, 2016-05-29, DD 73.jpg",
+"by": "Diego Delso",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Ateneo_Rumano,_Bucarest,_Ruman%C3%ADa,_2016-05-29,_DD_73.jpg",
+"date": "Taken on 29 May 2016, 18:17:03",
+"what": "The Romanian Athenaeum in Bucharest, Romania",
+"at": [
+"RO"
+]
+},
+"place-nz": {
+"f": "place-nz.webp",
+"title": "File:Parliament House, Wellington, New Zealand (50).JPG",
+"by": "Michal Klajban",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Parliament_House,_Wellington,_New_Zealand_(50).JPG",
+"date": "2015-01-01 22:21:15",
+"what": "The parliament in Wellington, New Zealand",
+"at": [
+"NZ"
+]
+},
+"place-nl": {
+"f": "place-nl.webp",
+"title": "File:Den Haag Binnenhof 02.jpg",
+"by": "Zairon",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Den_Haag_Binnenhof_02.jpg",
+"date": "2015-08-05 18:55:02",
+"what": "The Binnenhof in The Hague, Netherlands",
+"at": [
+"NL"
+]
+},
+"place-ae": {
+"f": "place-ae.webp",
+"title": "File:Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892).jpg",
+"by": "imran shahabuddin",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+"date": "2016-03-19 02:55",
+"what": "Dubai, United Arab Emirates",
+"at": [
+"AE"
+]
+},
+"place-mx": {
+"f": "place-mx.webp",
+"title": "File:Blick auf den Paseo de la Reforma.jpg",
+"by": "Fernando Flores",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Blick_auf_den_Paseo_de_la_Reforma.jpg",
+"date": "2022-03-27",
+"what": "Paseo de la Reforma in Mexico City, Mexico",
+"at": [
+"MX"
+]
+},
+"place-id": {
+"f": "place-id.webp",
+"title": "File:Jakarta Scyscrappers from Hutan Kota GBK.jpg",
+"by": "Medelam",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Jakarta_Scyscrappers_from_Hutan_Kota_GBK.jpg",
+"date": "2022-03-05 07:00:41",
+"what": "Jakarta, Indonesia",
+"at": [
+"ID"
+]
+},
+"place-bd": {
+"f": "place-bd.webp",
+"title": "File:National Assembly of Bangladesh (10).jpg",
+"by": "Saiful Aopu & Nahid Sultan",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:National_Assembly_of_Bangladesh_(10).jpg",
+"date": "2014-07-08 03:38:34",
+"what": "The National Assembly in Dhaka, Bangladesh",
+"at": [
+"BD"
+]
+},
+"place-be": {
+"f": "place-be.webp",
+"title": "File:Palais de la Nation (DSC01812).jpg",
+"by": "Trougnouf (Benoit Brummer)",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Palais_de_la_Nation_(DSC01812).jpg",
+"date": "2022-03-30 19:03:44",
+"what": "The Palace of the Nation in Brussels, Belgium",
+"at": [
+"BE"
+]
+},
+"place-ar": {
+"f": "place-ar.webp",
+"title": "File:Casa Rosada exterior from Plaza de Mayo.JPG",
+"by": "Lars Curfs ( Grashoofd )",
+"lic": "CC BY-SA 3.0 nl",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Casa_Rosada_exterior_from_Plaza_de_Mayo.JPG",
+"date": "14 February 2014 (according to Exif data",
+"what": "The Casa Rosada in Buenos Aires, Argentina",
+"at": [
+"AR"
+]
+},
+"place-gh": {
+"f": "place-gh.webp",
+"title": "File:Golden Jubilee House.jpg",
+"by": "Jessica Gardner",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Golden_Jubilee_House.jpg",
+"date": "2009-01-29",
+"what": "Jubilee House in Accra, Ghana",
+"at": [
+"GH"
+]
+},
+"place-no": {
+"f": "place-no.webp",
+"title": "File:Storting building.jpg",
+"by": "Christian David",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Storting_building.jpg",
+"date": "2024-06-27 16:37:12",
+"what": "The Storting in Oslo, Norway",
+"at": [
+"NO"
+]
+},
+"place-eg": {
+"f": "place-eg.webp",
+"title": "File:6th October Bridge.png",
+"by": "Staeiou",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:6th_October_Bridge.png",
+"date": "2008-07-16",
+"what": "Cairo, Egypt",
+"at": [
+"EG"
+]
+},
+"place-qa": {
+"f": "place-qa.webp",
+"title": "File:Doha skyline in the morning (12544910974) (cropped).jpg",
+"by": "Francisco Anzola",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Doha_skyline_in_the_morning_(12544910974)_(cropped).jpg",
+"date": "2014-02-15 06:11",
+"what": "Doha, Qatar",
+"at": [
+"QA"
+]
+},
+"place-om": {
+"f": "place-om.webp",
+"title": "File:Aerial view of the coastline of Muttrah.jpg",
+"by": "Izeberg007",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_coastline_of_Muttrah.jpg",
+"date": "2025-11-01 09:57:52",
+"what": "Muttrah in Muscat, Oman",
+"at": [
+"OM"
+]
+},
+"place-my": {
+"f": "place-my.webp",
+"title": "File:Perdana Putra from the Sky.jpg",
+"by": "Ishan @seefromthesky seefromthesky",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Perdana_Putra_from_the_Sky.jpg",
+"date": "2017-04-02",
+"what": "Putrajaya, Malaysia",
+"at": [
+"MY"
+]
+},
+"place-kz": {
+"f": "place-kz.webp",
+"title": "File:Astana Esil view.jpg",
+"by": "Dauren Nabijan",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Astana_Esil_view.jpg",
+"date": "2026-07-02 12:32:06",
+"what": "Astana, Kazakhstan",
+"at": [
+"KZ"
+]
+},
+"place-za": {
+"f": "place-za.webp",
+"title": "File:Table Mountain DanieVDM.jpg",
+"by": "Danie van der Merwe from Cape Town, South Africa",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg",
+"date": "2007-02-25 10:08",
+"what": "Table Mountain in Cape Town, South Africa",
+"at": [
+"ZA"
+]
+},
+"place-ke": {
+"f": "place-ke.webp",
+"title": "File:Nairobi skyline from Gem Hotel.jpg",
+"by": "Daniel Case",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Nairobi_skyline_from_Gem_Hotel.jpg",
+"date": "2025-08-06",
+"what": "Nairobi, Kenya",
+"at": [
+"KE"
+]
+},
+"place-ch": {
+"f": "place-ch.webp",
+"title": "File:Bundeshaus 1128.jpg",
+"by": "Mike Lehmann",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bundeshaus_1128.jpg",
+"date": "2010-07-03",
+"what": "The Federal Palace in Bern, Switzerland",
+"at": [
+"CH"
+]
+},
+"place-cl": {
+"f": "place-cl.webp",
+"title": "File:Palacio de La Moneda - miguelreflex.jpg",
+"by": "Miguel hernandez",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Palacio_de_La_Moneda_-_miguelreflex.jpg",
+"date": "2013-01-20 14:19",
+"what": "La Moneda Palace in Santiago, Chile",
+"at": [
+"CL"
+]
+},
+"place-pe": {
+"f": "place-pe.webp",
+"title": "File:Palacio de Gobierno del Perú 2017.jpg",
+"by": "User:Pedro Felipe",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Palacio_de_Gobierno_del_Per%C3%BA_2017.jpg",
+"date": "20 April 2017, 16:13:40",
+"what": "The Government Palace in Lima, Peru",
+"at": [
+"PE"
+]
+},
+"place-vn": {
+"f": "place-vn.webp",
+"title": "File:越南 河内 大会堂 - panoramio.jpg",
+"by": "Nyx Ning",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:%E8%B6%8A%E5%8D%97_%E6%B2%B3%E5%86%85_%E5%A4%A7%E4%BC%9A%E5%A0%82_-_panoramio.jpg",
+"date": "Taken on 27 November 2015",
+"what": "The National Assembly in Hanoi, Vietnam",
+"at": [
+"VN"
+]
+},
+"place-hk": {
+"f": "place-hk.webp",
+"title": "File:Hong Kong Island Skyline 2009.jpg",
+"by": "WiNG",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Island_Skyline_2009.jpg",
+"date": "2009-06-20",
+"what": "Hong Kong",
+"at": [
+"HK"
+]
+},
+"place-gl": {
+"f": "place-gl.webp",
+"title": "File:Nuuk, Greenland skyline aerial view.jpg",
+"by": "Quintin Soloviev",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Nuuk,_Greenland_skyline_aerial_view.jpg",
+"date": "2025-06-19 19:06:52",
+"what": "Nuuk, Greenland",
+"at": [
+"GL"
+]
+},
+"place-by": {
+"f": "place-by.webp",
+"title": "File:House of Government (Minsk) 20190502.jpg",
+"by": "Suicasmo",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:House_of_Government_(Minsk)_20190502.jpg",
+"date": "2019-05-02 21:27:10",
+"what": "The House of Government in Minsk, Belarus",
+"at": [
+"BY"
+]
+},
+"place-lt": {
+"f": "place-lt.webp",
+"title": "File:Vilnius presidential palace (cropped).jpg",
+"by": "Marcin Białek",
+"lic": "CC BY-SA 3.0",
+"lurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"src": "https://commons.wikimedia.org/wiki/File:Vilnius_presidential_palace_(cropped).jpg",
+"date": "04.05.2008",
+"what": "The Presidential Palace in Vilnius, Lithuania",
+"at": [
+"LT"
+]
+},
+"place-sk": {
+"f": "place-sk.webp",
+"title": "File:Bratislava - Burg (b).JPG",
+"by": "C.Stadler/Bwag",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bratislava_-_Burg_(b).JPG",
+"date": "2024-04-13",
+"what": "Bratislava Castle, Slovakia",
+"at": [
+"SK"
+]
+},
+"place-hu": {
+"f": "place-hu.webp",
+"title": "File:Hungarian Parliament Building from across the Danube, 2025-01-11.jpg",
+"by": "Kilyann Le Hen",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_from_across_the_Danube,_2025-01-11.jpg",
+"date": "2025-01-11 15:34:15",
+"what": "The parliament in Budapest, Hungary",
+"at": [
+"HU"
+]
+},
+"place-cz": {
+"f": "place-cz.webp",
+"title": "File:Karlův most Praha, Staré Město 20170810 007.jpg",
+"by": "Tilman2007",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Karl%C5%AFv_most_Praha,_Star%C3%A9_M%C4%9Bsto_20170810_007.jpg",
+"date": "2017-08-04",
+"what": "Prague, Czech Republic",
+"at": [
+"CZ"
+]
+},
+"place-at": {
+"f": "place-at.webp",
+"title": "File:Wien - Parlamentsgebäude.JPG",
+"by": "C.Stadler/Bwag",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Wien_-_Parlamentsgeb%C3%A4ude.JPG",
+"date": "2023-05-20",
+"what": "The parliament in Vienna, Austria",
+"at": [
+"AT"
+]
+},
+"place-dk": {
+"f": "place-dk.webp",
+"title": "File:Christiansborg Slot Copenhagen 2014 01.jpg",
+"by": "Julian Herzog ( Website )",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Christiansborg_Slot_Copenhagen_2014_01.jpg",
+"date": "Taken on 6 August 2014, 16:20:06",
+"what": "Christiansborg Palace in Copenhagen, Denmark",
+"at": [
+"DK"
+]
+},
+"place-pt": {
+"f": "place-pt.webp",
+"title": "File:25 De Abril Bridge (226290561).jpeg",
+"by": "Mike",
+"lic": "CC BY 3.0",
+"lurl": "https://creativecommons.org/licenses/by/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:25_De_Abril_Bridge_(226290561).jpeg",
+"date": "27 August 2017, 18:54:45 (UTC)",
+"what": "The 25 de Abril Bridge in Lisbon, Portugal",
+"at": [
+"PT"
+]
+},
+"place-az": {
+"f": "place-az.webp",
+"title": "File:Baku city at night.jpg",
+"by": "Presidential Press and Information Office",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Baku_city_at_night.jpg",
+"date": "2020-09-14",
+"what": "Baku, Azerbaijan",
+"at": [
+"AZ"
+]
+},
+"place-bo": {
+"f": "place-bo.webp",
+"title": "File:Vista del centro de La Paz.jpg",
+"by": "Parallelepiped09",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Vista_del_centro_de_La_Paz.jpg",
+"date": "3 October 2025 (according to Exif data)",
+"what": "La Paz, Bolivia",
+"at": [
+"BO"
+]
+},
+"place-lk": {
+"f": "place-lk.webp",
+"title": "File:Colombo city skyline at night.png",
+"by": "Gihanud2001",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Colombo_city_skyline_at_night.png",
+"date": "2024-12-02",
+"what": "Colombo, Sri Lanka",
+"at": [
+"LK"
+]
+},
+"place-np": {
+"f": "place-np.webp",
+"title": "File:Basantapurpalace.JPG",
+"by": "Artha at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"lurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"src": "https://commons.wikimedia.org/wiki/File:Basantapurpalace.JPG",
+"date": "2 April 2006 (original upload date)",
+"what": "Kathmandu Durbar Square, Nepal",
+"at": [
+"NP"
+]
+},
+"place-md": {
+"f": "place-md.webp",
+"title": "File:Consiliul Municipal Chișinău (cropped).jpg",
+"by": "Rodion Gavriloi",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Consiliul_Municipal_Chi%C8%99in%C4%83u_(cropped).jpg",
+"date": "2022-09-04 13:29:43",
+"what": "The city hall in Chișinău, Moldova",
+"at": [
+"MD"
+]
+},
+"place-kg": {
+"f": "place-kg.webp",
+"title": "File:Bishkek P9170507 014 (40103613941).jpg",
+"by": "t_y_l",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bishkek_P9170507_014_(40103613941).jpg",
+"date": "2018-02-05 20:32",
+"what": "Ala-Too Square in Bishkek, Kyrgyzstan",
+"at": [
+"KG"
+]
+},
+"place-th": {
+"f": "place-th.webp",
+"title": "File:Bangkok - Rama VIII Bridge at sunrise Jan 2024.jpg",
+"by": "Dominic Nelson",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Bangkok_-_Rama_VIII_Bridge_at_sunrise_Jan_2024.jpg",
+"date": "2024-01-02 06:56:11",
+"what": "Bangkok, Thailand",
+"at": [
+"TH"
+]
+},
+"place-so": {
+"f": "place-so.webp",
+"title": "File:Lido beach from the sea in Mogadishu.jpg",
+"by": "AMISOM",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Lido_beach_from_the_sea_in_Mogadishu.jpg",
+"date": "2019-11-15 15:59",
+"what": "Mogadishu, Somalia",
+"at": [
+"SO"
+]
+},
+"place-jo": {
+"f": "place-jo.webp",
+"title": "File:View of the New Abdali from the northeast, Amman, 2024.jpg",
+"by": "Makeandtoss",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:View_of_the_New_Abdali_from_the_northeast,_Amman,_2024.jpg",
+"date": "2024-05-01",
+"what": "Amman, Jordan",
+"at": [
+"JO"
+]
+},
+"place-ge": {
+"f": "place-ge.webp",
+"title": "File:View of Tbilisi from Tabori Church 2023-10-08-2.jpg",
+"by": "Alexey Komarov",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg",
+"date": "Taken on 8 October 2023, 17:47:06",
+"what": "Tbilisi, Georgia",
+"at": [
+"GE"
+]
+},
+"place-am": {
+"f": "place-am.webp",
+"title": "File:Mount Ararat and the Yerevan skyline (June 2018).jpg",
+"by": "Սէրուժ Ուրիշեան (Serouj Ourishian)",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Mount_Ararat_and_the_Yerevan_skyline_(June_2018).jpg",
+"date": "2018-06-09",
+"what": "Yerevan and Mount Ararat, Armenia",
+"at": [
+"AM"
+]
+},
+"place-uz": {
+"f": "place-uz.webp",
+"title": "File:Amir Timur Museum, Taskhent (Темурийлар тарихи давлат музейи, Тошкент, Государственный музей истории Тимуридов).jpg",
+"by": "Petar Milošević",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Amir_Timur_Museum,_Taskhent_(%D0%A2%D0%B5%D0%BC%D1%83%D1%80%D0%B8%D0%B9%D0%BB%D0%B0%D1%80_%D1%82%D0%B0%D1%80%D0%B8%D1%85%D0%B8_%D0%B4%D0%B0%D0%B2%D0%BB%D0%B0%D1%82_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9%D0%B8,_%D0%A2%D0%BE%D1%88%D0%BA%D0%B5%D0%BD%D1%82,_%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8_%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D0%B8%D0%B4%D0%BE%D0%B2).jpg",
+"date": "2025-09-18 13:17:13",
+"what": "The Amir Timur Museum in Tashkent, Uzbekistan",
+"at": [
+"UZ"
+]
+},
+"wall-street": {
+"f": "wall-street.webp",
+"title": "File:New York Stock Exchange - panoramio (2).jpg",
+"by": "TomasEE",
+"lic": "CC BY 3.0",
+"lurl": "https://creativecommons.org/licenses/by/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_-_panoramio_(2).jpg",
+"date": "Taken on 13 March 2012",
+"what": "The New York Stock Exchange",
+"words": [
+"wall street",
+"stocks?\\b",
+"shares\\b"
+],
+"cat": [
+"corporate"
+]
+},
+"chip-plant": {
+"f": "chip-plant.webp",
+"title": "File:Aerial photograph of Globalfoundries Dresden.jpg",
+"by": "Fensterblick .",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Globalfoundries_Dresden.jpg",
+"date": "2011-07-26 08:54",
+"what": "A chip factory in Dresden, Germany",
+"words": [
+"chips?\\b",
+"chipmak",
+"semiconductor"
+]
+},
+"satellite": {
+"f": "satellite.webp",
+"title": "File:Two 3U CubeSats.jpg",
+"by": "NASA",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:Two_3U_CubeSats.jpg",
+"date": "2017-05-16 11:55:32",
+"what": "Small satellites in orbit",
+"words": [
+"satellite",
+"space(x| launch)",
+"rocket launch"
+]
+},
+"hormuz": {
+"f": "hormuz.webp",
+"title": "File:Strait of Hormuz and Musandam Peninsula (MODIS 2018-12-10).jpg",
+"by": "MODIS Land Rapid Response Team, NASA GSFC",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_and_Musandam_Peninsula_(MODIS_2018-12-10).jpg",
+"date": "Taken on 6 December 2018",
+"what": "The Strait of Hormuz from space",
+"words": [
+"hormuz"
+]
+},
+"red-sea": {
+"f": "red-sea.webp",
+"title": "File:Bab-el-Mandeb And Red Sea NASA photo.webp",
+"by": "NASA",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:Bab-el-Mandeb_And_Red_Sea_NASA_photo.webp",
+"date": "2003-06-25",
+"what": "The Bab-el-Mandeb strait and the Red Sea from space",
+"words": [
+"red sea",
+"bab[- ]el[- ]mandeb",
+"houthi"
+]
+},
+"lng": {
+"f": "lng.webp",
+"title": "File:Methanier aspher LNGRIVERS.jpg",
+"by": "Pline",
+"lic": "CC BY-SA 3.0",
+"lurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"src": "https://commons.wikimedia.org/wiki/File:Methanier_aspher_LNGRIVERS.jpg",
+"date": "27 June 2006 (original upload date)",
+"what": "A tanker for liquefied gas",
+"words": [
+"lng",
+"natural gas",
+"gas (price|supply|export)"
+]
+},
+"nuclear": {
+"f": "nuclear.webp",
+"title": "File:Centrale-nucléaire-de-saint-alban-1.jpg",
+"by": "Pilat.Oueb",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Centrale-nucl%C3%A9aire-de-saint-alban-1.jpg",
+"date": "2009-04-19",
+"what": "A nuclear power plant in France",
+"words": [
+"nuclear (power|plant|reactor)"
+]
+},
+"grid": {
+"f": "grid.webp",
+"title": "File:Melbourne Terminal Station.JPG",
+"by": "Allalone89",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:Melbourne_Terminal_Station.JPG",
+"date": "2010-04-08",
+"what": "An electrical substation",
+"words": [
+"blackout",
+"power (grid|cut|outage)",
+"electricity"
+],
+"cat": [
+"infrastructure_attack"
+]
+},
+"wheat": {
+"f": "wheat.webp",
+"title": "File:Vehnäpelto 6.jpg",
+"by": "kallerna",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Vehn%C3%A4pelto_6.jpg",
+"date": "2022-08-16 20:21",
+"what": "A wheat field",
+"words": [
+"wheat",
+"grain",
+"crop"
+]
+},
+"harvest": {
+"f": "harvest.webp",
+"title": "File:Corn combine harvest with grain cart-4.jpg",
+"by": "Wikideas1",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Corn_combine_harvest_with_grain_cart-4.jpg",
+"date": "2023-10-01 17:11:32",
+"what": "A corn harvest",
+"words": [
+"corn\\b",
+"soybean",
+"farm"
+]
+},
+"steel": {
+"f": "steel.webp",
+"title": "File:Hoogovens.JPG",
+"by": "Jesper Schoen",
+"lic": "CC BY 2.5",
+"lurl": "https://creativecommons.org/licenses/by/2.5",
+"src": "https://commons.wikimedia.org/wiki/File:Hoogovens.JPG",
+"date": "05-06-2007",
+"what": "A steel mill in the Netherlands",
+"words": [
+"steel",
+"alumini"
+]
+},
+"state-dept": {
+"f": "state-dept.webp",
+"title": "File:P1020386edit.JPG",
+"by": "Paco8191",
+"lic": "CC BY 3.0",
+"lurl": "https://creativecommons.org/licenses/by/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:P1020386edit.JPG",
+"date": "2008-04-14",
+"what": "The US State Department in Washington",
+"words": [
+"state department",
+"rubio"
+],
+"only": "US"
+},
+"pentagon": {
+"f": "pentagon.webp",
+"title": "File:The Pentagon, Headquarters of the US Department of Defense (cropped2).jpg",
+"by": "Touch Of Light",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:The_Pentagon,_Headquarters_of_the_US_Department_of_Defense_(cropped2).jpg",
+"date": "2018-09-07 06:14:48",
+"what": "The Pentagon near Washington",
+"words": [
+"pentagon"
+]
+},
+"hurricane": {
+"f": "hurricane.webp",
+"title": "File:Dramatic Views of Hurricane Florence from the International Space Station From 9 12 (42828603210) (cropped).jpg",
+"by": "NASA/Goddard Space Flight Center",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Dramatic_Views_of_Hurricane_Florence_from_the_International_Space_Station_From_9_12_(42828603210)_(cropped).jpg",
+"date": "Taken on 12 September 2018, 11:53",
+"what": "A hurricane from space",
+"words": [
+"hurricane",
+"typhoon",
+"cyclone",
+"tropical storm"
+]
+},
+"who": {
+"f": "who.webp",
+"title": "File:World Health Organization @ Pregny-Chambésy (50636746028).jpg",
+"by": "Guilhem Vellut from Annecy, France",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:World_Health_Organization_@_Pregny-Chamb%C3%A9sy_(50636746028).jpg",
+"date": "2020-10-18 15:49",
+"what": "The World Health Organization in Geneva",
+"words": [
+"world health",
+"pandemic"
+]
+},
+"pills": {
+"f": "pills.webp",
+"title": "File:FlattenedRoundPills.jpg",
+"by": "David Richfield",
+"lic": "CC BY-SA 3.0",
+"lurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"src": "https://commons.wikimedia.org/wiki/File:FlattenedRoundPills.jpg",
+"date": "2016-03-20",
+"what": "Tablets",
+"words": [
+"drug ?maker",
+"pharma",
+"medicines?\\b",
+"drug prices"
+]
+},
+"charging": {
+"f": "charging.webp",
+"title": "File:IBMTorontoSoftwareLabEVChargers4.jpg",
+"by": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:IBMTorontoSoftwareLabEVChargers4.jpg",
+"date": "2019-04-24 17:41:11",
+"what": "An electric car at a charging station",
+"words": [
+"electric (car|vehicle)",
+"evs?\\b"
+]
+},
+"microsoft": {
+"f": "microsoft.webp",
+"title": "File:Microsoft Redmond Campus redevelopment aerial view, Sept. 2021.jpg",
+"by": "Atomic Taco",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Microsoft_Redmond_Campus_redevelopment_aerial_view,_Sept._2021.jpg",
+"date": "2021-09-26",
+"what": "Microsoft's campus in Redmond, United States",
+"words": [
+"microsoft"
+]
+},
+"amazon": {
+"f": "amazon.webp",
+"title": "File:Amazon Spheres from 6th Avenue, April 2020.jpg",
+"by": "SounderBruce",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Amazon_Spheres_from_6th_Avenue,_April_2020.jpg",
+"date": "2020-04-09 13:35:06",
+"what": "The Amazon Spheres in Seattle, United States",
+"words": [
+"amazon\\b(?! (river|rain|basin|forest))"
+]
+},
+"intel": {
+"f": "intel.webp",
+"title": "File:Intel Headquarters in 2023.jpg",
+"by": "Coolcaesar",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Intel_Headquarters_in_2023.jpg",
+"date": "2023-07-02 10:21:43",
+"what": "Intel's headquarters in Santa Clara, United States",
+"words": [
+"intel\\b(?! (chief|agenc|offici|report|serv))"
+]
+},
+"oracle": {
+"f": "oracle.webp",
+"title": "File:Oracle Campus in Austin 2018.jpg",
+"by": "DronePhotographer",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Oracle_Campus_in_Austin_2018.jpg",
+"date": "2018-03-17 22:49:21",
+"what": "Oracle's campus in Austin, United States",
+"words": [
+"oracle"
+]
+},
+"samsung": {
+"f": "samsung.webp",
+"title": "File:Samsung headquarters.jpg",
+"by": "Oskar Alexanderson",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Samsung_headquarters.jpg",
+"date": "2009-06-22 20:00:12",
+"what": "Samsung's headquarters in Seoul, South Korea",
+"words": [
+"samsung"
+]
+},
+"tsmc": {
+"f": "tsmc.webp",
+"title": "File:TSMC Global R＆D Center at night.jpg",
+"by": "曾 成訓",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center_at_night.jpg",
+"date": "2023-08-14 19:03:00",
+"what": "TSMC in Hsinchu, Taiwan",
+"words": [
+"tsmc"
+]
+},
+"amd": {
+"f": "amd.webp",
+"title": "File:2485 Augustine Drive headquarters in Santa Clara, California.jpg",
+"by": "Coolcaesar",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:2485_Augustine_Drive_headquarters_in_Santa_Clara,_California.jpg",
+"date": "2020-06-21 11:40:48",
+"what": "AMD's headquarters in Santa Clara, United States",
+"words": [
+"amd\\b"
+]
+},
+"bytedance": {
+"f": "bytedance.webp",
+"title": "File:ByteDance 1733 Commercial Space (20240731145554).jpg",
+"by": "N509FZ",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:ByteDance_1733_Commercial_Space_(20240731145554).jpg",
+"date": "2024-07-31 14:55:54",
+"what": "ByteDance's offices in Beijing, China",
+"words": [
+"tiktok",
+"bytedance"
+]
+},
+"ibm": {
+"f": "ibm.webp",
+"title": "File:IBM CHQ - Oct 2014.jpg",
+"by": "Treesmittenex",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:IBM_CHQ_-_Oct_2014.jpg",
+"date": "2014-10",
+"what": "IBM's headquarters in Armonk, United States",
+"words": [
+"ibm\\b"
+]
+},
+"lockheed": {
+"f": "lockheed.webp",
+"title": "File:Lockheed Martin headquarters.jpg",
+"by": "Coolcaesar at en.wikipedia",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_headquarters.jpg",
+"date": "2008-08-22",
+"what": "Lockheed Martin's headquarters in Bethesda, United States",
+"words": [
+"lockheed"
+]
+},
+"boeing": {
+"f": "boeing.webp",
+"title": "File:Boeing Everett Plant.jpg",
+"by": "Maurice King",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Boeing_Everett_Plant.jpg",
+"date": "2008-03-09 19:37",
+"what": "Boeing's factory in Everett, United States",
+"words": [
+"boeing"
+]
+},
+"ford": {
+"f": "ford.webp",
+"title": "File:Ford World Headquarters under clouds, from parking lot.jpg",
+"by": "42-BRT",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Ford_World_Headquarters_under_clouds,_from_parking_lot.jpg",
+"date": "2025-11-29 08:15:54",
+"what": "Ford's headquarters in Dearborn, United States",
+"words": [
+"ford motor",
+"ford (to|says|recalls|cuts)"
+]
+},
+"place-il-2": {
+"f": "place-il-2.webp",
+"title": "File:Knesset front side - 2022.jpg",
+"by": "Clema12",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Knesset_front_side_-_2022.jpg",
+"date": "2022-07-03",
+"what": "The Knesset in Jerusalem, Israel",
+"at": [
+"IL"
+]
+},
+"ecb": {
+"f": "ecb.webp",
+"title": "File:Europäische Zentralbank Frankfurt.jpg",
+"by": "Thomas Wolf , www.foto-tw.de",
+"lic": "CC BY-SA 3.0 de",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Europ%C3%A4ische_Zentralbank_Frankfurt.jpg",
+"date": "2019-07-10",
+"what": "The European Central Bank in Frankfurt, Germany",
+"words": [
+"ecb\\b",
+"european central bank"
+]
+},
+"place-sa": {
+"f": "place-sa.webp",
+"title": "File:Riyadh Skyline.jpg",
+"by": "B.alotaby",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg",
+"date": "2018-02-08 18:01:55",
+"what": "Riyadh, Saudi Arabia",
+"at": [
+"SA"
 ]
 }
 }

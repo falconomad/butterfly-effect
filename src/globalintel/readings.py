@@ -34,6 +34,21 @@ KEPT = _c(r"extend\w*|extension|prolong\w*|renew(?:s|ed|al)?")
 VIOLENT = _c(r"coups?|state of emergency|martial law|riot\w*|clash\w*|kill\w*|dead|deadly|violen\w+"
              r"|burn\w*|torch\w*|loot\w*|curfew|general strike|nationwide|shut\w*|block\w*|storm\w*")
 
+# Said of a thing that did not come about, or that is another thing: a swap of prisoners ends no war.
+FAILED = _c(r"foil(?:s|ed)?|thwart(?:s|ed)?|avert(?:s|ed)?|prevent(?:s|ed)?")
+SWAP = _c(r"(?:prisoners?|detainees?|hostages?|spy|spies|pow)[\w\s-]{0,24}(?:swaps?|exchanges?d?)"
+          r"|(?:swaps?|exchanges?)[\w\s,]{0,20}(?:prisoners?|detainees?)")
+STILL_TALK = _c(r"votes? on|calls? for|called for|urges?|urged|to consider|considers?|weighs?")
+
+# People who are often abroad: "Indian seafarer killed in drone attack on vessel" is no attack on India.
+ABROAD = re.compile(r"\b([A-Z][a-z]+)\s+(?:seafarers?|sailors?|mariners?|crew(?:\s?m[ae]n|\s+members?)?"
+                    r"|tourists?|nationals|expatriates?|(?:UN |U\.N\. )?peacekeepers?|migrant workers?)\b")
+# Duties on what the US sells matter to those who sell there, not to those who make things there.
+ON_US_GOODS = _c(r"(?:tariffs?|duties|duty|lev(?:y|ies)|ban)\s+on\s+(?:all\s+|some\s+|most\s+)?"
+                 r"(?:US|U\.S\.|American)(?:\s+[a-z]+){0,2}\s*(?:goods|imports|exports|products)")
+# A measure on one kind of product reaches few of those who do business with the country.
+ONE_PRODUCT = _c(r"cars?|vehicles?|automakers?|carmakers?|trucks?|drones?|routers?|garlic|shrimp|toys?")
+
 WHY = {
     ("force", "attack"): "War or unrest where it does business",
     ("force", "clash"): "War or unrest where it does business",
@@ -176,6 +191,11 @@ class Stories:
         found = [(country, name, sure) for (country, name), sure in best.items()]
         return sorted((e for e in found if e[2] > LEAST), key=lambda e: (-e[2], e[0], e[1]))
 
+    @staticmethod
+    def _abroad(title: str, country: str) -> bool:
+        from .reader.words import country_name
+        return any(country_name(m[1]) == country for m in ABROAD.finditer(title))
+
     def _touch(self, effect: tuple[str, str, float], titles: list[str], own: str) -> dict | None:
         from .reader.effects import CARRIES, of_frame
         country, name, sure = effect
@@ -189,8 +209,16 @@ class Stories:
         if (empty and sum(bool(empty.search(t)) for t, _ in tell) >= part / 2) or (
                 kind == "unrest" and sum(bool(VIOLENT.search(t)) for t, _ in tell) < part / 2):
             return None
+        if name == "force" and sum(self._abroad(t, country) for t, _ in tell) > part / 2:
+            return None
+        void = {"truce": (SWAP, STILL_TALK), "force": (FAILED,), "trade_good": (STILL_TALK,),
+                "trade_bad": (STILL_TALK,)}.get(name, ())
+        if sum(any(v.search(t) for v in void) for t, _ in tell) > part / 2:
+            return None
         if name in ("trade_bad", "trade_good"):
-            size = LOCAL if sum(bool(FEW.search(t)) for t, _ in tell) >= part / 2 else 1.0
+            few = sum(bool(FEW.search(t) or kind != "export_control" and ONE_PRODUCT.search(t))
+                      for t, _ in tell)
+            size = LOCAL if few >= part / 2 else 1.0
         elif name == "truce" or sum(bool(WIDE.search(t)) for t, _ in tell) >= SAME * part:
             size = 1.0
         elif kind == "attack" and sum(bool(f.actor) and country not in f.actor for _, f in tell
@@ -202,7 +230,9 @@ class Stories:
         clear = {t: self.read[t][1].get((country, name), 0) for t, _ in tell}
         best = own if clear.get(own, 0) >= FULL else max(clear, key=lambda t: (clear[t], t))
         good = name in ("truce", "trade_good")
-        return {"country": country, "effect": name, "kind": kind, "state": state,
+        only = {"reaches": "sellers"} if name in ("trade_bad", "trade_good") and sum(
+            bool(ON_US_GOODS.search(t)) for t, _ in tell) > part / 2 else {}
+        return only | {"country": country, "effect": name, "kind": kind, "state": state,
                 "sign": 1 if good else -1, "sure": round(sure, 2), "part": grown(sure),
                 "size": size, "why": why, "headline": best,
                 "text_confirms": sum((country, name) in self.confirmed.get(t, ()) for t in clear)}

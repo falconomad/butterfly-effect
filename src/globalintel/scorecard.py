@@ -26,7 +26,7 @@ from . import geo, industry_paths, places
 from .health import DATA, stamp, utcnow
 from .readings import FEW, LOCAL, WIDE
 
-VERSION = "5"      # 5: a storyline counts once at each place. 4: sizes of wars from past trade
+VERSION = "6"      # 6: every confirmed event is read, no limit per subject. 5: a storyline counts once at each place. 4: sizes of wars from past trade
 TABLES = Path(__file__).resolve().parents[2] / "data"
 STAKE = 2.0        # percent of the reached business that news of full weight puts at stake: our guess
 # The size of an effect against STAKE, from US trade with the country after 47 wars and 14 earthquakes.
@@ -141,11 +141,13 @@ class Firm:
         sales, costs = books.get("revenue"), books.get("cost_of_sales")
         self.margin = min(1.0, max(0.05, 1 - costs / sales)) if sales and costs else MARGIN
         self.places: dict[str, tuple[float, str, bool]] = {}
+        self.sells: dict[str, tuple[float, str, bool]] = {}
         self.uses: dict[str, tuple[float, str, bool]] = {}
         self.makes: dict[str, tuple[float, str, bool]] = {}
         self.partners: list[tuple[str, str, float, bool]] = []
         for part in raw.get("sales_in") or []:
             self.keep(self.places, part["country"], part.get("share"), "it sells there", True)
+            self.keep(self.sells, part["country"], part.get("share"), "it sells there", True)
         for part in raw.get("assets_in") or []:
             self.keep(self.places, part["country"], part.get("share"), "it has assets there", True)
         plants = raw.get("plants_in") or []
@@ -252,7 +254,7 @@ def reading(event: dict, words: list[tuple[str, re.Pattern]]) -> list[tuple[str,
     Where the reader (readings.py) has read the story, it decides about places, and it must agree
     that something happened to the goods. The word rules are the fallback for stories without it."""
     if told := event.get("reading"):
-        found = [("place", t["country"], t["sign"] * t["size"] * t["part"]
+        found = [("market" if t.get("reaches") == "sellers" else "place", t["country"], t["sign"] * t["size"] * t["part"]
                   * MEASURED.get(t["kind"], 1.0), t["why"]) for t in told["touches"] if t["part"]]
         if told["loss"]:
             old = reading({k: v for k, v in event.items() if k != "reading"}, words)
@@ -295,6 +297,9 @@ def label(event: dict, points: list, words: list[tuple[str, re.Pattern]]) -> str
 
 
 def reached(firm: Firm, what: str, which: str, sign: float) -> tuple[float, float, str, bool] | None:
+    if what == "market" and which in firm.sells:  # only what it sells there
+        share, why, known = firm.sells[which]
+        return share, sign, why, known
     if what == "place" and which in firm.places:
         share, why, known = firm.places[which]
         return share, sign, why, known
@@ -497,7 +502,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
                 if pct < FLOOR:
                     continue
                 placed.add(raw["event_id"])
-                node = f"{'country' if what == 'place' else 'commodity'}:{which}"
+                node = f"{'country' if what in ('place', 'market') else 'commodity'}:{which}"
                 side = [pct / 3, pct, pct * 3]  # nobody knows this well: a wide range
                 none = [0.0] * 3
                 found[firm.ticker].append(driver(

@@ -168,8 +168,8 @@ All of it is in `events_auto.py`: word lists, counts and dates. Nothing is learn
 The starting values are our judgement. The six numbers are not added up for readers. The number of
 articles is in none of them. Independent publishers count only as confirmation, up to five.
 
-**Choice.** The page has a fixed number of places per category, 225 or so in all. Events that a person
-has edited can take up to half as many again in a category. An event needs three independent
+**Choice.** Every event with an English headline that is worth showing is kept, near 580 on 30 December 2026.
+Only events with a title of ours have a fixed number of places per category. An event needs three independent
 publishers, or two if established newsrooms carry it more than once, or an official source. Of two
 events that are much alike, one is shown and the other is named under `also`. The order for places
 uses significance, severity, credibility and novelty together, only inside a category.

@@ -1,0 +1,87 @@
+boe	Bank of England	GB	central_bank	https://www.bankofengland.co.uk/rss/news
+boe_pub	Bank of England publications	GB	central_bank	https://www.bankofengland.co.uk/rss/publications
+boj	Bank of Japan	JP	central_bank	https://www.boj.or.jp/en/rss/whatsnew.xml
+boc	Bank of Canada	CA	central_bank	https://www.bankofcanada.ca/content_type/press-releases/feed/
+rba	Reserve Bank of Australia	AU	central_bank	https://www.rba.gov.au/rss/rss-cb-media-releases.xml
+snb	Swiss National Bank	CH	central_bank	https://www.snb.ch/public/en/rss/pressrel
+riksbank	Sveriges Riksbank	SE	central_bank	https://www.riksbank.se/en-gb/rss/press-releases/
+norges	Norges Bank	NO	central_bank	https://www.norges-bank.no/en/rss-feeds/Press-releases/
+rbi	Reserve Bank of India	IN	central_bank	https://rbi.org.in/pressreleases_rss.xml
+rbnz	Reserve Bank of New Zealand	NZ	central_bank	https://www.rbnz.govt.nz/feeds/news
+bok	Bank of Korea	KR	central_bank	https://www.bok.or.kr/eng/bbs/E0000634/news.rss
+bis_int	Bank for International Settlements	INT	central_bank	https://www.bis.org/doclist/all_pressrels.rss
+bis_speech	BIS central bankers' speeches	INT	central_bank	https://www.bis.org/doclist/cbspeeches.rss
+fed_monetary	Federal Reserve monetary policy	US	central_bank	https://www.federalreserve.gov/feeds/press_monetary.xml
+bcb	Banco Central do Brasil	BR	central_bank	https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias
+imf	IMF	INT	institution	https://www.imf.org/en/News/RSS
+wto	WTO	INT	institution	https://www.wto.org/library/rss/latest_news_e.xml
+worldbank	World Bank	INT	institution	https://search.worldbank.org/api/v2/news?format=json&rows=5
+iaea	IAEA	INT	institution	https://www.iaea.org/feeds/topnews
+unctad	UNCTAD	INT	institution	https://unctad.org/rss.xml
+fao	FAO	INT	institution	https://www.fao.org/news/rss-feed/en/
+who	WHO	INT	institution	https://www.who.int/rss-feeds/news-english.xml
+oecd	OECD	INT	institution	https://www.oecd.org/newsroom/index.xml
+iea	IEA	INT	energy	https://www.iea.org/rss/news.xml
+opec	OPEC	INT	energy	https://www.opec.org/opec_web/en/pressreleases.rss
+eia_today	US EIA Today in Energy	US	energy	https://www.eia.gov/rss/todayinenergy.xml
+eia_press	US EIA press	US	energy	https://www.eia.gov/rss/press_rss.xml
+ferc	US FERC	US	energy	https://www.ferc.gov/rss.xml
+ustr	US Trade Representative	US	trade	https://ustr.gov/rss.xml
+us_state	US State Department	US	government	https://www.state.gov/rss-feed/press-releases/feed/
+us_treasury	US Treasury	US	government	https://home.treasury.gov/news/press-releases/feed
+us_commerce	US Commerce	US	trade	https://www.commerce.gov/feeds/news
+us_dod	US Defense	US	security	https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=20
+us_dod9	US Defense releases	US	security	https://www.war.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=9&Site=945&max=20
+cbp	US Customs	US	trade	https://www.cbp.gov/rss/trade
+ftc	US FTC	US	regulator	https://www.ftc.gov/feeds/press-release.xml
+doj	US Justice	US	regulator	https://www.justice.gov/news/rss?type=press_release&m=1
+fda	US FDA	US	regulator	https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml
+epa	US EPA	US	regulator	https://www.epa.gov/newsreleases/search/rss
+fcc	US FCC	US	regulator	https://www.fcc.gov/news-events/rss.xml
+faa	US FAA	US	regulator	https://www.faa.gov/newsroom/rss
+usda	US USDA	US	commodities	https://www.usda.gov/rss/latest-releases.xml
+nass	US USDA NASS	US	commodities	https://www.nass.usda.gov/rss/reports.xml
+bls	US BLS	US	statistics	https://www.bls.gov/feed/bls_latest.rss
+bea	US BEA	US	statistics	https://apps.bea.gov/rss/rss.xml
+census	US Census indicators	US	statistics	https://www.census.gov/economic-indicators/indicator.xml
+eurostat	Eurostat	EU	statistics	https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss
+ons	UK ONS	GB	statistics	https://www.ons.gov.uk/releasecalendar?rss
+statcan	Statistics Canada	CA	statistics	https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom
+eu_trade	EU DG Trade	EU	trade	https://policy.trade.ec.europa.eu/node/2/rss_en
+eeas	EU External Action	EU	government	https://www.eeas.europa.eu/rss_en
+canada_finance	Canada Finance	CA	government	https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentfinance&sort=publishedDate&orderBy=desc&pick=30&format=atom
+canada_trade	Canada Global Affairs	CA	government	https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofforeignaffairstradeanddevelopment&sort=publishedDate&orderBy=desc&pick=30&format=atom
+india_pib	India PIB	IN	government	https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3
+japan_meti	Japan METI	JP	trade	https://www.meti.go.jp/english/rss/index.xml
+japan_mofa	Japan MOFA	JP	government	https://www.mofa.go.jp/rss/index.rdf
+china_gov	China State Council	CN	government	https://english.www.gov.cn/rss.xml
+kremlin	Kremlin	RU	government	http://en.kremlin.ru/events/president/news/feed
+australia_trade	Australia trade minister	AU	trade	https://www.trademinister.gov.au/rss.xml
+taiwan	Taiwan MOFA	TW	government	https://en.mofa.gov.tw/OpenData.aspx?SN=C5B5C2F4B6E5E5E5
+germany_bmwk	Germany economy ministry	DE	government	https://www.bundeswirtschaftsministerium.de/SiteGlobals/BMWI/Functions/RSSFeed/DE/RSSNewsfeed/RSS-Feed-Pressemitteilungen.xml
+france_diplo	France foreign ministry	FR	government	https://www.diplomatie.gouv.fr/spip.php?page=backend&lang=en
+brazil_mdic	Brazil trade ministry	BR	trade	https://www.gov.br/mdic/pt-br/assuntos/noticias/RSS
+nato	NATO	INT	security	https://www.nato.int/cps/en/natohq/news.rss
+osce	OSCE	INT	security	https://www.osce.org/rss.xml
+gdacs	GDACS disasters	INT	disaster	https://www.gdacs.org/xml/rss.xml
+usgs	USGS quakes M5.5+	INT	disaster	https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.atom
+nhc	US hurricane centre	US	disaster	https://www.nhc.noaa.gov/index-at.xml
+jma_nws	US weather alerts	US	disaster	https://www.nhc.noaa.gov/index-ep.xml
+reliefweb	ReliefWeb updates	INT	disaster	https://reliefweb.int/updates/rss.xml
+reliefweb_dis	ReliefWeb disasters	INT	disaster	https://reliefweb.int/disasters/rss.xml
+panama	Panama Canal	PA	shipping	https://pancanal.com/en/feed/
+imo	IMO	INT	shipping	https://www.imo.org/en/MediaCentre/PressBriefings/Pages/RSS.aspx
+marad	US MARAD alerts	US	shipping	https://www.maritime.dot.gov/msci-alerts/rss.xml
+gao	US GAO reports	US	government	https://www.gao.gov/rss/reports.xml
+congress	Congress bills presented	US	legislation	https://www.congress.gov/rss/presented-to-president.xml
+cisa	US CISA alerts	US	security	https://www.cisa.gov/cybersecurity-advisories/all.xml
+nrc	US NRC	US	regulator	https://www.nrc.gov/public-involve/rss?feed=news
+fr_all	Federal Register significant	US	legislation	https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bsignificant%5D=1
+lme	Copper study group	INT	commodities	https://icsg.org/feed/
+usgs_min	USGS news	US	commodities	https://www.usgs.gov/news/all/feed
+esma	EU ESMA	EU	regulator	https://www.esma.europa.eu/rss.xml
+eba	EU EBA	EU	regulator	https://www.eba.europa.eu/rss.xml
+cma	UK CMA	GB	regulator	https://www.gov.uk/government/organisations/competition-and-markets-authority.atom
+uk_tra	UK Trade Remedies	GB	trade	https://www.gov.uk/government/organisations/trade-remedies-authority.atom
+uk_ecju	UK Export Control	GB	trade	https://www.gov.uk/government/organisations/export-control-organisation.atom
+uk_travel	UK travel advice	GB	security	https://www.gov.uk/foreign-travel-advice.atom

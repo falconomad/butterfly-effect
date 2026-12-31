@@ -562,6 +562,9 @@ def _pick_sources(event: Event, items: list[Item], chosen: Item, limit: int = 8)
 
 # ------------------------------------------------------------------------------------- choosing
 
+# Places for events without an English headline, whose title is ours and only names a subject. Events
+# with a headline have no limit since score version 6: a limit threw away 272 of 501 on one day, among
+# them attacks on tankers and power plants (docs/upgrade/BASELINE.md).
 PLACES = {"conflict": 28, "disaster": 10, "election": 8, "politics": 12, "diplomacy": 12,
           "macro_data": 12, "corporate": 6, "regulation": 10}  # all other categories: 16
 
@@ -651,7 +654,8 @@ def _rank(event: dict) -> float:
 
 
 def choose(events: list[dict], grouper: Grouper) -> list[dict]:
-    """A fixed number of places per category, so that a loud subject cannot push out the others.
+    """Every event that is worth showing, once. Only events that we had to name ourselves have a
+    fixed number of places per category.
 
     An event that is much like one already chosen gets no place. It is named in the chosen one
     under "also", so nothing disappears without a trace.
@@ -681,7 +685,9 @@ def choose(events: list[dict], grouper: Grouper) -> list[dict]:
     for event in single:
         # A read and edited event is not lost when an editor moves others into its category.
         places = PLACES.get(event["category"], 16) * (1.5 if "edited" in event else 1)
-        if used[event["category"]] < places:
+        if event["title_from"] != "data":
+            kept.append(event)
+        elif used[event["category"]] < places:
             used[event["category"]] += 1
             kept.append(event)
     for event in kept:

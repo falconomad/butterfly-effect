@@ -29,6 +29,10 @@ def places(stories, *titles):
     ("Brazil sends humanitarian mission to Paraguay as floods kill more than 25", {("PY", -1)}),
     ("U.S. and Vietnam Sign Trade Deal After Vietnam Approves New Trump Tower", {("VN", 1)}),
     # Nothing that lasts, or nothing that happened.
+    ("Convicted Russian Spy and Trinity Alum Released in Brazilian Prisoner Swap", set()),
+    ("Russia's FSB says terrorist attack against senior military officer foiled in Moscow, five detained", set()),
+    ("Argentina Votes on Budget and US Trade Deal", set()),
+    ("Indian seafarer killed in drone attack on vessel", set()),
     ("Zimbabwe weighs delay to lithium export ban", set()),
     ("Thousands rally against Israel's new government", set()),
     ("US and China agree to extend their trade truce for 6 months", set()),
@@ -113,3 +117,19 @@ def test_an_answer_that_is_known_is_not_asked_again():
     second.__dict__["meaning"], second.answers = model, dict(first.answers)
     second.learn(["U.S. launches military strike on Cuba"])
     assert model.asked == before and second.read == first.read
+
+
+def test_a_cut_of_duties_on_us_goods_reaches_only_those_who_sell_there(stories):
+    title = "India to cut tariffs on US industrial goods, 'including automobiles', says Trump"
+    for touch in stories.story([title])["touches"]:
+        assert (touch["country"], touch["reaches"]) == ("IN", "sellers")
+    maker = scorecard.Firm({"ticker": "A", "name": "A", "sector": "", "plants_in": ["IN"]}, [], {})
+    seller = scorecard.Firm({"ticker": "B", "name": "B", "sector": "",
+                             "sales_in": [{"country": "IN", "share": 0.1}]}, [], {})
+    assert scorecard.reached(maker, "market", "IN", 1) is None
+    assert scorecard.reached(seller, "market", "IN", 1)[0] == 0.1
+
+
+def test_a_ban_on_one_product_is_small(stories):
+    for touch in stories.story(["US Congress passes Chinese car ban until 2042"])["touches"]:
+        assert touch["size"] == 0.1

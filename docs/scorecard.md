@@ -130,9 +130,11 @@ Three days are few. The scores of rule 1 and rule 2 should not be compared with 
 
 ## Known weak spots
 
+What each version changed, with scores before and after: `docs/upgrade/METHOD_CHANGES.md`.
+
 - **Most scores are below 50.** Duties and dear oil cost nearly everyone something, and we know few gains. Compare companies with each other (`better_than_pct`), not only with 50.
 - **Small effects look large.** The scale is steep near zero: 0.1% of sales already moves the score by 13 points. Read `pct_sales` as well.
-- **Most news is not used.** About 200 of 230 events reach no company. Something important can be among them.
+- **Most news is not used.** About 550 of 584 events reach no company (version 6, 30 December 2026). Something important can be among them.
 - **Headlines are misread.** About one stated effect in four is wrong, and about four in ten are missed (`docs/reader.md`).
 - **The reach into a region is a rule of thumb.** Nobody measured how much a strike on Cuba takes from the Caribbean business of a cruise line.
 - **The same cause can count twice.** The oil price measure already holds the world price. A headline about less Russian oil adds to it.

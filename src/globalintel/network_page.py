@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import scorecard
+from . import page_files, scorecard
 from .events import SHOCKS
 from .health import DATA
 
@@ -33,7 +33,9 @@ def tight(body: object) -> str:
 
 def small(driver: dict) -> dict:
     return {"id": driver["event_id"], "t": driver["title"], "k": driver["kind"],
-            "up": driver["up"][1], "down": driver["down"][1], "path": driver["path"][1:],
+            "up": driver["up"][1], "down": driver["down"][1],
+            "r": [round(driver["up"][0] - driver["down"][2], 5), round(driver["up"][2] - driver["down"][0], 5)],
+            "path": driver["path"][1:],
             "why": driver["why"], "basis": driver["basis"], "sure": driver["confidence"],
             "part": driver["counted"]}
 
@@ -185,7 +187,10 @@ def build(data: Path, out: Path) -> dict:
         "stories": stories(lines, news, events, now),
         "countries": {c["iso2"]: c["name"] for c in about.get("countries", [])}}),
         encoding="utf-8")
-    for file in (HERE / "index.html", HERE / "sentiment.js", *sorted((HERE / "icons").iterdir())):
+    names = json.loads((HERE / "names.json").read_text(encoding="utf-8"))
+    page_files.write(data, out, cards, {row[0]: row[4] for row in rows}, names)
+    for file in (*sorted(HERE.glob("*.html")), *sorted(HERE.glob("*.js")), *sorted(HERE.glob("*.css")),
+                 *sorted((HERE / "icons").iterdir()), *sorted((HERE / "fonts").glob("*"))):
         shutil.copy(file, out / file.name)
     sentiment(out, data.parent / "sentiment")
     return {"companies": len(rows), "events": len(events),

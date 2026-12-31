@@ -115,6 +115,9 @@ def news(site: Path) -> dict | None:
             "kinds": e.get("publisher_kinds"), "dim": e.get("dimensions") or {},
             "lvl": e.get("evidence_level"),
             "to": e.get("impact_id"),
+            "stage": {k: e["stage"].get(k) for k in ("stage", "headline", "votes", "of")} if e.get("stage") else None,
+            "named": [{k: n.get(k) for k in ("ticker", "kind", "why", "amount_musd", "headline")}
+                      for n in e.get("named") or []],
             "read": [{k: t.get(k) for k in ("country", "sign", "why", "headline", "sure", "text_confirms")}
                      for t in reading.get("touches", [])[:6]],
             "src": [[s["publisher"], s["title"], s["url"], (s.get("published_at") or "")[:16],

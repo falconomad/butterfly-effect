@@ -21,7 +21,12 @@ State: 31 December 2026.
 | Old scores kept unchanged per day and version of the method (`archive.py`), in the API as history | done |
 | 32 more named suppliers and customers from annual reports (264 to 273 companies with one, `docs/graph.md`) | done |
 | Class of evidence and dates for each relation, what is known and unknown per company, the network of an earlier day (`known.py`, API `/network`) | done |
-| Replay on past events | open |
+| Replay on 68 past events, second list unseen (`study/replay`) | done |
+| Export limits reach the users of the good, a crash fixed, better stages (score version 8) | done |
+| Every mechanism with its state: counted, shown or missing (`docs/mechanisms.md`) | done |
+| Business that an event touches (`reach`), to rank events by economic weight | done |
+| Report with all 17 deliverables (`REPORT.md`) | done |
+| Sizes of rules for a whole industry, bank failures, damage inside the US, strikes | open |
 
 Decisions so far:
 

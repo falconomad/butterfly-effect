@@ -363,3 +363,35 @@ def test_every_way_of_working_has_a_timing_or_says_not_known():
     from globalintel import timing
     assert timing.of('import duty')['known_from'] == 'definition'
     assert timing.of('something new') == {'starts': 'not known', 'lasts': 'not known', 'known_from': 'judgement'}
+
+
+def test_an_attack_on_the_union_does_not_stop_the_scores():
+    touch = {"kind": "attack", "country": "EU", "part": 1.0, "sign": -1, "size": 0.3, "headline": "Attack on EU ships"}
+    event = {"reading": {"touches": [touch], "actor": [], "goods": [], "route": "", "site": ""}}
+    assert sc.regional(event, {"RCL"}) == ({}, [])
+
+
+def limits(*titles, countries=("CN",)):
+    told = {"touches": [], "loss": dict.fromkeys(("gallium_germanium", "vegetable_oils", "semiconductors", "crude_oil"), "t")}
+    sources = [{"language": "en", "title": t, "published_at": f"2026-12-0{n}"} for n, t in enumerate(titles, 1)]
+    event = {"category": "export_control", "countries": list(countries), "title": titles[0], "sources": sources,
+             "reading": told}
+    return [(what, which, sign < 0) for what, which, sign, _ in sc.reading(event, sc.goods_words())]
+
+
+def test_a_limit_on_exports_makes_a_good_scarce_for_its_users():
+    assert limits("China imposes export curbs on gallium and germanium") == [("goods", "gallium_germanium", True)]
+    assert limits("Indonesia bans palm oil exports", countries=("ID",)) == [("goods", "vegetable_oils", True)]
+    # What the US keeps at home is not scarce for US companies. A plan is not a limit.
+    assert limits("US announces new export controls on semiconductors for China", countries=("US", "CN")) == []
+    assert limits("China considers export curbs on gallium") == []
+
+
+def test_the_reach_of_an_event_counts_dollars_and_not_headlines():
+    class Firm:
+        def __init__(self, sales): self.sales = sales
+    big = {"event_id": "e1", "up": [0, 0, 0], "down": [0, 0.1, 0.3]}
+    small = {"event_id": "e2", "up": [0, 1.0, 3], "down": [0, 0, 0]}
+    got = sc.reach_of({"A": [big], "B": [small, big], "C": [big]}, {"A": Firm(5e11), "B": Firm(1e10), "C": Firm(None)})
+    assert got["e1"] == {"rank": 1, "companies": 3, "gain_musd": 0.0, "loss_musd": 510.0}
+    assert got["e2"] == {"rank": 2, "companies": 1, "gain_musd": 100.0, "loss_musd": 0.0}

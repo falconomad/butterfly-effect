@@ -1442,6 +1442,17 @@
       "title": "Organisations",
       "type": "array"
      },
+     "reach": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Reach"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Null: no rule leads from this event to a company. That is not a zero effect. News about a price or an interest rate counts through that price, so it has no reach of its own."
+     },
      "regions": {
       "items": {
        "$ref": "#/components/schemas/Region"
@@ -3648,6 +3659,38 @@
      "high"
     ],
     "title": "Range",
+    "type": "object"
+   },
+   "Reach": {
+    "additionalProperties": false,
+    "description": "How much business of the S&P 500 an event touches. Each event alone: do not add two events.",
+    "properties": {
+     "companies": {
+      "title": "Companies",
+      "type": "integer"
+     },
+     "gain_musd": {
+      "description": "Millions of dollars a year, central figure.",
+      "title": "Gain Musd",
+      "type": "number"
+     },
+     "loss_musd": {
+      "title": "Loss Musd",
+      "type": "number"
+     },
+     "rank": {
+      "description": "1 is the event with the largest gains and losses together.",
+      "title": "Rank",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "rank",
+     "companies",
+     "gain_musd",
+     "loss_musd"
+    ],
+    "title": "Reach",
     "type": "object"
    },
    "Region": {
@@ -8245,7 +8288,8 @@
        "enum": [
         "latest",
         "severity",
-        "economic_significance"
+        "economic_significance",
+        "reach"
        ],
        "title": "Sort",
        "type": "string"

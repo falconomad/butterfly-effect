@@ -1,0 +1,29 @@
+id,what,pages,events,in_news,shown,subject,countries,rank,stage_expected,stage,category,title
+usmca-signed,US signs the USMCA into law,2004,45,83,3,1,1,23,enacted in_force,enacted,trade_agreement,Trump signs new trade agreement with Mexico and Canada
+hong-kong,US sanctions officials of Hong Kong,1237,18,29,2,1,1,9,enacted in_force announced,,sanctions,US sanctions Hong Kong's Carrie Lam over protest crackdown
+tiktok-order,US orders a ban on dealings with TikTok and WeChat,1468,20,131,3,1,1,12,enacted in_force announced,,technology,Trump signs executive order that bans transactions with TikTok in 45 days
+infrastructure-act,US infrastructure act signed,1130,27,5,0,0,0,,enacted,,,
+nord-stream,Germany stops the approval of Nord Stream 2,2174,52,54,2,1,1,31,paused enacted announced in_force ended,,resource_disruption,German government halts approval for Nord Stream 2 gas pipeline
+rice-india,India bans exports of white rice,1586,36,31,1,1,1,9,announced enacted in_force,in_force,export_control,Centre bans export of non-basmati white rice to check price rise
+eu-ai-act,EU agrees on rules for artificial intelligence,1228,28,25,1,1,1,23,passed,,technology,AI: EU agrees landmark deal on regulation of artificial intelligence
+steel-50,US doubles duties on steel and aluminium,1747,46,110,1,1,1,9,enacted in_force announced,proposed,tariff,Trump signs order doubling steel and aluminum tariffs to 50%
+graphite,China requires permits for exports of graphite,1580,33,11,1,1,1,14,announced enacted in_force,in_force,export_control,China tightens export controls for some graphite
+outbound,US limits investment in Chinese technology,1766,33,27,1,1,1,14,enacted announced in_force,,technology,Biden signs order to curb U.S. investment in China tech companies
+carbon-border,EU proposes a carbon border levy and climate laws,1475,35,10,1,0,0,23,proposed,,diplomacy,U.S. and Russia climate envoys agree to work together
+biden-plan,Biden proposes an infrastructure plan,1099,27,9,1,1,1,21,proposed announced,announced,economic_policy,Infrastructure plan undoes Trump tax cuts
+gas-cap,European Commission proposes a cap on gas prices,1174,35,7,1,1,1,16,proposed,,resource_disruption,EU waters down Russian oil price cap
+package-12,EU proposes a twelfth package of sanctions,1818,47,39,1,1,1,14,proposed,in_force,sanctions,US Issues Sanctions to Limit Russian Influence in Balkans
+brics-threat,Trump threatens duties on BRICS countries,846,25,39,2,1,1,15,proposed announced,,tariff,"News on tariffs: Russia, Brazil, United States"
+day-one,Trump says he will put duties on Canada and Mexico,2311,37,269,2,1,1,11,proposed announced,announced,tariff,"Trump threatens to impose sweeping new tariffs on Mexico, Canada and China"
+pause-90,US pauses most duties for 90 days,2922,59,298,12,1,1,7,paused,enacted,tariff,Five Below (FIVE) Cancels Orders Amid US-China Trade War
+geneva,US and China cut duties for 90 days,2180,50,388,14,1,1,14,passed paused announced,paused,tariff,"After the U.S. and China pause tariffs, rare mineral exports are now in the spotlight for future trade deals"
+court,A US court strikes down duties,1853,41,202,4,1,1,17,ended paused,ended,tariff,"Court blocking Trump tariffs torpedoes his negotiating tactic, but it's 'hardly the end of this story'"
+uk-india,UK and India sign a trade deal,1806,47,92,5,1,1,27,enacted,enacted,trade_agreement,Britain and India sign free trade pact during Modi visit
+venezuela,US eases sanctions on Venezuela,1910,40,63,3,1,1,38,ended paused announced,,sanctions,US eases Venezuela oil sanctions after election deal
+turkey-israel,Turkey stops trade with Israel,1440,40,6,0,0,0,,paused in_force announced ended enacted,,,
+fed-cut,Federal Reserve cuts by 0.5 points,1909,32,186,1,1,1,18,,,central_bank,US Federal Reserve Cuts Interest Rate For First Time In Over 4 Years
+dam,Kakhovka dam destroyed,1962,48,143,2,1,1,3,,,infrastructure_attack,"Ukraine: Nova Kakhovka dam near Kherson is destroyed, flooding war zone"
+noto,Earthquake in Noto Japan,1550,34,229,1,1,1,1,,,disaster,Japan Earthquake Death Toll Rises to at Least 48
+niger,Coup in Niger,1796,37,123,4,1,1,1,,,politics,Niger's military announces a coup on national television
+iran-missiles,Iran fires missiles at Israel,2155,44,277,12,1,1,6,,,conflict,Netanyahu vows Israel will retaliate for Iran's missile attack
+opec-surprise,OPEC+ countries cut by surprise,1504,29,146,2,1,1,14,,,resource_disruption,OPEC+ announces surprise oil cuts; US calls move inadvisable

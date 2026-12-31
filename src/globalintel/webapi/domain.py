@@ -351,7 +351,7 @@ class Snapshot:
             countries=lands, regions=self.regions(lands), dimensions=m.Dimensions(),
             first_public=when(body.get("first")), latest_development=when(
                 latest or shock.get("as_of")), assessment_id=name, in_effect=raw == "in force",
-            actors=[], organisations=[], named_companies=[], location=None,
+            reach=self.reach(name), actors=[], organisations=[], named_companies=[], location=None,
             independent_sources=len({s.publisher for s in sources}), languages=["en"],
             related_event_ids=[], news_event_ids=[e["event_id"] for e in news],
             mechanisms=[MECHANISM.get(c, c) for c in channels],
@@ -394,7 +394,8 @@ class Snapshot:
             dimensions=m.Dimensions(**{k: size_.get(k) for k in m.Dimensions.model_fields}),
             first_public=when(raw.get("first_public")),
             latest_development=when(raw.get("latest_development")), assessment_id=own,
-            measure_stage=self.stage_of(raw.get("stage")), in_effect=None, actors=raw.get("actors") or [],
+            measure_stage=self.stage_of(raw.get("stage")), in_effect=None,
+            reach=self.reach(raw["event_id"]), actors=raw.get("actors") or [],
             organisations=raw.get("organisations") or [],
             named_companies=raw.get("companies") or [], location=raw.get("location"),
             independent_sources=raw.get("independent_sources"),
@@ -878,6 +879,10 @@ class Snapshot:
                 if other in lands and x.get("status") != "not named again"]
 
     # ------------------------------------------------------------ the scorecard
+
+    def reach(self, name: str) -> m.Reach | None:
+        found = self.files.get("scorecards", {}).get("reach", {}).get(name)
+        return m.Reach(**found) if found else None
 
     @cached_property
     def cards(self) -> dict[str, dict]:

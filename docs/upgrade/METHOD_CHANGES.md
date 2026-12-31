@@ -2,6 +2,31 @@
 
 Every change of `VERSION` in `scorecard.py` is listed here with what it did to the scores.
 
+## Version 8, 31 December 2026
+
+**What was wrong.** A replay of known events (`study/replay`) showed limits on exports that reached no company,
+such as Indonesia's ban on palm oil in 2022 and India's on wheat. The word rules did not know "export curbs",
+"prohibits" or "Centre bans". "Palm oil exports" also counted as crude oil. And one story about an attack on
+"EU" ships could stop the whole step, so that no scores were made.
+
+**What changed.** The formula did not.
+
+1. A limit on exports of a named good by another country hurts those who use the good and helps those who
+   make it, like any shortage, at the size of local news unless all exports are banned. What the US itself does not sell
+   abroad is left out: it is not scarce at home.
+2. For such limits a third of the headlines must name the good, not half.
+3. Palm, edible and other cooking oils are no crude oil.
+4. A place without a map entry is skipped.
+
+**Before and after, same data and moment (31 December, 01:00 UTC).** No score moved, because no such limit is in
+the news now. In the replay palm oil, wheat and rare earths now reach 9 or 10 companies each. Gallium still does not,
+since the headlines call it "chipmaking metals" in too many ways.
+
+**What stays uncertain.** The size: the general 2% for news. How much of a good a company needs is mostly not stated.
+
+Not part of the score: the stage of a measure is now also given in technology and energy news, and "announces tariffs"
+is read as announced. On events that were not used for the change: 13 of 22 right instead of 8.
+
 ## Version 7, 31 December 2026
 
 **What was wrong.** Two things.

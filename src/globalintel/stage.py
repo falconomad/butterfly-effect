@@ -12,6 +12,8 @@ from collections import Counter
 
 MEASURES = frozenset({"tariff", "sanctions", "export_control", "trade_agreement", "regulation",
                       "economic_policy"})
+# Subjects that are often no measure at all. There only headlines that name one are read.
+SOMETIMES = frozenset({"technology", "resource_disruption", "politics"})
 STAGES = {  # from the weakest to the strongest claim. The order settles a tie
     "proposed": "Somebody proposes, drafts, weighs or asks for it. Nothing is decided",
     "announced": "The side that decides says that it will do it",
@@ -45,6 +47,10 @@ WORDING = [  # the first that fits decides
         r"plans?(?: to)?|planning|promis(?:es|ed|ing)|pledges?|pledged|vows?|will|intends?|signals?"
         r"|set to|to (?:introduce|expand|impose|ban|raise|cut|lift|scrap|end|remove|restrict|launch"
         r"|adopt|sign|increase|slash|lower|hike|allow|offer|be signed)|announces? (?:new )?(?:ban|plan)"
+        r"|(?:announc(?:es?|ed|ing)|unveil(?:s|ed|ing)?|outlin(?:es?|ed)) (?:[\w$%.'\u2019-]+\s){0,5}?(?:tariffs?|duties|levies"
+        r"|restrictions?|controls?|sanctions?|curbs?|limits?|rules?|measures?|bans?|cap|(?:trade )?deal|pact)"
+        r"|(?:hik|rais|doubl|tripl)(?:es?|ed|ing) (?:[\w$%.'\u2019-]+\s){0,4}?(?:tariffs?|duties|levies)"
+        r"|to (?:set|double|triple) (?:[\w$%.'\u2019-]+\s){0,5}?(?:tariffs?|duties|levies|cap)"
         r"|framework|substantially conclude\w*|expected to|confirms? new")),
     ("paused", _c(r"suspends?|suspended|pauses?|paused|delays?|delayed|postpones?|postponed|puts? on hold"
                   r"|stays?|stayed|halts? (?:\w+\s){0,3}(?:order|rule|law)|temporary pause")),
@@ -70,6 +76,10 @@ FROM_LATER = _c(r"(?:from|starting|as of|until|by|in|on) (?:Jan\w*|Feb\w*|March|
                 r"|Sep\w*|Oct\w*|Nov\w*|Dec\w*|next (?:year|month)|20\d\d)")
 
 
+A_MEASURE = _c(r"bills?|acts?|laws?|legislation|bans?|banned|embargo\w*|caps?|tariffs?|duties|sanctions?|controls?"
+               r"|curbs?|restrictions?|restricts?|rules?|orders?|decrees?|regulations?")
+
+
 def of_title(title: str) -> str | None:
     """The stage that one English headline states, or None."""
     for stage, words in WORDING:
@@ -82,10 +92,22 @@ def of_title(title: str) -> str | None:
 
 def of_event(category: str, titles: list[str], title: str = "") -> dict | None:
     """titles: the English headlines, oldest first. title: the one the event is shown with."""
-    if category not in MEASURES or not titles:
+    if category in SOMETIMES:
+        about = [t for t in titles if A_MEASURE.search(t)]
+        if len(about) * 3 < len(titles):    # a story about a price or a product that only mentions one
+            return None
+        titles = about
+        title = title if A_MEASURE.search(title) else ""
+    elif category not in MEASURES:
         return None
-    recent = list(dict.fromkeys(titles))[-12:]      # a measure moves on, so old headlines fall away
+    if not titles:
+        return None
+    every = list(dict.fromkeys(titles))
+    recent = every[-12:]      # a measure moves on, so old headlines fall away
     said = [(t, stage) for t in recent if (stage := of_title(t))]
+    if len(said) * 3 < len(recent) and len(every) > 12:   # mostly reactions: look further back
+        said = [(t, stage) for t in every[-40:] if (stage := of_title(t))][-6:]
+        recent = recent[:9] if len(said) >= 3 else recent
     votes = Counter(stage for _, stage in said)
     if title and (own := of_title(title)):
         votes[own] += 1
@@ -94,5 +116,7 @@ def of_event(category: str, titles: list[str], title: str = "") -> dict | None:
         return None
     order = list(STAGES)
     stage = max(votes, key=lambda s: (votes[s], -order.index(s)))
+    if category in SOMETIMES and len({t for t, s in said if s == stage}) < 2:
+        return None     # one headline is often an opinion, or a firm that bans something in its own product
     return {"stage": stage, "says": STAGES[stage], "headline": next(t for t, s in reversed(said) if s == stage),
             "votes": votes[stage], "of": sum(votes.values())}

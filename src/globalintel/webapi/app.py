@@ -344,7 +344,7 @@ def create_app(data: Path, keys: Keys, audit: Audit | None = None,
         company: str | None = Query(None, pattern="^[A-Za-z][A-Za-z0-9.-]{0,9}$", description=(
             "Ticker that is named in the event or has a figure above the floor.")),
         has_figures: bool | None = None,
-        sort: Literal["latest", "severity", "economic_significance"] = "latest",
+        sort: Literal["latest", "severity", "economic_significance", "reach"] = "latest",
         limit: Limit = 50, cursor: Cursor = None,
     ) -> m.Many[m.EventSummary]:
         """World events from reports, and assessed measures with figures per company. A measure has
@@ -375,8 +375,9 @@ def create_app(data: Path, keys: Keys, audit: Audit | None = None,
 
         found = [e for e in snap.events.values() if passes(e)]
         found.sort(key=lambda e: e.event_id)
-        found.sort(key=lambda e: (e.latest_development or "") if sort == "latest" else (
-            getattr(e.dimensions, sort) or 0), reverse=True)
+        order = {"latest": lambda e: e.latest_development or "",
+                 "reach": lambda e: -e.reach.rank if e.reach else float("-inf")}
+        found.sort(key=order.get(sort, lambda e: getattr(e.dimensions, sort) or 0), reverse=True)
         return many(found, limit, cursor, snap, request, "events", "impacts", make=summary_of)
 
     def on_path(snap: Snapshot, e: m.EventDetail, words: str) -> bool:

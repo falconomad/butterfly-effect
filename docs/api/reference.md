@@ -143,7 +143,7 @@ Name: `list_events`. Permission: `events:read`.
 | `industry` | query | string or null | Part of the name of an industry on the event's path, or a whole sector name. (at most 80 characters) |
 | `company` | query | string or null | Ticker that is named in the event or has a figure above the floor. (form `^[A-Za-z][A-Za-z0-9.-]{0,9}$`) |
 | `has_figures` | query | boolean or null |  |
-| `sort` | query | one of `latest`, `severity`, `economic_significance` | default `latest` |
+| `sort` | query | one of `latest`, `severity`, `economic_significance`, `reach` | default `latest` |
 | `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
 | `limit` | query | integer | at least 1, at most 200, default `50` |
 | `cursor` | query | string or null | `page.next_cursor` of the page before. Keep all filters. (at most 300 characters) |
@@ -828,6 +828,7 @@ One of: `positive`, `negative`, `mixed`, `neutral`, `unknown`.
 | `named_companies` | list of string | Named in the reports. Not the affected ones. |
 | `news_event_ids` | list of string | News that belongs to this measure. |
 | `organisations` | list of string |  |
+| `reach` | [Reach](#reach) or null, has a default | Null: no rule leads from this event to a company. That is not a zero effect. News about a price or an interest rate counts through that price, so it has no reach of its own. |
 | `regions` | list of [Region](#region) |  |
 | `related_event_ids` | list of string |  |
 | `status` | [EventStatus](#eventstatus) |  |
@@ -1374,6 +1375,17 @@ Low, central and high case. The ends are assumptions, not an error margin.
 | `central` | number or null |  |
 | `high` | number or null |  |
 | `low` | number or null |  |
+
+### Reach
+
+How much business of the S&P 500 an event touches. Each event alone: do not add two events.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `companies` | integer |  |
+| `gain_musd` | number | Millions of dollars a year, central figure. |
+| `loss_musd` | number |  |
+| `rank` | integer | 1 is the event with the largest gains and losses together. |
 
 ### Region
 

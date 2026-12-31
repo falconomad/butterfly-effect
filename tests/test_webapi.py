@@ -626,3 +626,10 @@ def test_keys_on_the_command_line(tmp_path, capsys):
     assert run("revoke", key_id)[0] == 2  # it belongs to production, not to development
     assert run("revoke", key_id, "--environment", "production")[0] == 0
     assert run("rotate")[0] == 2
+
+
+def test_events_by_how_much_business_they_touch(shared):
+    rows = shared.data("/events", sort="reach")
+    assert len(rows) == len(shared.data("/events"))
+    one = shared.data(f"/events/{rows[0]['event_id']}")
+    assert one["reach"] is None or one["reach"]["rank"] == 1

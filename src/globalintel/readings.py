@@ -175,14 +175,18 @@ class Stories:
 
     def _loss(self, titles: list[str]) -> dict[str, str]:
         """Goods that an event of this story takes from the market or brings back, with the newest
-        headline that says so. At least half of the headlines must tell of it as done."""
+        headline that says so. At least half of the headlines must tell of it as done. A limit on exports
+        is often told without the name of the good ("two metals for chips"): there a third is enough."""
         said: dict[str, list[str]] = defaultdict(list)
+        limits = 0
         for title in titles:
             for f in self.read[title][0][:1]:
                 if f.kind in LACK and f.state in ("happened", "ongoing", "ended"):
+                    limits += f.kind == "export_control"
                     for goods in f.goods:
                         said[goods].append(title)
-        return {g: told[-1] for g, told in sorted(said.items()) if len(told) >= len(titles) / 2}
+        least = len(titles) * (SAME if limits > len(titles) / 2 else 1 / 2)
+        return {g: told[-1] for g, told in sorted(said.items()) if len(told) >= least}
 
     def _effects(self, titles: list[str]) -> list[tuple[str, str, float]]:
         parts = [titles, titles[len(titles) // 2:]] if len(titles) >= 6 else [titles]

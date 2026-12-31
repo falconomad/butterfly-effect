@@ -1,41 +1,41 @@
 id,what,pages,events,in_news,shown,subject,countries,rank,stage_expected,stage,category,title
-phase-one,US and China sign the phase one trade deal,2264,32,222,3,1,1,20,enacted announced in_force,enacted,trade_agreement,China trade deal won't be good for most Americans
-oil-price-war,Saudi Arabia starts an oil price war,1174,17,176,3,1,1,6,,,resource_disruption,U.S. cash crude prices plunge after Saudi-Russia supply war erupts
-fed-zero,Federal Reserve cuts to near zero,1969,22,103,2,1,1,2,,,central_bank,"Fed cuts interest rates to near zero, coordinates with other central banks to combat coronavirus"
-opec-cut-2020,OPEC+ agrees to cut 9.7 million barrels a day,1526,28,117,4,1,1,15,,,resource_disruption,"Oil prices soar after US, Saudi Arabia, Russia agree record output cut"
-huawei-chips,US tightens the rule on chips for Huawei,1285,27,18,2,1,1,9,,,sanctions,U.S. ramps up sanctions on Chinese tech giant Huawei
-beirut,Explosion in the port of Beirut,1550,22,75,2,1,1,1,,,infrastructure_attack,$3 billion hit on Lebanese economy from massive port explosion: Beirut governor
-ever-given,Container ship blocks the Suez Canal,1478,27,84,2,1,1,6,,,shipping,Egypt's Suez Canal blocked by large container ship
-colonial,Cyber attack stops the Colonial Pipeline,723,18,65,1,1,1,5,,,resource_disruption,Cyberattack forces major US fuel pipeline to shut down
-airbus-boeing,US and EU suspend duties over Airbus and Boeing,1497,33,12,3,1,1,24,,,trade_agreement,"News on tariffs: European Union, Italy, United States"
-boe-first,Bank of England raises its rate to 0.25%,1278,27,39,5,1,1,14,,,central_bank,Bank of England raises rate in attempt to control inflation
-invasion,Russia invades Ukraine,3122,74,675,32,1,1,1,,,conflict,Attacks across Ukraine as dozens die in Russian invasion
-swift,Allies remove Russian banks from SWIFT,1792,57,52,7,1,1,30,,,sanctions,"News on sanctions: Russia, Japan, European Union"
-us-oil-ban,US bans imports of Russian oil,2139,58,118,4,1,1,11,announced enacted in_force,,resource_disruption,"US, UK halt Russian oil imports over Ukraine invasion"
+phase-one,US and China sign the phase one trade deal,2264,35,222,3,1,1,22,enacted announced in_force,enacted,trade_agreement,US and China sign Phase One of trade deal
+oil-price-war,Saudi Arabia starts an oil price war,1174,21,176,3,1,1,7,,,resource_disruption,U.S. cash crude prices plunge after Saudi-Russia supply war erupts
+fed-zero,Federal Reserve cuts to near zero,1969,25,103,3,1,1,2,,,central_bank,"Fed cuts interest rates to near zero, coordinates with other central banks to combat coronavirus"
+opec-cut-2020,OPEC+ agrees to cut 9.7 million barrels a day,1526,30,117,4,1,1,14,,,resource_disruption,Aramco Cuts Oil Pricing to Asia Even After OPEC+ Output Deal
+huawei-chips,US tightens the rule on chips for Huawei,1285,27,18,2,1,1,7,,,sanctions,U.S. ramps up sanctions on Chinese tech giant Huawei
+beirut,Explosion in the port of Beirut,1550,21,75,2,1,1,1,,,infrastructure_attack,$3 billion hit on Lebanese economy from massive port explosion: Beirut governor
+ever-given,Container ship blocks the Suez Canal,1478,31,84,2,1,1,6,,,shipping,Egypt's Suez Canal blocked by large container ship
+colonial,Cyber attack stops the Colonial Pipeline,723,22,65,1,1,1,5,,,resource_disruption,US pipeline company halts operations after cyberattack
+airbus-boeing,US and EU suspend duties over Airbus and Boeing,1497,38,12,3,1,1,26,,,trade_agreement,"News on tariffs: European Union, Italy, United States"
+boe-first,Bank of England raises its rate to 0.25%,1278,30,39,6,1,1,15,,,central_bank,Bank of England hikes interest rates to combat surging inflation
+invasion,Russia invades Ukraine,3122,77,675,35,1,1,1,,,conflict,Attacks across Ukraine as dozens die in Russian invasion
+swift,Allies remove Russian banks from SWIFT,1792,60,52,7,1,1,31,,,sanctions,"News on sanctions: Russia, Japan, European Union"
+us-oil-ban,US bans imports of Russian oil,2139,62,118,4,1,1,9,announced enacted in_force,announced,tariff,Biden Announce U.S. Ban on Russian Oil Imports
 palm-oil,Indonesia bans exports of palm oil,1057,24,6,1,1,1,12,announced enacted in_force,in_force,export_control,Indonesia bans palm oil exports
-eu-oil-proposal,European Commission proposes a ban on Russian oil,1840,44,56,6,1,1,18,proposed,proposed,sanctions,"EU Proposes Ban on Russian Oil, Bank Sanctions"
-wheat-india,India bans exports of wheat,856,21,26,1,1,1,8,announced enacted in_force,in_force,export_control,India bans wheat exports
-fed-75,Federal Reserve raises by 0.75 points,1474,14,134,2,1,1,11,,,central_bank,Federal Reserve Raises Interest Rates
-ecb-50,ECB raises by 0.5 points,1269,37,27,1,1,1,25,,,central_bank,European Central Bank hikes benchmark interest rate for first time since 2011
-chips-act,CHIPS Act signed into law,1273,29,15,1,1,1,14,enacted in_force,,technology,Biden Signs Semiconductor Bill Boosting US Competitiveness
-opec-cut-2022,OPEC+ cuts 2 million barrels a day,1585,42,93,2,1,1,20,,,resource_disruption,"OPEC Cuts Oil Production in Boost for Russia, Rebuke to Biden"
-chip-rules,US limits chip exports to China,1002,20,10,1,1,1,6,announced enacted in_force,,export_control,China lashes out at latest U.S. export controls on chips
-price-cap,Price cap of $60 on Russian oil,576,12,33,1,1,1,5,announced enacted in_force passed,,resource_disruption,"Russia rejects oil price cap agreed by EU, G7"
-turkey-quake,Earthquake in Turkey and Syria,1623,24,489,6,1,1,1,,,disaster,"More than 2,300 dead after powerful earthquake hits Turkey and Syria"
-svb,Silicon Valley Bank fails,744,16,12,0,0,0,,,,,
-gallium,China limits exports of gallium and germanium,1435,32,24,1,1,1,4,announced enacted in_force,in_force,export_control,China imposes export curbs on chipmaking metals in tech war with the U.S
-grain-deal,Russia leaves the Black Sea grain deal,1859,45,27,1,1,1,9,,,resource_disruption,Russia withdraws from deal on Ukraine grain exports
-hamas,Hamas attacks Israel,1466,29,374,13,1,1,2,,,conflict,Hezbollah and Israel exchange fire as Israeli soldiers battle Hamas the day after a surprise attack
-red-sea,Shipping lines stop crossing the Red Sea,1207,27,64,3,1,1,6,,,shipping,British warship shoots down suspected attack drone in Red Sea
-boj,Bank of Japan ends negative rates,1648,43,38,1,1,1,24,,,central_bank,Bank of Japan ends negative interest rate policy
-baltimore,Ship destroys a bridge in Baltimore,1730,37,324,4,1,1,2,,,shipping,"Major bridge in Baltimore, US collapses after being struck by cargo ship"
-taiwan-quake,Earthquake in Taiwan,1820,34,194,1,1,1,1,,,disaster,Taiwan's strongest earthquake in 25 years kills nine; 50 missing
-ev-duties-us,US raises duties on Chinese electric cars,2027,55,97,1,1,1,20,announced enacted in_force,,tariff,US hiking tariffs on China imports
-crowdstrike,Faulty update stops computers worldwide,1410,27,355,10,1,1,13,,,technology,Check-in operations back to normal for most Changi Airport airlines hit by CrowdStrike outage
-ev-duties-eu,EU duties on Chinese electric cars,1856,40,15,4,1,1,14,announced enacted in_force,,tariff,"News on tariffs: China, Finland, European Union"
-duties-neighbours,US orders duties on Canada Mexico and China,1639,34,377,15,1,1,2,announced enacted in_force,proposed,tariff,Trump's trade war among allies triggers retaliation from Canada and Mexico
-china-rare-earths,China limits exports of rare earths,2654,48,4,0,0,0,,announced enacted in_force,,,
-reciprocal,US announces duties on nearly all countries,4026,75,1246,50,1,1,5,announced enacted in_force,,tariff,"Trump imposes sweeping tariffs, sparking global trade wars"
-israel-iran,Israel strikes Iran,1852,43,342,17,1,1,4,,,conflict,"Iran calls Israel's attack on its nuclear, military facilities a 'declaration of war'"
+eu-oil-proposal,European Commission proposes a ban on Russian oil,1840,50,56,7,1,1,22,proposed,proposed,sanctions,EU Commission president calls on Russian oil ban as part of new sanctions
+wheat-india,India bans exports of wheat,856,24,26,2,1,1,10,announced enacted in_force,in_force,export_control,Ukraine: India bans exports of wheat
+fed-75,Federal Reserve raises by 0.75 points,1474,14,134,2,1,1,10,,,central_bank,Federal Reserve attacks inflation with its largest rate hike since 1994
+ecb-50,ECB raises by 0.5 points,1269,39,27,1,1,1,25,,,central_bank,European Central Bank hikes benchmark interest rate for first time since 2011
+chips-act,CHIPS Act signed into law,1273,30,15,1,1,1,14,enacted in_force,enacted,technology,Biden Signs Semiconductor Bill Boosting US Competitiveness
+opec-cut-2022,OPEC+ cuts 2 million barrels a day,1585,42,93,3,1,1,16,,,resource_disruption,Canada's Trade Surplus Falls to 2022-Low on Oil Price Drop
+chip-rules,US limits chip exports to China,1002,21,10,1,1,1,7,announced enacted in_force,,export_control,China lashes out at latest U.S. export controls on chips
+price-cap,Price cap of $60 on Russian oil,576,12,33,1,1,1,5,announced enacted in_force passed,announced,resource_disruption,"Russia rejects oil price cap agreed by EU, G7"
+turkey-quake,Earthquake in Turkey and Syria,1623,26,489,5,1,1,1,,,disaster,"Powerful Quake Rocks Türkiye and Syria, Kills More than 2,300"
+svb,Silicon Valley Bank fails,744,19,12,0,0,0,,,,,
+gallium,China limits exports of gallium and germanium,1435,33,24,1,1,1,4,announced enacted in_force,in_force,export_control,China imposes export curbs on chipmaking metals in tech war with the U.S
+grain-deal,Russia leaves the Black Sea grain deal,1859,46,27,1,1,1,9,,,resource_disruption,Russia withdraws from deal on Ukraine grain exports
+hamas,Hamas attacks Israel,1466,31,374,15,1,1,2,,,conflict,Hezbollah and Israel exchange fire as Israeli soldiers battle Hamas the day after a surprise attack
+red-sea,Shipping lines stop crossing the Red Sea,1207,31,64,3,1,1,8,,,shipping,British warship shoots down suspected attack drone in Red Sea
+boj,Bank of Japan ends negative rates,1648,47,38,1,1,1,27,,,central_bank,Bank of Japan Ends Negative Interest Rates
+baltimore,Ship destroys a bridge in Baltimore,1730,42,324,4,1,1,2,,,shipping,Francis Scott Key Bridge collapses after being hit by cargo ship
+taiwan-quake,Earthquake in Taiwan,1820,36,194,1,1,1,1,,,disaster,Taiwan's strongest earthquake in 25 years kills nine; 50 missing
+ev-duties-us,US raises duties on Chinese electric cars,2027,60,97,1,1,1,22,announced enacted in_force,announced,tariff,Biden sharply hikes US tariffs on Chinese EVs and chips
+crowdstrike,Faulty update stops computers worldwide,1410,28,355,12,1,1,13,,,technology,"CrowdStrike-Microsoft outage: Airline systems across Indian airports working normally, says govt"
+ev-duties-eu,EU duties on Chinese electric cars,1856,42,15,4,1,1,15,announced enacted in_force,,tariff,"News on tariffs: China, Finland, European Union"
+duties-neighbours,US orders duties on Canada Mexico and China,1639,34,377,13,1,1,1,announced enacted in_force,proposed,tariff,Donald Trump's new trade war on China is also an opioid war
+china-rare-earths,China limits exports of rare earths,2654,47,4,1,1,1,35,announced enacted in_force,passed,export_control,China hits back at US tariffs with export controls on key rare earths
+reciprocal,US announces duties on nearly all countries,4026,81,1246,55,1,1,5,announced enacted in_force,announced,tariff,"Trump imposes sweeping tariffs, sparking global trade wars"
+israel-iran,Israel strikes Iran,1852,44,342,16,1,1,4,,,conflict,"Iran calls Israel's attack on its nuclear, military facilities a 'declaration of war'"
 us-iran,US strikes nuclear sites in Iran,0,0,0,0,0,0,,,,,
-us-eu-deal,US and EU agree on a trade deal,1839,42,139,11,1,1,23,announced,,trade_agreement,EU and US agree to trade deal with 15% tariffs for European exports
+us-eu-deal,US and EU agree on a trade deal,1839,41,139,10,1,1,24,announced,announced,trade_agreement,Trump announces US and EU reached framework for a trade deal

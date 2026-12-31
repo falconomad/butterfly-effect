@@ -246,10 +246,22 @@ class MeasureStage(Shape):
     votes_of: int = Field(description="Headlines that state any stage.")
 
 
+class Reach(Shape):
+    """How much business of the S&P 500 an event touches. Each event alone: do not add two events."""
+
+    rank: int = Field(description="1 is the event with the largest gains and losses together.")
+    companies: int
+    gain_musd: float = Field(description="Millions of dollars a year, central figure.")
+    loss_musd: float
+
+
 class EventDetail(EventSummary):
     measure_stage: MeasureStage | None = Field(
         default=None, description="Only for news on trade, sanctions and rules. Null: no wording"
         " states a stage. About 7 in 10 were right in a test of 100 events. No score uses it.")
+    reach: Reach | None = Field(default=None, description=(
+        "Null: no rule leads from this event to a company. That is not a zero effect. News about a"
+        " price or an interest rate counts through that price, so it has no reach of its own."))
     actors: list[str]
     organisations: list[str]
     named_companies: list[str] = Field(description="Named in the reports. Not the affected ones.")

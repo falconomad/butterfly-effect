@@ -26,7 +26,7 @@ from . import chains as chain_rules
 from .health import DATA, stamp, utcnow
 from .readings import FEW, LOCAL, WIDE
 
-VERSION = "7"      # 7: technology is a subject; fines with a stated amount; sizes of coups, embargoes and trade deals from past trade. 6: every confirmed event is read. 5: a storyline counts once at each place. 4: sizes of wars from past trade
+VERSION = "8"      # 8: a limit on exports of a good reaches its users and makers. 7: technology is a subject; fines with a stated amount; sizes of coups, embargoes and trade deals from past trade. 6: every confirmed event is read. 5: a storyline counts once at each place. 4: sizes of wars from past trade
 TABLES = Path(__file__).resolve().parents[2] / "data"
 STAKE = 2.0        # percent of the reached business that news of full weight puts at stake: our guess
 # The size of an effect against STAKE, from US trade with the country after 47 wars, 14 earthquakes,
@@ -80,7 +80,7 @@ PEACE = _c(r"cease-?fires?|truce|peace (?:deal|agreement|accord)")
 LOST = _c(r"halt(?:s|ed)?|shut(?:s|down)?|clos(?:es?|ed|ure)|suspend(?:s|ed)?|attack(?:s|ed)?|strikes?"
           r"|struck|hits?|bans?|banned|restrict(?:s|ed|ions?)|block(?:s|ed|ade)|shortages?"
           r"|collapse[sd]?|outages?|blackouts?|damage[sd]?|disrupt\w*|cuts? off|seiz\w+|sinks?"
-          r"|falls? to|spill|ablaze")
+          r"|prohibits?|falls? to|spill|ablaze|(?:curb|limit)s? (?:on )?exports?|export (?:bans?|curbs?|controls?|restrictions?|limits?)")
 BACK = _c(r"reopen(?:s|ed)?|re-opens?|resum\w+|restor\w+|restarts?|lifts? (?:ban|curbs?|limits?)")
 # Not certain, only words, about the past, or the opposite of the act.
 NOT_SO = _c(r"to (?:sign|impose|ban|raise|hike|agree|begin|start|close|halt)|could|may|might|would|if|should|wants?|warn(?:s|ed)?|threat\w*|consider\w*|seek\w*|asks?"
@@ -233,7 +233,9 @@ def meaning(event: dict, goods: list[str]) -> list[tuple[str, str, float, str]]:
         out += [("place", c, -wide, AT_PLACE[kind]) for c in lands[:1] if c != "US"]
     elif kind in WITH_US and partners and PLACED.search(title):
         out += [("place", c, -trade, WITH_US[kind]) for c in abroad]
-    if kind in SHORT and goods and "price" not in title.lower():
+    # What the US does not sell abroad is not scarce for companies in the US.
+    kept_home = kind == "export_control" and (named or event["countries"] or ["US"])[0] == "US"
+    if kind in SHORT and goods and not kept_home and "price" not in title.lower():
         if BACK.search(title):
             out += [("goods", g, wide, "Supply comes back") for g in goods]
         elif LOST.search(title):
@@ -329,6 +331,8 @@ def regional(event: dict, tickers: set[str]) -> tuple[dict, list[dict]]:
     for touch in told["touches"]:
         kind, where = touch["kind"], touch["country"]
         if not touch["part"] or touch["sign"] > 0:
+            continue
+        if where not in geo.countries():    # "EU" is named like a country, but has no place on the map
             continue
         reach = {n.what: n for n in geo.near(where, kind if kind in ("attack", "disaster") else "attack")
                  if n.kind == "region"}
@@ -596,6 +600,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
                     "Second step, share assumed", group="chain", sure="low") | {"counted": 1.0}
         found[firm.ticker] += best.values()
 
+    reach = reach_of(found, firms)
     steps = chain_rules.active(chain_file, news_file, read(site / "relations.json")
                                ) if chain_file and news else []
     history_path = data / "score_history.json"
@@ -623,10 +628,28 @@ def build(data: Path, now: datetime | None = None) -> dict:
                "companies": len(cards), "with_score": len(known), "measures_counted": sum(
                    e["status"] == "In force" for e in listed), "news_read": len(news),
                "news_that_reach_a_company": len(placed), "news_without_a_rule": len(unclear)},
-           "cards": cards}
+           "reach": reach, "cards": cards}
     write(site / "scorecards.json", out)
     archive.keep(data, out)
     return out
+
+
+def reach_of(found: dict[str, list[dict]], firms: dict[str, Firm]) -> dict[str, dict]:
+    """How much business one event touches: companies, and dollars a year by our central figure.
+
+    Each event alone, before events that overlap are reduced. So the figures of two events must not be
+    added. It ranks events by economic weight, where the number of reports would rank them by noise."""
+    out: dict[str, dict] = {}
+    for ticker, drivers in found.items():
+        sales = firms[ticker].sales or 0
+        for d in drivers:
+            row = out.setdefault(d["event_id"], {"companies": set(), "gain_musd": 0.0, "loss_musd": 0.0})
+            row["companies"].add(ticker)
+            row["gain_musd"] += d["up"][1] * sales / 1e8    # a percentage of sales, in millions
+            row["loss_musd"] += d["down"][1] * sales / 1e8
+    ranked = sorted(out.items(), key=lambda kv: (-kv[1]["gain_musd"] - kv[1]["loss_musd"], kv[0]))
+    return {name: {"rank": n, "companies": len(row["companies"]), "gain_musd": round(row["gain_musd"], 1),
+                   "loss_musd": round(row["loss_musd"], 1)} for n, (name, row) in enumerate(ranked, 1)}
 
 
 def one_each(touches: list[dict]) -> list[dict]:

@@ -282,8 +282,16 @@ class MeasureStage(Model):
     votes_of: int
 
 
+class Reach(Model):
+    rank: int
+    companies: int
+    gain_musd: float
+    loss_musd: float
+
+
 class EventDetail(EventSummary):
     measure_stage: MeasureStage | None = None
+    reach: Reach | None = None
     actors: list[str]
     organisations: list[str]
     named_companies: list[str]

@@ -282,7 +282,17 @@ def test_the_network_page_holds_what_the_scorecards_say(tmp_path):
         assert told["why"] is None if told["n"] else told["why"]
         assert told["n"] == len({t for i in told["effect"] for t, _ in start["events"][i]["hit"]})
     page = (out / "index.html").read_text()
-    assert "innerHTML" not in page and "Not a probability" in page
+    code = {f.name: f.read_text() for f in out.glob("*.js")}
+    assert not [n for n, c in code.items() for bad in ("innerHTML", "insertAdjacentHTML", "document.write", "eval(")
+                if bad in c + page]
+    assert "It is not a probability, a price forecast, a recommendation" in code["app.js"]
+    for name, text in code.items():     # every module that is asked for is there
+        for wanted in re.findall(r"""(?:from|import) ?\(?["`]\./([\w.]+)["`]""", text):
+            assert (out / wanted).is_file(), (name, wanted)
+    for wanted in re.findall(r"""view\("(\w+)", "(\w+)"\)""", code["app.js"]):
+        assert re.search(rf"export (?:async )?function {wanted[1]}\b", code[f"{wanted[0]}.js"]), wanted
+    for wanted in re.findall(r"url\(([\w.-]+)\)", (out / "app.css").read_text()):
+        assert (out / wanted).is_file(), wanted
     named = set(re.findall(r'<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"', page))
     named |= {i["src"] for i in json.loads((out / "site.webmanifest").read_text())["icons"]}
     assert len(named) == 7 and all((out / name).is_file() for name in named)

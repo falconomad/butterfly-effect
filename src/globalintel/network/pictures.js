@@ -17,7 +17,8 @@ export function assign(stories, all) {
   return to;
 }
 export async function pictures() { try { const r = await fetch("pictures/list.json"); if (r.ok) lib = Object.fromEntries(Object.entries(await r.json()).filter(([, p]) => REAL.test(p.f) && p.by && p.lic)); } catch (e) { console.warn(e); } }
-export const give = () => { mine = assign(S.items.filter(i => i.type === "story" && i.dev), lib); };
+/* A fault here must never keep the page from opening */
+export const give = () => { try { mine = assign(S.items.filter(i => i.type === "story" && i.dev), lib); } catch (e) { console.warn(e); lib = {}; } };
 const of = i => lib[mine[i.id] || (i.type === "story" && fits(i)[0]?.[0])];
 
 const img = (p, size, set) => { const e = x("img", { src: `pictures/${size}/${p.f}`, alt: "", decoding: "async", ...set }); return e; };

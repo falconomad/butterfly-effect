@@ -153,7 +153,7 @@ def firms(site: Path, history: dict, parts: dict[str, int]) -> dict[int, dict] |
             "sales": [[s["country"], s["share"], s.get("as_of")] for s in c.get("sales_in") or []],
             "assets": [[s["country"], s["share"], s.get("as_of")] for s in c.get("assets_in") or []],
             "revenue": money.get("revenue"), "revenue_as_of": money.get("as_of"),
-            "missing": c.get("missing") or [], "links": own[t], "named_by": named[t],
+            "missing": c.get("missing") or [], "known": c.get("known"), "links": own[t], "named_by": named[t],
             "history": [[d, history[d][t]] for d in days if history[d].get(t) is not None]}
     return out
 

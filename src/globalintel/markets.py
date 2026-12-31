@@ -14,6 +14,7 @@ import io
 import json
 import os
 import re
+import time
 import zipfile
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
@@ -255,12 +256,16 @@ def fetch_portwatch(client: Client, first: bool):
     start = "2019-01-01" if first else (date.today() - timedelta(120)).isoformat()
     names = ",".join(f"'{k}'" for k in STRAITS)
     wanted = {s.key: s.id for s in of("portwatch")}
-    offset = 0
+    offset, waits = 0, 0
     while True:
         body = client.get(PORTWATCH, params={
             "where": f"date >= DATE '{start}' AND portid IN ({names})",
             "outFields": "date,portid,n_total,n_tanker", "orderByFields": "date,portid",
             "resultOffset": offset, "resultRecordCount": 1000, "f": "json"}).json()
+        if (body.get("error") or {}).get("code") == 429 and waits < 3:
+            waits += 1    # all users share one limit a minute, and the answer asks to wait 60 seconds
+            time.sleep(65)
+            continue
         if "features" not in body:
             raise ValueError(f"PortWatch: {body.get('error')}")
         for feature in body["features"]:

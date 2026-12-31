@@ -89,3 +89,13 @@ def test_one_broken_source_does_not_stop_the_others(tmp_path, monkeypatch):
     m.site(tmp_path, today=date(2027, 2, 1))
     out = json.loads((tmp_path / "site/series.json").read_text())
     assert out["series"][0]["stale"] is True and out["missing"][0]["series_id"] == "us_cpi"
+
+
+def test_portwatch_waits_when_it_is_asked_to(monkeypatch):
+    waited, answers = [], [{"error": {"code": 429}}, {"features": []}]
+    monkeypatch.setattr(m.time, "sleep", waited.append)
+
+    class Client:
+        def get(self, *_, **__):
+            return type("Answer", (), {"json": lambda self: answers.pop(0)})()
+    assert list(m.fetch_portwatch(Client(), first=False)) == [] and waited == [65]

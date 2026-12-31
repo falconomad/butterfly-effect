@@ -54,3 +54,12 @@ def test_the_page_takes_the_newer_state_of_a_source(tmp_path):
     made = page_files.about(tmp_path)
     assert made["at"] == new
     assert made["sources"] == [["Fed", "ok", new, 36, 5], ["Prices", "ok", old, 36, 2]]
+
+
+def test_a_failing_source_of_the_daily_run_is_an_alarm(tmp_path):
+    old, new = "2026-12-28T12:00:00+00:00", "2026-12-31T12:00:00+00:00"
+    (tmp_path / "about_daily.json").write_text(json.dumps({"at": old, "documents": {}, "sources": [
+        ["Markets: bls", "failing", old, 36, None], ["Markets: eia", "ok", old, 36, None]]}))
+    (tmp_path / "freshness.json").write_text(json.dumps({
+        "generated_at": new, "alarms": ["x"], "steps": [], "reports": [], "sources": []}))
+    assert page_files.about(tmp_path)["alarms"] == ["x", "Markets: bls: failing, last success 2026-12-28"]

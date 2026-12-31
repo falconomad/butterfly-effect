@@ -237,7 +237,12 @@ def about(site: Path) -> dict | None:
         held |= {"at": max(held["at"], now["generated_at"]),
                  "sources": [newer.pop(s[0]) if s[0] in newer and newer[s[0]][2] >= (s[2] or "") else s
                              for s in held["sources"]] + list(newer.values()),
-                 "alarms": now["alarms"], "steps": now["steps"], "reports": now["reports"]}
+                 "steps": now["steps"], "reports": now["reports"]}
+        # what only the daily run reads, such as prices, is not in freshness.json
+        read_now = {s["name"] for s in now["sources"]}
+        held["alarms"] = now["alarms"] + [
+            f"{name}: failing, last success {(last or 'never')[:10]}"
+            for name, status, last, *_ in held["sources"] if status == "failing" and name not in read_now]
     return held
 
 

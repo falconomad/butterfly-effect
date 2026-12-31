@@ -83,7 +83,7 @@ Every change of the method with scores before and after: `METHOD_CHANGES.md`. Th
 
 ## Tests
 
-1,027 tests of the engine, 334 of the Python client and 52 of the Kaibo adapter pass. Kaibo itself was not touched.
+1,029 tests of the engine, 334 of the Python client and 52 of the Kaibo adapter pass. Kaibo itself was not touched.
 
 ## Limits that remain
 
@@ -94,6 +94,9 @@ Every change of the method with scores before and after: `METHOD_CHANGES.md`. Th
 3. Suppliers: companies must name a customer only above 10% of sales. Free sources do not close this gap.
 4. No own rule for bank failures, credit, strikes, migration, rules for a whole industry, or damage inside the US.
 5. The labels behind the tests come from one reader. A second person should check at least the stage and the replay.
+
+6. US jobs and prices from the Bureau of Labor Statistics have not come through since 28 December. The free limit of 25
+   requests a day is shared by all users of an address. The page now names each failing source as an alarm.
 
 ## What next, in this order
 

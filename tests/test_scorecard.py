@@ -358,3 +358,8 @@ def test_the_parts_of_a_card_add_up_to_its_totals():
     assert [p["reach"] for p in parts].count("indirect") == 1
     assert sc.sure_of(drivers, {"papers"}) == {"event_documented": 0.7, "size_from_own_figures": 0.6}
     assert sc.sure_of([], set()) is None
+
+def test_every_way_of_working_has_a_timing_or_says_not_known():
+    from globalintel import timing
+    assert timing.of('import duty')['known_from'] == 'definition'
+    assert timing.of('something new') == {'starts': 'not known', 'lasts': 'not known', 'known_from': 'judgement'}

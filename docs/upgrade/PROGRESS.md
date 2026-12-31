@@ -17,7 +17,7 @@ State: 31 December 2026.
 | Each score split into its parts (`made_of`) and what it rests on (`rests_on`) | done |
 | Technology as a subject, news on one named company (score version 7) | done |
 | Sizes of news effects from data instead of a guess | coups, embargoes, trade agreements done; unrest, closed routes open |
-| Time horizon | open |
+| When each kind of effect starts and how long it lasts (`timing.py`), and whether that is measured, defined or judged | done |
 | Old scores kept unchanged per day and version of the method (`archive.py`), in the API as history | done |
 | Graph with dates, supplier coverage, replay | open |
 

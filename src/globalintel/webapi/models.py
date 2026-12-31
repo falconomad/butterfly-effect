@@ -618,6 +618,14 @@ class ScoreDriver(Shape):
     evidence_ids: list[str]
 
 
+class Timing(Shape):
+    """When an effect starts and how long it lasts. Not part of the score."""
+
+    starts: str
+    lasts: str
+    known_from: str = Field(description="`measured` on past cases, `definition` of the measure, or `judgement`")
+
+
 class ScorePart(Shape):
     """Everything that reaches the company in the same way."""
 
@@ -627,6 +635,7 @@ class ScorePart(Shape):
     negative_pct_sales: float
     drivers: int
     part: float = Field(description="Of the sum of both sides, from 0 to 1.")
+    timing: Timing | None = None
 
 
 class ScoreBasis(Shape):

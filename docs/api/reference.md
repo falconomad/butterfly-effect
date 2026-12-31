@@ -1387,6 +1387,7 @@ Everything that reaches the company in the same way.
 | `positive_pct_sales` | number |  |
 | `reach` | string | direct, or indirect: a customer or supplier is hit. |
 | `through` | string | How it works, such as `import duty` or `input price`. |
+| `timing` | [Timing](#timing) or null, has a default |  |
 
 ### ScoreRow
 
@@ -1509,6 +1510,16 @@ Events that belong together, such as one conflict, with what happened in it.
 | `latest_development` | string |  |
 | `storyline_id` | string |  |
 | `title` | string |  |
+
+### Timing
+
+When an effect starts and how long it lasts. Not part of the score.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `known_from` | string | `measured` on past cases, `definition` of the measure, or `judgement` |
+| `lasts` | string |  |
+| `starts` | string |  |
 
 ### VersionChange
 

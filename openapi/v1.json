@@ -3679,6 +3679,16 @@
       "description": "How it works, such as `import duty` or `input price`.",
       "title": "Through",
       "type": "string"
+     },
+     "timing": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Timing"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -4359,6 +4369,32 @@
      "developments"
     ],
     "title": "Storyline",
+    "type": "object"
+   },
+   "Timing": {
+    "additionalProperties": false,
+    "description": "When an effect starts and how long it lasts. Not part of the score.",
+    "properties": {
+     "known_from": {
+      "description": "`measured` on past cases, `definition` of the measure, or `judgement`",
+      "title": "Known From",
+      "type": "string"
+     },
+     "lasts": {
+      "title": "Lasts",
+      "type": "string"
+     },
+     "starts": {
+      "title": "Starts",
+      "type": "string"
+     }
+    },
+    "required": [
+     "starts",
+     "lasts",
+     "known_from"
+    ],
+    "title": "Timing",
     "type": "object"
    },
    "VersionChange": {

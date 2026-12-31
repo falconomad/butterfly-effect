@@ -158,3 +158,10 @@ What each version changed, with scores before and after: `docs/upgrade/METHOD_CH
 ## Checks
 
 `tests/test_scorecard.py` checks the formula and each rule above on invented data. One test looks through all code and fails if a library or address of an AI provider is used.
+
+## When an effect starts and how long it lasts
+
+Every size in the score is for one year. Each row of `made_of` also has `timing`: when that kind of effect starts,
+how long it lasts, and what we know that from. War, disasters, truces, trade agreements and currencies come from
+past cases (`docs/event-sizes.md`, `docs/swings.md`). Duties and limits last as long as the measure, by definition.
+For dearer goods and freight it is our judgement, and for the rest it says "not known". It never changes the score.

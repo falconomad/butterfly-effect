@@ -730,6 +730,14 @@ class ScoreMethod(Model):
     documentation: str
 
 
+class Timing(Model):
+    """When an effect starts and how long it lasts. Not part of the score."""
+
+    starts: str
+    lasts: str
+    known_from: str
+
+
 class ScorePart(Model):
     through: str
     reach: str
@@ -737,6 +745,7 @@ class ScorePart(Model):
     negative_pct_sales: float
     drivers: int
     part: float
+    timing: Timing | None = None
 
 
 class ScoreBasis(Model):

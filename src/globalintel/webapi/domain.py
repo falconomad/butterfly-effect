@@ -874,7 +874,7 @@ class Snapshot:
             score_without_news=card["score_without_news"], positive=card["positive"],
             negative=card["negative"], part_from_figures=card["part_from_figures"],
             made_of=[m.ScorePart(through=x["through"], reach=x["reach"], positive_pct_sales=x["up"],
-                                 negative_pct_sales=x["down"], drivers=x["drivers"], part=x["part"])
+                                 negative_pct_sales=x["down"], drivers=x["drivers"], part=x["part"], timing=x.get("timing"))
                      for x in card.get("made_of") or []],
             rests_on=card.get("rests_on"), drivers_total=card["drivers_total"], drivers=[m.ScoreDriver(
                 **{k: d[k] for k in ("event_id", "title", "kind", "counted", "path", "why",

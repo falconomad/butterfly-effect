@@ -21,7 +21,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from . import archive, geo, industry_paths, named, places
+from . import archive, geo, industry_paths, named, places, timing
 from . import chains as chain_rules
 from .health import DATA, stamp, utcnow
 from .readings import FEW, LOCAL, WIDE
@@ -420,7 +420,7 @@ def made_of(drivers: list[dict]) -> list[dict]:
         row[0], row[1], row[2] = row[0] + d["up"][1], row[1] + d["down"][1], row[2] + 1
     whole = sum(up + down for up, down, _ in rows.values())
     return [{"through": name, "reach": reach, "up": round(up, 5), "down": round(down, 5), "drivers": n,
-             "part": round((up + down) / whole, 3) if whole else 0.0}
+             "part": round((up + down) / whole, 3) if whole else 0.0, "timing": timing.of(name)}
             for (name, reach), (up, down, n) in sorted(rows.items(), key=lambda r: (-sum(r[1][:2]), r[0]))]
 
 

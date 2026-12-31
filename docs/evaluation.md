@@ -56,6 +56,9 @@ Current values, 26 December 2026. "Not measured" means that nobody has checked i
 | Reliability of collection | Runs without a failed source, last 30 days, `runs.jsonl` | not measured: no daily history yet |
 | Time per step | `seconds` in `runs.jsonl` | first full run on 26 December 2026: about 4 minutes, of which grouping events 100 s |
 | API answer time | 200 requests per address, 8 addresses, 95th percentile | below 7 ms, client and server on one machine. First answer after new data about 0.5 s |
+| Known events of 2020 to 2025 found again | 68 events in two lists, the second unseen (`study/replay`) | 63 of 67 that can be tested, by a loose pattern; stage right for 13 of 22 unseen, 8 before |
+| Important world events that reach the scores | 73 events, labels by Claude (`study/recall`) | 62%, before 45% |
+| Work without a network | events and scores of one past day, network switched off | works, 7 s and 1.2 GB of memory |
 | Memory and disk | Peak memory of the API; size of the saved state | API about 115 MB in a container after 1,600 requests; saved state 111 MB, unpacked 391 MB |
 | Freshness | `age_hours` per file in `health.json`, limits in `health.py` | checked at every run; the API says `stale`, and refuses with `require_fresh=true` |
 | Cost per event | Paid services divided by new events | $0 for data: all sources are free. Time of AI readers is not measured |

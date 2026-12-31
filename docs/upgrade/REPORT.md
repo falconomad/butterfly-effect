@@ -75,7 +75,7 @@ Every change of the method with scores before and after: `METHOD_CHANGES.md`. Th
 | What | Before | Now |
 | --- | --- | --- |
 | Building events and storylines, 71,000 reports, one machine, same data | 201 s | 133 to 142 s |
-| Finding country names in 60,000 headlines | 76 s | 0.9 s |
+| Finding country names in 60,000 headlines, same result | | 80 times faster |
 | Scores for 503 companies | | under 2 s |
 | Whole update on GitHub when nothing has to be caught up | | about 5 minutes, planned every 30 |
 | Analysis with the network switched off | | works, 1.2 GB of memory for a small set |

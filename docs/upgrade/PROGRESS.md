@@ -20,7 +20,8 @@ State: 31 December 2026.
 | When each kind of effect starts and how long it lasts (`timing.py`), and whether that is measured, defined or judged | done |
 | Old scores kept unchanged per day and version of the method (`archive.py`), in the API as history | done |
 | 32 more named suppliers and customers from annual reports (264 to 273 companies with one, `docs/graph.md`) | done |
-| Graph with dates, how complete each company is known, replay | open |
+| Class of evidence and dates for each relation, what is known and unknown per company, the network of an earlier day (`known.py`, API `/network`) | done |
+| Replay on past events | open |
 
 Decisions so far:
 

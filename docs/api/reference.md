@@ -38,6 +38,7 @@ Every address can only be read. A parameter that is not listed here is refused w
 | `/api/v1/companies/{ticker}` | [One company](#one-company) |
 | `/api/v1/companies/{ticker}/events` | [Events that touch a company](#events-that-touch-a-company) |
 | `/api/v1/companies/{ticker}/exposures` | [What a company depends on](#what-a-company-depends-on) |
+| `/api/v1/network` | [The whole network of companies](#the-whole-network-of-companies) |
 | `/api/v1/events/{event_id}/graph` | [Paths from an event to companies](#paths-from-an-event-to-companies) |
 | `/api/v1/companies/{ticker}/event-exposure` | [A company across active events](#a-company-across-active-events) |
 | `/api/v1/impact-matrix` | [Events against companies](#events-against-companies) |
@@ -392,7 +393,7 @@ Answer: [Many_EventSummary_](#many_eventsummary_). Errors: 400, 401, 403, 404, 4
 
 `GET /api/v1/companies/{ticker}/exposures`
 
-Suppliers, customers, plants, markets and materials, each with a quoted sentence. An empty list means that we found none, not that there are none.
+Suppliers, customers, plants, markets and materials, each with a quoted sentence. An empty list means that we found none, not that there are none. `at` gives only what was published by that day.
 
 Name: `list_company_exposures`. Permission: `companies:read`.
 
@@ -402,11 +403,32 @@ Name: `list_company_exposures`. Permission: `companies:read`.
 | `kind` | query | string or null | at most 40 characters |
 | `min_confidence` | query | [Confidence](#confidence) or null |  |
 | `current_only` | query | boolean | default `true` |
+| `at` | query | string or null | form `^\d{4}-\d{2}-\d{2}$` |
 | `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
 | `limit` | query | integer | at least 1, at most 200, default `100` |
 | `cursor` | query | string or null | `page.next_cursor` of the page before. Keep all filters. (at most 300 characters) |
 
 Answer: [Many_Dependency_](#many_dependency_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
+
+### The whole network of companies
+
+`GET /api/v1/network`
+
+Every relation that the engine holds, with its evidence and dates. `weakest_class=3` leaves out industry averages and hypotheses. `at` gives the network as published by that day.
+
+Name: `list_network`. Permission: `companies:read`.
+
+| Parameter | In | Type | Notes |
+| --- | --- | --- | --- |
+| `kind` | query | string or null | at most 40 characters |
+| `weakest_class` | query | integer | at least 1, at most 5, default `5` |
+| `current_only` | query | boolean | default `true` |
+| `at` | query | string or null | form `^\d{4}-\d{2}-\d{2}$` |
+| `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
+| `limit` | query | integer | at least 1, at most 200, default `100` |
+| `cursor` | query | string or null | `page.next_cursor` of the page before. Keep all filters. (at most 300 characters) |
+
+Answer: [Many_Relation_](#many_relation_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
 
 ## Graph
 
@@ -623,6 +645,7 @@ Something that is not in the score, because it has not happened.
 | `events_with_figures` | integer |  |
 | `home` | string or null |  |
 | `industries` | list of [Share](#share) |  |
+| `known` | [Known](#known) or null, has a default |  |
 | `missing` | list of string | What we do not know about this company. |
 | `name` | string |  |
 | `sales_by_country` | list of [Share](#share) |  |
@@ -688,9 +711,14 @@ A fact about how the company depends on a place, a good or another company.
 | `confidence` | [Confidence](#confidence) |  |
 | `counterpart` | string | `country:TW`, `commodity:copper`, `company:NVDA`, or a plain name |
 | `current` | boolean | False: the newest report does not name it again. |
+| `evidence_class` | integer, has a default | 1 to 6, as in `KnownExposure`. (at least 1, at most 6, default `6`) |
 | `evidence_ids` | list of string |  |
 | `kind` | string | supplier, customer, contract_manufacturer, plant_in, sells_in, uses_commodity, makes_commodity |
+| `known_from` | string or null, has a default | Day on which the paper with the sentence was published. The relation itself is often older. |
 | `link` | string | confirmed_direct, confirmed_indirect, industry_level, inferred or unverified |
+| `not_named_since` | string or null, has a default | Period of the newest report that no longer names it. Null: it still does, or there is no newer report. Not named is not proof that it ended. |
+| `recorded_at` | string or null, has a default | When this engine first held the link. |
+| `relation_id` | string, has a default | Stays the same when the evidence is renewed. (default ``) |
 | `share` | number or null |  |
 | `stated_by` | string | `own`: found in its own report. `counterpart`: in the other company's report. |
 
@@ -978,6 +1006,29 @@ One of: `short_term`, `medium_term`, `long_term`.
 | `ticker` | string |  |
 | `versions` | list of [VersionChange](#versionchange) |  |
 
+### Known
+
+What we know about a company, and what not.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `estimated` | integer |  |
+| `exposures` | list of [KnownExposure](#knownexposure) |  |
+| `last_evidence` | string or null |  |
+| `of` | integer |  |
+| `shown_by_documents` | integer | Kinds of exposure with evidence of class 1 to 3. |
+| `unknown` | list of string |  |
+
+### KnownExposure
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `as_of` | string or null |  |
+| `count` | integer or null | Partners, places or goods that we can name. |
+| `evidence_class` | integer | 1 directly disclosed, 2 independently corroborated, 3 strongly supported indirect, 4 industry-level inference, 5 hypothesis, 6 unknown (at least 1, at most 6) |
+| `name` | string |  |
+| `share_known` | number or null | Part of the whole that has a figure, 0 to 1. Null: no part can be given. |
+
 ### Live
 
 | Field | Type | Notes |
@@ -1037,6 +1088,14 @@ One of: `short_term`, `medium_term`, `long_term`.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `data` | list of [PastScore](#pastscore) |  |
+| `meta` | [Meta](#meta) |  |
+| `page` | [Page](#page) |  |
+
+### Many_Relation_
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `data` | list of [Relation](#relation) |  |
 | `meta` | [Meta](#meta) |  |
 | `page` | [Page](#page) |  |
 
@@ -1319,6 +1378,28 @@ Low, central and high case. The ends are assumptions, not an error margin.
 ### Region
 
 One of: `africa`, `asia`, `europe`, `middle_east`, `north_america`, `latin_america`, `oceania`.
+
+### Relation
+
+One line of the whole network: `subject` is the company whose paper states the relation.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `as_of` | string or null |  |
+| `confidence` | [Confidence](#confidence) |  |
+| `counterpart` | string | `country:TW`, `commodity:copper`, `company:NVDA`, or a plain name |
+| `current` | boolean | False: the newest report does not name it again. |
+| `evidence_class` | integer, has a default | 1 to 6, as in `KnownExposure`. (at least 1, at most 6, default `6`) |
+| `evidence_ids` | list of string |  |
+| `kind` | string | supplier, customer, contract_manufacturer, plant_in, sells_in, uses_commodity, makes_commodity |
+| `known_from` | string or null, has a default | Day on which the paper with the sentence was published. The relation itself is often older. |
+| `link` | string | confirmed_direct, confirmed_indirect, industry_level, inferred or unverified |
+| `not_named_since` | string or null, has a default | Period of the newest report that no longer names it. Null: it still does, or there is no newer report. Not named is not proof that it ended. |
+| `recorded_at` | string or null, has a default | When this engine first held the link. |
+| `relation_id` | string, has a default | Stays the same when the evidence is renewed. (default ``) |
+| `share` | number or null |  |
+| `stated_by` | string | `own`: found in its own report. `counterpart`: in the other company's report. |
+| `subject` | string |  |
 
 ### Relationship
 

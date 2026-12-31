@@ -115,6 +115,49 @@ One score changed: Quanta Services, by one point. Run the script again after `gr
 the table without these rows. The quotes are copied from the filing by the script, which stops if one is
 not there.
 
+## What is known
+
+`src/globalintel/known.py`, written into `companies.json` with every build. Each relation has a class:
+
+| Class | Meaning | Links |
+| --- | --- | --- |
+| 1 | Directly disclosed: the company says it in an own report | 2,410 |
+| 2 | Independently corroborated: the other side says the same in its own report, or an official paper does | 19 |
+| 3 | Strongly supported indirect: the report shows it in other words | 153 |
+| 4 | Industry-level inference | 0 |
+| 5 | Hypothesis | 0 |
+| 6 | Unknown | |
+
+A blog that repeats a company, or a second report of the same company, is not a second witness. So class 2
+is small. Industry averages and estimates are used in the scores, but never stored as a link.
+
+For ten kinds of exposure we record the best class per company. An unknown stays unknown:
+
+| Exposure | Shown by a document | Average or estimate | Unknown |
+| --- | --- | --- | --- |
+| Materials and energy | 211 | 292 | 0 |
+| Debt | 450 | 0 | 53 |
+| Sales by place | 386 | 41 | 76 |
+| Regulation | 361 | 0 | 142 |
+| Costs of sales | 299 | 0 | 204 |
+| Sales by segment | 258 | 0 | 245 |
+| Assets by country | 196 | 0 | 307 |
+| Customers | 175 | 0 | 328 |
+| Suppliers | 159 | 0 | 344 |
+| Plants | 152 | 0 | 351 |
+
+Half of the companies have 5 or more of the 10 shown by documents. Suppliers, plants and customers are the
+widest gaps. "Shown" means at least one, not all of them.
+
+## Dates
+
+Each relation has the period it is stated for (`as_of`), the day the paper was published (`known_from`), when
+we first held it (`recorded_at`) and, if so, the newest report that no longer names it (`not_named_since`). The
+API gives the network of an earlier day with `at`. It uses only papers published by that day. Before 2026 it is
+thin (185 to 217 links in 2024 and 2025 against 2,571 now), because we read mostly the newest reports. A test
+on the past must take that into account. When a relation began is mostly not stated, so we do not say it.
+`DATA/graph/history.jsonl` keeps every change and is only added to.
+
 ## Quality
 
 - **Quotes**: every quote from a filing is in the text we hold, except the `tagged country:` rows.

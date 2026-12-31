@@ -530,6 +530,23 @@ class Debt(Model):
     as_of: str | None
 
 
+class KnownExposure(Model):
+    name: str
+    evidence_class: int
+    count: int | None
+    share_known: float | None
+    as_of: str | None
+
+
+class Known(Model):
+    shown_by_documents: int
+    of: int
+    estimated: int
+    unknown: list[str]
+    last_evidence: str | None
+    exposures: list[KnownExposure]
+
+
 class CompanyProfile(CompanyRef):
     sub_industry: str | None
     home: str | None
@@ -542,6 +559,7 @@ class CompanyProfile(CompanyRef):
     debt: Debt | None
     events_with_figures: int
     missing: list[str]
+    known: Known | None = None
 
 
 class Dependency(Model):
@@ -554,6 +572,15 @@ class Dependency(Model):
     share: float | None
     as_of: str | None
     evidence_ids: list[str]
+    relation_id: str = ""
+    evidence_class: int = 6
+    known_from: str | None = None
+    recorded_at: str | None = None
+    not_named_since: str | None = None
+
+
+class Relation(Dependency):
+    subject: str
 
 
 # ---------------------------------------------------------------- the graph

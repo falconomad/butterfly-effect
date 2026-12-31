@@ -475,6 +475,16 @@
       "title": "Industries",
       "type": "array"
      },
+     "known": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Known"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "missing": {
       "description": "What we do not know about this company.",
       "items": {
@@ -778,6 +788,14 @@
       "title": "Current",
       "type": "boolean"
      },
+     "evidence_class": {
+      "default": 6,
+      "description": "1 to 6, as in `KnownExposure`.",
+      "maximum": 6.0,
+      "minimum": 1.0,
+      "title": "Evidence Class",
+      "type": "integer"
+     },
      "evidence_ids": {
       "items": {
        "type": "string"
@@ -790,9 +808,51 @@
       "title": "Kind",
       "type": "string"
      },
+     "known_from": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Day on which the paper with the sentence was published. The relation itself is often older.",
+      "title": "Known From"
+     },
      "link": {
       "description": "confirmed_direct, confirmed_indirect, industry_level, inferred or unverified",
       "title": "Link",
+      "type": "string"
+     },
+     "not_named_since": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Period of the newest report that no longer names it. Null: it still does, or there is no newer report. Not named is not proof that it ended.",
+      "title": "Not Named Since"
+     },
+     "recorded_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "When this engine first held the link.",
+      "title": "Recorded At"
+     },
+     "relation_id": {
+      "default": "",
+      "description": "Stays the same when the evidence is renewed.",
+      "title": "Relation Id",
       "type": "string"
      },
      "share": {
@@ -2292,6 +2352,120 @@
     "title": "ImpactHistory",
     "type": "object"
    },
+   "Known": {
+    "additionalProperties": false,
+    "description": "What we know about a company, and what not.",
+    "properties": {
+     "estimated": {
+      "title": "Estimated",
+      "type": "integer"
+     },
+     "exposures": {
+      "items": {
+       "$ref": "#/components/schemas/KnownExposure"
+      },
+      "title": "Exposures",
+      "type": "array"
+     },
+     "last_evidence": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Evidence"
+     },
+     "of": {
+      "title": "Of",
+      "type": "integer"
+     },
+     "shown_by_documents": {
+      "description": "Kinds of exposure with evidence of class 1 to 3.",
+      "title": "Shown By Documents",
+      "type": "integer"
+     },
+     "unknown": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Unknown",
+      "type": "array"
+     }
+    },
+    "required": [
+     "shown_by_documents",
+     "of",
+     "estimated",
+     "unknown",
+     "last_evidence",
+     "exposures"
+    ],
+    "title": "Known",
+    "type": "object"
+   },
+   "KnownExposure": {
+    "additionalProperties": false,
+    "properties": {
+     "as_of": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "As Of"
+     },
+     "count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Partners, places or goods that we can name.",
+      "title": "Count"
+     },
+     "evidence_class": {
+      "description": "1 directly disclosed, 2 independently corroborated, 3 strongly supported indirect, 4 industry-level inference, 5 hypothesis, 6 unknown",
+      "maximum": 6.0,
+      "minimum": 1.0,
+      "title": "Evidence Class",
+      "type": "integer"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "share_known": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Part of the whole that has a figure, 0 to 1. Null: no part can be given.",
+      "title": "Share Known"
+     }
+    },
+    "required": [
+     "name",
+     "evidence_class",
+     "count",
+     "share_known",
+     "as_of"
+    ],
+    "title": "KnownExposure",
+    "type": "object"
+   },
    "Live": {
     "additionalProperties": false,
     "properties": {
@@ -2477,6 +2651,31 @@
      "meta"
     ],
     "title": "Many[PastScore]",
+    "type": "object"
+   },
+   "Many_Relation_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/Relation"
+      },
+      "title": "Data",
+      "type": "array"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     },
+     "page": {
+      "$ref": "#/components/schemas/Page"
+     }
+    },
+    "required": [
+     "data",
+     "page",
+     "meta"
+    ],
+    "title": "Many[Relation]",
     "type": "object"
    },
    "Many_ScoreRow_": {
@@ -3463,6 +3662,137 @@
     ],
     "title": "Region",
     "type": "string"
+   },
+   "Relation": {
+    "additionalProperties": false,
+    "description": "One line of the whole network: `subject` is the company whose paper states the relation.",
+    "properties": {
+     "as_of": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "As Of"
+     },
+     "confidence": {
+      "$ref": "#/components/schemas/Confidence"
+     },
+     "counterpart": {
+      "description": "`country:TW`, `commodity:copper`, `company:NVDA`, or a plain name",
+      "title": "Counterpart",
+      "type": "string"
+     },
+     "current": {
+      "description": "False: the newest report does not name it again.",
+      "title": "Current",
+      "type": "boolean"
+     },
+     "evidence_class": {
+      "default": 6,
+      "description": "1 to 6, as in `KnownExposure`.",
+      "maximum": 6.0,
+      "minimum": 1.0,
+      "title": "Evidence Class",
+      "type": "integer"
+     },
+     "evidence_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+     },
+     "kind": {
+      "description": "supplier, customer, contract_manufacturer, plant_in, sells_in, uses_commodity, makes_commodity",
+      "title": "Kind",
+      "type": "string"
+     },
+     "known_from": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Day on which the paper with the sentence was published. The relation itself is often older.",
+      "title": "Known From"
+     },
+     "link": {
+      "description": "confirmed_direct, confirmed_indirect, industry_level, inferred or unverified",
+      "title": "Link",
+      "type": "string"
+     },
+     "not_named_since": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Period of the newest report that no longer names it. Null: it still does, or there is no newer report. Not named is not proof that it ended.",
+      "title": "Not Named Since"
+     },
+     "recorded_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "When this engine first held the link.",
+      "title": "Recorded At"
+     },
+     "relation_id": {
+      "default": "",
+      "description": "Stays the same when the evidence is renewed.",
+      "title": "Relation Id",
+      "type": "string"
+     },
+     "share": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Share"
+     },
+     "stated_by": {
+      "description": "`own`: found in its own report. `counterpart`: in the other company's report.",
+      "title": "Stated By",
+      "type": "string"
+     },
+     "subject": {
+      "title": "Subject",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "counterpart",
+     "stated_by",
+     "link",
+     "confidence",
+     "current",
+     "share",
+     "as_of",
+     "evidence_ids",
+     "subject"
+    ],
+    "title": "Relation",
+    "type": "object"
    },
    "Relationship": {
     "enum": [
@@ -5648,7 +5978,7 @@
   },
   "/api/v1/companies/{ticker}/exposures": {
    "get": {
-    "description": "Suppliers, customers, plants, markets and materials, each with a quoted sentence. An\nempty list means that we found none, not that there are none.\n\nPermission: `companies:read`.",
+    "description": "Suppliers, customers, plants, markets and materials, each with a quoted sentence. An\nempty list means that we found none, not that there are none. `at` gives only what was\npublished by that day.\n\nPermission: `companies:read`.",
     "operationId": "list_company_exposures",
     "parameters": [
      {
@@ -5717,6 +6047,26 @@
        "default": true,
        "title": "Current Only",
        "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "at",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "2026-01-31"
+       ],
+       "title": "At"
       }
      },
      {
@@ -11017,6 +11367,347 @@
      "Health"
     ],
     "x-permission": "ops:read"
+   }
+  },
+  "/api/v1/network": {
+   "get": {
+    "description": "Every relation that the engine holds, with its evidence and dates. `weakest_class=3` leaves\nout industry averages and hypotheses. `at` gives the network as published by that day.\n\nPermission: `companies:read`.",
+    "operationId": "list_network",
+    "parameters": [
+     {
+      "description": "Answer 503 `stale_data` when the data is too old.",
+      "in": "query",
+      "name": "require_fresh",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "Answer 503 `stale_data` when the data is too old.",
+       "title": "Require Fresh",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 40,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "weakest_class",
+      "required": false,
+      "schema": {
+       "default": 5,
+       "maximum": 5,
+       "minimum": 1,
+       "title": "Weakest Class",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "current_only",
+      "required": false,
+      "schema": {
+       "default": true,
+       "title": "Current Only",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "at",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "examples": [
+        "2026-01-31"
+       ],
+       "title": "At"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 100,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "`page.next_cursor` of the page before. Keep all filters.",
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 300,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "`page.next_cursor` of the page before. Keep all filters.",
+       "title": "Cursor"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Many_Relation_"
+        }
+       }
+      },
+      "description": "Successful Response",
+      "headers": {
+       "ETag": {
+        "description": "Send it as If-None-Match to get 304 when nothing changed.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Limit": {
+        "description": "Requests a minute",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Remaining": {
+        "description": "Requests left now",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Reset": {
+        "description": "Seconds until the full number is back",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Freshness": {
+        "description": "fresh, stale or unknown",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Version": {
+        "description": "Same as meta.data_version",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "traceparent": {
+        "description": "W3C trace context",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "304": {
+      "description": "Not changed since the ETag that you sent"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found, or not assessed yet",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The data changed while you were paging",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "A part is missing, or too old for require_fresh",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "The whole network of companies",
+    "tags": [
+     "Companies"
+    ],
+    "x-permission": "companies:read"
    }
   },
   "/api/v1/scorecards": {

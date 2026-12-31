@@ -508,6 +508,28 @@ class Debt(Shape):
     as_of: str | None
 
 
+class KnownExposure(Shape):
+    name: str
+    evidence_class: int = Field(ge=1, le=6, description=(
+        "1 directly disclosed, 2 independently corroborated, 3 strongly supported indirect,"
+        " 4 industry-level inference, 5 hypothesis, 6 unknown"))
+    count: int | None = Field(description="Partners, places or goods that we can name.")
+    share_known: float | None = Field(description="Part of the whole that has a figure, 0 to 1."
+                                                  " Null: no part can be given.")
+    as_of: str | None
+
+
+class Known(Shape):
+    """What we know about a company, and what not."""
+
+    shown_by_documents: int = Field(description="Kinds of exposure with evidence of class 1 to 3.")
+    of: int
+    estimated: int
+    unknown: list[str]
+    last_evidence: str | None
+    exposures: list[KnownExposure]
+
+
 class CompanyProfile(CompanyRef):
     sub_industry: str | None
     home: str | None
@@ -520,6 +542,7 @@ class CompanyProfile(CompanyRef):
     debt: Debt | None
     events_with_figures: int
     missing: list[str] = Field(description="What we do not know about this company.")
+    known: Known | None = None
 
 
 class Dependency(Shape):
@@ -538,6 +561,20 @@ class Dependency(Shape):
     share: float | None
     as_of: str | None
     evidence_ids: list[str]
+    relation_id: str = Field("", description="Stays the same when the evidence is renewed.")
+    evidence_class: int = Field(6, ge=1, le=6, description="1 to 6, as in `KnownExposure`.")
+    known_from: str | None = Field(None, description=(
+        "Day on which the paper with the sentence was published. The relation itself is often older."))
+    recorded_at: str | None = Field(None, description="When this engine first held the link.")
+    not_named_since: str | None = Field(None, description=(
+        "Period of the newest report that no longer names it. Null: it still does, or there is no"
+        " newer report. Not named is not proof that it ended."))
+
+
+class Relation(Dependency):
+    """One line of the whole network: `subject` is the company whose paper states the relation."""
+
+    subject: str
 
 
 # ---------------------------------------------------------------- the graph

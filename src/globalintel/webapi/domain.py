@@ -18,7 +18,7 @@ from datetime import UTC, datetime, timedelta
 from functools import cached_property
 from pathlib import Path
 
-from .. import archive, schema
+from .. import archive, known, schema
 from ..health import MAX_AGE_HOURS, made_at, moment, stamp, utcnow
 from ..stage import OPEN
 from . import models as m
@@ -757,20 +757,47 @@ class Snapshot:
                         due_within_1_year_usd=debt.get("debt_due_1y"),
                         interest_expense_usd=debt.get("interest_expense"),
                         as_of=debt.get("as_of")) if debt else None,
-            events_with_figures=with_figures, missing=gaps)
+            events_with_figures=with_figures, missing=gaps, known=self.what_is_known(c))
 
-    def dependencies(self, ticker: str) -> list[m.Dependency]:
+    @staticmethod
+    def what_is_known(firm: dict) -> m.Known | None:
+        """What we hold on this company. Older files do not have it."""
+        body = firm.get("known")
+        if not body:
+            return None
+        rows = [m.KnownExposure(evidence_class=row["class"], **{
+            k: v for k, v in row.items() if k != "class"}) for row in body["exposures"]]
+        return m.Known(**body | {"exposures": rows})
+
+    @cached_property
+    def link_classes(self) -> dict[tuple[str, str, str], int]:
+        return known.classify(self.files["links"]["links"])
+
+    def dependency(self, link: dict, other: str, who: str, day: str | None) -> dict:
+        gone = not known.current(link, day)
+        first = (link.get("sources") or [{}])[0]
+        place = (link["from"], link["to"], link["kind"])
+        return {
+            "kind": link["kind"], "counterpart": f"company:{other}" if other in self.firms else other,
+            "stated_by": who, "link": link["link"], "confidence": link["confidence"],
+            "current": not gone, "share": link.get("share"), "as_of": link.get("as_of"),
+            "evidence_ids": [self.link_evidence(link).evidence_id],
+            "relation_id": "rel_" + digest(list(place)), "evidence_class": self.link_classes[place],
+            "known_from": first.get("published_at"), "recorded_at": link.get("first_seen"),
+            "not_named_since": link.get("newest_report") if gone else None}
+
+    def dependencies(self, ticker: str, day: str | None = None) -> list[m.Dependency]:
         firm = self.firm(ticker)
         self.need("links")
-        out = []
-        for link, other, who in self.links_of.get(firm["ticker"], []):
-            out.append(m.Dependency(
-                kind=link["kind"], counterpart=f"company:{other}" if other in self.firms else other,
-                stated_by=who, link=link["link"], confidence=link["confidence"],
-                current=link.get("status") != "not named again", share=link.get("share"),
-                as_of=link.get("as_of"),
-                evidence_ids=[self.link_evidence(link).evidence_id]))
-        return out
+        return [m.Dependency(**self.dependency(link, other, who, day))
+                for link, other, who in self.links_of.get(firm["ticker"], [])
+                if known.on_day(link, day)]
+
+    def relations(self, day: str | None = None) -> list[m.Relation]:
+        """The whole network, one row per link, as it could be read on a day."""
+        self.need("links")
+        return [m.Relation(subject=f"company:{x['from']}", **self.dependency(x, x["to"], "own", day))
+                for x in self.files["links"]["links"] if known.on_day(x, day)]
 
     # ------------------------------------------------------------ the graph
 

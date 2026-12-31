@@ -506,15 +506,28 @@ class Client:
 
     def list_company_exposures(self, ticker: str, *, kind: str | None = None,
                                min_confidence: str | None = None, current_only: bool | None = None,
+                               at: str | None = None,
                                limit: int | None = None, cursor: str | None = None,
                                require_fresh: bool = False, deadline: float | None = None
                                ) -> m.Many[m.Dependency]:
-        """Suppliers, customers, plants, markets and materials. Empty means none found."""
+        """Suppliers, customers, plants, markets and materials. Empty means none found.
+        `at` (YYYY-MM-DD) gives only what was published by that day."""
         return self._get(m.Many[m.Dependency],
                          f"/companies/{_in_path(ticker, TICKER, 'ticker')}/exposures",
                          {"kind": kind, "min_confidence": min_confidence,
-                          "current_only": current_only, "limit": limit, "cursor": cursor,
+                          "current_only": current_only, "at": at, "limit": limit, "cursor": cursor,
                           "require_fresh": require_fresh or None}, deadline=deadline)
+
+    def list_network(self, *, kind: str | None = None, weakest_class: int | None = None,
+                     current_only: bool | None = None, at: str | None = None,
+                     limit: int | None = None, cursor: str | None = None,
+                     require_fresh: bool = False, deadline: float | None = None
+                     ) -> m.Many[m.Relation]:
+        """Every relation between companies, places and goods, with evidence and dates."""
+        return self._get(m.Many[m.Relation], "/network", {
+            "kind": kind, "weakest_class": weakest_class, "current_only": current_only, "at": at,
+            "limit": limit, "cursor": cursor, "require_fresh": require_fresh or None},
+            deadline=deadline)
 
     def list_company_events(self, ticker: str, *, include_inactive: bool = False,
                             limit: int | None = None, cursor: str | None = None,

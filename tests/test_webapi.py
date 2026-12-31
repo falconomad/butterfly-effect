@@ -305,6 +305,21 @@ def test_other_filters(shared):
     assert [d["stated_by"] for d in shared.data("/companies/CHPX/exposures", kind="supplier")] == [
         "counterpart"]
     assert len(shared.data("/companies/CHPX/exposures", min_confidence="high")) == 1
+
+
+def test_the_network_with_its_dates(shared):
+    rows = shared.data("/network")
+    assert len(rows) == 3 and all(r["relation_id"].startswith("rel_") for r in rows)
+    assert {r["evidence_class"] for r in rows} == {1}
+    assert len(shared.data("/network", current_only=False)) == 4
+    published = rows[0]["known_from"]
+    assert len(shared.data("/network", at=published)) == 3
+    assert shared.data("/network", at="2001-01-01") == []
+    assert shared.data("/companies/CHPX/exposures", at="2001-01-01") == []
+    assert shared.data("/companies/CHPX")["known"] is None  # made before this was measured
+
+
+def test_which_events_name_a_company(shared):
     now = [e["event_id"] for e in shared.data("/companies/AIRX/events")]
     everything = [e["event_id"] for e in shared.data(
         "/companies/AIRX/events", include_inactive=True)]

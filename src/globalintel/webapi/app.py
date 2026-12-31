@@ -70,6 +70,7 @@ EventId = Annotated[str, InPath(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
                                 examples=["hormuz-oil-shock-2026"])]
 Ticker = Annotated[str, InPath(pattern=r"^[A-Za-z][A-Za-z0-9.-]{0,9}$", examples=["DAL"])]
 Limit = Annotated[int, Query(ge=1, le=200)]
+At = Annotated[str | None, Query(pattern=r"^\d{4}-\d{2}-\d{2}$", examples=["2026-01-31"])]
 Cursor = Annotated[str | None, Query(max_length=300, description="`page.next_cursor` of the page"
                                                                  " before. Keep all filters.")]
 Fresh = Annotated[bool, Query(description="Answer 503 `stale_data` when the data is too old.")]
@@ -591,16 +592,30 @@ def create_app(data: Path, keys: Keys, audit: Audit | None = None,
     def list_company_exposures(
         request: Request, snap: Snapshot, ticker: Ticker,
         kind: str | None = Query(None, max_length=40), min_confidence: m.Confidence | None = None,
-        current_only: bool = True, limit: Limit = 100, cursor: Cursor = None,
+        current_only: bool = True, at: At = None, limit: Limit = 100, cursor: Cursor = None,
     ) -> m.Many[m.Dependency]:
         """Suppliers, customers, plants, markets and materials, each with a quoted sentence. An
-        empty list means that we found none, not that there are none."""
-        found = [d for d in snap.dependencies(ticker)
+        empty list means that we found none, not that there are none. `at` gives only what was
+        published by that day."""
+        found = [d for d in snap.dependencies(ticker, at)
                  if (kind is None or d.kind == kind) and at_least(d.confidence, min_confidence)
                  and (d.current or not current_only)]
         gaps = [] if found else [m.Gap(part="links", code="not_assessed", text=(
             "We found no matching statement. That does not prove that there is no exposure."))]
         return many(found, limit, cursor, snap, request, "links", "companies", gaps=gaps)
+
+    @get("/network", "companies:read", "The whole network of companies", "Companies")
+    def list_network(
+        request: Request, snap: Snapshot, kind: str | None = Query(None, max_length=40),
+        weakest_class: Annotated[int, Query(ge=1, le=5)] = 5, current_only: bool = True,
+        at: At = None, limit: Limit = 100, cursor: Cursor = None,
+    ) -> m.Many[m.Relation]:
+        """Every relation that the engine holds, with its evidence and dates. `weakest_class=3` leaves
+        out industry averages and hypotheses. `at` gives the network as published by that day."""
+        found = [r for r in snap.relations(at)
+                 if (kind is None or r.kind == kind) and r.evidence_class <= weakest_class
+                 and (r.current or not current_only)]
+        return many(found, limit, cursor, snap, request, "links")
 
     @get("/companies/{ticker}/events", "impacts:read", "Events that touch a company", "Companies")
     def list_company_events(

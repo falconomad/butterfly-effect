@@ -22,6 +22,8 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
+from . import known
+
 ROOT = Path(__file__).parents[2]
 EVIDENCE = ROOT / "data"
 DATA = Path("/home/user/kgi-data/live")
@@ -475,6 +477,10 @@ def build(data: Path, evidence: Path = EVIDENCE, impact: Path | None = None) -> 
         link["first_seen"] = first[key(link)]
     companies = profiles(links, evidence, impact or data.parent / "impact", data / "debt.csv")
     counts = coverage(links, companies)
+    view = known.overview(companies, links)
+    for c in companies:
+        c["known"] = view["companies"][c["ticker"]]
+    counts |= {k: view[k] for k in ("classes", "links_by_class", "companies_by_class")}
     head = {"generated_at": now, "meaning": MEANING,
             "note": "Most quotes come from annual reports for 2025 and 2026. A link that the newest "
                     "report does not name again has the status 'not named again'. See as_of."}

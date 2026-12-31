@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .events import SHOCKS
+from .storylines import measures_of
 
 QUOTE = 420         # characters of a quote on a company's page; the source has the rest
 SHORT = 200         # and in the list of all evidence
@@ -93,7 +94,7 @@ def explore(data: Path, cards: dict, names: dict) -> dict | None:
             "cat": Counter(e["category"] for e in inside).most_common(1)[0][0],
             "state": next((s for s in STATES if s in states), "developing"),
             "lvl": min(e.get("evidence_level") or 3 for e in inside),
-            "to": sorted({e["impact_id"] for e in inside if e.get("impact_id")})})
+            "to": sorted(measures_of(inside))})
     return out
 
 

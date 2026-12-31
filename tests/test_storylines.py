@@ -112,3 +112,12 @@ def test_a_side_remark_is_not_a_development_of_a_trade_storyline():
 def test_a_masked_word_does_not_become_a_title():
     from globalintel import event_rules as rules
     assert rules.MASKED.search("Tr*mp Just Launched a Strike") and not rules.MASKED.search("5* hotel hit in Kyiv")
+
+
+def test_one_article_among_many_does_not_make_a_story_about_a_measure():
+    from globalintel.storylines import measures_of
+    war = [{"event_id": str(n), "impact_id": None} for n in range(70)]
+    oil = {"event_id": "coal", "impact_id": "hormuz-oil-shock-2026"}
+    assert measures_of([*war, oil]) == set()
+    assert measures_of([*war, oil, oil]) == {"hormuz-oil-shock-2026"}
+    assert measures_of([oil, *war[:2]]) == {"hormuz-oil-shock-2026"}

@@ -39,6 +39,13 @@ REPEAT = 0.42       # two headlines this alike tell one development
 SHORT = {"US": "US", "GB": "UK", "EU": "EU", "AE": "UAE", "CD": "Congo", "PS": "Palestinians"}
 
 
+def measures_of(inside: list[dict]) -> set[str]:
+    """The measures that a storyline is about, from its events. One of many events that points to a
+    measure is not enough: an article on coal made the war in Ukraine carry the oil price of Hormuz."""
+    named = Counter(e["impact_id"] for e in inside if e.get("impact_id"))
+    return {key for key, n in named.items() if n > 1 or n * 10 >= len(inside)}
+
+
 def name(code: str) -> str:
     return SHORT.get(code) or auto.country_name(code)
 

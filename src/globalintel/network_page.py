@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 from . import page_files, scorecard
 from .events import SHOCKS
 from .health import DATA
+from .storylines import measures_of
 
 HERE = Path(__file__).parent / "network"
 PARTS = 24  # files with full cards, so that a phone loads one small file per company
@@ -114,7 +115,8 @@ def stories(lines: list[dict], news: list[dict], reached: dict[str, dict], now: 
     for line in rows:
         inside = [found[i] for i in line["events"] if i in found]
         # News on a measure is counted there, with real figures. So the list leads to the measure.
-        leads = {e["event_id"]: e["impact_id"] if e.get("impact_id") in reached else e["event_id"]
+        about = measures_of(inside)
+        leads = {e["event_id"]: e["impact_id"] if e.get("impact_id") in about & reached.keys() else e["event_id"]
                  for e in inside}
         effect = sorted((i for i in dict.fromkeys(leads.values()) if i in reached),
                         key=lambda i: -reached[i]["n"])

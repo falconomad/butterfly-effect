@@ -1,0 +1,29 @@
+id,start,what,countries,categories,stage,pattern
+usmca-signed,2020-01-29T15:00,US signs the USMCA into law,US,trade_agreement tariff,enacted in_force,usmca|north american? trade|trade (deal|agreement|pact)
+hong-kong,2020-08-07T14:00,US sanctions officials of Hong Kong,US,sanctions,enacted in_force announced,hong kong.*sanction|sanction.*hong kong|carrie lam
+tiktok-order,2020-08-06T23:00,US orders a ban on dealings with TikTok and WeChat,US CN,technology regulation sanctions export_control,enacted in_force announced,tiktok|wechat
+infrastructure-act,2021-11-15T19:00,US infrastructure act signed,US,economic_policy politics regulation,enacted,infrastructure
+nord-stream,2022-02-22T10:00,Germany stops the approval of Nord Stream 2,DE RU,sanctions resource_disruption regulation,paused enacted announced in_force ended,nord ?stream
+rice-india,2023-07-20T14:00,India bans exports of white rice,IN,export_control resource_disruption,announced enacted in_force,rice
+eu-ai-act,2023-12-08T22:00,EU agrees on rules for artificial intelligence,EU,technology regulation,passed,\bai\b|artificial intelligence
+steel-50,2025-06-03T20:00,US doubles duties on steel and aluminium,US,tariff,enacted in_force announced,steel|alumin
+graphite,2023-10-20T06:00,China requires permits for exports of graphite,CN,export_control resource_disruption technology,announced enacted in_force,graphite
+outbound,2023-08-09T18:00,US limits investment in Chinese technology,US CN,technology export_control regulation sanctions economic_policy,enacted announced in_force,invest
+carbon-border,2021-07-14T10:00,EU proposes a carbon border levy and climate laws,EU,regulation economic_policy tariff,proposed,carbon|climate|emission
+biden-plan,2021-03-31T18:00,Biden proposes an infrastructure plan,US,economic_policy politics regulation,proposed announced,infrastructure
+gas-cap,2022-11-22T15:00,European Commission proposes a cap on gas prices,EU,resource_disruption regulation economic_policy,proposed,gas.*cap|cap.*gas
+package-12,2023-11-15T12:00,EU proposes a twelfth package of sanctions,RU,sanctions,proposed,sanction
+brics-threat,2024-11-30T19:00,Trump threatens duties on BRICS countries,US,tariff,proposed announced,brics
+day-one,2024-11-25T23:00,Trump says he will put duties on Canada and Mexico,US CA MX,tariff,proposed announced,tariff
+pause-90,2025-04-09T17:00,US pauses most duties for 90 days,US,tariff,paused,paus|90.day
+geneva,2025-05-12T07:00,US and China cut duties for 90 days,US CN,tariff trade_agreement,passed paused announced,tariff|trade
+court,2025-05-28T23:00,A US court strikes down duties,US,tariff,ended paused,court.*tariff|tariff.*(court|judge)
+uk-india,2025-07-24T09:00,UK and India sign a trade deal,GB IN,trade_agreement,enacted,trade (deal|agreement|pact)|free trade|fta
+venezuela,2023-10-18T21:00,US eases sanctions on Venezuela,US VE,sanctions,ended paused announced,venezuela
+turkey-israel,2024-05-02T17:00,Turkey stops trade with Israel,TR IL,export_control sanctions trade_agreement tariff,paused in_force announced ended enacted,(turkey|turkiye|türkiye).*trade|trade.*(turkey|turkiye|türkiye)
+fed-cut,2024-09-18T18:00,Federal Reserve cuts by 0.5 points,US,central_bank,,(fed|federal reserve).*(cut|rate)
+dam,2023-06-06T05:00,Kakhovka dam destroyed,UA,infrastructure_attack conflict disaster,,\bdam\b
+noto,2024-01-01T08:00,Earthquake in Noto Japan,JP,disaster,,quake|tsunami
+niger,2023-07-26T20:00,Coup in Niger,NE,politics conflict,,niger\b
+iran-missiles,2024-10-01T17:00,Iran fires missiles at Israel,IL IR,conflict,,iran.*(missile|attack|israel)
+opec-surprise,2023-04-02T15:00,OPEC+ countries cut by surprise,,resource_disruption macro_data,,opec|oil.*(cut|output)

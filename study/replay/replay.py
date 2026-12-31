@@ -24,8 +24,8 @@ HERE = Path(__file__).parent
 WINDOW, STEP = timedelta(hours=36), timedelta(hours=3)
 
 
-def cases() -> list[dict]:
-    with (HERE / "events.csv").open(encoding="utf-8", newline="") as file:
+def cases(name: str = "events") -> list[dict]:
+    with (HERE / f"{name}.csv").open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
 
 
@@ -68,16 +68,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job", choices=("read", "judge"))
     parser.add_argument("work", type=Path)
+    parser.add_argument("--list", default="events", choices=("events", "events_b"))
     parser.add_argument("--part", default="0/1")
     parser.add_argument("--companies", type=Path)
     args = parser.parse_args()
     part, parts = map(int, args.part.split("/"))
     if args.job == "read":
-        for case in cases()[part::parts]:
+        for case in cases(args.list)[part::parts]:
             read(args.work, case, args.companies)
         return
-    rows = [judge(args.work, c) for c in cases()]
-    with (HERE / "results.csv").open("w", encoding="utf-8", newline="") as file:
+    rows = [judge(args.work, c) for c in cases(args.list)]
+    with (HERE / f"{args.list.replace('events', 'results')}.csv").open("w", encoding="utf-8", newline="") as file:
         out = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         out.writeheader()
         out.writerows(rows)

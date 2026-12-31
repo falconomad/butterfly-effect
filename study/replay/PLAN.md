@@ -26,3 +26,9 @@ The clock is set to the end of the window. Each event is built alone in an empty
 **What it does not show.** The rules and word lists were written in 2026 with these famous events in mind, at least
 in general. So this is a test on old data, not a clean test on unknown data. The patterns are ours. It says
 nothing about whether effects on companies were right. Those tests are in `docs/evaluation.md`.
+
+## Second list
+
+`events_b.csv`, 28 other events, written on 31 December 2026 after the first result and before any rule was
+changed because of it. Only the first list may be looked at to improve rules. The second is judged with the old
+and with the new rules, once each. It has more proposals and more stages, since stages were the weak point.

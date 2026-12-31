@@ -422,6 +422,7 @@ KIND = {  # category: (plain name for a summary, name for a title)
     "politics": ("government and politics", "Political news"), "election": ("an election", "News on an election"),
     "diplomacy": ("relations between countries", "Diplomatic news"),
     "regulation": ("laws and rules", "News on laws and rules"),
+    "technology": ("technology companies, their rules or their security", "Technology news"),
     "disaster": ("a disaster or an outbreak", "Disaster reported"),
     "corporate": ("a company", "Company news")}
 

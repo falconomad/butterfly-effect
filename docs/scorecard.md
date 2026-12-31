@@ -35,6 +35,8 @@ Rules that keep it honest:
 - The reader decides what a story tells, from all its English headlines together (`docs/reader.md`). It must have happened. Plans, threats, talk and history do not count.
 - A story without an English headline gets a title from us. That title lists countries and does not say in which of them something happened, so it is not counted.
 - If a source tells only the direction for an industry, or the company does not report its share of the region, it is in `direction_only`. That never changes the score.
+- News about one named company (`named.py`): a fine or settlement counts when several headlines state the same
+  amount in dollars. A hack, a ban, a lawsuit or an investigation only gives a direction, in `direction_only`.
 - The rules of `docs/chains.md` are named as possible next steps. They never change the score.
 
 The range: `score_low` takes the small end of all good parts and the large end of all bad parts, `score_high` the other way round. For news the ends are a third and three times the central value.
@@ -70,7 +72,8 @@ These values are judgement. They are at the top of `scorecard.py` and `readings.
 | Name | Value | Meaning |
 | --- | --- | --- |
 | `STAKE` | 2% | What news of full weight costs or brings, as a part of the business that it reaches. **Our guess. Nothing measures it**, except for the next row |
-| `MEASURED` | 3 for war, 1/4 for a disaster or a truce | Times `STAKE`. From US trade after 47 wars and 14 earthquakes (`docs/event-sizes.md`) |
+| `MEASURED` | 3 for war, coup and embargo, 1/2 for a trade agreement, 1/4 for a disaster or a truce | Times `STAKE`. From US trade after past events (`docs/event-sizes.md`) |
+| `SPREAD` | 5 years | A fine or settlement with a stated amount is a one-off cost. It counts one fifth of the amount against a year's sales, because every other size is per year. Range: a tenth to the whole. **Our choice** |
 | `LOCAL` | 0.1 | Part of that for an event at one site, or for limits on a few firms |
 | `FADE` | 0.5 | How fast repeated news loses weight |
 | `STATE` | 0.3 | Part of that for an attack by another state |

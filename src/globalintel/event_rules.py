@@ -275,6 +275,72 @@ US_STATE = _c(
     r"|Rajasthan|Haryana|Jharkhand|Manipur|Meghalaya|Goa|Himachal|Uttarakhand|Chhattisgarh"
     r"|Lagos|Kano|Kaduna|Osun|Ekiti|Rivers|Sabah|Sarawak|Johor|Selangor)\b")
 
+# ------------------------------------------------------------------------------------- technology
+
+# A technology headline needs a subject (a firm or a thing) and an act: a rule or court case, large
+# money, a factory, a shortage. Product news, share prices and advice are not events (NOT_TECH).
+_TECH_FIRM = (
+    r"(?-i:Nvidia|NVIDIA|TSMC|OpenAI|Anthropic|Google|Alphabet|Microsoft|Apple(?! (?:TV|Music|Pie|Cider))"
+    r"|Meta|Facebook|Instagram|WhatsApp|Amazon(?! (?:rain|River|basin|forest|deals?|Prime Video|tribe))|AWS"
+    r"|Tesla|Intel(?! (?:Core|Arc))|AMD|Qualcomm|Broadcom|Micron|Samsung|SK [Hh]ynix|ASML|Huawei|SMIC"
+    r"|DeepSeek|ByteDance|TikTok|Oracle|Palantir|SpaceX|Starlink|xAI|CXMT|YMTC|Alibaba|Tencent|Foxconn"
+    r"|Salesforce|CrowdStrike|Cloudflare|Arm Holdings|SoftBank|CoreWeave|Marvell|Applied Materials"
+    r"|Lam Research|Mistral|Waymo|Twitter|YouTube|Uber|Ericsson|Nokia|Snap|Coinbase|Vodafone|Big Tech)")
+_TECH_THING = (
+    r"(?-i:AI|A\.I\.)|artificial intelligence|semiconductors?|chip ?mak(?:ers?|ing)"
+    r"|(?:AI|computer|memory|advanced|computing|logic|DRAM) chips?"
+    r"|chips? (?:export|ban|bill|curbs?|sales?|industry|plants?|makers?|factor\w+|smuggl\w+|shortage"
+    r"|supply|theft|deal)\w*|chatbots?|data cent(?:er|re)s?|cloud (?:services?|computing|providers?)"
+    r"|quantum comput\w+|social media|app stores?|smartphones?|robotaxis?|driverless|satellite internet"
+    r"|tech (?:giants?|compan\w+|firms?|sector|industry)|online platforms?|facial recognition"
+    r"|crypto\w*|stablecoins?")
+_TECH_RULE = (
+    r"antitrust|anti-?competitive|monopol\w+|fine[sd]?(?! (?:art|dining|print|tun))|penalt(?:y|ies)"
+    r"|su(?:es?|ed|ing)|lawsuits?|settle[sd]?|settlement|court|judge|ruling|rules? (?:on|for|against)"
+    r"|probes?|investigat\w+|bans?|banned|banning|block(?:s|ed|ing)?|curbs?|restrict\w*|exports?"
+    r"|smuggl\w+|theft|stolen|stole|steals?"
+    r"|(?:pass(?:es|ed)?|signs?|signed|approv\w+|adopt\w*|propos\w+|unveil\w*|draft|enact\w*|veto\w*)"
+    r".{0,40}(?:bill|law|act|rules?|regulations?|order|package|guidelines)"
+    r"|regulat(?:e|es|ed|ion|ions|ing|or|ors)|legislation|watchdog|moratorium|national security"
+    r"|blacklist\w*|subpoena\w*|indict\w*|charged")
+_TECH_MONEY = (
+    r"[$\u20ac\u00a3\u00a5]\s?\d[\d.,]*\s?-?(?:billion|bn|trillion|tn|b)\b|\d[\d.,]* (?:billion|trillion|bn)\b"
+    r"|\b(?:acquir\w+|acquisition|merger|takeover|buyout|(?:to|will) (?:buy|invest)|files? for"
+    r"|public listing|lay-?offs?|(?:cut|cuts|cutting|slash\w*|axe\w*) .{0,20}jobs|bankrupt\w*"
+    r"|(?:build|builds|building|open|opens|halts?|expand\w*|delays?|cancel\w*) .{0,40}"
+    r"(?:factory|plant|fab|data cent(?:er|re)|campus|production)|supply (?:deal|agreement)|shortages?"
+    r"|recall\w*|resigns?|steps? down|ousted|reinstat\w+|profit warning|cuts? (?:forecast|outlook))\b")
+_CYBER = (r"\b(?:cyber[- ]?(?:attacks?|incidents?|events?|breach\w*|espionage)|ransomware|data breach\w*"
+          r"|hack(?:ed|ers?|ing)|malware)\b")
+_CYBER_ACT = (
+    r"\b(?:hit|hits|disrupt\w*|shut\w*|steal\w*|stole|stolen|expos\w+|claim\w*|blam\w+|target\w*|affect\w*"
+    r"|breach\w*|attack(?:ed|s)?|offline|outage|knock\w*|cripp\w+|confirm\w*|suffer\w*|after|accuse[sd]?"
+    r"|charged?|linked|behind|nationwide|wave|compromis\w*|access\w*|emergency)\b")
+_NETWORK = (
+    r"\b(?:cloud|internet|AWS|Azure|Google|Microsoft|Cloudflare|CrowdStrike|payments?|banking|mobile|telecom"
+    r"|network|(?-i:IT)|airlines?|flights|Starlink|ChatGPT|WhatsApp|Facebook|Instagram|undersea cable)\b")
+NOT_TECH = _c(
+    r"\b(?:stocks?|shares?|price target|dividend|portfolio|bullish|bearish|rally|Wall Street|Nasdaq|NDX"
+    r"|S&P 500|Dow|analysts?|valuation|market (?:cap|value)|EQS-News|ETFs?|Zacks|price prediction|better buy"
+    r"|for sale|unlocked|Galaxy|iPhone|Pixel|iPad|MacBook|AirPods|Ray-Ban Display|hands-on|review|reviewed"
+    r"|vs\.?|versus|how to|what is|tips|guide|opinion|editorial|column|letters?|podcast|webinar|conference"
+    r"|awards?|students?|schools?|colleges?|universit\w+|exam|homework|teachers?|church|pope|sermon|wedding"
+    r"|sex\w*|astrolog\w+|girlfriend|boyfriend|murder\w*|rape|CSAM|scam\w*|traffic stop|parking|lottery"
+    r"|crash(?:es|ed)?|biopic|singers?|on Google (?:Earth|Maps)|settle in|council|zoning"
+    r"|planning commission|county|township|residents|neighbo\w+|village|CAGR|partners? with|partnership"
+    r"|collaborat\w+|powered by|appoints?|unveils? new|launch(?:es|ed)? (?:new|AI))\b"
+    r"|\bmarket (?:size|report|forecast|outlook|research|share)\b|\?\s*$|^\d+ |\bworth \$[\d.]+ trillion")
+_TECH = _c(
+    rf"^(?=.*\b(?:{_TECH_FIRM}|{_TECH_THING})\b)(?=.*(?:\b(?:{_TECH_RULE})\b|{_TECH_MONEY}))"
+    rf"|^(?=.*{_CYBER})(?=.*{_CYBER_ACT})"
+    rf"|^(?=.*\b(?:outages?|goes? down|went down|service disruption)\b)(?=.*{_NETWORK})")
+
+
+def technology(title: str) -> bool:
+    """Whether an English headline reports an event about technology."""
+    return bool(_TECH.search(title)) and not NOT_TECH.search(title)
+
+
 # ------------------------------------------------- words in other languages, as shared concepts
 
 # Each concept is one idea, spelled as word starts in the main languages of the translated stream.
@@ -383,6 +449,19 @@ _FORMS: dict[str, tuple[str, str]] = {
                "|ngân sách|budžet|proračun|begroting|buget|anggaran"), "预算|預算|予算|예산|ميزانية|תקציב|बजट"),
     "epidemic": (("ébola|ebola|epidemi|brote|surto|épidémie|seuche|эпидеми|епідемі|επιδημί|salgın"
                  "|dịch |эбол|virus|вирус|вірус"), "疫情|埃博拉|感染|エボラ|에볼라|وباء|إيبولا|מגפ|महामारी"),
+    "cyber": (("ciberat|ciberata|cyberat|cyberangr|cyber-att|hacker|pirat\\w+ inform|кибератак|кібератак|хакер"
+              "|κυβερνοεπ|χάκερ|siber saldır|cyberatak|tấn công mạng|sajber|kibernet|cyberaanval|atac cibernetic"
+              "|serangan siber|dataintrång|ransomware|databreuk|datalek"),
+              "网络攻击|網路攻擊|黑客|駭客|サイバー攻撃|不正アクセス|해킹|사이버 ?공격|هجوم إلكتروني|هجوم سيبراني|סייבר|साइबर हमल"),
+    "tech_firm": (("nvidia|tsmc|openai|anthropic|google|alphabet|microsoft|apple |meta |tiktok|bytedance|huawei"
+                  "|samsung|asml|deepseek|amazon |whatsapp|instagram|spacex|starlink|tesla|micron|halbleiter"
+                  "|semiconduc|semicondut|полупроводник|напівпровідник|yarı iletken|chip |chips |künstliche intelligenz"
+                  "|inteligencia artificial|inteligência artificial|intelligence artificielle|intelligenza artificiale"
+                  "|искусственн\\w+ интеллект|yapay zek|sztuczn\\w+ inteligencj|trí tuệ nhân tạo"),
+                  ("英伟达|輝達|台积电|台積電|华为|華為|芯片|晶片|半导体|半導體|人工智能|人工智慧|人工知能|エヌビディア|엔비디아|삼성전자|반도체"
+                  "|인공지능|ذكاء اصطناعي|الذكاء الاصطناعي|בינה מלאכותית|कृत्रिम बुद्धि")),
+    "fine": (("multa|amende|bußgeld|geldbuße|geldstrafe|штраф|πρόστιμ|para cezası|grzywn|kara dla|phạt |kazna|boete"
+             "|amend[ăa]|gjob|denda"), "罚款|罰款|制裁金|과징금|벌금|غرامة|קנס|जुर्मान"),
     "minister": (("primer ministro|primeiro-ministro|premier ministre|primo ministro|kanzler|премьер"
                  "|прем'єр|πρωθυπουργ|başbakan|premier|thủ tướng|premijer|kryeminist"),
                  "首相|总理|總理|총리|رئيس الوزراء|ראש הממשלה|प्रधानमंत्री"),
@@ -409,7 +488,9 @@ _ENGLISH = {
     "flood": r"floods?|flooding", "dead": r"dead|deaths?|die[sd]?|kill\w*|toll",
     "nuclear": r"nuclear|atomic", "agreement": r"deals?|agreements?|accord|pact",
     "budget": r"budget", "epidemic": r"Ebola|epidemic|outbreak|virus|pandemic",
-    "minister": r"prime minister|premier|chancellor|PM"}
+    "cyber": r"cyber ?-?(?:attack|incident|breach)\w*|hack(?:ed|ers?|ing)|ransomware|data breach\w*",
+    "tech_firm": rf"{_TECH_FIRM}|AI|artificial intelligence|semiconductors?|chips?|chipmakers?",
+    "fine": r"fine[sd]?|penalt(?:y|ies)", "minister": r"prime minister|premier|chancellor|PM"}
 _ENGLISH_RE = [(name, _c(rf"\b(?:{words})\b")) for name, words in _ENGLISH.items()]
 
 # Categories of a headline that is not in English, from its concepts. First full match counts.
@@ -430,6 +511,7 @@ FOREIGN: list[tuple[str, set[str]]] = [
     ("diplomacy", {"war", "agreement"}), ("diplomacy", {"nuclear", "agreement"}),
     ("disaster", {"earthquake", "dead"}), ("disaster", {"flood", "dead"}),
     ("disaster", {"epidemic", "dead"}), ("disaster", {"blast", "dead"}),
+    ("technology", {"cyber"}), ("technology", {"tech_firm", "fine"}), ("technology", {"tech_firm", "ban"}),
     ("macro_data", {"inflation"}), ("macro_data", {"gdp"}), ("resource_disruption", {"oil", "export"}),
     ("resource_disruption", {"gas", "export"}), ("election", {"election", "minister"}),
 ]
@@ -492,7 +574,13 @@ def category(title: str, language: str = "eng") -> str | None:
             return None
         found = concepts(title, language)
         return next((name for name, need in FOREIGN if need <= found), None)
-    return next((name for name, rule in CATEGORIES if rule.search(title)), None)
+    found = next((name for name, rule in CATEGORIES if rule.search(title)), None)
+    # Laws, deals and home affairs that are about technology are technology news. War, trade limits,
+    # energy and central banks keep their own category.
+    if found in (None, "politics", "regulation", "corporate", "economic_policy", "macro_data", "disaster",
+                 "diplomacy") and technology(title):
+        return "technology"
+    return found
 
 
 # ----------------------------------------------------------------------------- what a headline adds

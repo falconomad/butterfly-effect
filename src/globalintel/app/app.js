@@ -123,6 +123,7 @@ const CATEGORY = {
   resource_disruption: 'Energy and raw materials', infrastructure_attack: 'Attacks on infrastructure',
   shipping: 'Shipping', regulation: 'Rules and regulation', central_bank: 'Central banks',
   economic_policy: 'Economic policy', macro_data: 'Economic data', disaster: 'Disasters', corporate: 'Companies',
+  technology: 'Technology',
 };
 const STATUS = {
   new: 'New', developing: 'Going on', escalating: 'Getting worse', 'de-escalating': 'Calming down',

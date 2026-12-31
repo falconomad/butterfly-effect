@@ -24,10 +24,10 @@ from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from . import attention, places, stage, storylines
+from . import attention, named, places, stage, storylines
 from . import event_rules as rules
 from . import events_auto as auto
-from .events_collect import collect, index
+from .events_collect import collect, index, reread
 from .events_group import (
     PAIRED,
     Core,
@@ -262,7 +262,8 @@ BASE = {  # category: (severity, economic significance)
     "export_control": (0.40, 0.60), "trade_agreement": (0.25, 0.50), "central_bank": (0.25, 0.55),
     "economic_policy": (0.25, 0.40), "macro_data": (0.15, 0.40), "politics": (0.35, 0.25),
     "election": (0.25, 0.25), "diplomacy": (0.20, 0.20), "regulation": (0.20, 0.30),
-    "disaster": (0.30, 0.15), "corporate": (0.20, 0.35)}
+    "disaster": (0.30, 0.15), "corporate": (0.20, 0.35),
+    "technology": (0.25, 0.45)}
 GRAVE = re.compile(
     r"\b(?:invasion|invade[sd]?|nuclear|martial law|coup|state of emergency|collaps\w+|blockade"
     r"|war|massive|closed|shut(?:s|down)?|default|famine|assassinat\w+|devastat\w+)\b", re.IGNORECASE)
@@ -580,7 +581,7 @@ def _pick_sources(event: Event, items: list[Item], chosen: Item, limit: int = 8)
 # with a headline have no limit since score version 6: a limit threw away 272 of 501 on one day, among
 # them attacks on tankers and power plants (docs/upgrade/BASELINE.md).
 PLACES = {"conflict": 28, "disaster": 10, "election": 8, "politics": 12, "diplomacy": 12,
-          "macro_data": 12, "corporate": 6, "regulation": 10}  # all other categories: 16
+          "macro_data": 12, "corporate": 6, "regulation": 10, "technology": 12}  # all other categories: 16
 
 
 NATIONAL_VOTE = re.compile(
@@ -682,7 +683,8 @@ def choose(events: list[dict], grouper: Grouper) -> list[dict]:
     single: list[dict] = []
     by_country: dict[str, list[dict]] = {}
     for event in rows:
-        others = {k["event_id"]: k for c in event["countries"][:4] for k in by_country.get(c, [])}
+        places_of = event["countries"][:4] or ["no country"]
+        others = {k["event_id"]: k for c in places_of for k in by_country.get(c, [])}
         near = max(((_one_subject(event, k, shape, cores), i) for i, k in others.items()
                     if frozenset((event["event_id"], i)) not in grouper.apart), default=(0.0, ""))
         if near[0] >= 1:
@@ -691,7 +693,7 @@ def choose(events: list[dict], grouper: Grouper) -> list[dict]:
                  "url": event["sources"][0]["url"]})
             continue
         single.append(event)
-        for country in event["countries"][:4]:
+        for country in places_of:
             by_country.setdefault(country, []).append(event)
     single.sort(key=lambda e: (-_rank(e), e["event_id"]))
     used: Counter = Counter()
@@ -1010,7 +1012,7 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
     for old, keep in one_matter:
         grouper.absorb(old, keep)
     final = resolver(aliases | dict(one_matter), by_editor)
-    tickers = company_names(data)
+    tickers = named.names(company_names(data))
     pattern = re.compile(rf"\b(?:{'|'.join(re.escape(n) for n in sorted(tickers, key=len)[::-1])})\b"
                          ) if tickers else None
     stories_read = Stories() if Stories.ready() else None
@@ -1048,10 +1050,13 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
         if edited := event.get("edited"):
             edited["documents_since"] = sum(
                 utc(i.received) > utc(edited["at"]) for i in grouper.events[event["event_id"]].items)
+    finder = named.finder(tickers)
     for event in kept:    # how far a measure has come, attention and proof. None is part of a score
         titles = [i.title for i in sorted(grouper.events[event["event_id"]].items,
                                           key=lambda i: (i.published, i.order)) if i.language == "en"]
         event["stage"] = stage.of_event(event["category"], titles, event["title"])
+        if said := named.read(list(dict.fromkeys(titles)), tickers, finder):
+            event["named"] = said
         event["attention"] = attention.measure(grouper.events[event["event_id"]].items, now)
         event["evidence_level"] = attention.evidence(event)
     path, live = data / "site" / "events.json", {e["event_id"] for e in kept}
@@ -1097,12 +1102,13 @@ def _coverage(db, items: list[Item], every: list[dict], kept: list[dict]) -> dic
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["collect", "build", "todo", "edit", "prune"])
+    parser.add_argument("command", choices=["collect", "reread", "build", "todo", "edit", "prune"])
     parser.add_argument("file", type=Path, nargs="?", help="edit: a JSON list of edits")
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--hours", type=int, default=None,
                         help="collect: read every file since then (default: 30, or since the last run)")
     parser.add_argument("--days", type=int, default=0, help="collect: also go back this many days; prune: age of a row (60)")
+    parser.add_argument("--only", nargs="*", default=[], help="reread: keep only these categories")
     parser.add_argument("--every", type=int, default=60, help="collect: minutes between older files")
     parser.add_argument("--limit", type=int, default=60, help="todo: how many events to print")
     parser.add_argument("--window", type=int, default=WINDOW, help="build: days of documents to read")
@@ -1122,6 +1128,8 @@ def main() -> None:
             failed.append("gdelt")
         if failed:
             raise SystemExit(f"failed: {', '.join(failed)}")
+    elif args.command == "reread":
+        print(json.dumps(reread(args.data, days=args.days or 14, only=set(args.only))))
     elif args.command == "todo":
         print(json.dumps(todo(args.data, args.limit), ensure_ascii=False, separators=(",", ":")))
     elif args.command == "edit":

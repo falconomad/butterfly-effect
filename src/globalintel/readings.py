@@ -47,7 +47,15 @@ ABROAD = re.compile(r"\b([A-Z][a-z]+)\s+(?:seafarers?|sailors?|mariners?|crew(?:
 ON_US_GOODS = _c(r"(?:tariffs?|duties|duty|lev(?:y|ies)|ban)\s+on\s+(?:all\s+|some\s+|most\s+)?"
                  r"(?:US|U\.S\.|American)(?:\s+[a-z]+){0,2}\s*(?:goods|imports|exports|products)")
 # A measure on one kind of product reaches few of those who do business with the country.
+SHARED = _c(r"grid|power (?:plants?|stations?|supply|companies)|ports?|airports?|air traffic|railways?|rail network"
+            r"|telecoms?|internet|undersea cables?|payment systems?|banking system|nationwide|across the country|fuel")
 ONE_PRODUCT = _c(r"cars?|vehicles?|automakers?|carmakers?|trucks?|drones?|routers?|garlic|shrimp|toys?")
+
+# Two kinds of news that past trade shows to be as heavy as a war (docs/event-sizes.md).
+COUP = _c(r"coup|junta|(?:army|military|soldiers) (?:seizes?|takes?|took) (?:power|control|over)"
+          r"|(?:president|government) (?:ousted|overthrown|toppled)")
+EMBARGO = _c(r"embargo|all trade|trade ban|full sanctions|sweeping sanctions|central bank assets"
+             r"|sanctions (?:on|against) (?:the )?government")
 
 WHY = {
     ("force", "attack"): "War or unrest where it does business",
@@ -219,6 +227,8 @@ class Stories:
             few = sum(bool(FEW.search(t) or kind != "export_control" and ONE_PRODUCT.search(t))
                       for t, _ in tell)
             size = LOCAL if few >= part / 2 else 1.0
+        elif kind == "cyber":    # a hack of one firm is no loss for the others in the country
+            size = LOCAL if sum(bool(SHARED.search(t)) for t, _ in tell) > part / 2 else 0.0
         elif name == "truce" or sum(bool(WIDE.search(t)) for t, _ in tell) >= SAME * part:
             size = 1.0
         elif kind == "attack" and sum(bool(f.actor) and country not in f.actor for _, f in tell
@@ -232,6 +242,9 @@ class Stories:
         good = name in ("truce", "trade_good")
         only = {"reaches": "sellers"} if name in ("trade_bad", "trade_good") and sum(
             bool(ON_US_GOODS.search(t)) for t, _ in tell) > part / 2 else {}
+        heavy = {"unrest": ("coup", COUP), "sanction": ("embargo", EMBARGO)}.get(kind)
+        if heavy and sum(bool(heavy[1].search(t)) for t, _ in tell) > part / 2:
+            only["like"] = heavy[0]
         return only | {"country": country, "effect": name, "kind": kind, "state": state,
                 "sign": 1 if good else -1, "sure": round(sure, 2), "part": grown(sure),
                 "size": size, "why": why, "headline": best,

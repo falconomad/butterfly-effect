@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import page_files, scorecard
+from . import event_rules, page_files, scorecard
 from .events import SHOCKS
 from .health import DATA
 from .storylines import measures_of
@@ -25,6 +25,7 @@ from .storylines import measures_of
 HERE = Path(__file__).parent / "network"
 PARTS = 24  # files with full cards, so that a phone loads one small file per company
 LINES = 24  # storylines in the list of the news
+TECH_LINES = 12     # and so many on technology at least, which loud wars would crowd out
 RECENT, FRESH = timedelta(days=2), timedelta(days=3)    # last report, and first report, not older
 
 
@@ -105,11 +106,21 @@ def age(event: dict, field: str, now: datetime) -> timedelta:
     return now - (when if when.tzinfo else when.replace(tzinfo=now.tzinfo))
 
 
+def on_technology(line: dict, found: dict[str, dict]) -> bool:
+    """At least half of the events of the storyline are about technology, by category or by headline."""
+    inside = [found[i] for i in line["events"] if i in found]
+    said = sum(e["category"] == "technology" or event_rules.technology(e["title"]) for e in inside)
+    return bool(inside) and said >= len(inside) / 2
+
+
 def stories(lines: list[dict], news: list[dict], reached: dict[str, dict], now: datetime) -> list[dict]:
     """The main storylines, latest report first. Each holds all of its events, so that none is repeated."""
     words, found = scorecard.goods_words(), {e["event_id"]: e for e in news}
     rows = sorted((s for s in lines if age(s, "latest_development", now) <= RECENT),
-                  key=lambda s: (-s["independent_sources"], s["storyline_id"]))[:LINES]
+                  key=lambda s: (-s["independent_sources"], s["storyline_id"]))
+    tech = [s for s in rows if on_technology(s, found)]
+    named = [s for s in tech if any(found[i]["title_from"] != "data" for i in s["events"] if i in found)]
+    rows = rows[:LINES] + [s for s in named[:TECH_LINES] if s not in rows[:LINES]]
     rows.sort(key=lambda s: (age(s, "latest_development", now), s["storyline_id"]))
     out = []
     for line in rows:
@@ -124,7 +135,7 @@ def stories(lines: list[dict], news: list[dict], reached: dict[str, dict], now: 
             "id": line["storyline_id"], "t": line["title"], "kind": line["kind"],
             "last": line["latest_development"], "since": line["first_seen"][:10],
             "new": age(line, "first_seen", now) <= FRESH, "pub": line["independent_sources"],
-            "at": line["countries"], "ids": line["events"], "effect": effect,
+            "tech": line in tech, "at": line["countries"], "ids": line["events"], "effect": effect,
             "n": len({ticker for i in effect for ticker, _ in reached[i]["hit"]}),
             "why": None if effect or not inside else why_none(inside[0], words),
             "dev": [{"at": d["at"], "t": d["title"], "by": d["publisher"], "url": d["url"],

@@ -169,6 +169,9 @@ The starting values are our judgement. The six numbers are not added up for read
 articles is in none of them. Independent publishers count only as confirmation, up to five.
 
 **Choice.** Every event with an English headline that is worth showing is kept, near 580 on 30 December 2026.
+Technology became a category on 31 December 2026. After a new category, `python -m globalintel.events reread
+--days 14 --only technology` reads the files of the last days again.
+
 Only events with a title of ours have a fixed number of places per category. An event needs three independent
 publishers, or two if established newsrooms carry it more than once, or an official source. Of two
 events that are much alike, one is shown and the other is named under `also`. The order for places

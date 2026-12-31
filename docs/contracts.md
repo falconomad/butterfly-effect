@@ -50,7 +50,7 @@ These files are internal and can change. Other programs read the API instead: `o
 Dimensions are 0 to 1 or null, kept apart, never merged into one score. Each has a one-line rule in
 the module's document. `category` is one of: conflict, diplomacy, sanctions, tariff, export_control,
 politics, election, trade_agreement, resource_disruption, infrastructure_attack, shipping,
-regulation, central_bank, economic_policy, macro_data, disaster, corporate.
+regulation, central_bank, economic_policy, macro_data, disaster, corporate, technology.
 
 An event also has `title_from`: `headline`, `data` (put together by a fixed rule, because no headline is
 in English) or `editor`. `events.json` also has `method` (`fixed rules`, or a text that names the AI

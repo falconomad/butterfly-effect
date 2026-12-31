@@ -19,6 +19,19 @@ The brackets hold 95% of the middles when the countries are drawn again.
   9% to 22%.
 - The cases differ much. Israel in 2023 lost 5% of US exports, Ukraine in 2022 and Sudan in 2023 half and more.
 
+## Sanctions, trade agreements and coups
+
+Added on 31 December 2026 (`study/sizes/politics.py`), with the same trade figures and the same comparison.
+
+| Kind | Cases | First year against the year before |
+| --- | --- | --- |
+| US sanctions on a whole economy or government, from executive orders | 15 | -15% (-77% to -12%) |
+| US sanctions on listed persons only | not all with trade figures | -19% (-40% to +13%), unclear |
+| Trade agreement of the US enters into force | 16 | +2% (0% to +11%) |
+| Coup that succeeded | 35 | -15% (-27% to -1%) |
+
+US exports were already 10% down in the year before broad sanctions. So part of that loss came earlier.
+
 ## What the score takes from it
 
 A company that loses 14% of its sales in a country loses the gross margin on them. The middle margin of
@@ -29,7 +42,9 @@ our companies is 46%, so that is about 6% of the business there: three times the
 | Attack, clash | 2% | 6% |
 | Disaster | 2% | 0.5% |
 | Truce | 2%, as a gain | 0.5%, as a gain |
-| Unrest, cyber attack, closed route, sanctions and duties without figures | 2% | 2%, still a guess |
+| Coup, full embargo (score version 7) | 2% | 6% |
+| Trade agreement (score version 7) | 2%, as a gain | 1%, as a gain |
+| Unrest, cyber attack, closed route, sanctions on persons or single goods, duties without figures | 2% | 2%, still a guess |
 
 These are for news of full weight about a whole country. One attack by another state counts 0.3 of it, news
 from one site 0.1 (`docs/scorecard.md`).
@@ -48,4 +63,4 @@ single firms and places.
 ## Sources
 
 US Census Bureau, trade by country; World Bank, battle-related deaths (from the Uppsala Conflict Data
-Program); US Geological Survey, earthquake list.
+Program); US Geological Survey, earthquake list; Federal Register, executive orders and proclamations; Powell and Thyne, list of coups.

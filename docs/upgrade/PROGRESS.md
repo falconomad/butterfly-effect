@@ -14,7 +14,8 @@ State: 31 December 2026.
 | Freshness and silent failures | feeds done, the rest open |
 | Research on other systems, with their code (`RESEARCH.md`) | done |
 | Each score split into its parts (`made_of`) and what it rests on (`rests_on`) | done |
-| Sizes of news effects from data instead of a guess | next |
+| Technology as a subject, news on one named company (score version 7) | done |
+| Sizes of news effects from data instead of a guess | coups, embargoes, trade agreements done; unrest, closed routes open |
 | Time horizon | open |
 | Stored old scorecards, graph with dates, supplier coverage, new API parts, replay | open |
 

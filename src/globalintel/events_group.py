@@ -316,7 +316,7 @@ FAMILY = {"infrastructure_attack": "war", "conflict": "war", "diplomacy": "war",
           "export_control": "trade", "trade_agreement": "trade", "politics": "home",
           "election": "home", "economic_policy": "money", "central_bank": "money",
           "macro_data": "money", "regulation": "home", "disaster": "disaster",
-          "corporate": "corporate"}
+          "corporate": "corporate", "technology": "technology"}
 
 
 def comparable(a: Item, b: Item) -> float:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -61,6 +62,36 @@ def collect_gdelt(store: Store, db: sqlite3.Connection, client: Client, start: d
         db.executemany("INSERT OR IGNORE INTO slot VALUES (?,?,?)", done)
     return {"files_read": len(report["read"]), "files_missing": report["missing"],
             "pages_kept": report["pages"], "pages_new": added}
+
+
+def _read_again(slot: datetime, stream: str, only: frozenset[str]) -> tuple[str, list | None]:
+    name = f"{slot:%Y%m%d%H%M%S}/{stream}"
+    try:
+        found = gdelt.slot_documents(Client(spacing=0.05), slot, stream)
+    except Exception:  # noqa: BLE001 - a missing file is counted by the caller
+        return name, None
+    return name, [d for d in found if not only or d.payload["category"] in only]
+
+
+def reread(data: Path, *, days: int, only: set[str] = frozenset(), workers: int = 4) -> dict:
+    """Read files of the last days again, for headlines that older rules did not keep.
+
+    Needed after a new category is added. only keeps to these categories. Nothing stored is changed.
+    """
+    now, jobs = datetime.now(UTC), []
+    store = Store(Path(data) / "engine.db")
+    store.db.execute("PRAGMA busy_timeout=30000")
+    for slot in gdelt.slots(now - timedelta(days=days), now, gdelt.SLOT):
+        jobs += [(slot, stream, frozenset(only)) for stream in gdelt.STREAMS]
+    missing, found = [], []
+    with ProcessPoolExecutor(workers) as pool:
+        for job in as_completed([pool.submit(_read_again, *j) for j in jobs]):
+            name, docs = job.result()
+            missing += [name] if docs is None else []
+            found += docs or []
+    found.sort(key=lambda d: (d.payload["seen"], d.source_key))
+    _, added = store.run("gdelt_backfill", _new_only(store, found), backfilled=True)
+    return {"files": len(jobs), "files_missing": len(missing), "found": len(found), "new": added}
 
 
 def hours_missed(db: sqlite3.Connection, now: datetime) -> int:

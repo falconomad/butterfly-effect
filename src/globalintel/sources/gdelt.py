@@ -56,7 +56,7 @@ THEMES = {  # the few GDELT themes that say something about the economy or a con
 NEEDS_COUNTRY = {"politics", "election", "diplomacy", "conflict", "disaster", "economic_policy",
                  "regulation"}
 LOCAL_STILL_COUNTS = {"infrastructure_attack", "export_control", "sanctions", "tariff", "shipping",
-                      "trade_agreement"}
+                      "trade_agreement", "technology"}
 _URL_DATE = re.compile(r"/(20\d\d)[/-]?(0[1-9]|1[0-2])(?:[/-]?(0[1-9]|[12]\d|3[01]))?(?!\d)")
 _TITLE = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", re.DOTALL)
 _STAMP = re.compile(r"<PAGE_PRECISEPUBTIMESTAMP>(\d{14})</PAGE_PRECISEPUBTIMESTAMP>")

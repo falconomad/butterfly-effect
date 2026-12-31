@@ -133,3 +133,18 @@ def test_a_cut_of_duties_on_us_goods_reaches_only_those_who_sell_there(stories):
 def test_a_ban_on_one_product_is_small(stories):
     for touch in stories.story(["US Congress passes Chinese car ban until 2042"])["touches"]:
         assert touch["size"] == 0.1
+
+
+def test_a_coup_is_as_heavy_as_a_war_and_a_riot_is_not(stories):
+    coup = stories.story(["Military coup in Thailand as army seizes power"])["touches"]
+    assert [t.get("like") for t in coup] == ["coup"] * len(coup)
+    riot = stories.story(["Violent protests in Tel Aviv against new government"])["touches"]
+    assert not any("like" in t for t in riot)
+    assert scorecard.MEASURED["coup"] == scorecard.MEASURED["attack"] > 1 > scorecard.MEASURED["trade_deal"]
+
+
+def test_a_hack_of_one_firm_is_no_loss_for_the_others_in_the_country(stories):
+    one = stories.story(["Hackers attack payment firm in China on Christmas Eve"]) or {"touches": []}
+    assert not any(t["size"] for t in one["touches"] if t["kind"] == "cyber")
+    grid = stories.story(["Cyberattack on Poland's power grid leaves thousands in the dark"]) or {"touches": []}
+    assert all(t["size"] <= 0.1 for t in grid["touches"] if t["kind"] == "cyber")

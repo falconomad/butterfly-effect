@@ -22,17 +22,19 @@ from datetime import datetime
 from pathlib import Path
 
 from . import chains as chain_rules
-from . import geo, industry_paths, places
+from . import geo, industry_paths, named, places
 from .health import DATA, stamp, utcnow
 from .readings import FEW, LOCAL, WIDE
 
-VERSION = "6"      # 6: every confirmed event is read, no limit per subject. 5: a storyline counts once at each place. 4: sizes of wars from past trade
+VERSION = "7"      # 7: technology is a subject; fines with a stated amount; sizes of coups, embargoes and trade deals from past trade. 6: every confirmed event is read. 5: a storyline counts once at each place. 4: sizes of wars from past trade
 TABLES = Path(__file__).resolve().parents[2] / "data"
 STAKE = 2.0        # percent of the reached business that news of full weight puts at stake: our guess
-# The size of an effect against STAKE, from US trade with the country after 47 wars and 14 earthquakes.
+# The size of an effect against STAKE, from US trade with the country after 47 wars, 14 earthquakes,
+# 35 coups, 15 broad sanctions and 16 trade agreements.
 # A war cost 14% of the trade and so some 6% of the business there. The other two were about zero in
 # the total of a country. What is left of them stands for losses that such a total hides: our judgement.
-MEASURED = {"attack": 3.0, "clash": 3.0, "disaster": 0.25, "truce": 0.25}
+MEASURED = {"attack": 3.0, "clash": 3.0, "disaster": 0.25, "truce": 0.25,
+            "coup": 3.0, "embargo": 3.0, "trade_deal": 0.5}
 FADE = 0.5         # the next event of the same kind at the same place counts half of the one before
 STATED = 0.05      # a material that a filing names, when no share is known
 MAKER = 0.5        # part of a maker's sales that is the material, when no share is known
@@ -44,6 +46,7 @@ AGREE = 1 / 3      # part of the headlines on a story that must say the same bef
 TURN = 2           # so many newer headlines that say the opposite turn the story around
 FLOOR = 0.0005     # percent of sales: less is not listed
 MOST_DRIVERS, MOST_NEXT = 25, 8
+NAMED = "named company"
 LIVE = {"new": 1.0, "escalating": 1.0, "developing": 0.8, "de-escalating": 0.5, "dormant": 0.3}
 ENERGY = {"crude_oil": "crude oil and natural gas", "diesel_and_fuel": "refined fuels",
           "natural_gas": "piped natural gas", "electricity": "electricity", "coal": "coal"}
@@ -139,6 +142,7 @@ class Firm:
         self.ticker, self.name, self.sector = raw["ticker"], raw["name"], raw["sector"]
         books = raw.get("accounts") or {}
         sales, costs = books.get("revenue"), books.get("cost_of_sales")
+        self.sales = sales
         self.margin = min(1.0, max(0.05, 1 - costs / sales)) if sales and costs else MARGIN
         self.places: dict[str, tuple[float, str, bool]] = {}
         self.sells: dict[str, tuple[float, str, bool]] = {}
@@ -255,7 +259,7 @@ def reading(event: dict, words: list[tuple[str, re.Pattern]]) -> list[tuple[str,
     that something happened to the goods. The word rules are the fallback for stories without it."""
     if told := event.get("reading"):
         found = [("market" if t.get("reaches") == "sellers" else "place", t["country"], t["sign"] * t["size"] * t["part"]
-                  * MEASURED.get(t["kind"], 1.0), t["why"]) for t in told["touches"] if t["part"]]
+                  * MEASURED.get(t.get("like") or t["kind"], 1.0), t["why"]) for t in told["touches"] if t["part"]]
         if told["loss"]:
             old = reading({k: v for k, v in event.items() if k != "reading"}, words)
             found += [p for p in old if p[0] == "goods" and p[1] in told["loss"]]
@@ -457,6 +461,10 @@ def build(data: Path, now: datetime | None = None) -> dict:
     line_of = {e: s["storyline_id"] for s in read(site / "storylines.json").get("storylines", [])
                for e in s["events"]}
     homes = {r["name"]: r["country"] for r in table("supplier_homes.csv")}
+    one_firm = defaultdict(list)    # Alphabet and others have two shares of one company
+    for c in firms_file["companies"]:
+        one_firm[c["name"].split(" (Class")[0]].append(c["ticker"])
+    shares_of = {ticker: group for group in one_firm.values() for ticker in group}
     words = goods_words()
     mine = defaultdict(list)
     for link in links:
@@ -510,6 +518,23 @@ def build(data: Path, now: datetime | None = None) -> dict:
         by_region, only = regional(raw, set(firms))
         for touch in only:
             direction[touch["ticker"]].append(touch | {"event_id": event["id"], "title": event["title"]})
+        for said in raw.get("named", []):    # a fine, a hack, a ban or a lawsuit of one company
+            for firm in (firms[t] for t in shares_of[said["ticker"]]):
+                about = {"event_id": event["id"], "title": said["headline"]}
+                if said["amount_musd"] and firm.sales:
+                    low, middle, high = named.cost_pct(said["amount_musd"], firm.sales)
+                    if middle >= FLOOR:
+                        placed.add(raw["event_id"])
+                        found[firm.ticker].append(driver(
+                            {"id": raw["event_id"], "title": said["headline"]}, "news", [0.0] * 3,
+                            [low, middle, high], [raw["event_id"], f"company:{firm.ticker}"],
+                            f"{said['why']}: ${said['amount_musd']:,.0f} million, a one-off cost that we spread over"
+                            f" {named.SPREAD} years.", basis="Amount stated in the news, sales from its accounts",
+                            group=NAMED, sure="medium"))
+                else:
+                    direction[firm.ticker].append(about | {
+                        "ticker": firm.ticker, "sign": -1, "rule": f"named:{said['kind']}", "why": said["why"],
+                        "source": None, "speed": None, "evidence": "Headlines that name the company"})
         for firm in firms.values():
             best = None
             for what, which, sign, why in points:
@@ -549,7 +574,8 @@ def build(data: Path, now: datetime | None = None) -> dict:
         fade(drivers, line_of)
 
     # One step further: what hits a company in the news also reaches its customers and suppliers.
-    first = {t: [d for d in drivers if d["kind"] == "news"
+    # A fine stays with the company that pays it.
+    first = {t: [d for d in drivers if d["kind"] == "news" and d["group"] != NAMED
                  and max(d["up"][1], d["down"][1]) >= SECOND_FROM] for t, drivers in found.items()}
     for firm in firms.values():
         have = {d["event_id"] for d in found[firm.ticker]}

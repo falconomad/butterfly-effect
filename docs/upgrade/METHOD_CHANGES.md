@@ -2,6 +2,45 @@
 
 Every change of `VERSION` in `scorecard.py` is listed here with what it did to the scores.
 
+## Version 7, 31 December 2026
+
+**What was wrong.** Two things.
+
+1. Technology was no subject of the engine. A headline was kept only if it spoke of war, trade, energy, money,
+   politics or rules. In a sample of 192 files from 15 to 30 December 8,287 English headlines name a technology
+   firm or thing, and 766 were kept. Of the 606 events on the site 17 were about technology.
+2. The size of news about coups, embargoes and trade agreements was the general guess of 2%.
+
+**What changed.** The formula did not.
+
+1. A category `technology` (`event_rules.py`): a firm or a thing, together with a rule, a court case, a large sum, a
+   factory, a shortage or a cyber attack. Share prices, products and advice stay out.
+2. `named.py`: a fine or settlement of one company counts when several headlines state the same amount in dollars.
+   It is a one-off cost, so a fifth of it counts per year. The five years are our choice. A hack, a ban, a lawsuit
+   or an investigation shows only a direction and never counts.
+3. A cyber attack counts at a place only if it hits a shared network such as a power grid, and then as local (0.1).
+   Before, the hack of one firm in China counted against every company that sells there.
+4. Coup and full embargo weigh as much as a war, a trade agreement half of the general size
+   (`docs/event-sizes.md`).
+
+**Before and after, same data and same moment (31 December, 01:00 UTC).**
+
+| What | Before | Now |
+| --- | --- | --- |
+| Events on the site | 606 | 760 |
+| Of these on technology | 17 | 213 |
+| Scores moved by the new sizes (4) | | 9, by 2 at most |
+| Scores moved by stated fines (2) | | none by a full point. Google's $1 billion is 0.05% of sales a year |
+| Companies with a direction from company news | | 8 |
+
+**Are they right?** Claude read 100 picked headlines that were not used to write the rules, once: about 84 are real
+technology events. The rest is mostly comment and local news. An event also needs three independent sources, so
+fewer of those reach the site. Company news was read in full on the same sample: about 9 of 10 are right.
+
+**What stays uncertain.** Most technology news moves no score, because no free source gives the size of a hack, a
+ban or a new law for one company. We say so instead of guessing. Laws on chips are counted as measures, with
+figures, once they are in force.
+
 ## Version 6, 31 December 2026
 
 **What was wrong.** Each subject, such as conflict, had a fixed number of places. On 30 December 635 good events

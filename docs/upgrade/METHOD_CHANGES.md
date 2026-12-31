@@ -27,11 +27,11 @@ Every change of `VERSION` in `scorecard.py` is listed here with what it did to t
 
 | What | Before | Now |
 | --- | --- | --- |
-| Events on the site | 606 | 760 |
-| Of these on technology | 17 | 213 |
+| Events on the site | 606 | 778 |
+| Of these on technology | 17 | 233 |
 | Scores moved by the new sizes (4) | | 9, by 2 at most |
 | Scores moved by stated fines (2) | | none by a full point. Google's $1 billion is 0.05% of sales a year |
-| Companies with a direction from company news | | 8 |
+| Companies with a direction from company news | | 7 |
 
 **Are they right?** Claude read 100 picked headlines that were not used to write the rules, once: about 84 are real
 technology events. The rest is mostly comment and local news. An event also needs three independent sources, so

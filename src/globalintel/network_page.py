@@ -107,10 +107,10 @@ def age(event: dict, field: str, now: datetime) -> timedelta:
 
 
 def on_technology(line: dict, found: dict[str, dict]) -> bool:
-    """At least half of the events of the storyline are about technology, by category or by headline."""
+    """More than half of the events of the storyline are about technology, by category or by headline."""
     inside = [found[i] for i in line["events"] if i in found]
     said = sum(e["category"] == "technology" or event_rules.technology(e["title"]) for e in inside)
-    return bool(inside) and said >= len(inside) / 2
+    return said > len(inside) / 2
 
 
 def stories(lines: list[dict], news: list[dict], reached: dict[str, dict], now: datetime) -> list[dict]:

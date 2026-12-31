@@ -174,6 +174,14 @@ publishers, or two if established newsrooms carry it more than once, or an offic
 events that are much alike, one is shown and the other is named under `also`. The order for places
 uses significance, severity, credibility and novelty together, only inside a category.
 
+## How far a measure has come
+
+News on trade, sanctions, rules and economic policy carries `stage`: proposed, announced, refused, passed,
+enacted, in force, paused or ended, with the headline that shows it. Fixed wording of the English headlines
+votes, and a tie goes to the weaker claim, so that a proposal does not look like a law. Without such wording
+there is no stage. `study/stage/` has the test: 73 of 100 right, and none of 17 open proposals read as decided.
+No score uses it.
+
 ## Edits by a person
 
     from globalintel.events import attach_edit

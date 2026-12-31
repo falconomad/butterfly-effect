@@ -9,9 +9,10 @@ State: 31 December 2026.
 | Ten weaknesses, ranked (`WEAKNESSES.md`) | done |
 | No limit per subject, four misreadings fixed (score version 6, `METHOD_CHANGES.md`) | done |
 | 16 more official feeds, repaired feed reader, register (`docs/sources.md`), alarm for silent feeds | done |
-| Proposed, decided or in force, for each event | next |
-| Freshness and silent failures | open |
-| Research report on other systems, with their code | open |
+| Stage of each measure, from proposed to in force (`study/stage/`). Shown, not in the score | done |
+| A story carries a measure only if enough of its events name it | done |
+| Freshness and silent failures | feeds done, the rest open |
+| Research report on other systems, with their code | next |
 | Separate kinds of confidence, direct and indirect parts, time horizon | open |
 | Stored old scorecards, graph with dates, supplier coverage, new API parts, replay | open |
 

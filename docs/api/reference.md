@@ -700,6 +700,7 @@ One of: `positive`, `negative`, `mixed`, `neutral`, `unknown`.
 | `languages` | list of string |  |
 | `latest_development` | string or null |  |
 | `location` | string or null |  |
+| `measure_stage` | [MeasureStage](#measurestage) or null, has a default | Only for news on trade, sanctions and rules. Null: no wording states a stage. About 7 in 10 were right in a test of 100 events. No score uses it. |
 | `mechanisms` | list of string |  |
 | `named_companies` | list of string | Named in the reports. Not the affected ones. |
 | `news_event_ids` | list of string | News that belongs to this measure. |
@@ -978,6 +979,18 @@ One of: `short_term`, `medium_term`, `long_term`.
 | --- | --- | --- |
 | `cells` | list of [MatrixCell](#matrixcell) |  |
 | `company` | [CompanyRef](#companyref) |  |
+
+### MeasureStage
+
+How far a measure of a government has come, read from headlines by fixed wording.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `decided` | boolean | False: nothing is decided yet, or it was refused. |
+| `headline` | string | The headline that shows it. |
+| `stage` | string | proposed, announced, refused, passed, enacted, in_force, paused or ended. The first three mean that nothing is decided. |
+| `votes` | integer | Headlines that state this stage. |
+| `votes_of` | integer | Headlines that state any stage. |
 
 ### Meta
 

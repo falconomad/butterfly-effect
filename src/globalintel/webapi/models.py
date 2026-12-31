@@ -235,7 +235,21 @@ class EventSummary(Shape):
     in_effect: bool | None = Field(description="Measures only: does it apply now?")
 
 
+class MeasureStage(Shape):
+    """How far a measure of a government has come, read from headlines by fixed wording."""
+
+    stage: str = Field(description="proposed, announced, refused, passed, enacted, in_force, paused"
+                                   " or ended. The first three mean that nothing is decided.")
+    decided: bool = Field(description="False: nothing is decided yet, or it was refused.")
+    headline: str = Field(description="The headline that shows it.")
+    votes: int = Field(description="Headlines that state this stage.")
+    votes_of: int = Field(description="Headlines that state any stage.")
+
+
 class EventDetail(EventSummary):
+    measure_stage: MeasureStage | None = Field(
+        default=None, description="Only for news on trade, sanctions and rules. Null: no wording"
+        " states a stage. About 7 in 10 were right in a test of 100 events. No score uses it.")
     actors: list[str]
     organisations: list[str]
     named_companies: list[str] = Field(description="Named in the reports. Not the affected ones.")

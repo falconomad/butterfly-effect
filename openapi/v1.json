@@ -1294,6 +1294,17 @@
       ],
       "title": "Location"
      },
+     "measure_stage": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MeasureStage"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Only for news on trade, sanctions and rules. Null: no wording states a stage. About 7 in 10 were right in a test of 100 events. No score uses it."
+     },
      "mechanisms": {
       "items": {
        "type": "string"
@@ -2560,6 +2571,46 @@
      "cells"
     ],
     "title": "MatrixRow",
+    "type": "object"
+   },
+   "MeasureStage": {
+    "additionalProperties": false,
+    "description": "How far a measure of a government has come, read from headlines by fixed wording.",
+    "properties": {
+     "decided": {
+      "description": "False: nothing is decided yet, or it was refused.",
+      "title": "Decided",
+      "type": "boolean"
+     },
+     "headline": {
+      "description": "The headline that shows it.",
+      "title": "Headline",
+      "type": "string"
+     },
+     "stage": {
+      "description": "proposed, announced, refused, passed, enacted, in_force, paused or ended. The first three mean that nothing is decided.",
+      "title": "Stage",
+      "type": "string"
+     },
+     "votes": {
+      "description": "Headlines that state this stage.",
+      "title": "Votes",
+      "type": "integer"
+     },
+     "votes_of": {
+      "description": "Headlines that state any stage.",
+      "title": "Votes Of",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "stage",
+     "decided",
+     "headline",
+     "votes",
+     "votes_of"
+    ],
+    "title": "MeasureStage",
     "type": "object"
    },
    "Meta": {

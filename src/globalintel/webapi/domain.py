@@ -20,6 +20,7 @@ from pathlib import Path
 
 from .. import schema
 from ..health import MAX_AGE_HOURS, made_at, moment, stamp, utcnow
+from ..stage import OPEN
 from . import models as m
 
 RELEASE_STAGE = "preview"
@@ -364,6 +365,12 @@ class Snapshot:
                 found[event["impact_id"]].append(event)
         return found
 
+    @staticmethod
+    def stage_of(told: dict | None) -> m.MeasureStage | None:
+        return told and m.MeasureStage(stage=told["stage"], decided=told["stage"] not in OPEN,
+                                       headline=told["headline"], votes=told["votes"],
+                                       votes_of=told["of"])
+
     def _news(self, raw: dict) -> m.EventDetail:
         own = raw.get("impact_id") if raw.get("impact_id") in self.numbers else None
         size_ = raw.get("dimensions") or {}
@@ -382,7 +389,7 @@ class Snapshot:
             dimensions=m.Dimensions(**{k: size_.get(k) for k in m.Dimensions.model_fields}),
             first_public=when(raw.get("first_public")),
             latest_development=when(raw.get("latest_development")), assessment_id=own,
-            in_effect=None, actors=raw.get("actors") or [],
+            measure_stage=self.stage_of(raw.get("stage")), in_effect=None, actors=raw.get("actors") or [],
             organisations=raw.get("organisations") or [],
             named_companies=raw.get("companies") or [], location=raw.get("location"),
             independent_sources=raw.get("independent_sources"),

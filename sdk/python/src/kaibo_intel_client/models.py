@@ -274,7 +274,16 @@ class EventSummary(Model):
     in_effect: bool | None
 
 
+class MeasureStage(Model):
+    stage: str
+    decided: bool
+    headline: str
+    votes: int
+    votes_of: int
+
+
 class EventDetail(EventSummary):
+    measure_stage: MeasureStage | None = None
     actors: list[str]
     organisations: list[str]
     named_companies: list[str]

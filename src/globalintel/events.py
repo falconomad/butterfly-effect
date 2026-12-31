@@ -24,7 +24,7 @@ from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from . import attention, places, storylines
+from . import attention, places, stage, storylines
 from . import event_rules as rules
 from . import events_auto as auto
 from .events_collect import collect, index
@@ -1048,7 +1048,10 @@ def build(data: Path, *, window: int = WINDOW, restart: bool = False,
         if edited := event.get("edited"):
             edited["documents_since"] = sum(
                 utc(i.received) > utc(edited["at"]) for i in grouper.events[event["event_id"]].items)
-    for event in kept:    # attention and proof. Neither is part of a score
+    for event in kept:    # how far a measure has come, attention and proof. None is part of a score
+        titles = [i.title for i in sorted(grouper.events[event["event_id"]].items,
+                                          key=lambda i: (i.published, i.order)) if i.language == "en"]
+        event["stage"] = stage.of_event(event["category"], titles, event["title"])
         event["attention"] = attention.measure(grouper.events[event["event_id"]].items, now)
         event["evidence_level"] = attention.evidence(event)
     path, live = data / "site" / "events.json", {e["event_id"] for e in kept}

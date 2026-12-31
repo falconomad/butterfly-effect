@@ -57,6 +57,13 @@ WINDOW = 14                      # days of documents that a build reads
 CENTRAL_BANK_ACT = re.compile(  # which posts of the Fed and the ECB are more than routine
     r"monetary policy|\brates?\b|minutes|FOMC|capital|stability|appoint|digital euro|emergency"
     r"|liquidity|supervis|wage|projection|balance sheet|purchase", re.IGNORECASE)
+BANK_ACT = re.compile(           # of the other central banks only what is decided or found
+    r"(?:policy|bank|cash|repo) rate|monetary policy (?:summary|meeting|statement|decision|report)"
+    r"|financial stability|appointed|step(?:s|ping)? down|intervention|quantitative|emergency"
+    r"|currency reserve", re.IGNORECASE)
+BANK_ROUTINE = re.compile(r"research paper|transcript|\bdates\b|remit|advisory|auction|challenge"
+                          r"|bank ?note|quarterly schedule", re.IGNORECASE)
+TO_EXPORTERS = re.compile(r"^(?:Notice: )?Notice to exporters", re.IGNORECASE)
 PAPERWORK = re.compile(          # official pages that are not news, by the word before the colon
     (r"^(?:guidance|statutory guidance|transparency data|corporate report|foi release|form|policy paper"
     r"|independent report|research and analysis|accredited official statistics|official statistics"
@@ -92,7 +99,8 @@ def _news_item(row) -> Item | None:
 def _feed_item(row) -> Item | None:
     feed, data = BY_SOURCE[row["source"]], json.loads(row["payload"])
     title, language = row["title"], feed.language
-    if PAPERWORK.search(title):
+    exporters = feed.name == "uk_exports" and TO_EXPORTERS.search(title)
+    if PAPERWORK.search(title) and not exporters:
         return None
     code = "eng" if language == "en" else language
     kind = rules.category(title, code) or (
@@ -102,6 +110,12 @@ def _feed_item(row) -> Item | None:
             return None
         kind = "regulation" if re.search(r"enforcement|bank(?:ing)? regul|capital req", title, re.IGNORECASE
                                          ) else "central_bank"
+    if feed.kind == "central_bank":
+        if not BANK_ACT.search(title) or BANK_ROUTINE.search(title):
+            return None
+        kind = "central_bank"
+    if exporters:
+        kind = "export_control"
     if not kind or (language == "en" and rules.NOT_NEWS.search(title)):
         return None
     named = places.in_title(title) if language == "en" else []

@@ -20,6 +20,7 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 from . import schema
+from .sources.feeds import FEEDS
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path("/home/user/kgi-data/live")
@@ -50,6 +51,8 @@ SOURCES = {
     "ofac_change": Rhythm("OFAC list changes", 36, 30),
     "ofac_change_text": Rhythm("OFAC change notices, archive", None),
 }
+# A feed that still answers but has had nothing new for long may have moved: that is "quiet".
+SOURCES |= {f"feed_{f.name}": Rhythm(f.publisher, 36, f.quiet_days) for f in FEEDS}
 DEFAULT = Rhythm("", 36)
 
 # File in DATA/site: hours until it counts as stale. The API uses the same limits.

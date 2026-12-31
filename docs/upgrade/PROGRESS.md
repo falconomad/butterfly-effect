@@ -8,8 +8,8 @@ State: 31 December 2026.
 | Baseline measured (`BASELINE.md`) | done |
 | Ten weaknesses, ranked (`WEAKNESSES.md`) | done |
 | No limit per subject, four misreadings fixed (score version 6, `METHOD_CHANGES.md`) | done |
-| More official sources and a register of sources | next |
-| Proposed, decided or in force, for each event | open |
+| 16 more official feeds, repaired feed reader, register (`docs/sources.md`), alarm for silent feeds | done |
+| Proposed, decided or in force, for each event | next |
 | Freshness and silent failures | open |
 | Research report on other systems, with their code | open |
 | Separate kinds of confidence, direct and indirect parts, time horizon | open |

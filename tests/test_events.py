@@ -399,3 +399,25 @@ def test_a_collection_fails_only_if_a_due_file_was_not_read(gdelt, fails, monkey
             events.main()
     else:
         events.main()
+
+
+def test_feeds_in_the_older_form_and_with_old_addresses_are_read():
+    old = (b'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/"'
+           b' xmlns:dc="http://purl.org/dc/elements/1.1/"><item><title>Bank raises the policy rate</title>'
+           b'<link>http://bank.example/a</link><dc:date>2026-12-09T09:45:00-05:00</dc:date></item></rdf:RDF>')
+    (item,) = feeds.items(old)
+    assert (item["title"], item["link"]) == ("Bank raises the policy rate", "https://bank.example/a")
+    assert feeds.moment(item["time"]).hour == 14
+
+
+def test_a_time_without_a_zone_needs_a_known_zone():
+    with pytest.raises(ValueError, match="without a zone"):
+        feeds.moment("2026-12-30T16:00:00")
+    assert feeds.moment("2026-12-30T16:00:00", "Asia/Kolkata").isoformat() == "2026-12-30T10:30:00+00:00"
+
+
+def test_every_feed_has_its_own_name_and_is_watched():
+    from globalintel import health
+    names = [f"feed_{f.name}" for f in feeds.FEEDS]
+    assert len(set(names)) == len(names) and set(names) <= set(health.SOURCES)
+    assert all(f.url.startswith("https://") for f in feeds.FEEDS)

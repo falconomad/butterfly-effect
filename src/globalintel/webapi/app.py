@@ -547,6 +547,16 @@ def create_app(data: Path, keys: Keys, audit: Audit | None = None,
         shows how the score is made, `could_come_next` what is not in it yet."""
         return one(snap.scorecard(ticker), snap.meta("scorecards", "companies"))
 
+    @get("/companies/{ticker}/scorecard/history", "impacts:read", "Past scores of a company", "Scorecard")
+    def list_past_scores(request: Request, snap: Snapshot, ticker: Ticker, limit: Limit = 50,
+                         cursor: Cursor = None) -> m.Many[m.PastScore]:
+        """Newest first, each as it was made that day. Later runs never change them. Compare only
+        scores of the same `method_version`."""
+        firm = snap.firm(ticker)
+        rows = snap.past.get(firm["ticker"], [])
+        gaps = [g for n, g in snap.gaps.items() if n.startswith("archive/")]
+        return many(rows, limit, cursor, snap, request, "scorecards", gaps=gaps)
+
     @get("/companies/{ticker}/network", "graph:read", "All events that reach a company, as a network",
          "Scorecard")
     def get_company_network(request: Request, snap: Snapshot, ticker: Ticker

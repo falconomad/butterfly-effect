@@ -6,6 +6,7 @@ Nothing was changed or removed.
 
 - `/storylines` and `/storylines/{storyline_id}`: events that belong together, with their developments.
 - `/events/{event_id}/evidence`: every document behind an event.
+- `/companies/{ticker}/scorecard/history`: past scores as they were made, with the version of the method.
 - `/freshness`: when each step last ran, and an alarm when far fewer reports than usual arrived.
 - Events: `measure_stage`. Scorecards: `made_of` and `rests_on`. News category `technology`.
 

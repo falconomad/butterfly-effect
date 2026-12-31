@@ -18,7 +18,7 @@ from datetime import UTC, datetime, timedelta
 from functools import cached_property
 from pathlib import Path
 
-from .. import schema
+from .. import archive, schema
 from ..health import MAX_AGE_HOURS, made_at, moment, stamp, utcnow
 from ..stage import OPEN
 from . import models as m
@@ -921,6 +921,26 @@ class Snapshot:
                 source=a, target=b, direction=self.lean(up, down), positive_pct_sales=round(up, 5),
                 negative_pct_sales=round(down, 5), event_ids=ids)
                 for (a, b), (up, down, ids) in edges.items()])
+
+    # ------------------------------------------------------------ past scores
+
+    @cached_property
+    def past(self) -> dict[str, list[m.PastScore]]:
+        """Newest first. A file that was changed after it was written is left out and named as a gap."""
+        out: dict[str, list[m.PastScore]] = {}
+        for path in reversed(archive.files(self.data_dir)):
+            try:
+                body = archive.read(path)
+            except (OSError, ValueError, KeyError, EOFError):
+                self.gaps[f"archive/{path.name}"] = m.Gap(
+                    part="archive", code="unreadable", text=f"The kept scores {path.name} cannot be trusted.")
+                continue
+            for ticker, held in body["cards"].items():
+                out.setdefault(ticker, []).append(m.PastScore(
+                    generated_at=body["generated_at"], method_version=body["version"], score=held["score"],
+                    score_low=held["score_low"], score_high=held["score_high"], confidence=held["confidence"],
+                    event_ids=[d[0] for d in held["drivers"]]))
+        return out
 
     # ------------------------------------------------------------ storylines and freshness
 

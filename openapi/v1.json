@@ -2454,6 +2454,31 @@
     "title": "Many[Evidence]",
     "type": "object"
    },
+   "Many_PastScore_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/PastScore"
+      },
+      "title": "Data",
+      "type": "array"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     },
+     "page": {
+      "$ref": "#/components/schemas/Page"
+     }
+    },
+    "required": [
+     "data",
+     "page",
+     "meta"
+    ],
+    "title": "Many[PastScore]",
+    "type": "object"
+   },
    "Many_ScoreRow_": {
     "additionalProperties": false,
     "properties": {
@@ -3302,6 +3327,82 @@
      "next_cursor"
     ],
     "title": "Page",
+    "type": "object"
+   },
+   "PastScore": {
+    "additionalProperties": false,
+    "description": "A score as it was on that day. Scores of two versions of the method are not comparable.",
+    "properties": {
+     "confidence": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confidence"
+     },
+     "event_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Event Ids",
+      "type": "array"
+     },
+     "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+     },
+     "method_version": {
+      "title": "Method Version",
+      "type": "string"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score"
+     },
+     "score_high": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score High"
+     },
+     "score_low": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Score Low"
+     }
+    },
+    "required": [
+     "generated_at",
+     "method_version",
+     "score",
+     "score_low",
+     "score_high",
+     "confidence",
+     "event_ids"
+    ],
+    "title": "PastScore",
     "type": "object"
    },
    "Range": {
@@ -7207,6 +7308,301 @@
      }
     ],
     "summary": "One score for a company",
+    "tags": [
+     "Scorecard"
+    ],
+    "x-permission": "impacts:read"
+   }
+  },
+  "/api/v1/companies/{ticker}/scorecard/history": {
+   "get": {
+    "description": "Newest first, each as it was made that day. Later runs never change them. Compare only\nscores of the same `method_version`.\n\nPermission: `impacts:read`.",
+    "operationId": "list_past_scores",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ticker",
+      "required": true,
+      "schema": {
+       "examples": [
+        "DAL"
+       ],
+       "pattern": "^[A-Za-z][A-Za-z0-9.-]{0,9}$",
+       "title": "Ticker",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Answer 503 `stale_data` when the data is too old.",
+      "in": "query",
+      "name": "require_fresh",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "Answer 503 `stale_data` when the data is too old.",
+       "title": "Require Fresh",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "`page.next_cursor` of the page before. Keep all filters.",
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 300,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "`page.next_cursor` of the page before. Keep all filters.",
+       "title": "Cursor"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Many_PastScore_"
+        }
+       }
+      },
+      "description": "Successful Response",
+      "headers": {
+       "ETag": {
+        "description": "Send it as If-None-Match to get 304 when nothing changed.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Limit": {
+        "description": "Requests a minute",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Remaining": {
+        "description": "Requests left now",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Reset": {
+        "description": "Seconds until the full number is back",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Freshness": {
+        "description": "fresh, stale or unknown",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Version": {
+        "description": "Same as meta.data_version",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "traceparent": {
+        "description": "W3C trace context",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "304": {
+      "description": "Not changed since the ETag that you sent"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found, or not assessed yet",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The data changed while you were paging",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "A part is missing, or too old for require_fresh",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "Past scores of a company",
     "tags": [
      "Scorecard"
     ],

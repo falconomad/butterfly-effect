@@ -20,6 +20,7 @@ Every address can only be read. A parameter that is not listed here is refused w
 | --- | --- |
 | `/api/v1/companies/{ticker}/scorecard` | [One score for a company](#one-score-for-a-company) |
 | `/api/v1/companies/{ticker}/network` | [All events that reach a company, as a network](#all-events-that-reach-a-company-as-a-network) |
+| `/api/v1/companies/{ticker}/scorecard/history` | [Past scores of a company](#past-scores-of-a-company) |
 | `/api/v1/scorecards` | [Scores of all companies](#scores-of-all-companies) |
 | `/api/v1/events` | [List events](#list-events) |
 | `/api/v1/events/{event_id}` | [One event](#one-event) |
@@ -77,6 +78,23 @@ Name: `get_company_network`. Permission: `graph:read`.
 | `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
 
 Answer: [One_CompanyNetwork_](#one_companynetwork_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
+
+### Past scores of a company
+
+`GET /api/v1/companies/{ticker}/scorecard/history`
+
+Newest first, each as it was made that day. Later runs never change them. Compare only scores of the same `method_version`.
+
+Name: `list_past_scores`. Permission: `impacts:read`.
+
+| Parameter | In | Type | Notes |
+| --- | --- | --- | --- |
+| `ticker` | path | string | **Required.** form `^[A-Za-z][A-Za-z0-9.-]{0,9}$` |
+| `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
+| `limit` | query | integer | at least 1, at most 200, default `50` |
+| `cursor` | query | string or null | `page.next_cursor` of the page before. Keep all filters. (at most 300 characters) |
+
+Answer: [Many_PastScore_](#many_pastscore_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
 
 ### Scores of all companies
 
@@ -1014,6 +1032,14 @@ One of: `short_term`, `medium_term`, `long_term`.
 | `meta` | [Meta](#meta) |  |
 | `page` | [Page](#page) |  |
 
+### Many_PastScore_
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `data` | list of [PastScore](#pastscore) |  |
+| `meta` | [Meta](#meta) |  |
+| `page` | [Page](#page) |  |
+
 ### Many_ScoreRow_
 
 | Field | Type | Notes |
@@ -1265,6 +1291,20 @@ One of: `event`, `country`, `mechanism`, `commodity`, `industry`, `company`, `bu
 | `limit` | integer |  |
 | `next_cursor` | string or null | Send it as `cursor` for the next page. Null: end. |
 | `total` | integer |  |
+
+### PastScore
+
+A score as it was on that day. Scores of two versions of the method are not comparable.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `confidence` | string or null |  |
+| `event_ids` | list of string |  |
+| `generated_at` | string |  |
+| `method_version` | string |  |
+| `score` | integer or null |  |
+| `score_high` | integer or null |  |
+| `score_low` | integer or null |  |
 
 ### Range
 

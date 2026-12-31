@@ -640,6 +640,18 @@ class ComingEvent(Model):
     why: str
 
 
+class PastScore(Model):
+    """A score as it was on that day. Scores of two versions of the method are not comparable."""
+
+    generated_at: str
+    method_version: str
+    score: int | None
+    score_low: int | None
+    score_high: int | None
+    confidence: str | None
+    event_ids: list[str]
+
+
 class StoryStep(Model):
     at: str
     title: str

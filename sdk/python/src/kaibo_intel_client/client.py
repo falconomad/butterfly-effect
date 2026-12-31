@@ -452,6 +452,13 @@ class Client:
                          f"/companies/{_in_path(ticker, TICKER, 'ticker')}/scorecard",
                          {"require_fresh": require_fresh or None}, deadline=deadline)
 
+    def list_past_scores(self, ticker: str, *, limit: int | None = None, cursor: str | None = None,
+                         require_fresh: bool = False, deadline: float | None = None) -> m.Many[m.PastScore]:
+        """Past scores as they were made, newest first. Compare only the same `method_version`."""
+        return self._get(m.Many[m.PastScore], f"/companies/{_in_path(ticker, TICKER, 'ticker')}/scorecard/history",
+                         {"limit": limit, "cursor": cursor, "require_fresh": require_fresh or None},
+                         deadline=deadline)
+
     def get_company_network(self, ticker: str, *, require_fresh: bool = False,
                             deadline: float | None = None) -> m.One[m.CompanyNetwork]:
         """The events of the scorecard as nodes and lines, ready to draw."""

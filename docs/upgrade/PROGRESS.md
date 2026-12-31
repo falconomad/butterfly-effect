@@ -18,7 +18,8 @@ State: 31 December 2026.
 | Technology as a subject, news on one named company (score version 7) | done |
 | Sizes of news effects from data instead of a guess | coups, embargoes, trade agreements done; unrest, closed routes open |
 | Time horizon | open |
-| Stored old scorecards, graph with dates, supplier coverage, replay | open |
+| Old scores kept unchanged per day and version of the method (`archive.py`), in the API as history | done |
+| Graph with dates, supplier coverage, replay | open |
 
 Decisions so far:
 

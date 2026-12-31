@@ -19,6 +19,7 @@ from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from . import archive
 from .page_files import about
 
 SITE = ("companies.json", "links.json", "chains.json", "relations.json", "impacts.json", "events.json",
@@ -72,6 +73,9 @@ def pack(data: Path, out: Path) -> dict:
         shutil.copyfile(data / "site" / name, out / "site" / name)
     # What the daily run knows about the sources, in the form of the public page, without error texts.
     (out / "site" / "about_daily.json").write_text(json.dumps(about(data / "site")), encoding="utf-8")
+    (out / "score_archive").mkdir()
+    for path in archive.files(data)[-60:]:    # so that an hourly run does not write a day again
+        shutil.copyfile(path, out / "score_archive" / path.name)
     for name in BESIDE:
         shutil.copyfile(data.parent / "impact" / name, out / "impact" / name)
     for path in sorted((data / "site" / "impacts").glob("*.json")):
@@ -89,7 +93,7 @@ def unpack(source: Path, data: Path) -> dict:
         raise SystemExit(f"error: {data} holds a state already")
     data.mkdir(parents=True, exist_ok=True)
     shutil.copytree(source / "impact", data.parent / "impact", dirs_exist_ok=True)
-    for name in ("site", "shocks"):
+    for name in ("site", "shocks", *(["score_archive"] if (source / "score_archive").exists() else [])):
         shutil.copytree(source / name, data / name, dirs_exist_ok=True)
     for name in FILES:
         shutil.copyfile(source / name, data / name)

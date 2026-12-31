@@ -21,8 +21,8 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from . import archive, geo, industry_paths, named, places
 from . import chains as chain_rules
-from . import geo, industry_paths, named, places
 from .health import DATA, stamp, utcnow
 from .readings import FEW, LOCAL, WIDE
 
@@ -625,6 +625,7 @@ def build(data: Path, now: datetime | None = None) -> dict:
                "news_that_reach_a_company": len(placed), "news_without_a_rule": len(unclear)},
            "cards": cards}
     write(site / "scorecards.json", out)
+    archive.keep(data, out)
     return out
 
 

@@ -73,6 +73,7 @@ Look at three things in every answer before you use it: `meta.freshness`, `meta.
 | What does one event do to one company, gains and losses apart? | `/companies/{ticker}/impact/{event_id}` |
 | Which companies does an event touch? | `/events/{event_id}/companies` |
 | What is going on? | `/events` |
+| What was the score of a company before? | `/companies/{ticker}/scorecard/history` |
 | Which events belong together, and how did it go on? | `/storylines` |
 | What proves an event? | `/events/{event_id}/evidence` |
 | Is the data fresh, and did far too little arrive? | `/freshness` |

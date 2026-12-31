@@ -21,7 +21,7 @@ EVERY = [f"{BASE}{p}" for p in (
     "/companies/AIRX/exposures", "/companies/AIRX/events", "/companies/AIRX/impact",
     f"/companies/AIRX/impact/{FUEL}", f"/companies/AIRX/impact/{FUEL}/history",
     "/companies/AIRX/event-exposure", "/sectors/Energy/event-exposure", "/impact-matrix",
-    f"/events/{FUEL}/evidence", "/storylines", "/storylines/line-dispute-cn-us", "/freshness")]
+    f"/events/{FUEL}/evidence", "/companies/AIRX/scorecard/history", "/storylines", "/storylines/line-dispute-cn-us", "/freshness")]
 
 
 class Clock:

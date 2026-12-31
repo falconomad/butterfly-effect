@@ -116,9 +116,12 @@ export function drawer(title, ...kids) { const d = $("drawer"); hideTip(); d.rep
 
 /* rows that lead somewhere */
 export const firmRow = (t, v, note) => { const f = by[t]; return x("li", x("button.r1", { onclick: () => go("c-" + key(t)) }, x("span", x("b", f.name), " ", x("small.mono", t)), v == null ? x("span.score", f.score == null ? "–" : String(f.score)) : amount(v), note ? x("small", note) : "")); };
+/* set by pictures.js, so that this file does not need it */
+export const extra = { thumb: () => "" };
 export function storyRow(i) {
+  const pic = extra.thumb(i);
   const dev = (i.dev || []).filter(d => d.t !== i.t), wide = dev.filter(d => d.pub > 1), two = (wide.length < 2 ? dev : wide).slice(0, 2);
-  return x("li.ev", x("button", { onclick: () => go("e-" + i.id) }, x("span.t", i.t), i.last ? x("time", { dateTime: i.last }, ago(i.last)) : x("time", `since ${day(i.since)}`),
+  return x("li.ev" + (pic ? ".has-pic" : ""), x("button", { onclick: () => go("e-" + i.id) }, pic, x("span.t", i.t), i.last ? x("time", { dateTime: i.last }, ago(i.last)) : x("time", `since ${day(i.since)}`),
     x("span.m", [i.type === "story" ? where(i) : "", i.cat, i.pub ? many(i.pub, "publisher") : ""].filter(Boolean).join(" · ")), two.length ? x("span.d", two.map(d => x("span", d.t))) : "",
     x("span.x", reach(i), state(i), proof(i.lvl))));
 }

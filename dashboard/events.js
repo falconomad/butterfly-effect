@@ -1,5 +1,6 @@
 /* All events, and the page of one: a measure with figures, or a story told by the news. */
 import { S, by, x, icon, go, link, key, num, many, firms, day, clock, ago, pct, side, usd, band, land, words, sec, head, back, state, proof, sure, kind, reach, where, eff, tip, short, choose, typed, seg, empty, part, lazy, out, payers, sectorsOf, drawer, storyRow, MECH, HOW, STATE, LEVEL, REGIONS, region, amount } from "./core.js";
+import { figure } from "./pictures.js";
 const START = { q: "", type: "", where: "", cat: "", state: "", way: "", lvl: "", age: "", firm: "", sort: "new" }, keep = { ...START };
 
 export function events(main) {
@@ -60,7 +61,7 @@ function steps(d) {
 function story(main, i) {
   const via = i.effect.filter(e => S.events[e]?.k !== "news").concat((i.to || []).filter(t => S.item[t] && !i.effect.includes(t))), uniq = [...new Set(via)];
   main.replaceChildren(back(), title(i, i.pub ? x("span", many(i.pub, "publisher")) : ""), i.why ? x("p.lead", i.why) : "",
-    x("div.cols.one", { style: "margin-top:26px" }, x("div", timeline(i), sec("Who pays and who gains", i.hit.length ? "Our estimate from fixed rules, as a share of one year’s sales. It is an inference, not a report." : "", effects(i)), i.hit.length > 8 ? sec("Sectors", "The average over all companies of the sector.", sectorsOf(i.hit)) : ""),
+    x("div.cols.one", { style: "margin-top:26px" }, x("div", figure(i), timeline(i), sec("Who pays and who gains", i.hit.length ? "Our estimate from fixed rules, as a share of one year’s sales. It is an inference, not a report." : "", effects(i)), i.hit.length > 8 ? sec("Sectors", "The average over all companies of the sector.", sectorsOf(i.hit)) : ""),
       x("div", part("The details", () => lazy("news.json"), n => facts(i, i.ids.map(k => n[k]).filter(Boolean), uniq), 4))));
 }
 function timeline(i) {

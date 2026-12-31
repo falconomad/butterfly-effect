@@ -640,6 +640,62 @@ class ComingEvent(Model):
     why: str
 
 
+class StoryStep(Model):
+    at: str
+    title: str
+    publisher: str | None
+    url: str | None
+    part: str | None
+    speaker: str | None
+    event_id: str | None
+    independent_sources: int
+
+
+class Storyline(Model):
+    """Events that belong together, such as one conflict, with what happened in it."""
+
+    storyline_id: str
+    title: str
+    kind: str
+    countries: list[str]
+    first_seen: str
+    latest_development: str
+    independent_sources: int
+    event_ids: list[str]
+    developments: list[StoryStep]
+
+
+class Step(Model):
+    step: str
+    at: str | None
+    age_hours: float | None
+
+
+class ReportFlow(Model):
+    """Reports that arrived in the last day against the usual number, so that a silent loss shows."""
+
+    what: str
+    last_day: int
+    usual: float
+    low: bool
+
+
+class SourceState(Model):
+    name: str
+    status: str
+    last_success: str | None
+    expected_every_hours: float | None
+    newest_item: str | None
+
+
+class DataFreshness(Model):
+    status: str
+    alarms: list[str]
+    steps: list[Step]
+    reports: list[ReportFlow]
+    sources: list[SourceState]
+
+
 class ScoreRow(CompanyRef):
     """`score`: 0 is heavy pressure, 50 neutral, 100 strong support. It is a size, never a
     probability. None is unknown, not neutral."""

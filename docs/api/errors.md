@@ -24,6 +24,7 @@ Every error of the API has this form:
 | 404 | `event_not_found` | No such event | Look in `/events` |
 | 404 | `company_not_found` | Not in our S&P 500 list | Treat it as not covered |
 | 404 | `sector_not_found` | No such sector. `details` lists them | Use one of the list |
+| 404 | `storyline_not_found` | No such storyline. Ids can go when the data changes | Read `/storylines` again |
 | 404 | `evidence_not_found` | No such evidence. Ids can go when the data changes | Read the event again |
 | 404 | `not_assessed` | The event is known but has no figures | **Unknown, not zero** |
 | 405 | `read_only` | Only GET is allowed | |

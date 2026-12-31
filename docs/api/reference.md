@@ -23,8 +23,11 @@ Every address can only be read. A parameter that is not listed here is refused w
 | `/api/v1/scorecards` | [Scores of all companies](#scores-of-all-companies) |
 | `/api/v1/events` | [List events](#list-events) |
 | `/api/v1/events/{event_id}` | [One event](#one-event) |
+| `/api/v1/events/{event_id}/evidence` | [The evidence for an event](#the-evidence-for-an-event) |
 | `/api/v1/events/{event_id}/timeline` | [How an event developed](#how-an-event-developed) |
 | `/api/v1/evidence/{evidence_id}` | [One piece of evidence](#one-piece-of-evidence) |
+| `/api/v1/storylines` | [Events that belong together](#events-that-belong-together) |
+| `/api/v1/storylines/{storyline_id}` | [One storyline](#one-storyline) |
 | `/api/v1/companies/{ticker}/impact` | [All impact assessments of a company](#all-impact-assessments-of-a-company) |
 | `/api/v1/companies/{ticker}/impact/{event_id}` | [One company and one event](#one-company-and-one-event) |
 | `/api/v1/companies/{ticker}/impact/{event_id}/history` | [How an assessment changed](#how-an-assessment-changed) |
@@ -38,6 +41,7 @@ Every address can only be read. A parameter that is not listed here is refused w
 | `/api/v1/companies/{ticker}/event-exposure` | [A company across active events](#a-company-across-active-events) |
 | `/api/v1/impact-matrix` | [Events against companies](#events-against-companies) |
 | `/api/v1/sectors/{sector}/event-exposure` | [A sector across active events](#a-sector-across-active-events) |
+| `/api/v1/freshness` | [How fresh each step is](#how-fresh-each-step-is) |
 | `/api/v1/health` | [Is the data complete and fresh?](#is-the-data-complete-and-fresh) |
 | `/api/v1/health/live` | [Is the server up?](#is-the-server-up) |
 | `/api/v1/metrics` | [Requests and answer times since the start](#requests-and-answer-times-since-the-start) |
@@ -142,6 +146,23 @@ Name: `get_event`. Permission: `events:read`.
 
 Answer: [One_EventDetail_](#one_eventdetail_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
 
+### The evidence for an event
+
+`GET /api/v1/events/{event_id}/evidence`
+
+Every document behind an event and its development, official ones first, then newest first.
+
+Name: `list_event_evidence`. Permission: `events:read`.
+
+| Parameter | In | Type | Notes |
+| --- | --- | --- | --- |
+| `event_id` | path | string | **Required.** form `^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$` |
+| `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
+| `limit` | query | integer | at least 1, at most 200, default `50` |
+| `cursor` | query | string or null | `page.next_cursor` of the page before. Keep all filters. (at most 300 characters) |
+
+Answer: [Many_Evidence_](#many_evidence_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
+
 ### How an event developed
 
 `GET /api/v1/events/{event_id}/timeline`
@@ -173,6 +194,38 @@ Name: `get_evidence`. Permission: `events:read`.
 | `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
 
 Answer: [One_Evidence_](#one_evidence_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
+
+### Events that belong together
+
+`GET /api/v1/storylines`
+
+The latest development first. `country` is a code of two letters.
+
+Name: `list_storylines`. Permission: `events:read`.
+
+| Parameter | In | Type | Notes |
+| --- | --- | --- | --- |
+| `country` | query | string or null | form `^[A-Z]{2}$` |
+| `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
+| `limit` | query | integer | at least 1, at most 200, default `20` |
+| `cursor` | query | string or null | `page.next_cursor` of the page before. Keep all filters. (at most 300 characters) |
+
+Answer: [Many_Storyline_](#many_storyline_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
+
+### One storyline
+
+`GET /api/v1/storylines/{storyline_id}`
+
+The events of one storyline and its developments.
+
+Name: `get_storyline`. Permission: `events:read`.
+
+| Parameter | In | Type | Notes |
+| --- | --- | --- | --- |
+| `storyline_id` | path | string | **Required.** form `^[a-zA-Z0-9_-]{3,80}$` |
+| `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
+
+Answer: [One_Storyline_](#one_storyline_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
 
 ## Impact
 
@@ -414,6 +467,20 @@ Answer: [Many_SectorEventExposure_](#many_sectoreventexposure_). Errors: 400, 40
 
 ## Health
 
+### How fresh each step is
+
+`GET /api/v1/freshness`
+
+When the newest report was published and collected, when events and scores were built, and whether far fewer reports than usual arrived. `alarms` says what needs attention.
+
+Name: `get_freshness`. Permission: `events:read`.
+
+| Parameter | In | Type | Notes |
+| --- | --- | --- | --- |
+| `require_fresh` | query | boolean | Answer 503 `stale_data` when the data is too old. (default `false`) |
+
+Answer: [One_DataFreshness_](#one_datafreshness_). Errors: 400, 401, 403, 404, 409, 429, 500, 503.
+
 ### Is the data complete and fresh?
 
 `GET /api/v1/health`
@@ -573,6 +640,16 @@ One of: `high`, `medium`, `low`, `insufficient`.
 ### Coverage
 
 One of: `estimated`, `below_floor`, `no_link_found`, `not_assessed`.
+
+### DataFreshness
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `alarms` | list of string |  |
+| `reports` | list of [ReportFlow](#reportflow) |  |
+| `sources` | list of [SourceState](#sourcestate) |  |
+| `status` | string | `ok` or `attention` |
+| `steps` | list of [Step](#step) |  |
 
 ### Debt
 
@@ -929,6 +1006,14 @@ One of: `short_term`, `medium_term`, `long_term`.
 | `meta` | [Meta](#meta) |  |
 | `page` | [Page](#page) |  |
 
+### Many_Evidence_
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `data` | list of [Evidence](#evidence) |  |
+| `meta` | [Meta](#meta) |  |
+| `page` | [Page](#page) |  |
+
 ### Many_ScoreRow_
 
 | Field | Type | Notes |
@@ -942,6 +1027,14 @@ One of: `short_term`, `medium_term`, `long_term`.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `data` | list of [SectorEventExposure](#sectoreventexposure) |  |
+| `meta` | [Meta](#meta) |  |
+| `page` | [Page](#page) |  |
+
+### Many_Storyline_
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `data` | list of [Storyline](#storyline) |  |
 | `meta` | [Meta](#meta) |  |
 | `page` | [Page](#page) |  |
 
@@ -1109,6 +1202,13 @@ One of: `event`, `country`, `mechanism`, `commodity`, `industry`, `company`, `bu
 | `data` | [CompanyProfile](#companyprofile) |  |
 | `meta` | [Meta](#meta) |  |
 
+### One_DataFreshness_
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `data` | [DataFreshness](#datafreshness) |  |
+| `meta` | [Meta](#meta) |  |
+
 ### One_EventDetail_
 
 | Field | Type | Notes |
@@ -1151,6 +1251,13 @@ One of: `event`, `country`, `mechanism`, `commodity`, `industry`, `company`, `bu
 | `data` | [Scorecard](#scorecard) |  |
 | `meta` | [Meta](#meta) |  |
 
+### One_Storyline_
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `data` | [Storyline](#storyline) |  |
+| `meta` | [Meta](#meta) |  |
+
 ### Page
 
 | Field | Type | Notes |
@@ -1176,6 +1283,17 @@ One of: `africa`, `asia`, `europe`, `middle_east`, `north_america`, `latin_ameri
 ### Relationship
 
 One of: `direct`, `indirect`, `downstream`, `speculative`, `aggregate`.
+
+### ReportFlow
+
+Reports that arrived in the last day against the usual number, so that a silent loss shows.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `last_day` | integer |  |
+| `low` | boolean |  |
+| `usual` | number |  |
+| `what` | string |  |
 
 ### ScoreBasis
 
@@ -1304,6 +1422,53 @@ Everything that reaches the company in the same way.
 | `as_of` | string or null, has a default |  |
 | `name` | string |  |
 | `share` | number or null |  |
+
+### SourceState
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `expected_every_hours` | number or null |  |
+| `last_success` | string or null |  |
+| `name` | string |  |
+| `newest_item` | string or null |  |
+| `status` | string |  |
+
+### Step
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `age_hours` | number or null |  |
+| `at` | string or null |  |
+| `step` | string | newest_report, collected, events_built or scores_built |
+
+### StoryStep
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `at` | string |  |
+| `event_id` | string or null |  |
+| `independent_sources` | integer |  |
+| `part` | string or null | The side it shows: fighting, talks, politics and so on |
+| `publisher` | string or null |  |
+| `speaker` | string or null | The country that speaks in the headline |
+| `title` | string |  |
+| `url` | string or null |  |
+
+### Storyline
+
+Events that belong together, such as one conflict, with what happened in it.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `countries` | list of string |  |
+| `developments` | list of [StoryStep](#storystep) |  |
+| `event_ids` | list of string |  |
+| `first_seen` | string |  |
+| `independent_sources` | integer |  |
+| `kind` | string | How it was found, for example `dispute` or `topic` |
+| `latest_development` | string |  |
+| `storyline_id` | string |  |
+| `title` | string |  |
 
 ### VersionChange
 

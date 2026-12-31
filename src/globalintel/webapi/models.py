@@ -715,6 +715,62 @@ class CompanyNetwork(Shape):
 # ---------------------------------------------------------------- health
 
 
+class StoryStep(Shape):
+    at: str
+    title: str
+    publisher: str | None
+    url: str | None
+    part: str | None = Field(description="The side it shows: fighting, talks, politics and so on")
+    speaker: str | None = Field(description="The country that speaks in the headline")
+    event_id: str | None
+    independent_sources: int
+
+
+class Storyline(Shape):
+    """Events that belong together, such as one conflict, with what happened in it."""
+
+    storyline_id: str
+    title: str
+    kind: str = Field(description="How it was found, for example `dispute` or `topic`")
+    countries: list[str]
+    first_seen: str
+    latest_development: str
+    independent_sources: int
+    event_ids: list[str]
+    developments: list[StoryStep]
+
+
+class Step(Shape):
+    step: str = Field(description="newest_report, collected, events_built or scores_built")
+    at: str | None
+    age_hours: float | None
+
+
+class ReportFlow(Shape):
+    """Reports that arrived in the last day against the usual number, so that a silent loss shows."""
+
+    what: str
+    last_day: int
+    usual: float
+    low: bool
+
+
+class SourceState(Shape):
+    name: str
+    status: str
+    last_success: str | None
+    expected_every_hours: float | None
+    newest_item: str | None
+
+
+class DataFreshness(Shape):
+    status: str = Field(description="`ok` or `attention`")
+    alarms: list[str]
+    steps: list[Step]
+    reports: list[ReportFlow]
+    sources: list[SourceState]
+
+
 class Health(Shape):
     status: str = Field(description="ok, degraded or unavailable")
     release_stage: str

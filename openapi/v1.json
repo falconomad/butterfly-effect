@@ -646,6 +646,53 @@
     "title": "Coverage",
     "type": "string"
    },
+   "DataFreshness": {
+    "additionalProperties": false,
+    "properties": {
+     "alarms": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Alarms",
+      "type": "array"
+     },
+     "reports": {
+      "items": {
+       "$ref": "#/components/schemas/ReportFlow"
+      },
+      "title": "Reports",
+      "type": "array"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceState"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "status": {
+      "description": "`ok` or `attention`",
+      "title": "Status",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     }
+    },
+    "required": [
+     "status",
+     "alarms",
+     "steps",
+     "reports",
+     "sources"
+    ],
+    "title": "DataFreshness",
+    "type": "object"
+   },
    "Debt": {
     "additionalProperties": false,
     "properties": {
@@ -2382,6 +2429,31 @@
     "title": "Many[EventSummary]",
     "type": "object"
    },
+   "Many_Evidence_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/Evidence"
+      },
+      "title": "Data",
+      "type": "array"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     },
+     "page": {
+      "$ref": "#/components/schemas/Page"
+     }
+    },
+    "required": [
+     "data",
+     "page",
+     "meta"
+    ],
+    "title": "Many[Evidence]",
+    "type": "object"
+   },
    "Many_ScoreRow_": {
     "additionalProperties": false,
     "properties": {
@@ -2430,6 +2502,31 @@
      "meta"
     ],
     "title": "Many[SectorEventExposure]",
+    "type": "object"
+   },
+   "Many_Storyline_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "items": {
+       "$ref": "#/components/schemas/Storyline"
+      },
+      "title": "Data",
+      "type": "array"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     },
+     "page": {
+      "$ref": "#/components/schemas/Page"
+     }
+    },
+    "required": [
+     "data",
+     "page",
+     "meta"
+    ],
+    "title": "Many[Storyline]",
     "type": "object"
    },
    "Matrix": {
@@ -3039,6 +3136,23 @@
     "title": "One[CompanyProfile]",
     "type": "object"
    },
+   "One_DataFreshness_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/DataFreshness"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "One[DataFreshness]",
+    "type": "object"
+   },
    "One_EventDetail_": {
     "additionalProperties": false,
     "properties": {
@@ -3139,6 +3253,23 @@
      "meta"
     ],
     "title": "One[Scorecard]",
+    "type": "object"
+   },
+   "One_Storyline_": {
+    "additionalProperties": false,
+    "properties": {
+     "data": {
+      "$ref": "#/components/schemas/Storyline"
+     },
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     }
+    },
+    "required": [
+     "data",
+     "meta"
+    ],
+    "title": "One[Storyline]",
     "type": "object"
    },
    "Page": {
@@ -3242,6 +3373,36 @@
     ],
     "title": "Relationship",
     "type": "string"
+   },
+   "ReportFlow": {
+    "additionalProperties": false,
+    "description": "Reports that arrived in the last day against the usual number, so that a silent loss shows.",
+    "properties": {
+     "last_day": {
+      "title": "Last Day",
+      "type": "integer"
+     },
+     "low": {
+      "title": "Low",
+      "type": "boolean"
+     },
+     "usual": {
+      "title": "Usual",
+      "type": "number"
+     },
+     "what": {
+      "title": "What",
+      "type": "string"
+     }
+    },
+    "required": [
+     "what",
+     "last_day",
+     "usual",
+     "low"
+    ],
+    "title": "ReportFlow",
+    "type": "object"
    },
    "ScoreBasis": {
     "additionalProperties": false,
@@ -3852,6 +4013,251 @@
      "share"
     ],
     "title": "Share",
+    "type": "object"
+   },
+   "SourceState": {
+    "additionalProperties": false,
+    "properties": {
+     "expected_every_hours": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Every Hours"
+     },
+     "last_success": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Success"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "newest_item": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Newest Item"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "status",
+     "last_success",
+     "expected_every_hours",
+     "newest_item"
+    ],
+    "title": "SourceState",
+    "type": "object"
+   },
+   "Step": {
+    "additionalProperties": false,
+    "properties": {
+     "age_hours": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Age Hours"
+     },
+     "at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "At"
+     },
+     "step": {
+      "description": "newest_report, collected, events_built or scores_built",
+      "title": "Step",
+      "type": "string"
+     }
+    },
+    "required": [
+     "step",
+     "at",
+     "age_hours"
+    ],
+    "title": "Step",
+    "type": "object"
+   },
+   "StoryStep": {
+    "additionalProperties": false,
+    "properties": {
+     "at": {
+      "title": "At",
+      "type": "string"
+     },
+     "event_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Event Id"
+     },
+     "independent_sources": {
+      "title": "Independent Sources",
+      "type": "integer"
+     },
+     "part": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The side it shows: fighting, talks, politics and so on",
+      "title": "Part"
+     },
+     "publisher": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Publisher"
+     },
+     "speaker": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The country that speaks in the headline",
+      "title": "Speaker"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     }
+    },
+    "required": [
+     "at",
+     "title",
+     "publisher",
+     "url",
+     "part",
+     "speaker",
+     "event_id",
+     "independent_sources"
+    ],
+    "title": "StoryStep",
+    "type": "object"
+   },
+   "Storyline": {
+    "additionalProperties": false,
+    "description": "Events that belong together, such as one conflict, with what happened in it.",
+    "properties": {
+     "countries": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Countries",
+      "type": "array"
+     },
+     "developments": {
+      "items": {
+       "$ref": "#/components/schemas/StoryStep"
+      },
+      "title": "Developments",
+      "type": "array"
+     },
+     "event_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Event Ids",
+      "type": "array"
+     },
+     "first_seen": {
+      "title": "First Seen",
+      "type": "string"
+     },
+     "independent_sources": {
+      "title": "Independent Sources",
+      "type": "integer"
+     },
+     "kind": {
+      "description": "How it was found, for example `dispute` or `topic`",
+      "title": "Kind",
+      "type": "string"
+     },
+     "latest_development": {
+      "title": "Latest Development",
+      "type": "string"
+     },
+     "storyline_id": {
+      "title": "Storyline Id",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "storyline_id",
+     "title",
+     "kind",
+     "countries",
+     "first_seen",
+     "latest_development",
+     "independent_sources",
+     "event_ids",
+     "developments"
+    ],
+    "title": "Storyline",
     "type": "object"
    },
    "VersionChange": {
@@ -8033,6 +8439,301 @@
     "x-permission": "impacts:read"
    }
   },
+  "/api/v1/events/{event_id}/evidence": {
+   "get": {
+    "description": "Every document behind an event and its development, official ones first, then newest first.\n\nPermission: `events:read`.",
+    "operationId": "list_event_evidence",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "examples": [
+        "hormuz-oil-shock-2026"
+       ],
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+       "title": "Event Id",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Answer 503 `stale_data` when the data is too old.",
+      "in": "query",
+      "name": "require_fresh",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "Answer 503 `stale_data` when the data is too old.",
+       "title": "Require Fresh",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "`page.next_cursor` of the page before. Keep all filters.",
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 300,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "`page.next_cursor` of the page before. Keep all filters.",
+       "title": "Cursor"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Many_Evidence_"
+        }
+       }
+      },
+      "description": "Successful Response",
+      "headers": {
+       "ETag": {
+        "description": "Send it as If-None-Match to get 304 when nothing changed.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Limit": {
+        "description": "Requests a minute",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Remaining": {
+        "description": "Requests left now",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Reset": {
+        "description": "Seconds until the full number is back",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Freshness": {
+        "description": "fresh, stale or unknown",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Version": {
+        "description": "Same as meta.data_version",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "traceparent": {
+        "description": "W3C trace context",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "304": {
+      "description": "Not changed since the ETag that you sent"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found, or not assessed yet",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The data changed while you were paging",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "A part is missing, or too old for require_fresh",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "The evidence for an event",
+    "tags": [
+     "Events"
+    ],
+    "x-permission": "events:read"
+   }
+  },
   "/api/v1/events/{event_id}/graph": {
    "get": {
     "description": "Ready to draw. Only the largest paths are traced one by one; `not_shown` counts the rest.\n`all_companies` adds each other company with its total effect, without a traced path.\n\nPermission: `graph:read`.",
@@ -9159,6 +9860,257 @@
     "summary": "One piece of evidence",
     "tags": [
      "Events"
+    ],
+    "x-permission": "events:read"
+   }
+  },
+  "/api/v1/freshness": {
+   "get": {
+    "description": "When the newest report was published and collected, when events and scores were built, and\nwhether far fewer reports than usual arrived. `alarms` says what needs attention.\n\nPermission: `events:read`.",
+    "operationId": "get_freshness",
+    "parameters": [
+     {
+      "description": "Answer 503 `stale_data` when the data is too old.",
+      "in": "query",
+      "name": "require_fresh",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "Answer 503 `stale_data` when the data is too old.",
+       "title": "Require Fresh",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/One_DataFreshness_"
+        }
+       }
+      },
+      "description": "Successful Response",
+      "headers": {
+       "ETag": {
+        "description": "Send it as If-None-Match to get 304 when nothing changed.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Limit": {
+        "description": "Requests a minute",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Remaining": {
+        "description": "Requests left now",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Reset": {
+        "description": "Seconds until the full number is back",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Freshness": {
+        "description": "fresh, stale or unknown",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Version": {
+        "description": "Same as meta.data_version",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "traceparent": {
+        "description": "W3C trace context",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "304": {
+      "description": "Not changed since the ETag that you sent"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found, or not assessed yet",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The data changed while you were paging",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "A part is missing, or too old for require_fresh",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "How fresh each step is",
+    "tags": [
+     "Health"
     ],
     "x-permission": "events:read"
    }
@@ -10305,6 +11257,566 @@
      "Cross-event"
     ],
     "x-permission": "impacts:read"
+   }
+  },
+  "/api/v1/storylines": {
+   "get": {
+    "description": "The latest development first. `country` is a code of two letters.\n\nPermission: `events:read`.",
+    "operationId": "list_storylines",
+    "parameters": [
+     {
+      "description": "Answer 503 `stale_data` when the data is too old.",
+      "in": "query",
+      "name": "require_fresh",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "Answer 503 `stale_data` when the data is too old.",
+       "title": "Require Fresh",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "country",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^[A-Z]{2}$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Country"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 20,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "`page.next_cursor` of the page before. Keep all filters.",
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 300,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "`page.next_cursor` of the page before. Keep all filters.",
+       "title": "Cursor"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Many_Storyline_"
+        }
+       }
+      },
+      "description": "Successful Response",
+      "headers": {
+       "ETag": {
+        "description": "Send it as If-None-Match to get 304 when nothing changed.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Limit": {
+        "description": "Requests a minute",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Remaining": {
+        "description": "Requests left now",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Reset": {
+        "description": "Seconds until the full number is back",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Freshness": {
+        "description": "fresh, stale or unknown",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Version": {
+        "description": "Same as meta.data_version",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "traceparent": {
+        "description": "W3C trace context",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "304": {
+      "description": "Not changed since the ETag that you sent"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found, or not assessed yet",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The data changed while you were paging",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "A part is missing, or too old for require_fresh",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "Events that belong together",
+    "tags": [
+     "Events"
+    ],
+    "x-permission": "events:read"
+   }
+  },
+  "/api/v1/storylines/{storyline_id}": {
+   "get": {
+    "description": "The events of one storyline and its developments.\n\nPermission: `events:read`.",
+    "operationId": "get_storyline",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "storyline_id",
+      "required": true,
+      "schema": {
+       "pattern": "^[a-zA-Z0-9_-]{3,80}$",
+       "title": "Storyline Id",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Answer 503 `stale_data` when the data is too old.",
+      "in": "query",
+      "name": "require_fresh",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "Answer 503 `stale_data` when the data is too old.",
+       "title": "Require Fresh",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/One_Storyline_"
+        }
+       }
+      },
+      "description": "Successful Response",
+      "headers": {
+       "ETag": {
+        "description": "Send it as If-None-Match to get 304 when nothing changed.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Limit": {
+        "description": "Requests a minute",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Remaining": {
+        "description": "Requests left now",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "RateLimit-Reset": {
+        "description": "Seconds until the full number is back",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Freshness": {
+        "description": "fresh, stale or unknown",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Data-Version": {
+        "description": "Same as meta.data_version",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "traceparent": {
+        "description": "W3C trace context",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "304": {
+      "description": "Not changed since the ETag that you sent"
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request is not valid",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "No valid key",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The key may not read this",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Not found, or not assessed yet",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The data changed while you were paging",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "Too many requests",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "500": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "The request failed on our side",
+      "headers": {
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorAnswer"
+        }
+       }
+      },
+      "description": "A part is missing, or too old for require_fresh",
+      "headers": {
+       "Retry-After": {
+        "description": "Seconds to wait before you ask again.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Request-Id": {
+        "description": "Yours, or one we made. Name it when you report a problem.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "ApiKey": []
+     }
+    ],
+    "summary": "One storyline",
+    "tags": [
+     "Events"
+    ],
+    "x-permission": "events:read"
    }
   }
  },

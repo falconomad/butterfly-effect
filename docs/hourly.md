@@ -22,6 +22,10 @@ machines are free there for public repositories.
 
 The model of meaning (`docs/reader.md`) is made in the first run and then kept in the cache.
 
+`src/globalintel/freshness.py` then compares the reports of the last day with the seven days before, in all, per
+language and per subject. Less than a third of the usual number is an alarm. It is in `freshness.json`, in the API at
+`/freshness` and in `about.json` of the page. The check was added after technology news had been lost without any error.
+
 ## Good to know
 
 - GitHub may start a planned run late or leave one out. The next one fetches what was missed.

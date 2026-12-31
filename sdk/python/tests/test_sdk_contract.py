@@ -21,7 +21,7 @@ SHAPES = SPEC["components"]["schemas"]
 OPERATIONS = [(path, op) for path, item in SPEC["paths"].items() for op in item.values()]
 OURS = {"deadline"}
 VALUES = {"ticker": "DAL", "event_id": "an-event", "sector": "Industrials",
-          "evidence_id": "src_0123456789abcdef"}
+          "evidence_id": "src_0123456789abcdef", "storyline_id": "line-dispute-cn-us"}
 
 
 def ours(name: str) -> type | None:

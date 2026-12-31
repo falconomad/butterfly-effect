@@ -125,6 +125,8 @@ def stories(lines: list[dict], news: list[dict], reached: dict[str, dict], now: 
     out = []
     for line in rows:
         inside = [found[i] for i in line["events"] if i in found]
+        if not inside:
+            continue
         # News on a measure is counted there, with real figures. So the list leads to the measure.
         about = measures_of(inside)
         leads = {e["event_id"]: e["impact_id"] if e.get("impact_id") in about & reached.keys() else e["event_id"]
@@ -137,7 +139,7 @@ def stories(lines: list[dict], news: list[dict], reached: dict[str, dict], now: 
             "new": age(line, "first_seen", now) <= FRESH, "pub": line["independent_sources"],
             "tech": line in tech, "at": line["countries"], "ids": line["events"], "effect": effect,
             "n": len({ticker for i in effect for ticker, _ in reached[i]["hit"]}),
-            "why": None if effect or not inside else why_none(inside[0], words),
+            "why": None if effect else why_none(inside[0], words),
             "dev": [{"at": d["at"], "t": d["title"], "by": d["publisher"], "url": d["url"],
                      "part": d["part"], "who": d["speaker"], "id": leads.get(d["event_id"]),
                      "pub": d["sources"]} for d in line["developments"]]} | press(inside[0]))

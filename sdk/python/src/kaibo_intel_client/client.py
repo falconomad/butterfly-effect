@@ -459,6 +459,33 @@ class Client:
                          f"/companies/{_in_path(ticker, TICKER, 'ticker')}/network",
                          {"require_fresh": require_fresh or None}, deadline=deadline)
 
+    def list_event_evidence(self, event_id: str, *, limit: int | None = None, cursor: str | None = None,
+                            require_fresh: bool = False, deadline: float | None = None) -> m.Many[m.Evidence]:
+        """Every document behind an event, official ones first."""
+        return self._get(m.Many[m.Evidence], f"/events/{_in_path(event_id, EVENT, 'event_id')}/evidence",
+                         {"limit": limit, "cursor": cursor, "require_fresh": require_fresh or None},
+                         deadline=deadline)
+
+    def list_storylines(self, *, country: str | None = None, limit: int | None = None,
+                        cursor: str | None = None, require_fresh: bool = False,
+                        deadline: float | None = None) -> m.Many[m.Storyline]:
+        """Events that belong together, the latest development first."""
+        return self._get(m.Many[m.Storyline], "/storylines", {
+            "country": country, "limit": limit, "cursor": cursor,
+            "require_fresh": require_fresh or None}, deadline=deadline)
+
+    def get_storyline(self, storyline_id: str, *, require_fresh: bool = False,
+                      deadline: float | None = None) -> m.One[m.Storyline]:
+        """One storyline with its events and developments."""
+        return self._get(m.One[m.Storyline], f"/storylines/{_in_path(storyline_id, EVENT, 'storyline_id')}",
+                         {"require_fresh": require_fresh or None}, deadline=deadline)
+
+    def get_freshness(self, *, require_fresh: bool = False,
+                      deadline: float | None = None) -> m.One[m.DataFreshness]:
+        """When each step last ran, and whether far fewer reports than usual arrived."""
+        return self._get(m.One[m.DataFreshness], "/freshness",
+                         {"require_fresh": require_fresh or None}, deadline=deadline)
+
     def list_scorecards(self, *, sector: str | None = None, min_score: int | None = None,
                         max_score: int | None = None, min_confidence: str | None = None,
                         sort: str | None = None, limit: int | None = None,

@@ -11,13 +11,14 @@ State: 31 December 2026.
 | 16 more official feeds, repaired feed reader, register (`docs/sources.md`), alarm for silent feeds | done |
 | Stage of each measure, from proposed to in force (`study/stage/`). Shown, not in the score | done |
 | A story carries a measure only if enough of its events name it | done |
-| Freshness and silent failures | feeds done, the rest open |
+| Freshness of every step and an alarm when far fewer reports than usual arrive, each half hour (`freshness.py`) | done |
+| API: storylines, evidence of an event, freshness | done |
 | Research on other systems, with their code (`RESEARCH.md`) | done |
 | Each score split into its parts (`made_of`) and what it rests on (`rests_on`) | done |
 | Technology as a subject, news on one named company (score version 7) | done |
 | Sizes of news effects from data instead of a guess | coups, embargoes, trade agreements done; unrest, closed routes open |
 | Time horizon | open |
-| Stored old scorecards, graph with dates, supplier coverage, new API parts, replay | open |
+| Stored old scorecards, graph with dates, supplier coverage, replay | open |
 
 Decisions so far:
 

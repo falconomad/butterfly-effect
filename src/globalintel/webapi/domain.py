@@ -30,6 +30,7 @@ FLOOR_USD, FLOOR_PCT = 500_000.0, 0.005  # below both, an effect is called neutr
 # News-based parts are only as fresh as the last collection that worked.
 FROM_NEWS = {"events", "channels", "scorecards"}
 PARTS = ("events", "impacts", "channels", "companies", "links", "health", "scorecards")
+LOOSE = {"storylines": 36, "freshness": 36}     # parts without a schema of their own, and their hours
 STATUS = {"in force": "in_force", "signed, not in force yet": "signed",
           "passed, not signed": "passed", "becomes law without signature": "passed",
           "proposed": "proposed", "suspended": "suspended",
@@ -168,6 +169,9 @@ class Snapshot:
         self.files: dict[str, dict] = {}
         for name in PARTS:
             self._load(name, read.get(f"site/{name}.json"))
+        for name in LOOSE:
+            if isinstance(body := self._parse(read.get(f"site/{name}.json")), dict):
+                self.files[name] = body
         self.numbers: dict[str, dict] = {}
         for listed in self.files.get("impacts", {}).get("impacts", []):
             name = listed["impact_id"]
@@ -226,12 +230,13 @@ class Snapshot:
     def need(self, *names: str) -> None:
         for name in names:
             if name not in self.files:
-                gap = self.gaps[name]
+                gap = self.gaps.get(name) or m.Gap(part=name, code="missing", text=(
+                    f"The part {name} has not been made yet."))
                 raise Problem(503, "part_unavailable", gap.text, retryable=True,
                               details=[f"{name}: {gap.code}"])
 
     def freshness(self, name: str) -> m.Freshness:
-        limit = MAX_AGE_HOURS[name]
+        limit = MAX_AGE_HOURS.get(name) or LOOSE[name]
         made = made_at(self.files.get(name) or {})
         if made and name in FROM_NEWS:
             # A file made today from last week's news is old.
@@ -917,6 +922,28 @@ class Snapshot:
                 negative_pct_sales=round(down, 5), event_ids=ids)
                 for (a, b), (up, down, ids) in edges.items()])
 
+    # ------------------------------------------------------------ storylines and freshness
+
+    @cached_property
+    def storylines(self) -> dict[str, m.Storyline]:
+        self.need("storylines")
+        lines = [m.Storyline(
+            **{k: s[k] for k in ("storyline_id", "title", "kind", "countries", "first_seen", "latest_development",
+                                 "independent_sources")}, event_ids=s["events"],
+            developments=[m.StoryStep(independent_sources=d["sources"], **{k: d.get(k) for k in (
+                "at", "title", "publisher", "url", "part", "speaker", "event_id")}) for d in s["developments"]])
+            for s in self.files["storylines"].get("storylines", [])]
+        return {s.storyline_id: s for s in sorted(
+            lines, key=lambda s: (s.latest_development, s.storyline_id), reverse=True)}
+
+    def data_freshness(self) -> m.DataFreshness:
+        self.need("freshness")
+        held = self.files["freshness"]
+        return m.DataFreshness(
+            status=held["status"], alarms=held["alarms"], steps=[m.Step(**s) for s in held["steps"]],
+            reports=[m.ReportFlow(**r) for r in held["reports"]],
+            sources=[m.SourceState(**{k: s.get(k) for k in m.SourceState.model_fields}) for s in held["sources"]])
+
     # ------------------------------------------------------------ health
 
     def health(self) -> m.Health:
@@ -939,7 +966,7 @@ class Store:
 
     def _files(self) -> list[Path]:
         site = self.data / "site"
-        return [p for p in (*(site / f"{n}.json" for n in PARTS),
+        return [p for p in (*(site / f"{n}.json" for n in (*PARTS, *LOOSE)),
                             *sorted((site / "impacts").glob("*.json")),
                             *sorted((self.data / "shocks").glob("*.json")),
                             self.data / "ledger.jsonl") if p.is_file()]

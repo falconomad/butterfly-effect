@@ -1,5 +1,14 @@
 # Changelog of the contract
 
+## Additions of 31 December 2026
+
+Nothing was changed or removed.
+
+- `/storylines` and `/storylines/{storyline_id}`: events that belong together, with their developments.
+- `/events/{event_id}/evidence`: every document behind an event.
+- `/freshness`: when each step last ran, and an alarm when far fewer reports than usual arrived.
+- Events: `measure_stage`. Scorecards: `made_of` and `rests_on`. News category `technology`.
+
 ## 1.0.0-preview.1, 26 December 2026
 
 First version. Preview: not validated, not hosted anywhere.

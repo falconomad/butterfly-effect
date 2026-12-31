@@ -20,4 +20,5 @@ fi
 run events collect
 run events build
 run scorecard build
+run freshness
 run network_page

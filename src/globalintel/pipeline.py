@@ -156,6 +156,7 @@ STEPS = [
     Step("ledger score", "ledger", _plain("score"), 5, makes=("forecasts.json",)),
     Step("health", "health", lambda c: ["--data", c.data, "--db", c.db], 5,
          makes=("health.json",)),
+    Step("freshness", "freshness", _plain(), 5, makes=("freshness.json",)),
     # Last, so that the app also shows the state of this run.
     Step("market view", "market_view", _plain("build"), 5, makes=("market_view.json",)),
     Step("network page", "network_page", _plain(), 5),

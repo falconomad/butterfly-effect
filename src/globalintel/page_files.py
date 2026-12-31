@@ -223,12 +223,22 @@ def places(site: Path) -> dict | None:
 
 def about(site: Path) -> dict | None:
     """Which sources were read, and when. Error texts stay out: they can hold addresses of the machine."""
-    health = read(site / "health.json")
-    if health is None:
+    if health := read(site / "health.json"):
+        held = {"at": health["generated_at"], "sources": [
+            [s["name"], s["status"], s["last_success"], s["expected_every_hours"], s["seen"]]
+            for s in health["sources"]], "documents": health["documents"]}
+    else:
+        held = read(site / "about_daily.json")    # in an hourly run: what the daily run left
+    if not held:
         return None
-    return {"at": health["generated_at"], "sources": [
-        [s["name"], s["status"], s["last_success"], s["expected_every_hours"], s["seen"]]
-        for s in health["sources"]], "documents": health["documents"]}
+    if now := read(site / "freshness.json"):
+        newer = {s["name"]: [s["name"], s["status"], s["last_success"], s["expected_every_hours"], s["seen"]]
+                 for s in now["sources"] if s["last_success"]}
+        held |= {"at": max(held["at"], now["generated_at"]),
+                 "sources": [newer.pop(s[0]) if s[0] in newer and newer[s[0]][2] >= (s[2] or "") else s
+                             for s in held["sources"]] + list(newer.values()),
+                 "alarms": now["alarms"], "steps": now["steps"], "reports": now["reports"]}
+    return held
 
 
 def write(data: Path, out: Path, cards: dict, parts: dict[str, int], names: dict) -> list[str]:

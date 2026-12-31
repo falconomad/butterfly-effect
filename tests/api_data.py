@@ -166,6 +166,17 @@ def make(folder, events=NEWS, *, score=True, now=NOW, firms=None, ties=None):
          "summary": b["summary"], "totals": b["totals"], "sources": b["sources"],
          "companies": len(b["rows"]), "file": f"impacts/{n}.json"}
         for n, (_, b) in made.items()]}, "impacts")
+    write(site / "storylines.json", {"generated_at": MADE, "storylines": [{
+        "storyline_id": "line-dispute-cn-us", "title": "US and China: trade", "kind": "dispute",
+        "countries": ["US", "CN"], "first_seen": MADE, "latest_development": MADE, "independent_sources": 5,
+        "events": ["ev-china"], "developments": [{"at": MADE, "title": "Talks begin", "publisher": "example.org",
+        "url": "https://example.org/a", "part": "Talks and diplomacy", "speaker": None, "event_id": "ev-china",
+        "sources": 5}]}]})
+    write(site / "freshness.json", {"generated_at": MADE, "status": "attention", "alarms": ["in English: 3"],
+        "steps": [{"step": "collected", "at": MADE, "age_hours": 1.0}],
+        "reports": [{"what": "in English", "last_day": 3, "usual": 100, "low": True}],
+        "sources": [{"name": "Fed", "status": "ok", "last_success": MADE, "expected_every_hours": 36,
+                     "seen": 3, "newest_item": MADE}]})
     write(site / "health.json", {
         "schema_version": "v1", "generated_at": MADE, "model_version": "test", "package": "0",
         "commit": None, "changed_since_commit": None, "python": "3", "status": "ok",

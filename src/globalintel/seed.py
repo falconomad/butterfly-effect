@@ -19,6 +19,8 @@ from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from .page_files import about
+
 SITE = ("companies.json", "links.json", "chains.json", "relations.json", "impacts.json", "events.json",
         "storylines.json",
         "market_view.json")    # market_view.json holds words and ranks only, as the public page
@@ -68,6 +70,8 @@ def pack(data: Path, out: Path) -> dict:
         shutil.copyfile(data / name, out / name)
     for name in SITE:
         shutil.copyfile(data / "site" / name, out / "site" / name)
+    # What the daily run knows about the sources, in the form of the public page, without error texts.
+    (out / "site" / "about_daily.json").write_text(json.dumps(about(data / "site")), encoding="utf-8")
     for name in BESIDE:
         shutil.copyfile(data.parent / "impact" / name, out / "impact" / name)
     for path in sorted((data / "site" / "impacts").glob("*.json")):

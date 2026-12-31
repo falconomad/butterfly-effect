@@ -470,6 +470,41 @@ def create_app(data: Path, keys: Keys, audit: Audit | None = None,
                 "Smaller paths are not traced one by one. See not_shown.")))
         return one(graph, snap.meta("channels", "impacts", gaps=gaps))
 
+    @get("/events/{event_id}/evidence", "events:read", "The evidence for an event", "Events")
+    def list_event_evidence(request: Request, snap: Snapshot, event_id: EventId,
+                            limit: Limit = 50, cursor: Cursor = None) -> m.Many[m.Evidence]:
+        """Every document behind an event and its development, official ones first, then newest first."""
+        event = snap.event(event_id)
+        steps, gaps = snap.timeline(event_id)
+        found = {e.evidence_id: e for held in (event, *steps) for e in held.evidence}
+        rows = sorted(found.values(), key=lambda e: (e.published_at or "", e.evidence_id), reverse=True)
+        rows.sort(key=lambda e: not e.official)
+        return many(rows, limit, cursor, snap, request,
+                    "events" if event.type == "news" else "impacts", gaps=gaps)
+
+    @get("/storylines", "events:read", "Events that belong together", "Events")
+    def list_storylines(request: Request, snap: Snapshot,
+                        country: Annotated[str | None, Query(pattern="^[A-Z]{2}$")] = None,
+                        limit: Limit = 20, cursor: Cursor = None) -> m.Many[m.Storyline]:
+        """The latest development first. `country` is a code of two letters."""
+        rows = [s for s in snap.storylines.values() if country is None or country in s.countries]
+        return many(rows, limit, cursor, snap, request, "storylines")
+
+    @get("/storylines/{storyline_id}", "events:read", "One storyline", "Events")
+    def get_storyline(request: Request, snap: Snapshot,
+                      storyline_id: Annotated[str, InPath(pattern="^[a-zA-Z0-9_-]{3,80}$")],
+                      ) -> m.One[m.Storyline]:
+        """The events of one storyline and its developments."""
+        if not (found := snap.storylines.get(storyline_id)):
+            raise Problem(404, "storyline_not_found", f"There is no storyline {storyline_id}.")
+        return one(found, snap.meta("storylines"))
+
+    @get("/freshness", "events:read", "How fresh each step is", "Health")
+    def get_freshness(request: Request, snap: Snapshot) -> m.One[m.DataFreshness]:
+        """When the newest report was published and collected, when events and scores were built, and
+        whether far fewer reports than usual arrived. `alarms` says what needs attention."""
+        return one(snap.data_freshness(), snap.meta("freshness"))
+
     @get("/evidence/{evidence_id}", "events:read", "One piece of evidence", "Events")
     def get_evidence(
         request: Request, snap: Snapshot,

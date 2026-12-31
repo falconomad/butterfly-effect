@@ -46,6 +46,20 @@ Addresses: `#overview`, `#events`, `#e-ID`, `#companies`, `#companies-SECTOR`, `
 `#network-ID` or `#network-TICKER`, `#evidence`, `#evidence-c-TICKER`, `#evidence-q-WORDS`, `#evidence-sources`,
 `#place-XX`, `#good-NAME`, `#sentiment`, `#s-TICKER`. `#today`, `#news` and `#TICKER` still work.
 
+## Pictures
+
+Each story shows one picture if a fitting one exists. The person who owns the project wants freely licensed pictures only,
+so the pictures of the publishers are not used. The library is `src/globalintel/network/pictures/`: about 150 pictures from
+Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA) in two sizes, with author, licence and source in `list.json`.
+
+- A picture shows the country, company or topic, never the event. The caption says so, and names author and licence.
+- `pictures.js` chooses by fixed rules: a word of the title, then the country, then the topic. `only` limits a picture to
+  stories about one country, so that the US Supreme Court never stands beside a court elsewhere.
+- No fit means no picture. The story stays as text.
+- The page loads the pictures from its own address, so Wikimedia does not see the readers.
+- To add one: put it into `study/pictures/picks.json`, run `python study/pictures/make.py build` (needs Pillow) and look
+  at the result. A file without an author or a free licence is left out. All credits stand on the page `#pictures`.
+
 ## Data files
 
 `start.json`, `explore.json` and one page file are read first. The rest is read when a page needs it.

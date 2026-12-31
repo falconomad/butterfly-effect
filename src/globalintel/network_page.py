@@ -207,6 +207,7 @@ def build(data: Path, out: Path) -> dict:
     for file in (*sorted(HERE.glob("*.html")), *sorted(HERE.glob("*.js")), *sorted(HERE.glob("*.css")),
                  *sorted((HERE / "icons").iterdir()), *sorted((HERE / "fonts").glob("*"))):
         shutil.copy(file, out / file.name)
+    shutil.copytree(HERE / "pictures", out / "pictures", dirs_exist_ok=True)
     sentiment(out, data.parent / "sentiment")
     return {"companies": len(rows), "events": len(events),
             "bytes": sum(p.stat().st_size for p in out.rglob("*") if p.is_file())}

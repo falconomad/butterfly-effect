@@ -1,0 +1,1251 @@
+{
+ "place-cu": {
+  "file": "File:Havana malecon (cropped).jpg",
+  "what": "The Malecón in Havana, Cuba",
+  "at": [
+   "CU"
+  ]
+ },
+ "place-il": {
+  "file": "File:ISR-2013-Aerial-Jaffa-Port of Jaffa.jpg",
+  "what": "Jaffa and its port, Israel",
+  "at": [
+   "IL"
+  ]
+ },
+ "place-lb": {
+  "file": "File:Beirut-Rouche rock view1.jpg",
+  "what": "The Raouché rocks in Beirut, Lebanon",
+  "at": [
+   "LB"
+  ]
+ },
+ "place-cd": {
+  "file": "File:La Gombe, Kinshasa, RDC (cropped).jpg",
+  "what": "Kinshasa, DR Congo",
+  "at": [
+   "CD"
+  ]
+ },
+ "place-ye": {
+  "file": "File:San'a03 flickr.jpg",
+  "what": "The old city of Sanaa, Yemen",
+  "at": [
+   "YE"
+  ]
+ },
+ "google": {
+  "file": "File:Google Campus, Mountain View, CA.jpg",
+  "what": "Google's campus in Mountain View, United States",
+  "words": [
+   "google",
+   "alphabet"
+  ]
+ },
+ "fed": {
+  "file": "File:Eccles Building (26088200676).jpg",
+  "what": "The Federal Reserve in Washington",
+  "words": [
+   "fed\\b",
+   "federal reserve"
+  ]
+ },
+ "supermarket": {
+  "file": "File:Stop&Shop.jpg",
+  "what": "A supermarket in the United States",
+  "words": [
+   "inflation",
+   "consumer price",
+   "cpi\\b",
+   "grocer",
+   "food prices"
+  ],
+  "cat": [
+   "macro_data"
+  ],
+  "only": "US"
+ },
+ "container-ship": {
+  "file": "File:MAERSK MC KINNEY MÖLLER & MARSEILLE MAERSK (48694054418).jpg",
+  "what": "Container ships",
+  "words": [
+   "ship",
+   "vessel",
+   "container",
+   "tariff",
+   "freight"
+  ],
+  "cat": [
+   "shipping"
+  ]
+ },
+ "patch-panel": {
+  "file": "File:Patchpanel2.JPG",
+  "what": "Network cables on a patch panel",
+  "words": [
+   "cyber ?attack",
+   "hack",
+   "data breach",
+   "ransomware",
+   "malware",
+   "cyber"
+  ],
+  "cat": [
+   "technology"
+  ]
+ },
+ "server-room": {
+  "file": "File:Datove centrum TCP.jpg",
+  "what": "A server room",
+  "words": [
+   "cyber ?attack",
+   "hack",
+   "data breach",
+   "ransomware",
+   "malware",
+   "cyber",
+   "data cent(er|re)s?"
+  ]
+ },
+ "phone": {
+  "file": "File:Wikipedia homepage on a large Android phone, 2015-04-16.jpg",
+  "what": "A smartphone",
+  "words": [
+   "social media",
+   "smartphone",
+   "phones?\\b",
+   "apps?\\b",
+   "child safety",
+   "teen",
+   "under-1[0-9]"
+  ]
+ },
+ "place-ru": {
+  "file": "File:Moscow Kremlin (8281675670).jpg",
+  "what": "The Kremlin in Moscow, Russia",
+  "at": [
+   "RU"
+  ]
+ },
+ "place-ua": {
+  "file": "File:80-391-0151 Kyiv St.Sophia's Cathedral RB 18 2 (cropped).jpg",
+  "what": "Saint Sophia Cathedral in Kyiv, Ukraine",
+  "at": [
+   "UA"
+  ]
+ },
+ "place-ir": {
+  "file": "File:Azadi Tower (29358497718).jpg",
+  "what": "The Azadi Tower in Tehran, Iran",
+  "at": [
+   "IR"
+  ]
+ },
+ "place-cn": {
+  "file": "File:China Senate House.jpg",
+  "what": "The Great Hall of the People in Beijing, China",
+  "at": [
+   "CN"
+  ]
+ },
+ "place-sy": {
+  "file": "File:Mount Qasioun in Damascus in 2004.jpg",
+  "what": "Damascus, Syria",
+  "at": [
+   "SY"
+  ]
+ },
+ "place-sd": {
+  "file": "File:©Nile-Project -Sari Omer 0025.jpg",
+  "what": "Khartoum on the Nile, Sudan",
+  "at": [
+   "SD"
+  ]
+ },
+ "place-fr": {
+  "file": "File:Façade Palais Bourbon 3.jpg",
+  "what": "The National Assembly in Paris, France",
+  "at": [
+   "FR"
+  ]
+ },
+ "place-fi": {
+  "file": "File:Eduskuntatalo 20211025.jpg",
+  "what": "The parliament in Helsinki, Finland",
+  "at": [
+   "FI"
+  ]
+ },
+ "place-gr": {
+  "file": "File:Griechisches Parlament.jpg",
+  "what": "The parliament in Athens, Greece",
+  "at": [
+   "GR"
+  ]
+ },
+ "place-ps": {
+  "file": "File:Church of the Nativity (7703592746).jpg",
+  "what": "The Church of the Nativity in Bethlehem",
+  "at": [
+   "PS"
+  ]
+ },
+ "place-eu": {
+  "file": "File:Belgique - Bruxelles - Schuman - Berlaymont - 01.jpg",
+  "what": "The Berlaymont, seat of the European Commission in Brussels",
+  "at": [
+   "EU"
+  ]
+ },
+ "port-rotterdam": {
+  "file": "File:Haven van Rotterdam 2023 (04).jpg",
+  "what": "The port of Rotterdam, Netherlands",
+  "words": [
+   "ports?\\b"
+  ],
+  "cat": [
+   "trade_agreement"
+  ]
+ },
+ "openai": {
+  "file": "File:1515 Third Street.jpg",
+  "what": "OpenAI's offices in San Francisco, United States",
+  "words": [
+   "openai",
+   "chatgpt",
+   "sam altman"
+  ]
+ },
+ "place-co": {
+  "file": "File:Casa-narino-1-fachada.jpg",
+  "what": "The Casa de Nariño in Bogotá, Colombia",
+  "at": [
+   "CO"
+  ]
+ },
+ "place-kp": {
+  "file": "File:Laika ac Juche Tower (12108772354).jpg",
+  "what": "Kim Il Sung Square in Pyongyang, North Korea",
+  "at": [
+   "KP"
+  ]
+ },
+ "place-py": {
+  "file": "File:Palacio de los López Asunción 1.jpg",
+  "what": "The López Palace in Asunción, Paraguay",
+  "at": [
+   "PY"
+  ]
+ },
+ "place-sg": {
+  "file": "File:Marina Bay Singapore-3499.jpg",
+  "what": "Marina Bay in Singapore",
+  "at": [
+   "SG"
+  ]
+ },
+ "tesla": {
+  "file": "File:Gigafactory Texas Building 1 June 2022.jpg",
+  "what": "Tesla's factory in Texas, United States",
+  "words": [
+   "tesla"
+  ]
+ },
+ "place-rs": {
+  "file": "File:Hram svetog save beograd 0005 (edited).jpg",
+  "what": "The Church of Saint Sava in Belgrade, Serbia",
+  "at": [
+   "RS"
+  ]
+ },
+ "place-ec": {
+  "file": "File:Carondelet - Quito.JPG",
+  "what": "The Carondelet Palace in Quito, Ecuador",
+  "at": [
+   "EC"
+  ]
+ },
+ "cargo-ship": {
+  "file": "File:Sabrina I cropped.jpg",
+  "what": "A cargo ship",
+  "words": [
+   "vessel",
+   "seafarer",
+   "cargo",
+   "ship"
+  ],
+  "cat": [
+   "shipping"
+  ]
+ },
+ "place-us": {
+  "file": "File:US Capitol east side.JPG",
+  "what": "The US Capitol in Washington",
+  "at": [
+   "US"
+  ]
+ },
+ "place-ru-2": {
+  "file": "File:Moscow-City 04.jpg",
+  "what": "Moscow's business district, Russia",
+  "at": [
+   "RU"
+  ]
+ },
+ "place-ir-2": {
+  "file": "File:پل طبیعت تهران.jpg",
+  "what": "The Tabiat Bridge in Tehran, Iran",
+  "at": [
+   "IR"
+  ]
+ },
+ "place-cn-2": {
+  "file": "File:Huangpu Park 20124-Shanghai (32208802494).jpg",
+  "what": "Shanghai, China",
+  "at": [
+   "CN"
+  ]
+ },
+ "place-ca": {
+  "file": "File:Centre Block - Parliament Hill.jpg",
+  "what": "Parliament Hill in Ottawa, Canada",
+  "at": [
+   "CA"
+  ]
+ },
+ "supercomputer": {
+  "file": "File:IBM Blue Gene P supercomputer.jpg",
+  "what": "A supercomputer",
+  "words": [
+   "a\\.?i\\.?\\b",
+   "artificial intelligence",
+   "chatbot",
+   "supercomput"
+  ],
+  "cat": [
+   "technology"
+  ]
+ },
+ "chip": {
+  "file": "File:EPROM Microchip SuperMacro.jpg",
+  "what": "A memory chip",
+  "words": [
+   "chips?\\b",
+   "chipmak",
+   "semiconductor"
+  ],
+  "cat": [
+   "export_control"
+  ]
+ },
+ "oil-platform": {
+  "file": "File:LUN-A.jpg",
+  "what": "An oil platform",
+  "words": [
+   "oil\\b",
+   "crude",
+   "opec"
+  ],
+  "cat": [
+   "resource_disruption"
+  ]
+ },
+ "treasury": {
+  "file": "File:U.S. Treasury Building and Albert Gallatin Statue.jpg",
+  "what": "The US Treasury in Washington",
+  "words": [
+   "treasury"
+  ],
+  "cat": [
+   "economic_policy"
+  ],
+  "only": "US"
+ },
+ "ballot": {
+  "file": "File:Виборчі урни в Україні.jpg",
+  "what": "Ballot boxes",
+  "cat": [
+   "election"
+  ]
+ },
+ "copper-mine": {
+  "file": "File:2019 Bingham Canyon Mine 04.jpg",
+  "what": "The Bingham Canyon copper mine in Utah, United States",
+  "words": [
+   "copper",
+   "mine\\b",
+   "mining",
+   "rare earth",
+   "lithium"
+  ],
+  "cat": [
+   "resource_disruption"
+  ]
+ },
+ "supreme-court": {
+  "file": "File:Panorama of United States Supreme Court Building at Dusk.jpg",
+  "what": "The US Supreme Court in Washington",
+  "words": [
+   "supreme court"
+  ],
+  "cat": [
+   "regulation"
+  ],
+  "only": "US"
+ },
+ "place-us-2": {
+  "file": "File:The White House North Lawn in Washington, D.C.jpg",
+  "what": "The White House in Washington",
+  "at": [
+   "US"
+  ]
+ },
+ "place-in": {
+  "file": "File:India Gate, New Delhi from West.jpg",
+  "what": "India Gate in New Delhi, India",
+  "at": [
+   "IN"
+  ]
+ },
+ "place-kw": {
+  "file": "File:Kuwait City Skyline 1.jpg",
+  "what": "Kuwait City, Kuwait",
+  "at": [
+   "KW"
+  ]
+ },
+ "place-pa": {
+  "file": "File:Container ship entering the new Cocoli locks of the Panama Canal.jpg",
+  "what": "The Panama Canal",
+  "at": [
+   "PA"
+  ],
+  "words": [
+   "panama canal"
+  ]
+ },
+ "place-ma": {
+  "file": "File:Hassan Tower Rabat 2007.jpg",
+  "what": "The Hassan Tower in Rabat, Morocco",
+  "at": [
+   "MA"
+  ]
+ },
+ "place-ve": {
+  "file": "File:Panoramic View of Caracas from Militar Hospital.jpg",
+  "what": "Caracas, Venezuela",
+  "at": [
+   "VE"
+  ]
+ },
+ "wildfire": {
+  "file": "File:Aerial photography of forest fire and smoke.jpg",
+  "what": "Smoke over a forest fire",
+  "words": [
+   "wildfire",
+   "forest fire",
+   "bushfire"
+  ]
+ },
+ "dollars": {
+  "file": "File:US Dollar banknotes I.jpg",
+  "what": "US dollar notes",
+  "words": [
+   "dollar"
+  ]
+ },
+ "meta": {
+  "file": "File:Meta HQ 2023.png",
+  "what": "Meta's headquarters in Menlo Park, United States",
+  "words": [
+   "meta\\b(?! ?analysis)",
+   "facebook",
+   "instagram",
+   "whatsapp"
+  ]
+ },
+ "nvidia": {
+  "file": "File:2788-2888 San Tomas Expwy.jpg",
+  "what": "Nvidia's headquarters in Santa Clara, United States",
+  "words": [
+   "nvidia"
+  ]
+ },
+ "apple": {
+  "file": "File:Aerial view of Apple Park dllu.jpg",
+  "what": "Apple Park in Cupertino, United States",
+  "words": [
+   "apple\\b",
+   "iphone"
+  ]
+ },
+ "place-gb": {
+  "file": "File:Palace of Westminster as seen from Westminster Bridge.jpg",
+  "what": "The Palace of Westminster in London, United Kingdom",
+  "at": [
+   "GB"
+  ]
+ },
+ "place-kr": {
+  "file": "File:Seoul-National.Assembly-02.jpg",
+  "what": "The National Assembly in Seoul, South Korea",
+  "at": [
+   "KR"
+  ]
+ },
+ "place-jp": {
+  "file": "File:National Diet Building 02.jpg",
+  "what": "The National Diet in Tokyo, Japan",
+  "at": [
+   "JP"
+  ]
+ },
+ "place-tr": {
+  "file": "File:Bosphorus Bridge (1973) in Istanbul.jpg",
+  "what": "The Bosphorus Bridge in Istanbul, Turkey",
+  "at": [
+   "TR"
+  ]
+ },
+ "place-pk": {
+  "file": "File:Parliament House, Islamabad by Usman Ghani.jpg",
+  "what": "Parliament House in Islamabad, Pakistan",
+  "at": [
+   "PK"
+  ]
+ },
+ "place-tw": {
+  "file": "File:Taipei Taiwan Presidential-Office-Building-01.jpg",
+  "what": "The Presidential Office in Taipei, Taiwan",
+  "at": [
+   "TW"
+  ]
+ },
+ "port-la": {
+  "file": "File:Port of Los Angeles (2501768235).jpg",
+  "what": "The Port of Los Angeles, United States",
+  "words": [
+   "tariff",
+   "ports?\\b",
+   "dockworker"
+  ],
+  "cat": [
+   "tariff"
+  ],
+  "only": "US"
+ },
+ "un": {
+  "file": "File:United Nations General Assembly Building.jpg",
+  "what": "The United Nations in New York",
+  "words": [
+   "united nations",
+   "u\\.?n\\.? (general|security|chief|envoy)"
+  ]
+ },
+ "place-cu-2": {
+  "file": "File:El Capitolio Havana Cuba.jpg",
+  "what": "El Capitolio in Havana, Cuba",
+  "at": [
+   "CU"
+  ]
+ },
+ "place-cd-2": {
+  "file": "File:Aerial view of the Congo River near Kisangani.jpg",
+  "what": "The Congo River near Kisangani, DR Congo",
+  "at": [
+   "CD"
+  ]
+ },
+ "place-et": {
+  "file": "File:Addis in night.jpg",
+  "what": "Addis Ababa, Ethiopia",
+  "at": [
+   "ET"
+  ]
+ },
+ "place-fr-2": {
+  "file": "File:La Défense Juin 2025.jpg",
+  "what": "La Défense, the business district of Paris, France",
+  "at": [
+   "FR"
+  ]
+ },
+ "place-gb-2": {
+  "file": "File:Bank junction - 2020-09-20 (2).jpg",
+  "what": "Bank junction in the City of London, United Kingdom",
+  "at": [
+   "GB"
+  ]
+ },
+ "place-au": {
+  "file": "File:Parliament House at dusk, Canberra ACT.jpg",
+  "what": "Parliament House in Canberra, Australia",
+  "at": [
+   "AU"
+  ]
+ },
+ "place-au-2": {
+  "file": "File:Sydney Harbour Bridge-16 October 2025.jpg",
+  "what": "The Sydney Harbour Bridge, Australia",
+  "at": [
+   "AU"
+  ]
+ },
+ "place-jp-2": {
+  "file": "File:Tokyo Marunouchi in autumn.jpg",
+  "what": "Marunouchi in Tokyo, Japan",
+  "at": [
+   "JP"
+  ]
+ },
+ "place-ng": {
+  "file": "File:Aso Rock as seen from the IBB golf course in Abuja, Nigeria.jpg",
+  "what": "Aso Rock in Abuja, Nigeria",
+  "at": [
+   "NG"
+  ]
+ },
+ "place-de": {
+  "file": "File:Bundeskanzleramt Berlin 2010.jpg",
+  "what": "The Federal Chancellery in Berlin, Germany",
+  "at": [
+   "DE"
+  ]
+ },
+ "place-de-2": {
+  "file": "File:Brandenburger Tor abends.jpg",
+  "what": "The Brandenburg Gate in Berlin, Germany",
+  "at": [
+   "DE"
+  ]
+ },
+ "place-es": {
+  "file": "File:Congreso de los Diputados (España) 17.jpg",
+  "what": "The Congress of Deputies in Madrid, Spain",
+  "at": [
+   "ES"
+  ]
+ },
+ "place-pl": {
+  "file": "File:Warszawa Pałac Prezydencki 2011.jpg",
+  "what": "The Presidential Palace in Warsaw, Poland",
+  "at": [
+   "PL"
+  ]
+ },
+ "place-br": {
+  "file": "File:Fachada do Palácio do Planalto - 49727772326.jpg",
+  "what": "The Planalto Palace in Brasília, Brazil",
+  "at": [
+   "BR"
+  ]
+ },
+ "place-it": {
+  "file": "File:Quirinale palazzo e obelisco con dioscuri Roma.jpg",
+  "what": "The Quirinal Palace in Rome, Italy",
+  "at": [
+   "IT"
+  ]
+ },
+ "place-ph": {
+  "file": "File:Bonifacio Global City, South Cembo, Guadalupe drone (Taguig City; 12-31-2025).jpg",
+  "what": "Manila, Philippines",
+  "at": [
+   "PH"
+  ]
+ },
+ "place-se": {
+  "file": "File:Stockholm Sweden Exterior-view-of-Riksdag-02.jpg",
+  "what": "The Riksdag in Stockholm, Sweden",
+  "at": [
+   "SE"
+  ]
+ },
+ "place-iq": {
+  "file": "File:5628442718 b10fc2c47f o.jpg",
+  "what": "Baghdad, Iraq",
+  "at": [
+   "IQ"
+  ]
+ },
+ "place-ie": {
+  "file": "File:Leinster House in Dublin, seat of the Oireachtas.jpg",
+  "what": "Leinster House in Dublin, Ireland",
+  "at": [
+   "IE"
+  ]
+ },
+ "place-ro": {
+  "file": "File:Ateneo Rumano, Bucarest, Rumanía, 2016-05-29, DD 73.jpg",
+  "what": "The Romanian Athenaeum in Bucharest, Romania",
+  "at": [
+   "RO"
+  ]
+ },
+ "place-nz": {
+  "file": "File:Parliament House, Wellington, New Zealand (50).JPG",
+  "what": "The parliament in Wellington, New Zealand",
+  "at": [
+   "NZ"
+  ]
+ },
+ "place-nl": {
+  "file": "File:Den Haag Binnenhof 02.jpg",
+  "what": "The Binnenhof in The Hague, Netherlands",
+  "at": [
+   "NL"
+  ]
+ },
+ "place-ae": {
+  "file": "File:Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892).jpg",
+  "what": "Dubai, United Arab Emirates",
+  "at": [
+   "AE"
+  ]
+ },
+ "place-mx": {
+  "file": "File:Blick auf den Paseo de la Reforma.jpg",
+  "what": "Paseo de la Reforma in Mexico City, Mexico",
+  "at": [
+   "MX"
+  ]
+ },
+ "place-id": {
+  "file": "File:Jakarta Scyscrappers from Hutan Kota GBK.jpg",
+  "what": "Jakarta, Indonesia",
+  "at": [
+   "ID"
+  ]
+ },
+ "place-bd": {
+  "file": "File:National Assembly of Bangladesh (10).jpg",
+  "what": "The National Assembly in Dhaka, Bangladesh",
+  "at": [
+   "BD"
+  ]
+ },
+ "place-be": {
+  "file": "File:Palais de la Nation (DSC01812).jpg",
+  "what": "The Palace of the Nation in Brussels, Belgium",
+  "at": [
+   "BE"
+  ]
+ },
+ "place-ar": {
+  "file": "File:Casa Rosada exterior from Plaza de Mayo.JPG",
+  "what": "The Casa Rosada in Buenos Aires, Argentina",
+  "at": [
+   "AR"
+  ]
+ },
+ "place-gh": {
+  "file": "File:Golden Jubilee House.jpg",
+  "what": "Jubilee House in Accra, Ghana",
+  "at": [
+   "GH"
+  ]
+ },
+ "place-no": {
+  "file": "File:Storting building.jpg",
+  "what": "The Storting in Oslo, Norway",
+  "at": [
+   "NO"
+  ]
+ },
+ "place-eg": {
+  "file": "File:6th October Bridge.png",
+  "what": "Cairo, Egypt",
+  "at": [
+   "EG"
+  ]
+ },
+ "place-qa": {
+  "file": "File:Doha skyline in the morning (12544910974) (cropped).jpg",
+  "what": "Doha, Qatar",
+  "at": [
+   "QA"
+  ]
+ },
+ "place-om": {
+  "file": "File:Aerial view of the coastline of Muttrah.jpg",
+  "what": "Muttrah in Muscat, Oman",
+  "at": [
+   "OM"
+  ]
+ },
+ "place-my": {
+  "file": "File:Perdana Putra from the Sky.jpg",
+  "what": "Putrajaya, Malaysia",
+  "at": [
+   "MY"
+  ]
+ },
+ "place-kz": {
+  "file": "File:Astana Esil view.jpg",
+  "what": "Astana, Kazakhstan",
+  "at": [
+   "KZ"
+  ]
+ },
+ "place-za": {
+  "file": "File:Table Mountain DanieVDM.jpg",
+  "what": "Table Mountain in Cape Town, South Africa",
+  "at": [
+   "ZA"
+  ]
+ },
+ "place-ke": {
+  "file": "File:Nairobi skyline from Gem Hotel.jpg",
+  "what": "Nairobi, Kenya",
+  "at": [
+   "KE"
+  ]
+ },
+ "place-ch": {
+  "file": "File:Bundeshaus 1128.jpg",
+  "what": "The Federal Palace in Bern, Switzerland",
+  "at": [
+   "CH"
+  ]
+ },
+ "place-cl": {
+  "file": "File:Palacio de La Moneda - miguelreflex.jpg",
+  "what": "La Moneda Palace in Santiago, Chile",
+  "at": [
+   "CL"
+  ]
+ },
+ "place-pe": {
+  "file": "File:Palacio de Gobierno del Perú 2017.jpg",
+  "what": "The Government Palace in Lima, Peru",
+  "at": [
+   "PE"
+  ]
+ },
+ "place-vn": {
+  "file": "File:越南 河内 大会堂 - panoramio.jpg",
+  "what": "The National Assembly in Hanoi, Vietnam",
+  "at": [
+   "VN"
+  ]
+ },
+ "place-hk": {
+  "file": "File:Hong Kong Island Skyline 2009.jpg",
+  "what": "Hong Kong",
+  "at": [
+   "HK"
+  ]
+ },
+ "place-gl": {
+  "file": "File:Nuuk, Greenland skyline aerial view.jpg",
+  "what": "Nuuk, Greenland",
+  "at": [
+   "GL"
+  ]
+ },
+ "place-by": {
+  "file": "File:House of Government (Minsk) 20190502.jpg",
+  "what": "The House of Government in Minsk, Belarus",
+  "at": [
+   "BY"
+  ]
+ },
+ "place-lt": {
+  "file": "File:Vilnius presidential palace (cropped).jpg",
+  "what": "The Presidential Palace in Vilnius, Lithuania",
+  "at": [
+   "LT"
+  ]
+ },
+ "place-sk": {
+  "file": "File:Bratislava - Burg (b).JPG",
+  "what": "Bratislava Castle, Slovakia",
+  "at": [
+   "SK"
+  ]
+ },
+ "place-hu": {
+  "file": "File:Hungarian Parliament Building from across the Danube, 2025-01-11.jpg",
+  "what": "The parliament in Budapest, Hungary",
+  "at": [
+   "HU"
+  ]
+ },
+ "place-cz": {
+  "file": "File:Karlův most Praha, Staré Město 20170810 007.jpg",
+  "what": "Prague, Czech Republic",
+  "at": [
+   "CZ"
+  ]
+ },
+ "place-at": {
+  "file": "File:Wien - Parlamentsgebäude.JPG",
+  "what": "The parliament in Vienna, Austria",
+  "at": [
+   "AT"
+  ]
+ },
+ "place-dk": {
+  "file": "File:Christiansborg Slot Copenhagen 2014 01.jpg",
+  "what": "Christiansborg Palace in Copenhagen, Denmark",
+  "at": [
+   "DK"
+  ]
+ },
+ "place-pt": {
+  "file": "File:25 De Abril Bridge (226290561).jpeg",
+  "what": "The 25 de Abril Bridge in Lisbon, Portugal",
+  "at": [
+   "PT"
+  ]
+ },
+ "place-az": {
+  "file": "File:Baku city at night.jpg",
+  "what": "Baku, Azerbaijan",
+  "at": [
+   "AZ"
+  ]
+ },
+ "place-bo": {
+  "file": "File:Vista del centro de La Paz.jpg",
+  "what": "La Paz, Bolivia",
+  "at": [
+   "BO"
+  ]
+ },
+ "place-lk": {
+  "file": "File:Colombo city skyline at night.png",
+  "what": "Colombo, Sri Lanka",
+  "at": [
+   "LK"
+  ]
+ },
+ "place-np": {
+  "file": "File:Basantapurpalace.JPG",
+  "what": "Kathmandu Durbar Square, Nepal",
+  "at": [
+   "NP"
+  ]
+ },
+ "place-md": {
+  "file": "File:Consiliul Municipal Chișinău (cropped).jpg",
+  "what": "The city hall in Chișinău, Moldova",
+  "at": [
+   "MD"
+  ]
+ },
+ "place-kg": {
+  "file": "File:Bishkek P9170507 014 (40103613941).jpg",
+  "what": "Ala-Too Square in Bishkek, Kyrgyzstan",
+  "at": [
+   "KG"
+  ]
+ },
+ "place-th": {
+  "file": "File:Bangkok - Rama VIII Bridge at sunrise Jan 2024.jpg",
+  "what": "Bangkok, Thailand",
+  "at": [
+   "TH"
+  ]
+ },
+ "place-so": {
+  "file": "File:Lido beach from the sea in Mogadishu.jpg",
+  "what": "Mogadishu, Somalia",
+  "at": [
+   "SO"
+  ]
+ },
+ "place-jo": {
+  "file": "File:View of the New Abdali from the northeast, Amman, 2024.jpg",
+  "what": "Amman, Jordan",
+  "at": [
+   "JO"
+  ]
+ },
+ "place-ge": {
+  "file": "File:View of Tbilisi from Tabori Church 2023-10-08-2.jpg",
+  "what": "Tbilisi, Georgia",
+  "at": [
+   "GE"
+  ]
+ },
+ "place-am": {
+  "file": "File:Mount Ararat and the Yerevan skyline (June 2018).jpg",
+  "what": "Yerevan and Mount Ararat, Armenia",
+  "at": [
+   "AM"
+  ]
+ },
+ "place-uz": {
+  "file": "File:Amir Timur Museum, Taskhent (Темурийлар тарихи давлат музейи, Тошкент, Государственный музей истории Тимуридов).jpg",
+  "what": "The Amir Timur Museum in Tashkent, Uzbekistan",
+  "at": [
+   "UZ"
+  ]
+ },
+ "wall-street": {
+  "file": "File:New York Stock Exchange - panoramio (2).jpg",
+  "what": "The New York Stock Exchange",
+  "words": [
+   "wall street",
+   "stocks?\\b",
+   "shares\\b"
+  ],
+  "cat": [
+   "corporate"
+  ]
+ },
+ "chip-plant": {
+  "file": "File:Aerial photograph of Globalfoundries Dresden.jpg",
+  "what": "A chip factory in Dresden, Germany",
+  "words": [
+   "chips?\\b",
+   "chipmak",
+   "semiconductor"
+  ]
+ },
+ "satellite": {
+  "file": "File:Two 3U CubeSats.jpg",
+  "what": "Small satellites in orbit",
+  "words": [
+   "satellite",
+   "space(x| launch)",
+   "rocket launch"
+  ]
+ },
+ "hormuz": {
+  "file": "File:Strait of Hormuz and Musandam Peninsula (MODIS 2018-12-10).jpg",
+  "what": "The Strait of Hormuz from space",
+  "words": [
+   "hormuz"
+  ]
+ },
+ "red-sea": {
+  "file": "File:Bab-el-Mandeb And Red Sea NASA photo.webp",
+  "what": "The Bab-el-Mandeb strait and the Red Sea from space",
+  "words": [
+   "red sea",
+   "bab[- ]el[- ]mandeb",
+   "houthi"
+  ]
+ },
+ "lng": {
+  "file": "File:Methanier aspher LNGRIVERS.jpg",
+  "what": "A tanker for liquefied gas",
+  "words": [
+   "lng",
+   "natural gas",
+   "gas (price|supply|export)"
+  ]
+ },
+ "nuclear": {
+  "file": "File:Centrale-nucléaire-de-saint-alban-1.jpg",
+  "what": "A nuclear power plant in France",
+  "words": [
+   "nuclear (power|plant|reactor)"
+  ]
+ },
+ "grid": {
+  "file": "File:Melbourne Terminal Station.JPG",
+  "what": "An electrical substation",
+  "words": [
+   "blackout",
+   "power (grid|cut|outage)",
+   "electricity"
+  ],
+  "cat": [
+   "infrastructure_attack"
+  ]
+ },
+ "wheat": {
+  "file": "File:Vehnäpelto 6.jpg",
+  "what": "A wheat field",
+  "words": [
+   "wheat",
+   "grain",
+   "crop"
+  ]
+ },
+ "harvest": {
+  "file": "File:Corn combine harvest with grain cart-4.jpg",
+  "what": "A corn harvest",
+  "words": [
+   "corn\\b",
+   "soybean",
+   "farm"
+  ]
+ },
+ "steel": {
+  "file": "File:Hoogovens.JPG",
+  "what": "A steel mill in the Netherlands",
+  "words": [
+   "steel",
+   "alumini"
+  ]
+ },
+ "state-dept": {
+  "file": "File:P1020386edit.JPG",
+  "what": "The US State Department in Washington",
+  "words": [
+   "state department",
+   "rubio"
+  ],
+  "only": "US"
+ },
+ "pentagon": {
+  "file": "File:The Pentagon, Headquarters of the US Department of Defense (cropped2).jpg",
+  "what": "The Pentagon near Washington",
+  "words": [
+   "pentagon"
+  ]
+ },
+ "hurricane": {
+  "file": "File:Dramatic Views of Hurricane Florence from the International Space Station From 9 12 (42828603210) (cropped).jpg",
+  "what": "A hurricane from space",
+  "words": [
+   "hurricane",
+   "typhoon",
+   "cyclone",
+   "tropical storm"
+  ]
+ },
+ "who": {
+  "file": "File:World Health Organization @ Pregny-Chambésy (50636746028).jpg",
+  "what": "The World Health Organization in Geneva",
+  "words": [
+   "world health",
+   "pandemic"
+  ]
+ },
+ "pills": {
+  "file": "File:FlattenedRoundPills.jpg",
+  "what": "Tablets",
+  "words": [
+   "drug ?maker",
+   "pharma",
+   "medicines?\\b",
+   "drug prices"
+  ]
+ },
+ "charging": {
+  "file": "File:IBMTorontoSoftwareLabEVChargers4.jpg",
+  "what": "Electric cars at charging stations",
+  "words": [
+   "electric (car|vehicle)",
+   "evs?\\b"
+  ]
+ },
+ "microsoft": {
+  "file": "File:Microsoft Redmond Campus redevelopment aerial view, Sept. 2021.jpg",
+  "what": "Microsoft's campus in Redmond, United States",
+  "words": [
+   "microsoft"
+  ]
+ },
+ "amazon": {
+  "file": "File:Amazon Spheres from 6th Avenue, April 2020.jpg",
+  "what": "The Amazon Spheres in Seattle, United States",
+  "words": [
+   "amazon\\b(?! (river|rain|basin|forest))"
+  ]
+ },
+ "intel": {
+  "file": "File:Intel Headquarters in 2023.jpg",
+  "what": "Intel's headquarters in Santa Clara, United States",
+  "words": [
+   "intel\\b"
+  ]
+ },
+ "oracle": {
+  "file": "File:Oracle Campus in Austin 2018.jpg",
+  "what": "Oracle's campus in Austin, United States",
+  "words": [
+   "oracle"
+  ]
+ },
+ "samsung": {
+  "file": "File:Samsung headquarters.jpg",
+  "what": "Samsung's headquarters in Seoul, South Korea",
+  "words": [
+   "samsung"
+  ]
+ },
+ "tsmc": {
+  "file": "File:TSMC Global R＆D Center at night.jpg",
+  "what": "TSMC in Hsinchu, Taiwan",
+  "words": [
+   "tsmc"
+  ]
+ },
+ "amd": {
+  "file": "File:2485 Augustine Drive headquarters in Santa Clara, California.jpg",
+  "what": "AMD's headquarters in Santa Clara, United States",
+  "words": [
+   "amd\\b"
+  ]
+ },
+ "bytedance": {
+  "file": "File:ByteDance 1733 Commercial Space (20240731145554).jpg",
+  "what": "ByteDance's offices in Beijing, China",
+  "words": [
+   "tiktok",
+   "bytedance"
+  ]
+ },
+ "ibm": {
+  "file": "File:IBM CHQ - Oct 2014.jpg",
+  "what": "IBM's headquarters in Armonk, United States",
+  "words": [
+   "ibm\\b"
+  ]
+ },
+ "lockheed": {
+  "file": "File:Lockheed Martin headquarters.jpg",
+  "what": "Lockheed Martin's headquarters in Bethesda, United States",
+  "words": [
+   "lockheed"
+  ]
+ },
+ "boeing": {
+  "file": "File:Boeing Everett Plant.jpg",
+  "what": "Boeing's factory in Everett, United States",
+  "words": [
+   "boeing"
+  ]
+ },
+ "ford": {
+  "file": "File:Ford World Headquarters under clouds, from parking lot.jpg",
+  "what": "Ford's headquarters in Dearborn, United States",
+  "words": [
+   "ford motor",
+   "ford (to|says|recalls|cuts)"
+  ]
+ },
+ "place-il-2": {
+  "file": "File:Knesset front side - 2022.jpg",
+  "what": "The Knesset in Jerusalem, Israel",
+  "at": [
+   "IL"
+  ]
+ },
+ "ecb": {
+  "file": "File:Europäische Zentralbank Frankfurt.jpg",
+  "what": "The European Central Bank in Frankfurt, Germany",
+  "words": [
+   "ecb\\b",
+   "european central bank"
+  ]
+ },
+ "clean-room": {
+  "file": "File:Semiconductor clean room.jpg",
+  "what": "A clean room for chip production",
+  "words": [
+   "chips?\\b",
+   "chipmak",
+   "semiconductor"
+  ],
+  "cat": [
+   "export_control"
+  ]
+ }
+}

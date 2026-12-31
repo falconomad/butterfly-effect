@@ -1,0 +1,844 @@
+{
+"place-cu": {
+"f": "place-cu.webp",
+"title": "File:Havana malecon (cropped).jpg",
+"by": "Lukas Mathis",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Havana_malecon_(cropped).jpg",
+"date": "2007-04-22",
+"what": "The Malecón in Havana, Cuba",
+"at": [
+"CU"
+]
+},
+"place-il": {
+"f": "place-il.webp",
+"title": "File:ISR-2013-Aerial-Jaffa-Port of Jaffa.jpg",
+"by": "Godot13",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:ISR-2013-Aerial-Jaffa-Port_of_Jaffa.jpg",
+"date": "2013-11-15 15:53:53",
+"what": "Jaffa and its port, Israel",
+"at": [
+"IL"
+]
+},
+"place-lb": {
+"f": "place-lb.webp",
+"title": "File:Beirut-Rouche rock view1.jpg",
+"by": "Oussama Tahmaz",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Beirut-Rouche_rock_view1.jpg",
+"date": "2023-01-20 07:31:08",
+"what": "The Raouché rocks in Beirut, Lebanon",
+"at": [
+"LB"
+]
+},
+"place-cd": {
+"f": "place-cd.webp",
+"title": "File:La Gombe, Kinshasa, RDC (cropped).jpg",
+"by": "Francis Shok Mweze",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:La_Gombe,_Kinshasa,_RDC_(cropped).jpg",
+"date": "9 septembre 2023, 00:09:11",
+"what": "Kinshasa, DR Congo",
+"at": [
+"CD"
+]
+},
+"place-ye": {
+"f": "place-ye.webp",
+"title": "File:San'a03 flickr.jpg",
+"by": "ai@ce",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:San%27a03_flickr.jpg",
+"date": "09.01.2007",
+"what": "The old city of Sanaa, Yemen",
+"at": [
+"YE"
+]
+},
+"google": {
+"f": "google.webp",
+"title": "File:Google Campus, Mountain View, CA.jpg",
+"by": "Austin McKinley",
+"lic": "CC BY 3.0",
+"lurl": "https://creativecommons.org/licenses/by/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Google_Campus,_Mountain_View,_CA.jpg",
+"date": "2013-05-25 11:46:29",
+"what": "Google's campus in Mountain View, United States",
+"words": [
+"google",
+"alphabet"
+]
+},
+"fed": {
+"f": "fed.webp",
+"title": "File:Eccles Building (26088200676).jpg",
+"by": "Federalreserve",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg",
+"date": "2011-03-29 11:47",
+"what": "The Federal Reserve in Washington",
+"words": [
+"fed\\b",
+"federal reserve"
+]
+},
+"supermarket": {
+"f": "supermarket.webp",
+"title": "File:Stop&Shop.jpg",
+"by": "NYC Guru",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Stop%26Shop.jpg",
+"date": "12-2-2025",
+"what": "A supermarket in the United States",
+"words": [
+"inflation",
+"consumer price",
+"cpi\\b",
+"grocer",
+"food prices"
+],
+"cat": [
+"macro_data"
+],
+"only": "US"
+},
+"container-ship": {
+"f": "container-ship.webp",
+"title": "File:MAERSK MC KINNEY MÖLLER & MARSEILLE MAERSK (48694054418).jpg",
+"by": "kees torn",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:MAERSK_MC_KINNEY_M%C3%96LLER_%26_MARSEILLE_MAERSK_(48694054418).jpg",
+"date": "2019-09-06 13:35",
+"what": "Container ships",
+"words": [
+"ship",
+"vessel",
+"container",
+"tariff",
+"freight"
+],
+"cat": [
+"shipping"
+]
+},
+"patch-panel": {
+"f": "patch-panel.webp",
+"title": "File:Patchpanel2.JPG",
+"by": "Pcpeggs",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:Patchpanel2.JPG",
+"date": "",
+"what": "Network cables on a patch panel",
+"words": [
+"cyber ?attack",
+"hack",
+"data breach",
+"ransomware",
+"malware",
+"cyber"
+],
+"cat": [
+"technology"
+]
+},
+"server-room": {
+"f": "server-room.webp",
+"title": "File:Datove centrum TCP.jpg",
+"by": "Eclipse55",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Datove_centrum_TCP.jpg",
+"date": "2013-05-07",
+"what": "A server room",
+"words": [
+"cyber ?attack",
+"hack",
+"data breach",
+"ransomware",
+"malware",
+"cyber",
+"data cent(er|re)s?"
+]
+},
+"phone": {
+"f": "phone.webp",
+"title": "File:Wikipedia homepage on a large Android phone, 2015-04-16.jpg",
+"by": "Sage Ross",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Wikipedia_homepage_on_a_large_Android_phone,_2015-04-16.jpg",
+"date": "2015-04-16 18:08:54",
+"what": "A smartphone",
+"words": [
+"social media",
+"smartphone",
+"phones?\\b",
+"apps?\\b",
+"child safety",
+"teen",
+"under-1[0-9]"
+]
+},
+"place-ru": {
+"f": "place-ru.webp",
+"title": "File:Moscow Kremlin (8281675670).jpg",
+"by": "Pavel Kazachkov from Moscow, Russia",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_(8281675670).jpg",
+"date": "2012-12-17 17:33",
+"what": "The Kremlin in Moscow, Russia",
+"at": [
+"RU"
+]
+},
+"place-ua": {
+"f": "place-ua.webp",
+"title": "File:80-391-0151 Kyiv St.Sophia's Cathedral RB 18 2 (cropped).jpg",
+"by": "Rbrechko",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2_(cropped).jpg",
+"date": "2017-10-07 09:02:55",
+"what": "Saint Sophia Cathedral in Kyiv, Ukraine",
+"at": [
+"UA"
+]
+},
+"place-ir": {
+"f": "place-ir.webp",
+"title": "File:Azadi Tower (29358497718).jpg",
+"by": "Blondinrikard Fröberg from Göteborg, Sweden",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Azadi_Tower_(29358497718).jpg",
+"date": "Taken on 6 July 2018, 10:56",
+"what": "The Azadi Tower in Tehran, Iran",
+"at": [
+"IR"
+]
+},
+"place-cn": {
+"f": "place-cn.webp",
+"title": "File:China Senate House.jpg",
+"by": "Zheng Zhou",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:China_Senate_House.jpg",
+"date": "2012-12-21",
+"what": "The Great Hall of the People in Beijing, China",
+"at": [
+"CN"
+]
+},
+"place-sy": {
+"f": "place-sy.webp",
+"title": "File:Mount Qasioun in Damascus in 2004.jpg",
+"by": "Munfarid1",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Mount_Qasioun_in_Damascus_in_2004.jpg",
+"date": "2004-07-03 06:46:48",
+"what": "Damascus, Syria",
+"at": [
+"SY"
+]
+},
+"place-sd": {
+"f": "place-sd.webp",
+"title": "File:©Nile-Project -Sari Omer 0025.jpg",
+"by": "Evon2023",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:%C2%A9Nile-Project_-Sari_Omer_0025.jpg",
+"date": "202ɜ-05-31 18:05:33",
+"what": "Khartoum on the Nile, Sudan",
+"at": [
+"SD"
+]
+},
+"place-fr": {
+"f": "place-fr.webp",
+"title": "File:Façade Palais Bourbon 3.jpg",
+"by": "ZeusUpsistos",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Palais_Bourbon_3.jpg",
+"date": "2023-05-17 08:07:30",
+"what": "The National Assembly in Paris, France",
+"at": [
+"FR"
+]
+},
+"place-fi": {
+"f": "place-fi.webp",
+"title": "File:Eduskuntatalo 20211025.jpg",
+"by": "Santeri Viinamäki",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Eduskuntatalo_20211025.jpg",
+"date": "2021-10-25 14:07:56",
+"what": "The parliament in Helsinki, Finland",
+"at": [
+"FI"
+]
+},
+"place-gr": {
+"f": "place-gr.webp",
+"title": "File:Griechisches Parlament.jpg",
+"by": "Thomas Wolf , www.foto-tw.de",
+"lic": "CC BY-SA 3.0 de",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Griechisches_Parlament.jpg",
+"date": "2015-06-04",
+"what": "The parliament in Athens, Greece",
+"at": [
+"GR"
+]
+},
+"place-ps": {
+"f": "place-ps.webp",
+"title": "File:Church of the Nativity (7703592746).jpg",
+"by": "Neil Ward",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Church_of_the_Nativity_(7703592746).jpg",
+"date": "2012-08-02 12:02",
+"what": "The Church of the Nativity in Bethlehem",
+"at": [
+"PS"
+]
+},
+"place-eu": {
+"f": "place-eu.webp",
+"title": "File:Belgique - Bruxelles - Schuman - Berlaymont - 01.jpg",
+"by": "EmDee",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg",
+"date": "2019-09-14 14:06:31",
+"what": "The Berlaymont, seat of the European Commission in Brussels",
+"at": [
+"EU"
+]
+},
+"port-rotterdam": {
+"f": "port-rotterdam.webp",
+"title": "File:Haven van Rotterdam 2023 (04).jpg",
+"by": "Dkvtig",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Haven_van_Rotterdam_2023_(04).jpg",
+"date": "19 April 2023 (according to Exif data)",
+"what": "The port of Rotterdam, Netherlands",
+"words": [
+"ports?\\b"
+],
+"cat": [
+"trade_agreement"
+]
+},
+"openai": {
+"f": "openai.webp",
+"title": "File:1515 Third Street.jpg",
+"by": "Coolcaesar",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+"date": "2025-06-15 18:12:34",
+"what": "OpenAI's offices in San Francisco, United States",
+"words": [
+"openai",
+"chatgpt",
+"sam altman"
+]
+},
+"place-co": {
+"f": "place-co.webp",
+"title": "File:Casa-narino-1-fachada.jpg",
+"by": "Juanjo70000",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Casa-narino-1-fachada.jpg",
+"date": "2015-03-07",
+"what": "The Casa de Nariño in Bogotá, Colombia",
+"at": [
+"CO"
+]
+},
+"place-kp": {
+"f": "place-kp.webp",
+"title": "File:Laika ac Juche Tower (12108772354).jpg",
+"by": "Laika ac from USA",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Laika_ac_Juche_Tower_(12108772354).jpg",
+"date": "2014-01-07 21:21",
+"what": "Kim Il Sung Square in Pyongyang, North Korea",
+"at": [
+"KP"
+]
+},
+"place-py": {
+"f": "place-py.webp",
+"title": "File:Palacio de los López Asunción 1.jpg",
+"by": "MosheA",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Palacio_de_los_L%C3%B3pez_Asunci%C3%B3n_1.jpg",
+"date": "2026-09-14",
+"what": "The López Palace in Asunción, Paraguay",
+"at": [
+"PY"
+]
+},
+"place-sg": {
+"f": "place-sg.webp",
+"title": "File:Marina Bay Singapore-3499.jpg",
+"by": "Bijay Chaurasia",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Singapore-3499.jpg",
+"date": "2023-08-15",
+"what": "Marina Bay in Singapore",
+"at": [
+"SG"
+]
+},
+"tesla": {
+"f": "tesla.webp",
+"title": "File:Gigafactory Texas Building 1 June 2022.jpg",
+"by": "Larry D. Moore",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Gigafactory_Texas_Building_1_June_2022.jpg",
+"date": "Taken on 17 June 2022, 09:55:54",
+"what": "Tesla's factory in Texas, United States",
+"words": [
+"tesla"
+]
+},
+"place-rs": {
+"f": "place-rs.webp",
+"title": "File:Hram svetog save beograd 0005 (edited).jpg",
+"by": "Npps90",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Hram_svetog_save_beograd_0005_(edited).jpg",
+"date": "2023-08-28",
+"what": "The Church of Saint Sava in Belgrade, Serbia",
+"at": [
+"RS"
+]
+},
+"place-ec": {
+"f": "place-ec.webp",
+"title": "File:Carondelet - Quito.JPG",
+"by": "Taty2007",
+"lic": "CC BY 3.0",
+"lurl": "https://creativecommons.org/licenses/by/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Carondelet_-_Quito.JPG",
+"date": "",
+"what": "The Carondelet Palace in Quito, Ecuador",
+"at": [
+"EC"
+]
+},
+"cargo-ship": {
+"f": "cargo-ship.webp",
+"title": "File:Sabrina I cropped.jpg",
+"by": "Nsandel at English Wikipedia",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:Sabrina_I_cropped.jpg",
+"date": "26 August 2006 (original upload date)",
+"what": "A cargo ship",
+"words": [
+"vessel",
+"seafarer",
+"cargo",
+"ship"
+],
+"cat": [
+"shipping"
+]
+},
+"place-us": {
+"f": "place-us.webp",
+"title": "File:US Capitol east side.JPG",
+"by": "Martin Falbisoner",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:US_Capitol_east_side.JPG",
+"date": "2013-09-02 08:01:49",
+"what": "The US Capitol in Washington",
+"at": [
+"US"
+]
+},
+"place-ru-2": {
+"f": "place-ru-2.webp",
+"title": "File:Moscow-City 04.jpg",
+"by": "mos.ru",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Moscow-City_04.jpg",
+"date": "2024-11-02",
+"what": "Moscow's business district, Russia",
+"at": [
+"RU"
+]
+},
+"place-ir-2": {
+"f": "place-ir-2.webp",
+"title": "File:پل طبیعت تهران.jpg",
+"by": "Diba Tensile Architecture",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:%D9%BE%D9%84_%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA_%D8%AA%D9%87%D8%B1%D8%A7%D9%86.jpg",
+"date": "Taken on 10 February 2018",
+"what": "The Tabiat Bridge in Tehran, Iran",
+"at": [
+"IR"
+]
+},
+"place-cn-2": {
+"f": "place-cn-2.webp",
+"title": "File:Huangpu Park 20124-Shanghai (32208802494).jpg",
+"by": "xiquinhosilva",
+"lic": "CC BY 2.0",
+"lurl": "https://creativecommons.org/licenses/by/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_(32208802494).jpg",
+"date": "2016-10-11 13:34",
+"what": "Shanghai, China",
+"at": [
+"CN"
+]
+},
+"place-ca": {
+"f": "place-ca.webp",
+"title": "File:Centre Block - Parliament Hill.jpg",
+"by": "Saffron Blaze",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Centre_Block_-_Parliament_Hill.jpg",
+"date": "2013-09-24 17:52:08",
+"what": "Parliament Hill in Ottawa, Canada",
+"at": [
+"CA"
+]
+},
+"supercomputer": {
+"f": "supercomputer.webp",
+"title": "File:IBM Blue Gene P supercomputer.jpg",
+"by": "Argonne National Laboratory's Flickr page",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:IBM_Blue_Gene_P_supercomputer.jpg",
+"date": "2007-12-10",
+"what": "A supercomputer",
+"words": [
+"a\\.?i\\.?\\b",
+"artificial intelligence",
+"chatbot",
+"supercomput"
+],
+"cat": [
+"technology"
+]
+},
+"chip": {
+"f": "chip.webp",
+"title": "File:EPROM Microchip SuperMacro.jpg",
+"by": "Zephyris",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:EPROM_Microchip_SuperMacro.jpg",
+"date": "2011-10-27",
+"what": "A memory chip",
+"words": [
+"chips?\\b",
+"chipmak",
+"semiconductor"
+],
+"cat": [
+"export_control"
+]
+},
+"oil-platform": {
+"f": "oil-platform.webp",
+"title": "File:LUN-A.jpg",
+"by": "Russian.dissident",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:LUN-A.jpg",
+"date": "",
+"what": "An oil platform",
+"words": [
+"oil\\b",
+"crude",
+"opec"
+],
+"cat": [
+"resource_disruption"
+]
+},
+"treasury": {
+"f": "treasury.webp",
+"title": "File:U.S. Treasury Building and Albert Gallatin Statue.jpg",
+"by": "Sealy j",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:U.S._Treasury_Building_and_Albert_Gallatin_Statue.jpg",
+"date": "2017-09-02",
+"what": "The US Treasury in Washington",
+"words": [
+"treasury"
+],
+"cat": [
+"economic_policy"
+],
+"only": "US"
+},
+"ballot": {
+"f": "ballot.webp",
+"title": "File:Виборчі урни в Україні.jpg",
+"by": "Tohaomg",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B1%D0%BE%D1%80%D1%87%D1%96_%D1%83%D1%80%D0%BD%D0%B8_%D0%B2_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%96.jpg",
+"date": "2019-03-31 07:59:19",
+"what": "Ballot boxes",
+"cat": [
+"election"
+]
+},
+"copper-mine": {
+"f": "copper-mine.webp",
+"title": "File:2019 Bingham Canyon Mine 04.jpg",
+"by": "Farragutful",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:2019_Bingham_Canyon_Mine_04.jpg",
+"date": "Taken on 22 May 2019, 14:03:41",
+"what": "The Bingham Canyon copper mine in Utah, United States",
+"words": [
+"copper",
+"mine\\b",
+"mining",
+"rare earth",
+"lithium"
+],
+"cat": [
+"resource_disruption"
+]
+},
+"supreme-court": {
+"f": "supreme-court.webp",
+"title": "File:Panorama of United States Supreme Court Building at Dusk.jpg",
+"by": "Joe Ravi",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:Panorama_of_United_States_Supreme_Court_Building_at_Dusk.jpg",
+"date": "2011-10-10",
+"what": "The US Supreme Court in Washington",
+"words": [
+"supreme court"
+],
+"cat": [
+"regulation"
+],
+"only": "US"
+},
+"place-us-2": {
+"f": "place-us-2.webp",
+"title": "File:The White House North Lawn in Washington, D.C.jpg",
+"by": "Harrison Keely",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:The_White_House_North_Lawn_in_Washington,_D.C.jpg",
+"date": "2023-10-10 12:11:13",
+"what": "The White House in Washington",
+"at": [
+"US"
+]
+},
+"place-in": {
+"f": "place-in.webp",
+"title": "File:India Gate, New Delhi from West.jpg",
+"by": "Nikhilb239",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:India_Gate,_New_Delhi_from_West.jpg",
+"date": "2014-11-01 10:09:41",
+"what": "India Gate in New Delhi, India",
+"at": [
+"IN"
+]
+},
+"place-kw": {
+"f": "place-kw.webp",
+"title": "File:Kuwait City Skyline 1.jpg",
+"by": "Zairon",
+"lic": "CC BY 4.0",
+"lurl": "https://creativecommons.org/licenses/by/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Kuwait_City_Skyline_1.jpg",
+"date": "2022-12-03 07:03:53",
+"what": "Kuwait City, Kuwait",
+"at": [
+"KW"
+]
+},
+"place-pa": {
+"f": "place-pa.webp",
+"title": "File:Container ship entering the new Cocoli locks of the Panama Canal.jpg",
+"by": "David Brossard",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Container_ship_entering_the_new_Cocoli_locks_of_the_Panama_Canal.jpg",
+"date": "2020-01-11 07:57:24",
+"what": "The Panama Canal",
+"words": [
+"panama canal"
+],
+"at": [
+"PA"
+]
+},
+"place-ma": {
+"f": "place-ma.webp",
+"title": "File:Hassan Tower Rabat 2007.jpg",
+"by": "Radosław Botev",
+"lic": "CC BY 3.0 pl",
+"lurl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Hassan_Tower_Rabat_2007.jpg",
+"date": "2007-01",
+"what": "The Hassan Tower in Rabat, Morocco",
+"at": [
+"MA"
+]
+},
+"place-ve": {
+"f": "place-ve.webp",
+"title": "File:Panoramic View of Caracas from Militar Hospital.jpg",
+"by": "Wilfredo Rodríguez (Wilfredor)",
+"lic": "CC0",
+"lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"src": "https://commons.wikimedia.org/wiki/File:Panoramic_View_of_Caracas_from_Militar_Hospital.jpg",
+"date": "2014-03-28",
+"what": "Caracas, Venezuela",
+"at": [
+"VE"
+]
+},
+"wildfire": {
+"f": "wildfire.webp",
+"title": "File:Aerial photography of forest fire and smoke.jpg",
+"by": "Reid Laura, U.S. Fish and Wildlife Service",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:Aerial_photography_of_forest_fire_and_smoke.jpg",
+"date": "Not given Transferred by Fæ on 2013-03-0",
+"what": "Smoke over a forest fire",
+"words": [
+"wildfire",
+"forest fire",
+"bushfire"
+]
+},
+"dollars": {
+"f": "dollars.webp",
+"title": "File:US Dollar banknotes I.jpg",
+"by": "Milad Mosapoor",
+"lic": "Public domain",
+"lurl": "",
+"src": "https://commons.wikimedia.org/wiki/File:US_Dollar_banknotes_I.jpg",
+"date": "2012-10-31",
+"what": "US dollar notes",
+"words": [
+"dollar"
+]
+},
+"meta": {
+"f": "meta.webp",
+"title": "File:Meta HQ 2023.png",
+"by": "InvadingInvader",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Meta_HQ_2023.png",
+"date": "2023-01-27",
+"what": "Meta's headquarters in Menlo Park, United States",
+"words": [
+"meta\\b(?! ?analysis)",
+"facebook",
+"instagram",
+"whatsapp"
+]
+},
+"nvidia": {
+"f": "nvidia.webp",
+"title": "File:2788-2888 San Tomas Expwy.jpg",
+"by": "Coolcaesar",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:2788-2888_San_Tomas_Expwy.jpg",
+"date": "2023-07-23 09:38:29",
+"what": "Nvidia's headquarters in Santa Clara, United States",
+"words": [
+"nvidia"
+]
+},
+"apple": {
+"f": "apple.webp",
+"title": "File:Aerial view of Apple Park dllu.jpg",
+"by": "Daniel L. Lu (user:dllu)",
+"lic": "CC BY-SA 4.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+"src": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg",
+"date": "2018-04-15 00:05:32",
+"what": "Apple Park in Cupertino, United States",
+"words": [
+"apple\\b",
+"iphone"
+]
+},
+"place-cu-2": {
+"f": "place-cu-2.webp",
+"title": "File:El Capitolio Havana Cuba.jpg",
+"by": "Nigel Pacquette",
+"lic": "CC BY-SA 3.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+"src": "https://commons.wikimedia.org/wiki/File:El_Capitolio_Havana_Cuba.jpg",
+"date": "2009-12-08",
+"what": "El Capitolio in Havana, Cuba",
+"at": [
+"CU"
+]
+},
+"place-cd-2": {
+"f": "place-cd-2.webp",
+"title": "File:Aerial view of the Congo River near Kisangani.jpg",
+"by": "MONUSCO/Myriam Asmani",
+"lic": "CC BY-SA 2.0",
+"lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+"src": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Congo_River_near_Kisangani.jpg",
+"date": "2010-04-12 17:32",
+"what": "The Congo River near Kisangani, DR Congo",
+"at": [
+"CD"
+]
+}
+}

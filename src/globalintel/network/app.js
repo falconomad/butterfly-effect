@@ -1,5 +1,6 @@
 /* The shell: address to page, navigation, search, data freshness, light and dark. */
 import { S, by, undo, $, x, icon, go, key, land, num, many, day, clock, ago, load, newer, lazy, drawer, hideTip, broken, wait, empty, words } from "./core.js";
+import { pictures, give, credits } from "./pictures.js";
 
 const main = $("main"), nav = $("nav"), fresh = $("fresh");
 const TABS = [["overview", "Overview", "M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"], ["events", "Events", "M5 6h14M5 12h14M5 18h9"], ["companies", "Companies", "M4 20V9l6-4v15M10 20h10v-9H10M14 14.5h2"], ["impact", "Impact", "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z", 1], ["network", "Network", "M6 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.3 7l7.4 4M8.3 17l7.4-4"], ["evidence", "Evidence", "M6 3h9l4 4v14H6zM9 11h7M9 15h7", 1], ["sentiment", "Sentiment", "M4 5h16v11H10l-5 4v-4H4z", 1]];
@@ -16,6 +17,7 @@ const ROUTES = [
   [/^c-(.+)$/, "companies", t => by[t.replace("-", ".")]?.name || "Company", view("companies", "company")],
   [/^impact$/, "impact", "Impact", view("impact", "impact")],
   [/^network(?:-(.+))?$/, "network", "Network", view("graph", "network")],
+  [/^pictures$/, "evidence", "Pictures", () => credits(main)],
   [/^evidence(?:-(.+))?$/, "evidence", "Evidence", view("evidence", "evidence")],
   [/^place-([A-Z]{2})$/, "evidence", land, view("evidence", "place")],
   [/^good-(.+)$/, "evidence", words, view("evidence", "good")],
@@ -95,7 +97,7 @@ addEventListener("keydown", e => { if (!S.at) return; const typing = /^(INPUT|SE
 /* ---- start ---- */
 async function start() {
   main.replaceChildren(wait(7));
-  try { await load(); } catch (e) { console.error(e); return main.replaceChildren(broken("The data", start)); }
+  const pics = pictures(); try { await load(); await Promise.race([pics.then(give), new Promise(r => setTimeout(r, 1500))]); } catch (e) { console.error(e); return main.replaceChildren(broken("The data", start)); }
   $("foot").textContent = "The score is a size, from 0 to 100, where 50 is neutral. It is not a probability, a price forecast, a recommendation or a trading signal. Made by fixed rules from free public sources.";
   age(); addEventListener("hashchange", show); setInterval(look, 6e4 * 5); document.addEventListener("visibilitychange", look); addEventListener("online", look); show();
 }

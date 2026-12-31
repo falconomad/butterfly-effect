@@ -18,3 +18,21 @@ the risk of breaking something. The numbers come from `BASELINE.md` and the docu
 
 Number 5 ranks behind cheaper repairs only because public filings name few suppliers. We never fill the gap
 with guesses.
+
+## Added after the scores were split into their parts
+
+Measured on the 503 cards of 30 December 2026 with score version 6, central figures:
+
+| What makes up the scores | Part of all counted effect |
+| --- | --- |
+| Dearer or cheaper inputs, most of it the oil price since Hormuz closed | 51% |
+| Import duties | 34% |
+| Currencies, interest rates, freight | 15% |
+| News | 0.44% |
+| A customer or supplier is hit | 0.02% |
+
+News changes 44 of 503 scores, by 6 points at most. So better reading of news makes the event list and the
+evidence better, and hardly the scores. Two causes are possible: news of this kind really is small beside oil
+and duties, or our size for it (2% of the business in a place) is too low. We do not know which. That
+makes weakness 7, the guessed sizes, the most important one for the scores, together with 5, the suppliers.
+The size must come from data, not from a wish for livelier scores.

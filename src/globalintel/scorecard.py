@@ -399,6 +399,41 @@ def total(drivers: list[dict], side: str, end: int = 1, kinds: tuple = ("measure
     return sum(d[side][end] for d in drivers if d["kind"] in kinds)
 
 
+def through(d: dict) -> str:
+    """The way by which a driver works, in one short name."""
+    if d["kind"] == "chain":
+        return "a customer or supplier is hit"
+    if d["kind"] == "measure":
+        return d["path"][1].removeprefix("mechanism:").replace("_", " ")
+    return d["why"].split(":")[0].split(". ")[0]
+
+
+def made_of(drivers: list[dict]) -> list[dict]:
+    """The two totals of a card, split by the way they work. The rows add up to the totals."""
+    rows: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0.0, 0.0, 0])
+    for d in drivers:
+        row = rows[through(d), "indirect" if d["kind"] == "chain" else "direct"]
+        row[0], row[1], row[2] = row[0] + d["up"][1], row[1] + d["down"][1], row[2] + 1
+    whole = sum(up + down for up, down, _ in rows.values())
+    return [{"through": name, "reach": reach, "up": round(up, 5), "down": round(down, 5), "drivers": n,
+             "part": round((up + down) / whole, 3) if whole else 0.0}
+            for (name, reach), (up, down, n) in sorted(rows.items(), key=lambda r: (-sum(r[1][:2]), r[0]))]
+
+
+def sure_of(drivers: list[dict], official: set[str]) -> dict | None:
+    """What the score rests on. Two questions that one word for confidence mixes up. Each answer is a
+    part of the total from 0 to 1, and no probability."""
+    whole = sum(d["up"][1] + d["down"][1] for d in drivers)
+    if not whole:
+        return None
+
+    def part(fits) -> float:
+        return round(sum(d["up"][1] + d["down"][1] for d in drivers if fits(d)) / whole, 3)
+
+    return {"event_documented": part(lambda d: d["kind"] == "measure" or d["event_id"] in official),
+            "size_from_own_figures": part(lambda d: d["confidence"] == "medium")}
+
+
 def works_through(data: Path, name: str) -> str:
     """The mechanism of a measure, as a step on the path. Measures that share it meet there."""
     channels = read(data / "shocks" / f"{name}.json").get("channels") or [{}]
@@ -541,10 +576,11 @@ def build(data: Path, now: datetime | None = None) -> dict:
     history = read(history_path)
     today = now.date().isoformat()
     before = max((d for d in history if d < today), default=None)
+    official = {e["event_id"] for e in news if e.get("verification") == "official"}
     cards = []
     for ticker, firm in firms.items():
         cards.append(card(firm, found[ticker], coming[ticker], next_steps(firm, steps),
-                          linked[ticker], history.get(before, {}).get(ticker))
+                          linked[ticker], history.get(before, {}).get(ticker), official)
                      | {"direction_only": one_each(direction[ticker])})
     known = sorted(c["score"] for c in cards if c["score"] is not None)
     for c in cards:
@@ -599,7 +635,7 @@ def next_steps(firm: Firm, steps: list[dict]) -> list[dict]:
 
 
 def card(firm: Firm, drivers: list[dict], coming: list[dict], further: list[dict], linked: int,
-         last: int | None) -> dict:
+         last: int | None, official: set[str] = frozenset()) -> dict:
     up, down = total(drivers, "up"), total(drivers, "down")
     drivers.sort(key=lambda d: (-max(d["up"][1], d["down"][1]), d["event_id"]))
     empty = not drivers and not linked
@@ -623,6 +659,7 @@ def card(firm: Firm, drivers: list[dict], coming: list[dict], further: list[dict
             "magnitude": round(magnitude(down)), "pct_sales": round(down, 4)},
         "part_from_figures": round(figures / (up + down), 2) if up + down else None,
         "confidence": "insufficient" if empty else "medium" if known > (up + down) / 2 else "low",
+        "made_of": made_of(drivers), "rests_on": sure_of(drivers, official),
         "drivers_total": len(drivers), "drivers": drivers[:MOST_DRIVERS],
         "could_come_next": coming[:MOST_NEXT] + further[:MOST_NEXT]}
 

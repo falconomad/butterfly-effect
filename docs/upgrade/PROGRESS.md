@@ -12,8 +12,10 @@ State: 31 December 2026.
 | Stage of each measure, from proposed to in force (`study/stage/`). Shown, not in the score | done |
 | A story carries a measure only if enough of its events name it | done |
 | Freshness and silent failures | feeds done, the rest open |
-| Research report on other systems, with their code | next |
-| Separate kinds of confidence, direct and indirect parts, time horizon | open |
+| Research on other systems, with their code (`RESEARCH.md`) | done |
+| Each score split into its parts (`made_of`) and what it rests on (`rests_on`) | done |
+| Sizes of news effects from data instead of a guess | next |
+| Time horizon | open |
 | Stored old scorecards, graph with dates, supplier coverage, new API parts, replay | open |
 
 Decisions so far:

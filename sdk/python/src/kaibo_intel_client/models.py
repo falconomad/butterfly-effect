@@ -662,7 +662,23 @@ class ScoreMethod(Model):
     documentation: str
 
 
+class ScorePart(Model):
+    through: str
+    reach: str
+    positive_pct_sales: float
+    negative_pct_sales: float
+    drivers: int
+    part: float
+
+
+class ScoreBasis(Model):
+    event_documented: float
+    size_from_own_figures: float
+
+
 class Scorecard(ScoreRow):
+    made_of: list[ScorePart] = []
+    rests_on: ScoreBasis | None = None
     compared_with: str | None
     score_without_news: int | None
     positive: ScoreSide | None

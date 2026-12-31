@@ -3243,6 +3243,28 @@
     "title": "Relationship",
     "type": "string"
    },
+   "ScoreBasis": {
+    "additionalProperties": false,
+    "description": "What the score rests on. Parts of the total from 0 to 1, never probabilities.",
+    "properties": {
+     "event_documented": {
+      "description": "Events that official papers or market data show. The rest is known from the press only.",
+      "title": "Event Documented",
+      "type": "number"
+     },
+     "size_from_own_figures": {
+      "description": "Sizes that use figures of the company's own filings. The rest are averages and assumptions.",
+      "title": "Size From Own Figures",
+      "type": "number"
+     }
+    },
+    "required": [
+     "event_documented",
+     "size_from_own_figures"
+    ],
+    "title": "ScoreBasis",
+    "type": "object"
+   },
    "ScoreDriver": {
     "additionalProperties": false,
     "description": "One event that reaches the company, in percent of a year's sales.",
@@ -3363,6 +3385,49 @@
      "documentation"
     ],
     "title": "ScoreMethod",
+    "type": "object"
+   },
+   "ScorePart": {
+    "additionalProperties": false,
+    "description": "Everything that reaches the company in the same way.",
+    "properties": {
+     "drivers": {
+      "title": "Drivers",
+      "type": "integer"
+     },
+     "negative_pct_sales": {
+      "title": "Negative Pct Sales",
+      "type": "number"
+     },
+     "part": {
+      "description": "Of the sum of both sides, from 0 to 1.",
+      "title": "Part",
+      "type": "number"
+     },
+     "positive_pct_sales": {
+      "title": "Positive Pct Sales",
+      "type": "number"
+     },
+     "reach": {
+      "description": "direct, or indirect: a customer or supplier is hit.",
+      "title": "Reach",
+      "type": "string"
+     },
+     "through": {
+      "description": "How it works, such as `import duty` or `input price`.",
+      "title": "Through",
+      "type": "string"
+     }
+    },
+    "required": [
+     "through",
+     "reach",
+     "positive_pct_sales",
+     "negative_pct_sales",
+     "drivers",
+     "part"
+    ],
+    "title": "ScorePart",
     "type": "object"
    },
    "ScoreRow": {
@@ -3541,6 +3606,15 @@
       "title": "Drivers Total",
       "type": "integer"
      },
+     "made_of": {
+      "default": [],
+      "description": "Largest first. The rows add up to `positive` and `negative`.",
+      "items": {
+       "$ref": "#/components/schemas/ScorePart"
+      },
+      "title": "Made Of",
+      "type": "array"
+     },
      "method": {
       "$ref": "#/components/schemas/ScoreMethod"
      },
@@ -3580,6 +3654,16 @@
        }
       ],
       "description": "Null when there is no score: unknown is not zero."
+     },
+     "rests_on": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ScoreBasis"
+       },
+       {
+        "type": "null"
+       }
+      ]
      },
      "score": {
       "anyOf": [

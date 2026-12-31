@@ -618,6 +618,26 @@ class ScoreDriver(Shape):
     evidence_ids: list[str]
 
 
+class ScorePart(Shape):
+    """Everything that reaches the company in the same way."""
+
+    through: str = Field(description="How it works, such as `import duty` or `input price`.")
+    reach: str = Field(description="direct, or indirect: a customer or supplier is hit.")
+    positive_pct_sales: float
+    negative_pct_sales: float
+    drivers: int
+    part: float = Field(description="Of the sum of both sides, from 0 to 1.")
+
+
+class ScoreBasis(Shape):
+    """What the score rests on. Parts of the total from 0 to 1, never probabilities."""
+
+    event_documented: float = Field(description="Events that official papers or market data show. The"
+                                                " rest is known from the press only.")
+    size_from_own_figures: float = Field(description="Sizes that use figures of the company's own"
+                                                     " filings. The rest are averages and assumptions.")
+
+
 class ComingEvent(Shape):
     """Something that is not in the score, because it has not happened."""
 
@@ -650,6 +670,9 @@ class Scorecard(ScoreRow):
     part_from_figures: float | None = Field(
         description="How much of the total comes from figures of the engine. The rest is a rough"
                     " rule for news.")
+    made_of: list[ScorePart] = Field(default=[], description="Largest first. The rows add up to"
+                                                              " `positive` and `negative`.")
+    rests_on: ScoreBasis | None = None
     drivers_total: int
     drivers: list[ScoreDriver] = Field(description="Largest first, at most 25.")
     could_come_next: list[ComingEvent]

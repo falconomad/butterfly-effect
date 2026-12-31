@@ -341,3 +341,20 @@ def test_a_war_weighs_more_than_a_disaster_or_a_truce_as_past_trade_shows():
         return abs(sc.reading({"reading": {"touches": [touch], "loss": {}}}, [])[0][2])
     assert size("attack") == size("clash") == 3 * size("cyber") == 12 * size("disaster")
     assert size("truce") == size("disaster") < size("sanction") == 1
+
+
+def test_the_parts_of_a_card_add_up_to_its_totals():
+    def one(kind, up, down, path, sure="low", event="e"):
+        return {"event_id": event, "kind": kind, "up": [0, up, 0], "down": [0, down, 0], "path": path,
+                "why": "War where it does business: it has plants there.", "confidence": sure}
+    drivers = [one("measure", 0, 0.6, ["m", "mechanism:import_duty", "company:A"], "medium"),
+               one("news", 0, 0.1, ["e", "country:IL", "company:A"]),
+               one("news", 0.1, 0, ["f", "country:IL", "company:A"], event="papers"),
+               one("chain", 0, 0.2, ["e", "company:B", "company:A"])]
+    parts = sc.made_of(drivers)
+    assert sum(p["up"] for p in parts) == pytest.approx(0.1)
+    assert sum(p["down"] for p in parts) == pytest.approx(0.9)
+    assert parts[0]["through"] == "import duty" and parts[0]["part"] == 0.6
+    assert [p["reach"] for p in parts].count("indirect") == 1
+    assert sc.sure_of(drivers, {"papers"}) == {"event_documented": 0.7, "size_from_own_figures": 0.6}
+    assert sc.sure_of([], set()) is None

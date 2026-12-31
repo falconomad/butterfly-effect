@@ -128,6 +128,14 @@ Three days are few. The scores of rule 1 and rule 2 should not be compared with 
 | News events that reach a company | 20 |
 | News events that the rules cannot read | 185 |
 
+## What a score is made of
+
+`made_of` splits the two totals by the way they work, such as import duty or input price, and into direct and
+indirect. The rows add up to the totals. `rests_on` holds two parts of the total, from 0 to 1:
+`event_documented` (official papers or market data show the event) and `size_from_own_figures` (the size uses the
+company's own filings). On 30 December 2026 the middle company had 1.00 and 0.13: we are sure that the things
+happened, and much less sure how much they cost. Neither is a probability. Neither changes the score.
+
 ## Known weak spots
 
 What each version changed, with scores before and after: `docs/upgrade/METHOD_CHANGES.md`.

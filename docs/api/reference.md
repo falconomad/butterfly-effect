@@ -1177,6 +1177,15 @@ One of: `africa`, `asia`, `europe`, `middle_east`, `north_america`, `latin_ameri
 
 One of: `direct`, `indirect`, `downstream`, `speculative`, `aggregate`.
 
+### ScoreBasis
+
+What the score rests on. Parts of the total from 0 to 1, never probabilities.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `event_documented` | number | Events that official papers or market data show. The rest is known from the press only. |
+| `size_from_own_figures` | number | Sizes that use figures of the company's own filings. The rest are averages and assumptions. |
+
 ### ScoreDriver
 
 One event that reaches the company, in percent of a year's sales.
@@ -1207,6 +1216,19 @@ One event that reaches the company, in percent of a year's sales.
 | `not_a_probability` | string |  |
 | `score` | string |  |
 | `version` | string |  |
+
+### ScorePart
+
+Everything that reaches the company in the same way.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `drivers` | integer |  |
+| `negative_pct_sales` | number |  |
+| `part` | number | Of the sum of both sides, from 0 to 1. |
+| `positive_pct_sales` | number |  |
+| `reach` | string | direct, or indirect: a customer or supplier is hit. |
+| `through` | string | How it works, such as `import duty` or `input price`. |
 
 ### ScoreRow
 
@@ -1240,11 +1262,13 @@ One event that reaches the company, in percent of a year's sales.
 | `could_come_next` | list of [ComingEvent](#comingevent) |  |
 | `drivers` | list of [ScoreDriver](#scoredriver) | Largest first, at most 25. |
 | `drivers_total` | integer |  |
+| `made_of` | list of [ScorePart](#scorepart), has a default | Largest first. The rows add up to `positive` and `negative`. (default `[]`) |
 | `method` | [ScoreMethod](#scoremethod) |  |
 | `name` | string |  |
 | `negative` | [ScoreSide](#scoreside) or null |  |
 | `part_from_figures` | number or null | How much of the total comes from figures of the engine. The rest is a rough rule for news. |
 | `positive` | [ScoreSide](#scoreside) or null | Null when there is no score: unknown is not zero. |
+| `rests_on` | [ScoreBasis](#scorebasis) or null, has a default |  |
 | `score` | integer or null | 0 is heavy pressure from current events, 50 is neutral, 100 is strong support. A size, never a probability. Null: nothing is known. (at least 0, at most 100) |
 | `score_high` | integer or null |  |
 | `score_low` | integer or null |  |

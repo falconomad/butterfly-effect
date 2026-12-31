@@ -169,13 +169,20 @@ def installed(module: str) -> bool:
     return importlib.util.find_spec(f"globalintel.{module}") is not None
 
 
+def begun(event: dict, today: str) -> dict:
+    """A signed order is in force from its stated day. Bills are not: they can still be stopped."""
+    if event.get("status") == "signed, not in force yet" and event.get("in_force_from", "9999") <= today:
+        return event | {"status": "in force"}
+    return event
+
+
 def gather(data: Path) -> list[str]:
     """Put the event files of the repository and the published drafts into DATA/shocks."""
     target = data / "shocks"
     target.mkdir(parents=True, exist_ok=True)
     names = []
     for path in sorted((ROOT / "shocks").glob("*.json")):
-        copy_file(path, target / path.name)
+        save(target / path.name, begun(json.loads(path.read_text(encoding="utf-8")), stamp(utcnow())[:10]))
         names.append(path.name)
     for path in sorted((data / "drafts" / "published").glob("*.json")):
         if path.name in names:  # an event written by hand always wins

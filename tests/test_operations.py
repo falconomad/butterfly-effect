@@ -458,3 +458,11 @@ def test_the_script_for_cron(tmp_path, code, last):
                            check=False, capture_output=True, text=True,
                            env={"PATH": os.environ["PATH"]})
     assert alone.returncode == 1 and "there is no state" in alone.stdout
+
+
+def test_a_signed_order_is_in_force_from_its_day_and_a_bill_is_not():
+    order = {"status": "signed, not in force yet", "in_force_from": "2027-01-01"}
+    assert pipeline.begun(order, "2026-12-31") == order
+    assert pipeline.begun(order, "2027-01-01")["status"] == "in force"
+    bill = {"status": "becomes law without signature", "in_force_from": "2027-01-01"}
+    assert pipeline.begun(bill, "2027-01-05") == bill

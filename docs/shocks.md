@@ -14,6 +14,7 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 | `us-tariffs-in-force-august-2025` | All 2025 duties at end of August 2025 | 10 to 50%, China 30% | withdrawn | medium |
 | `section-232-steel-aluminum-50` | Steel, aluminium and goods made of them | 50%, 25% or 15% in total | in force | high on basic metal, medium on goods |
 | `section-232-copper` | Copper products | 50%, some cable 25% | in force | high |
+| `section-232-refined-copper-2027` | Refined copper | 15%, 30% from 2028 | signed, starts 1 January 2027 | high on rate and goods |
 | `section-232-autos-parts` | Cars and parts | 25%, 12.5 points for Japan, EU, South Korea | in force | high on cars, medium on parts |
 | `section-232-trucks-buses` | Heavy trucks and buses | 25% and 10% | in force | medium |
 | `section-232-wood-2025` | Lumber, padded furniture, kitchen cabinets | 10% and 25% (30% and 50% from 2027) | in force | medium on lumber, low on furniture |

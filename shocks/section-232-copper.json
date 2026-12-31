@@ -1,10 +1,10 @@
 {
  "id": "section-232-copper",
  "title": "Section 232 duties on copper products",
- "summary": "Since 1 August 2025 the US has charged an extra 50% on imported copper pipes, wire, sheets and fittings. Refined copper is free. Since April 2026 the duty is on the full value of the goods.",
+ "summary": "Since 1 August 2025 the US has charged an extra 50% on imported copper pipes, wire, sheets and fittings. Refined copper is free until the end of 2026. Since April 2026 the duty is on the full value of the goods.",
  "status": "in force",
  "first_public": "2025-07-30",
- "as_of": "2026-12-26",
+ "as_of": "2026-12-31",
  "sources": [
   {
    "url": "https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/",
@@ -30,7 +30,7 @@
  "assumptions": [
   "Rates are compared with no extra duty.",
   "The codes are the list in force since 8 June 2026.",
-  "Refined copper, ore and scrap are not on the list. A duty of 15% on refined copper from 2027 was recommended to the President. No decision was found.",
+  "Ore and scrap are not on the list. Refined copper pays 15% from 1 January 2027 and is in a file of its own.",
   "Electric cables that are also on the aluminium list are in the steel and aluminium file.",
   "The UK gets no lower rate for copper.",
   "Codes are listed at eight or ten digits and our trade data has six. A group that is only partly listed counts nothing in the low case, its share of the tariff lines in the central case, and everything in the high case.",

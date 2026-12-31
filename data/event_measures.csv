@@ -14,7 +14,8 @@ container-freight-2026,freight|container|shipping + rate|rates|price|prices + Ho
 section-232-steel-aluminum-50,steel|aluminum|aluminium + tariff*|duty|duties,US,EU steel|anti-dumping|antidumping|countervailing|Canada slaps|India extends|safeguard*,US duties on steel and aluminium
 section-232-autos-parts,car|cars|auto|autos|automobile*|vehicle*|auto parts + Section 232|US tariff*|U.S. tariff*|American tariff*|Trump tariff*|Trump's tariff*,US,truck*|electric vehicle tariffs|Chinese|50%|threat*|could|may,US duties on cars and parts that are in force
 section-232-trucks-buses,truck|trucks|buses + tariff*|duty|duties,US,pickup*|fuel,US duties on heavy trucks and buses
-section-232-copper,copper + tariff*|duty|duties,US,,US duties on copper goods
+section-232-refined-copper-2027,copper|cobre|cuivre + refined|cathode*|refinado|raffiné|15%|15 percent + tariff*|duty|duties|arancel*|tarifa*|droits,US,pipe*|wire|50%|50 percent,The 15% duty on refined copper from January 2027
+section-232-copper,copper + tariff*|duty|duties,US,refined|15%|15 percent,US duties on copper goods
 section-232-wood-2025,lumber|timber|furniture|kitchen cabinets|vanities + tariff*|duty|duties,US,countervailing|anti-dumping|antidumping,US duties on lumber and furniture
 section-232-polysilicon-2026,polysilicon|solar cells|solar panels|solar wafers + tariff*|duty|duties,US,countervailing|anti-dumping|antidumping,US duties on polysilicon and solar panels
 section-232-drones-2026,tariff* on drones|drone tariff*|duties on drones|duty on drones|tariff* on imported drones,US,,US duties on drones

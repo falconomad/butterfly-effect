@@ -241,9 +241,10 @@ def title_of(key: tuple | None, line: list[dict], found: dict[str, Event]) -> st
     if kind == "trade":
         return f"{name(one)} and {name(two)}: trade"
     force = [e for e in line if e["category"] in FORCE]
-    big = max(force, key=lambda e: e["independent_sources"])
+    big = max(force or line, key=lambda e: e["independent_sources"])
     topics = core(found[big["event_id"]]).topics
-    if len({e["category"] for e in line}) < 3 and len(line) < WAR_EVENTS:
+    # the attack that made it a dispute can be too old to be listed: then it is called what is left of it
+    if not force or len({e["category"] for e in line}) < 3 and len(line) < WAR_EVENTS:
         what = next((MATTER[t] for t in MATTER if t in topics), "tensions")
     else:
         what = "military conflict" if len(line) >= WAR_EVENTS else "conflict"

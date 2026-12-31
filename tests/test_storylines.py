@@ -121,3 +121,10 @@ def test_one_article_among_many_does_not_make_a_story_about_a_measure():
     assert measures_of([*war, oil]) == set()
     assert measures_of([*war, oil, oil]) == {"hormuz-oil-shock-2026"}
     assert measures_of([oil, *war[:2]]) == {"hormuz-oil-shock-2026"}
+
+
+def test_a_dispute_without_a_listed_attack_still_gets_a_name():
+    """On 31 December 2026 this stopped six updates in a row."""
+    line, found = [e for e, _ in CUBA[1:]], {e["event_id"]: held for e, held in CUBA[1:]}
+    title = lines.title_of(("conflict", ("US", "CU")), line, found)
+    assert "Cuba" in title and "conflict" not in title

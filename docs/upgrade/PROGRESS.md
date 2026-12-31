@@ -19,7 +19,8 @@ State: 31 December 2026.
 | Sizes of news effects from data instead of a guess | coups, embargoes, trade agreements done; unrest, closed routes open |
 | When each kind of effect starts and how long it lasts (`timing.py`), and whether that is measured, defined or judged | done |
 | Old scores kept unchanged per day and version of the method (`archive.py`), in the API as history | done |
-| Graph with dates, supplier coverage, replay | open |
+| 32 more named suppliers and customers from annual reports (264 to 273 companies with one, `docs/graph.md`) | done |
+| Graph with dates, how complete each company is known, replay | open |
 
 Decisions so far:
 

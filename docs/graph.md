@@ -89,22 +89,31 @@ carriers. Old Dominion gives no fuel line. Its fuel is inside "operating supplie
 
 ## Coverage
 
-2,767 links. 391 of 503 lines have at least one. Of the 112 without any, 53 are financial companies.
+2,799 links. 392 of 503 lines have at least one of their own. 273 have a named customer or supplier, on
+either side of the link.
 
 | Kind | Links | Companies |
 | --- | --- | --- |
-| Customer | 341 | 133 |
-| Supplier | 228 | 91 |
+| Customer | 367 | 136 |
+| Supplier | 234 | 94 |
 | Contract manufacturer | 46 | 19 |
 | Plant or manufacturing country | 908 | 168 |
 | Uses a commodity | 787 | 218 |
 | Makes a commodity | 41 | 24 |
 | Sales in a country outside the US | 416 | 170 |
 
-2,543 links are `current`, 217 are `not named again` and 7 are from an `older report`. By date of the
-evidence: 183 links are for 2023, 34 for 2024, 1,952 for 2025 and 598 for 2026.
+2,575 links are `current`, 217 are `not named again` and 7 are from an `older report`. By date of the
+evidence: 184 links are for 2023, 44 for 2024, 1,978 for 2025 and 593 for 2026.
 Companies with a figure or sentence: segments 258, assets by country 196, floating-rate sentence 175,
 regulation 361, hedging 41, spending on plant 425, stocks of goods 298.
+
+**Third round, 31 December 2026** (`study/graph/round3/add.py`). A rule listed every sentence of the 501
+annual reports with the name of another S&P 500 company and a word of supply or sale: 147 pairs that we had
+and 100 that we had not. One reader (Claude) kept 32 of the 100. The rest were competitors, app stores or
+words that only look like a name ("packaging", "flex"). Named partners went from 264 to 273 companies.
+One score changed: Quanta Services, by one point. Run the script again after `graph_links`, which writes
+the table without these rows. The quotes are copied from the filing by the script, which stops if one is
+not there.
 
 ## Quality
 

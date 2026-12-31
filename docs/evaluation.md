@@ -24,7 +24,7 @@ Current values, 26 December 2026. "Not measured" means that nobody has checked i
 | Coverage of China sales | Companies with a figure, per year | 9% to 15% |
 | Industry of a company | Random companies against the filing | first sample 6 of 34 wrong, then corrected; new sample 0 clear errors in 35 (`docs/mapping.md`) |
 | US share of sales | Random rows against the filing | 25 of 25 in the first check; 380 companies have a value from a filing, 5 a range (`docs/graph.md`) |
-| Links with a source and a quote | Share of `links.json` with both | all 2,767, by construction |
+| Links with a source and a quote | Share of `links.json` with both | all 2,799, by construction |
 | `confirmed_direct` links that are right | Random links against the quoted sentence, one AI reader that also made them | 59 of 60 state a link, 51 of 60 the exact kind (`docs/graph.md`) |
 | Wrong exposure | Same 60 links | 1 of 60, removed |
 | Completeness | Partner names of an outside list that are in the graph | 177 of 1,137 (16%): low |

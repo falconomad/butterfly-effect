@@ -421,3 +421,8 @@ def test_every_feed_has_its_own_name_and_is_watched():
     names = [f"feed_{f.name}" for f in feeds.FEEDS]
     assert len(set(names)) == len(names) and set(names) <= set(health.SOURCES)
     assert all(f.url.startswith("https://") for f in feeds.FEEDS)
+
+
+def test_names_that_begin_with_a_small_letter_are_found():
+    assert places.in_title("Markets wait for the Fed") == ["US"]
+    assert places.in_title("Growth in the euro area slows, says von der Leyen") == ["EU"]

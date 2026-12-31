@@ -66,7 +66,7 @@ def measure(items: list, now: datetime) -> dict | None:
         "publishers_last_day": len(today), "publishers_day_before": len(before),
         "spread": spread(places), "countries_of_publishers": len(places),
         "home_unknown": len({s for i in pages for s in (i.publisher, *i.copies)}) - known,
-        "top_countries": [c for c, _ in places.most_common(5)],
+        "top_countries": sorted(places, key=lambda c: (-places[c], c))[:5],
         "days_with_reports": len(active), "days_since_start": length, "longest_gap": gap,
         "alive": round(100 * len(active) / length * 0.5 ** (max(0.0, (now - last) / DAY) / HALF_LIFE)),
     }

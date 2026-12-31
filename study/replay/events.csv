@@ -1,0 +1,41 @@
+id,start,what,countries,categories,stage,pattern
+phase-one,2020-01-15T15:00,US and China sign the phase one trade deal,US CN,trade_agreement tariff,enacted announced in_force,phase.(one|1)|trade (deal|agreement|pact)
+oil-price-war,2020-03-08T09:00,Saudi Arabia starts an oil price war,SA,resource_disruption macro_data,,oil.*(price|war|crash|plunge)|price war
+fed-zero,2020-03-15T21:00,Federal Reserve cuts to near zero,US,central_bank,,(fed|federal reserve).*(cut|slash|zero|rate)
+opec-cut-2020,2020-04-12T15:00,OPEC+ agrees to cut 9.7 million barrels a day,,resource_disruption macro_data trade_agreement,,(opec|oil).*(cut|deal|output|production)
+huawei-chips,2020-05-15T12:00,US tightens the rule on chips for Huawei,US CN,export_control technology sanctions,,huawei
+beirut,2020-08-04T15:00,Explosion in the port of Beirut,LB,disaster shipping conflict infrastructure_attack,,(beirut|lebanon).*(explo|blast)|(explo|blast).*(beirut|lebanon)
+ever-given,2021-03-23T18:00,Container ship blocks the Suez Canal,EG,shipping,,suez
+colonial,2021-05-08T06:00,Cyber attack stops the Colonial Pipeline,US,infrastructure_attack technology resource_disruption,,(pipeline|colonial).*(cyber|ransom|hack|shut)|(cyber|ransom|hack).*pipeline
+airbus-boeing,2021-06-15T09:00,US and EU suspend duties over Airbus and Boeing,US EU,trade_agreement tariff,,airbus|boeing
+boe-first,2021-12-16T12:00,Bank of England raises its rate to 0.25%,GB,central_bank,,(bank of england|boe|uk|interest).*(rate|hike|raise)
+invasion,2022-02-24T03:00,Russia invades Ukraine,RU UA,conflict,,(russia|putin).*(invad|invasion|attack|war)|(invasion|war).*ukraine
+swift,2022-02-26T21:00,Allies remove Russian banks from SWIFT,RU,sanctions,,swift
+us-oil-ban,2022-03-08T15:00,US bans imports of Russian oil,US RU,sanctions resource_disruption tariff export_control,announced enacted in_force,(ban|bans|banning|block).*(russia).*(oil|energy)|(russia).*(oil|energy).*(ban|embargo)
+palm-oil,2022-04-22T12:00,Indonesia bans exports of palm oil,ID,export_control resource_disruption,announced enacted in_force,palm oil
+eu-oil-proposal,2022-05-04T07:00,European Commission proposes a ban on Russian oil,EU RU,sanctions resource_disruption,proposed,(eu|europe|leyen|brussels).*(oil|sanction).*|oil (ban|embargo)
+wheat-india,2022-05-14T03:00,India bans exports of wheat,IN,export_control resource_disruption,announced enacted in_force,wheat
+fed-75,2022-06-15T18:00,Federal Reserve raises by 0.75 points,US,central_bank,,(fed|federal reserve).*(rate|hike|raise)
+ecb-50,2022-07-21T12:00,ECB raises by 0.5 points,EU,central_bank,,(ecb|european central bank|euro).*(rate|hike|raise)
+chips-act,2022-08-09T14:00,CHIPS Act signed into law,US,economic_policy technology regulation politics,enacted in_force,chips? (act|bill|and science)|semiconductor.*(bill|act|law)
+opec-cut-2022,2022-10-05T12:00,OPEC+ cuts 2 million barrels a day,,resource_disruption macro_data,,opec
+chip-rules,2022-10-07T14:00,US limits chip exports to China,US CN,export_control technology,announced enacted in_force,(chip|semiconductor|export).*(china|chinese)|(china|chinese).*(chip|semiconductor)
+price-cap,2022-12-02T18:00,Price cap of $60 on Russian oil,RU,sanctions resource_disruption,announced enacted in_force passed,(price )?cap.*(oil|russia)|(oil|russia).*cap
+turkey-quake,2023-02-06T03:00,Earthquake in Turkey and Syria,TR,disaster,,(quake|earthquake)
+svb,2023-03-10T15:00,Silicon Valley Bank fails,US,economic_policy regulation corporate macro_data technology central_bank,,silicon valley bank|svb
+gallium,2023-07-03T12:00,China limits exports of gallium and germanium,CN,export_control resource_disruption technology,announced enacted in_force,gallium|germanium|(china).*(export|curb|restrict).*(metal|chip)
+grain-deal,2023-07-17T09:00,Russia leaves the Black Sea grain deal,RU,shipping resource_disruption trade_agreement export_control diplomacy conflict,,grain
+hamas,2023-10-07T06:00,Hamas attacks Israel,IL,conflict,,(hamas|gaza|israel).*(attack|war|rocket|kill)
+red-sea,2023-12-15T12:00,Shipping lines stop crossing the Red Sea,,shipping conflict,,red sea|houthi|maersk
+boj,2024-03-19T03:00,Bank of Japan ends negative rates,JP,central_bank,,(bank of japan|boj|japan).*(rate|negative)
+baltimore,2024-03-26T09:00,Ship destroys a bridge in Baltimore,US,shipping disaster,,baltimore|bridge collapse
+taiwan-quake,2024-04-03T00:00,Earthquake in Taiwan,TW,disaster,,taiwan.*(quake)|quake.*taiwan
+ev-duties-us,2024-05-14T09:00,US raises duties on Chinese electric cars,US CN,tariff,announced enacted in_force,tariff.*(china|chinese|ev)|(china|chinese).*tariff
+crowdstrike,2024-07-19T06:00,Faulty update stops computers worldwide,,technology infrastructure_attack shipping,,crowdstrike|microsoft.*outage|(it|global|tech|cyber) outage
+ev-duties-eu,2024-10-29T15:00,EU duties on Chinese electric cars,EU CN,tariff,announced enacted in_force,(eu|europe).*(tariff|dut).*|tariff.*(chinese|china)
+duties-neighbours,2025-02-01T18:00,US orders duties on Canada Mexico and China,US CA MX,tariff,announced enacted in_force,tariff
+china-rare-earths,2025-04-04T09:00,China limits exports of rare earths,CN,export_control resource_disruption technology,announced enacted in_force,rare.earth
+reciprocal,2025-04-02T20:00,US announces duties on nearly all countries,US,tariff,announced enacted in_force,tariff
+israel-iran,2025-06-13T00:00,Israel strikes Iran,IL IR,conflict,,israel.*iran|iran.*israel
+us-iran,2025-06-22T00:00,US strikes nuclear sites in Iran,US IR,conflict,,(us|u\.s\.|trump|american).*(strike|bomb|attack).*iran|iran.*(strike|bomb)
+us-eu-deal,2025-07-27T17:00,US and EU agree on a trade deal,US EU,trade_agreement tariff,announced,(trade|tariff).*(deal|agree)

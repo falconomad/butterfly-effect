@@ -26,7 +26,7 @@ from . import chains as chain_rules
 from .health import DATA, stamp, utcnow
 from .readings import FEW, LOCAL, WIDE
 
-VERSION = "8"      # 8: a limit on exports of a good reaches its users and makers. 7: technology is a subject; fines with a stated amount; sizes of coups, embargoes and trade deals from past trade. 6: every confirmed event is read. 5: a storyline counts once at each place. 4: sizes of wars from past trade
+VERSION = "9"      # 9: sanctions over human rights are aimed at persons. 8: a limit on exports of a good reaches its users and makers. 7: technology is a subject; fines with a stated amount; sizes of coups, embargoes and trade deals from past trade. 6: every confirmed event is read. 5: a storyline counts once at each place. 4: sizes of wars from past trade
 TABLES = Path(__file__).resolve().parents[2] / "data"
 STAKE = 2.0        # percent of the reached business that news of full weight puts at stake: our guess
 # The size of an effect against STAKE, from US trade with the country after 47 wars, 14 earthquakes,

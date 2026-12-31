@@ -28,7 +28,9 @@ def _c(words: str) -> re.Pattern[str]:
 WIDE = _c(r"nationwide|national (?:grid|emergency)|countrywide|war on|invasion|invades?|blockades?|strait"
           r"|hormuz|red sea|suez|state of emergency|martial law|coup|all exports|export ban|lowest since"
           r"|record low|across the country|(?:death )?toll")
-FEW = _c(r"firms?|compan(?:y|ies)|network|individuals?|vessels?|ships?|officials?|persons?|people|bank")
+FEW = _c(r"firms?|compan(?:y|ies)|network|individuals?|vessels?|ships?|officials?|persons?|people|bank"
+         # sanctions for these are aimed at persons too. Forced labour is not here: that bans goods
+         r"|human rights|organ harvesting|persecut\w+|tortur\w+|falun gong")
 # What stays as it was changes nothing, and a peaceful march breaks nothing.
 KEPT = _c(r"extend\w*|extension|prolong\w*|renew(?:s|ed|al)?")
 VIOLENT = _c(r"coups?|state of emergency|martial law|riot\w*|clash\w*|kill\w*|dead|deadly|violen\w+"

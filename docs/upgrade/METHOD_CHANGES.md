@@ -2,6 +2,18 @@
 
 Every change of `VERSION` in `scorecard.py` is listed here with what it did to the scores.
 
+## Version 9, 31 December 2026
+
+**What was wrong.** The law on forced organ harvesting in China was read as a sanction on all trade with China. It
+cut 89 scores, Monolithic Power by 10 points. The law is aimed at persons.
+
+**What changed.** Sanctions over human rights, persecution or torture have the size of sanctions on persons and single
+firms (a tenth). Bans over forced labour do not: they stop goods. The formula did not change.
+
+**Before and after, same data and moment (31 December, 12:40 UTC).** 89 of 503 scores moved, by 10 points at most.
+
+**What stays uncertain.** A tenth is a judgement. Other laws aimed at persons may use words that are not listed.
+
 ## Version 8, 31 December 2026
 
 **What was wrong.** A replay of known events (`study/replay`) showed limits on exports that reached no company,

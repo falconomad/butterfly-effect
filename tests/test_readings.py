@@ -148,3 +148,10 @@ def test_a_hack_of_one_firm_is_no_loss_for_the_others_in_the_country(stories):
     assert not any(t["size"] for t in one["touches"] if t["kind"] == "cyber")
     grid = stories.story(["Cyberattack on Poland's power grid leaves thousands in the dark"]) or {"touches": []}
     assert all(t["size"] <= 0.1 for t in grid["touches"] if t["kind"] == "cyber")
+
+
+def test_sanctions_over_human_rights_are_aimed_at_persons(stories):
+    title = "Trump Signs Bill to Protect Falun Gong, Sanction Beijing's Forced Organ Harvesting"
+    assert all(t["size"] == 0.1 for t in stories.story([title])["touches"] if t["effect"] == "trade_bad")
+    wide = stories.story(["US imposes new sanctions on Iran's petroleum trade"])["touches"]
+    assert any(t["size"] == 1.0 for t in wide)

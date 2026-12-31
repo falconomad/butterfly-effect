@@ -356,9 +356,6 @@
   "words": [
    "treasury"
   ],
-  "cat": [
-   "economic_policy"
-  ],
   "only": "US"
  },
  "ballot": {
@@ -386,7 +383,7 @@
   "file": "File:Panorama of United States Supreme Court Building at Dusk.jpg",
   "what": "The US Supreme Court in Washington",
   "words": [
-   "supreme court"
+   "(the |u\\.?s\\.? )supreme court"
   ],
   "cat": [
    "regulation"
@@ -475,7 +472,7 @@
   "file": "File:Aerial view of Apple Park dllu.jpg",
   "what": "Apple Park in Cupertino, United States",
   "words": [
-   "apple\\b",
+   "apple\\b(?! (sauce|pie|juice))",
    "iphone"
   ]
  },
@@ -645,7 +642,8 @@
   "what": "The Quirinal Palace in Rome, Italy",
   "at": [
    "IT"
-  ]
+  ],
+  "by": "Wolfgang Moroder"
  },
  "place-ph": {
   "file": "File:Bonifacio Global City, South Cembo, Guadalupe drone (Taguig City; 12-31-2025).jpg",
@@ -806,7 +804,8 @@
   "what": "The Federal Palace in Bern, Switzerland",
   "at": [
    "CH"
-  ]
+  ],
+  "by": "Mike Lehmann"
  },
  "place-cl": {
   "file": "File:Palacio de La Moneda - miguelreflex.jpg",
@@ -1129,7 +1128,7 @@
  },
  "charging": {
   "file": "File:IBMTorontoSoftwareLabEVChargers4.jpg",
-  "what": "Electric cars at charging stations",
+  "what": "An electric car at a charging station",
   "words": [
    "electric (car|vehicle)",
    "evs?\\b"
@@ -1153,7 +1152,7 @@
   "file": "File:Intel Headquarters in 2023.jpg",
   "what": "Intel's headquarters in Santa Clara, United States",
   "words": [
-   "intel\\b"
+   "intel\\b(?! (chief|agenc|offici|report|serv))"
   ]
  },
  "oracle": {
@@ -1236,16 +1235,11 @@
    "european central bank"
   ]
  },
- "clean-room": {
-  "file": "File:Semiconductor clean room.jpg",
-  "what": "A clean room for chip production",
-  "words": [
-   "chips?\\b",
-   "chipmak",
-   "semiconductor"
-  ],
-  "cat": [
-   "export_control"
+ "place-sa": {
+  "file": "File:Riyadh Skyline.jpg",
+  "what": "Riyadh, Saudi Arabia",
+  "at": [
+   "SA"
   ]
  }
 }

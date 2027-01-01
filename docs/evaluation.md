@@ -47,6 +47,8 @@ Current values, 26 December 2026. "Not measured" means that nobody has checked i
 | Calibration | Share of outcomes inside our low to high range, at least 20 outcomes | not measured. We publish no probabilities |
 | Score per company against later profits or prices | Needs scores of many days and their outcomes | not measured. History began on 26 December 2026 |
 | Score: weight of our 2% guess for news | Same data with 1% and 5% | rank correlation 0.98 and 0.97 with the usual score; without news 0.80 (`docs/scorecard.md`) |
+| Buy and sell labels for the next month | Plan written first, 2015 to 2024, five ways (`study/signals/RESULTS.md`) | **no edge**: "buy" beat the average member in 49% to 51% of cases, all lose after costs |
+| How much a company moves in the next month | Same data, checked after the plan's rounds | rank correlation 0.22, above 0 in every month |
 | Adds to kaibo's own signal | Abnormal return after sector, size and 90-session momentum are taken out | not measured |
 
 ## Running it

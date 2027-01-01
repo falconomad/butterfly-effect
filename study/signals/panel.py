@@ -169,7 +169,7 @@ def result_days() -> dict[int, list[pd.Timestamp]]:
     """Filing days of form 8-K with item 2.02, by company."""
     out: dict[int, set] = {}
     for path in glob.glob(str(HOME / "exposures/submissions/*.json.gz")):
-        held = json.loads(gzip.open(path).read())
+        held = json.loads(gzip.decompress(Path(path).read_bytes()))
         held = held.get("filings", {}).get("recent", held)
         cik = int(re.search(r"CIK(\d+)", path).group(1))
         out.setdefault(cik, set()).update(
@@ -186,7 +186,7 @@ def sectors(members: pd.DataFrame, ciks: dict[str, int]) -> dict[str, str]:
     named = dict(zip(now["CIK"].astype(int), now["GICS Sector"], strict=True))
     sic = {}
     for path in glob.glob(str(HOME / "exposures/submissions/CIK??????????.json.gz")):
-        sic[int(Path(path).name[3:13])] = str(json.loads(gzip.open(path).read()).get("sic") or "")
+        sic[int(Path(path).name[3:13])] = str(json.loads(gzip.decompress(Path(path).read_bytes())).get("sic") or "")
     table = pd.DataFrame({"sic": [sic.get(c, "") for c in named], "sector": list(named.values())})
     usual = {n: table[table["sic"] != ""].groupby(table["sic"].str[:n])["sector"].agg(lambda s: s.mode()[0])
              for n in (4, 3, 2, 1)}
@@ -231,14 +231,29 @@ def world(folder: Path, days: pd.DatetimeIndex) -> pd.DataFrame:
     return moved[list(effect)].fillna(0) @ effect.T
 
 
-def build(folder: Path, final: bool) -> pd.DataFrame:
-    full, close, later, members = prices(folder, final)
+def newest(full: pd.DataFrame, close: pd.DataFrame, later: pd.DataFrame, live: Path) -> list[pd.DataFrame]:
+    """The tables carried on with the daily returns of the live table."""
+    more = pd.read_parquet(live).pivot(index="date", columns="ticker", values="adj_close").sort_index()
+    more.columns = more.columns.str.replace(".", "-")
+    more = more.reindex(columns=full.columns)
+    grown = more[more.index > full.index[-1]] / more.loc[full.index[-1]]
+    ones = pd.DataFrame(1.0, index=grown.index, columns=later.columns)
+    return [pd.concat([full, grown * full.iloc[-1]]), pd.concat([close, grown * close.iloc[-1]]),
+            pd.concat([later, ones])]
+
+
+def build(folder: Path, final: bool, today: bool = False) -> pd.DataFrame:
+    full, close, later, members = prices(folder, final or today)
+    if today:
+        full, close, later = newest(full, close, later, HOME / "prices_live/daily.parquet")
     ciks = match(members)
     sector = sectors(members, ciks)
-    filed, told = accounts(folder, final), result_days()
+    filed, told = accounts(folder, final or today), result_days()
     held = {c: g.sort_values("filed").reset_index(drop=True) for c, g in filed.groupby("cik")}
     sessions = full.index
     month = pd.Series(np.arange(len(sessions)), index=sessions).groupby(sessions.to_period("M")).last()
+    if today:
+        month = month.iloc[-1:]
     filled = full.ffill()
     gain = full.pct_change(fill_method=None).clip(-0.9, 3)
     swing = gain.rolling(60, min_periods=40).std()
@@ -246,7 +261,7 @@ def build(folder: Path, final: bool) -> pd.DataFrame:
     out = []
     for place in month:
         day = sessions[place]
-        if day < pd.Timestamp("2010-12-01") or (place + 22 >= len(sessions)):
+        if day < pd.Timestamp("2010-12-01") or (not today and place + 22 >= len(sessions)):
             continue
         inside = members[(members["start"] <= day) & (members["end"].isna() | (members["end"] > day))]["ticker"]
         names = [t for t in inside.unique() if t in full and pd.notna(full[t].iloc[place])]
@@ -265,7 +280,7 @@ def build(folder: Path, final: bool) -> pd.DataFrame:
         rows["beta"] = (0.5 + 0.5 * slope).to_numpy()
         rows["sector"] = [sector.get(t, "none") for t in names]
         rows["sector_momentum"] = rows.groupby("sector")["momentum"].transform("mean").where(rows["sector"] != "none")
-        start = filled.iloc[place + 1]
+        start = filled.iloc[min(place + 1, len(sessions) - 1)]
         for ahead in (21, 63):
             last = place + 1 + ahead
             rows[f"next{ahead}"] = ((filled.iloc[last] / start - 1)[names].to_numpy()

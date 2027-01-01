@@ -7,6 +7,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import httpx
 import pandas as pd
 
 from globalintel.http import Client
@@ -58,7 +59,7 @@ def main() -> None:
                 continue
             try:
                 flat(client.get(URL.format(cik)).json()).to_parquet(path)
-            except Exception as error:
+            except (httpx.HTTPError, ValueError) as error:
                 failed.append(f"{cik}: {type(error).__name__} {str(error)[:60]}")
         return failed
 

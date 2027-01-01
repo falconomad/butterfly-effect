@@ -1,0 +1,46 @@
+{
+ "planted_0.03": {
+  "months": 118,
+  "rank_correlation": 0.0343,
+  "t": 8.73,
+  "months_above_0": 0.78,
+  "buy_beat_average": 0.5131,
+  "all_beat_average": 0.4962,
+  "sell_below_average": 0.5294,
+  "all_below_average": 0.5038,
+  "buy_beat_spy": 0.4972,
+  "all_beat_spy": 0.484,
+  "buy_excess_pct": 0.281,
+  "sell_excess_pct": -0.345,
+  "buy_less_sell_pct": 0.626,
+  "after_costs_pct": 0.306,
+  "after_costs_t": 3.35,
+  "names_changed_per_month": 0.8
+ },
+ "planted_0.05": {
+  "months": 118,
+  "rank_correlation": 0.0538,
+  "t": 13.77,
+  "months_above_0": 0.92,
+  "buy_beat_average": 0.5251,
+  "all_beat_average": 0.4962,
+  "sell_below_average": 0.5424,
+  "all_below_average": 0.5038,
+  "buy_beat_spy": 0.5088,
+  "all_beat_spy": 0.484,
+  "buy_excess_pct": 0.483,
+  "sell_excess_pct": -0.553,
+  "buy_less_sell_pct": 1.036,
+  "after_costs_pct": 0.715,
+  "after_costs_t": 7.68,
+  "names_changed_per_month": 0.8
+ },
+ "how_much_it_moves": {
+  "months": 118,
+  "rank_correlation": 0.224,
+  "t": 27.3,
+  "months_above_0": 1.0,
+  "typical_move_calm_fifth_pct": 3.4,
+  "typical_move_wild_fifth_pct": 6.2
+ }
+}

@@ -4,7 +4,7 @@
  "summary": "Since April 2025 the US has charged an extra 25% on imported cars and light trucks, and since May 2025 on many parts. Japan, the EU, South Korea and the UK later agreed lower rates.",
  "status": "in force",
  "first_public": "2025-03-26",
- "as_of": "2026-12-26",
+ "as_of": "2027-01-01",
  "sources": [
   {
    "url": "https://www.whitehouse.gov/presidential-actions/2025/03/adjusting-imports-of-automobiles-and-autombile-parts-into-the-united-states/",
@@ -33,6 +33,10 @@
   {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-05-28/html/2026-10571.htm",
    "what it shows": "Taiwan: car parts at 15% in total."
+  },
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-american-automotive-manufacturing-and-adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states/",
+   "what it shows": "31 December 2026: carmakers that build new US capacity can ask for a rate of 10% in total on a matching number of cars and engines."
   }
  ],
  "assumptions": [
@@ -44,7 +48,9 @@
   "Cars from Canada and Mexico pay 25% only on their non-US content once approved. No source we read gives that content, so we assume half to all of the value is non-US; the central case is the midpoint.",
   "The refund-like credit for cars assembled in the US (3.75% of sticker price at first) is ignored, which overstates the cost for US carmakers.",
   "The official list has 131 codes for parts. Parts that are used widely outside cars (computers, bearings, electric motors, control panels, lithium batteries, hoses, compressors, cameras) are left out. They pay only when they are for cars, and the codes hold mostly other goods. This understates the cost.",
-  "Codes are listed at eight or ten digits and our trade data has six. A group that is only partly listed counts nothing in the low case, its share of the tariff lines in the central case, and everything in the high case."
+  "Codes are listed at eight or ten digits and our trade data has six. A group that is only partly listed counts nothing in the low case, its share of the tariff lines in the central case, and everything in the high case.",
+  "The lower rate of 10% for carmakers with approved plans for new US plants is not counted. No approval was found yet.",
+  "The rise to 35% for cars and core parts from Canada is in a file of its own."
  ],
  "channels": [
   {

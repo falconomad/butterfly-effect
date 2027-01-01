@@ -111,6 +111,7 @@ def test_a_summary_holds_only_facts_of_the_data(data):  # noqa: F811
     (["Trump imposes 100% tariff on anthracite coal imports"], "section-232-anthracite-coal-2026"),
     (["Trump administration to impose 15% tariff on refined copper imports from January 1"],
      "section-232-refined-copper-2027"),
+    (["Trump raises tariffs on Canadian cars to 35%"], "section-232-canada-autos-2027"),
     (["US keeps 50% tariff on copper pipes"], "section-232-copper"),
     (["Four tankers hit mines near Strait of Hormuz"], "hormuz-oil-shock-2026"),
     (["US Senate passes bill to curb chip exports to China"], "match-act-2026"),

@@ -1,6 +1,6 @@
 # Shocks
 
-Each file in `shocks/` describes one event as numbers the engine can use. Checked 26 December 2026, the two chip files on 28 December.
+Each file in `shocks/` describes one event as numbers the engine can use. Checked 26 December 2026 (car, wood and copper files on 1 January 2027), the two chip files on 28 December.
 
 | File | Event | Main rate | Status | Confidence |
 |---|---|---|---|---|
@@ -16,8 +16,9 @@ Each file in `shocks/` describes one event as numbers the engine can use. Checke
 | `section-232-copper` | Copper products | 50%, some cable 25% | in force | high |
 | `section-232-refined-copper-2027` | Refined copper | 15%, 30% from 2028 | signed, starts 1 January 2027 | high on rate and goods |
 | `section-232-autos-parts` | Cars and parts | 25%, 12.5 points for Japan, EU, South Korea | in force | high on cars, medium on parts |
+| `section-232-canada-autos-2027` | Cars and core parts from Canada | 35% instead of 25%, parts under USMCA now pay too | signed, start date not published | high on rate, low on US content |
 | `section-232-trucks-buses` | Heavy trucks and buses | 25% and 10% | in force | medium |
-| `section-232-wood-2025` | Lumber, padded furniture, kitchen cabinets | 10% and 25% (30% and 50% from 2027) | in force | medium on lumber, low on furniture |
+| `section-232-wood-2025` | Lumber, padded furniture, kitchen cabinets | 10%, 30% and 50% | in force | medium on lumber, low on furniture |
 | `section-232-polysilicon-2026` | Silicon wafers, solar cells and panels | 15%, UK 10% | in force | high on rate, low on minimum prices |
 | `section-232-drones-2026` | Drones | 100% and 25% | in force | medium, very small trade |
 | `section-232-anthracite-coal-2026` | Anthracite coal | 100%, 15% for allies, UK 10% | signed, starts 11 January 2027 | high on rate, very small trade |

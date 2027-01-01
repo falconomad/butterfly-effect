@@ -12,7 +12,8 @@ hormuz-oil-shock-2026,oil|crude|Brent + price*|barrel|rise|rises|fall|falls|clim
 fertilizer-price-shock-2026,fertiliser*|fertilizer*|urea + price*|shortage*|cost|costs|supply|supplies + Hormuz|Iran*|Gulf|Middle East,,subsid*,Dearer fertiliser because of the closed strait
 container-freight-2026,freight|container|shipping + rate|rates|price|prices + Hormuz|Iran*|Red Sea|Asia*|China|transpacific|trans-Pacific|Shanghai,,rail*|air freight|tariff*,Dearer sea freight from Asia
 section-232-steel-aluminum-50,steel|aluminum|aluminium + tariff*|duty|duties,US,EU steel|anti-dumping|antidumping|countervailing|Canada slaps|India extends|safeguard*,US duties on steel and aluminium
-section-232-autos-parts,car|cars|auto|autos|automobile*|vehicle*|auto parts + Section 232|US tariff*|U.S. tariff*|American tariff*|Trump tariff*|Trump's tariff*,US,truck*|electric vehicle tariffs|Chinese|50%|threat*|could|may,US duties on cars and parts that are in force
+section-232-canada-autos-2027,Canad* + car|cars|auto|autos|automobile*|automotive|vehicle* + tariff*|duty|duties + 35%|35 percent|35 per cent|raise*|raising|hike*|increase*,US|CA,retaliat*|steel|lumber|Chinese,The rise to 35% for cars and core parts from Canada
+section-232-autos-parts,car|cars|auto|autos|automobile*|vehicle*|auto parts + Section 232|US tariff*|U.S. tariff*|American tariff*|Trump tariff*|Trump's tariff*,US,truck*|electric vehicle tariffs|Chinese|50%|35%|35 percent|Canad*|threat*|could|may,US duties on cars and parts that are in force
 section-232-trucks-buses,truck|trucks|buses + tariff*|duty|duties,US,pickup*|fuel,US duties on heavy trucks and buses
 section-232-refined-copper-2027,copper|cobre|cuivre + refined|cathode*|refinado|raffiné|15%|15 percent + tariff*|duty|duties|arancel*|tarifa*|droits,US,pipe*|wire|50%|50 percent,The 15% duty on refined copper from January 2027
 section-232-copper,copper + tariff*|duty|duties,US,refined|15%|15 percent,US duties on copper goods

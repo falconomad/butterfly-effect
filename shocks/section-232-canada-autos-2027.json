@@ -1,0 +1,97 @@
+{
+ "id": "section-232-canada-autos-2027",
+ "title": "Higher Section 232 duties on cars and core parts from Canada",
+ "summary": "The US raises its extra duty on passenger cars from Canada from 25% to 35%. Engines, gearboxes, axles and other core parts from Canada will pay 35% too. Goods that qualify under USMCA pay it only on their non-US content. The start date is still to be published.",
+ "status": "signed, not in force yet",
+ "first_public": "2026-12-31",
+ "as_of": "2027-01-01",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/",
+   "what it shows": "The proclamation: 35%, the rule for non-US content, and that it starts at most one week after a notice in the Federal Register."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/2026CanadianAutosEngines.prc_.ANNEX_.pdf",
+   "what it shows": "The codes of passenger vehicles and core parts."
+  },
+  {
+   "url": "https://budgetmodel.wharton.upenn.edu/p/2026-11-16-effective-tariff-rates-and-revenues-updated-november-16-2026/",
+   "what it shows": "81.6% of imports from Canada and Mexico claimed the USMCA exemption in September 2026."
+  }
+ ],
+ "assumptions": [
+  "Only the increase against the duties of December 2026 is counted. The older duties are in section-232-autos-parts.",
+  "No source we read gives the non-US content of cars and parts from Canada. We assume half to all of the value; the central case is three quarters.",
+  "Cars: 10 points more, on the non-US content.",
+  "Core parts: those that qualify under USMCA (81.6%, the share of all goods that claims it) paid nothing and now pay 35% of the non-US content. The others go from 25% to 35%.",
+  "Codes are listed at eight or ten digits and our trade data has six. A group that is only partly listed counts nothing in the low case, half in the central case, and everything in the high case. The half is our assumption.",
+  "Lithium batteries are on the list but left out: they pay only when they are for cars, and the code holds mostly other goods.",
+  "Light trucks are not on the list of passenger vehicles.",
+  "An answer by Canada is not counted."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "CA"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "870322",
+    "870323",
+    "870324",
+    "870331",
+    "870332",
+    "870333",
+    "870340",
+    "870350",
+    "870360",
+    "870370",
+    "870380",
+    "870390"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.05,
+   "rate": 0.075,
+   "rate_high": 0.1
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "CA"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "840731",
+    "840732",
+    "840733",
+    "840734",
+    "870710"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.1612,
+   "rate": 0.2326,
+   "rate_high": 0.304
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "CA"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "840820",
+    "8706",
+    "870790",
+    "870840",
+    "870850",
+    "870880",
+    "870894"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.0,
+   "rate": 0.1163,
+   "rate_high": 0.304
+  }
+ ]
+}

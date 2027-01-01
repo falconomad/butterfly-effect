@@ -1,10 +1,10 @@
 {
  "id": "section-232-wood-2025",
  "title": "Section 232 duties on lumber, upholstered furniture and kitchen cabinets",
- "summary": "Since 14 October 2025 the US has charged an extra 10% on softwood lumber and 25% on upholstered wooden furniture and kitchen cabinets. On 1 January 2027 the last two rise to 30% and 50% for countries without an agreement.",
+ "summary": "The US charges an extra 10% on imported softwood lumber. Since 1 January 2027 it charges 30% on upholstered wooden furniture and 50% on kitchen cabinets, up from 25%. Countries with an agreement pay 10% or 15% in total.",
  "status": "in force",
  "first_public": "2025-09-29",
- "as_of": "2026-12-26",
+ "as_of": "2027-01-01",
  "sources": [
   {
    "url": "https://www.whitehouse.gov/presidential-actions/2025/09/adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states/",
@@ -33,7 +33,7 @@
  ],
  "assumptions": [
   "Rates are compared with no extra duty. Most of these goods paid a country duty before, which stopped for them.",
-  "The central case is the rate in force in December 2026. The high case is the rate from 1 January 2027: 30% for upholstered furniture and 50% for kitchen cabinets.",
+  "The rates of 1 January 2027 are counted: 30% for upholstered furniture and 50% for kitchen cabinets. They were set in advance and no new delay was found on the White House site on 1 January. A year earlier the rise was delayed on the last day.",
   "The EU, Japan, South Korea and Taiwan pay 15% in total on furniture and cabinets, including the normal duty, and the UK 10%. We count these in full.",
   "Codes are listed at eight or ten digits and our trade data has six. A group that is only partly listed counts nothing in the low case, its share of the tariff lines in the central case, and everything in the high case.",
   "The furniture codes hold more than kitchen cabinets. Only cabinets, vanities and their parts pay.",
@@ -110,7 +110,7 @@
    ],
    "exclude_hs": [],
    "rate_low": 0.0,
-   "rate": 0.125,
+   "rate": 0.15,
    "rate_high": 0.3
   },
   {
@@ -215,7 +215,7 @@
    ],
    "exclude_hs": [],
    "rate_low": 0.0,
-   "rate": 0.0625,
+   "rate": 0.125,
    "rate_high": 0.5
   },
   {

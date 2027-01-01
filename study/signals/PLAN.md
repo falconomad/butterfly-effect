@@ -67,3 +67,24 @@ year. First test year 2015. Settings are fixed: ridge strength 1000; 200 trees o
    None: "no proven edge". The words on the page follow this, not our wishes.
 4. **World events.** The price part of our score is added as an eighth group only if its own rank correlation in
    the choice years has t of at least 2. Else it stays beside the signal and never changes it.
+
+## Round one: nothing passed (1 January 2027)
+
+`results.json`. A: rank correlation 0.014, t 1.1, 50.1% of "buy" beat the average member against 49.6% of all.
+B: 0.001. C: -0.006. After costs all three lose. The world events part has the wrong sign (-0.025, t -2.1), so it
+fails rule 4. Before the run one error was corrected: Exxon Mobil files under a new number since 2026.
+
+## Round two, written after round one and before its own run
+
+Reason: most of a month's differences between companies come from sectors and from how strongly a company moves
+with the market. Our signs do not claim to know either, so both are noise in the measure. What changes:
+
+- The outcome is the next return less the company's market sensitivity (252 sessions before the label, pulled
+  halfway to 1) times the return of SPY, and less the mean of its sector. "Buy" now means: better than its own
+  sector, market moves set aside.
+- Signs are ranked inside the sector. The sector's own momentum is dropped, as it is equal for all in it.
+- **D, plain:** as A. **E, learned:** mean of the ranks of B and C, taught on the new outcome.
+
+These are tries four and five, so the needed t rises to 2.6 (Holm, five tries). All else stays, also rule 2. If
+nothing passes again, we stop trying on these years: each further try would sooner or later "work" by luck. The
+years 2025 and 2026 then stay closed for a later idea.

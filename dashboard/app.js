@@ -15,6 +15,7 @@ const ROUTES = [
   [/^(?:e|event)-(.+)$/, "events", id => S.item[id]?.t || S.inside[id]?.t || S.events[id]?.t || "Event", view("events", "event")],
   [/^companies(?:-(.+))?$/, "companies", "Companies", view("companies", "companies")],
   [/^c-(.+)$/, "companies", t => by[t.replace("-", ".")]?.name || "Company", view("companies", "company")],
+  [/^labels$/, "companies", "Buy and sell labels", view("labels", "labels")],
   [/^impact$/, "impact", "Impact", view("impact", "impact")],
   [/^network(?:-(.+))?$/, "network", "Network", view("graph", "network")],
   [/^pictures$/, "evidence", "Pictures", () => credits(main)],
@@ -98,7 +99,7 @@ addEventListener("keydown", e => { if (!S.at) return; const typing = /^(INPUT|SE
 async function start() {
   main.replaceChildren(wait(7));
   const pics = pictures(); try { await load(); await Promise.race([pics.then(give), new Promise(r => setTimeout(r, 1500))]); } catch (e) { console.error(e); return main.replaceChildren(broken("The data", start)); }
-  $("foot").textContent = "The score is a size, from 0 to 100, where 50 is neutral. It is not a probability, a price forecast, a recommendation or a trading signal. Made by fixed rules from free public sources.";
+  $("foot").textContent = "The score is a size, from 0 to 100, where 50 is neutral. It is not a probability, a price forecast, a recommendation or a trading signal. Made by fixed rules from free public sources." + (S.signals ? " The buy and sell labels are apart from it: an unproven test, no better than chance so far, and no advice." : "");
   age(); addEventListener("hashchange", show); setInterval(look, 6e4 * 5); document.addEventListener("visibilitychange", look); addEventListener("online", look); show();
 }
 start();

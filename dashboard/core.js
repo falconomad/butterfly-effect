@@ -54,7 +54,7 @@ export const card = async t => { const c = by[t], all = await lazy(`cards/${c.pa
 export const profile = async t => (await lazy(`firms/${by[t].part}.json`))[t];
 
 export async function load() {
-  const [a, b] = await Promise.all([fetched("start.json"), fetched("explore.json").catch(() => null)]); Object.assign(S, a); S.more = b;
+  const [a, b] = await Promise.all([fetched("start.json"), fetched("explore.json").catch(() => null)]); Object.assign(S, a); S.more = b; S.signals = a.labels ? await fetched("signals.json").catch(() => null) : null;
   const table = b?.table || {};
   S.firms = a.companies.map(([t, name, sector, score, part, most]) => { const r = table[t] || []; return by[t] = { t, name, sector, score, part, most, change: r[0], sure: r[1], low: r[2], high: r[3], good: r[4], bad: r[5], up: r[6], down: r[7], n: r[8], v: r[4] == null ? null : r[4] - r[5] }; });
   S.sectors = [...new Set(S.firms.map(f => f.sector))].sort();

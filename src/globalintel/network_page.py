@@ -13,7 +13,7 @@ import json
 import re
 import shutil
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -23,6 +23,8 @@ from .health import DATA
 from .storylines import measures_of
 
 HERE = Path(__file__).parent / "network"
+LABELS = Path("data/signals.json")    # made by study/signals/trial.py
+OLD = 45    # days after which labels for the next month are no longer shown
 PARTS = 24  # files with full cards, so that a phone loads one small file per company
 LINES = 24  # storylines in the list of the news
 TECH_LINES = 12     # and so many on technology at least, which loud wars would crowd out
@@ -157,6 +159,21 @@ def sentiment(out: Path, home: Path) -> bool:
     return True
 
 
+def labels(out: Path, now: datetime, path: Path | None = None) -> bool:
+    """Copies the buy and sell labels. Only with the name of the person who stands for them and a word on
+    what they hold: EU rules ask for both on a public page (docs/signals.md), and only for OLD days. Else the page shows none."""
+    (out / "signals.json").unlink(missing_ok=True)
+    path = path or LABELS
+    book = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    by = book.get("by") or {}
+    if not (by.get("name", "").strip() and by.get("holdings", "").strip()):
+        return False
+    if (now.date() - date.fromisoformat(book["day"])).days > OLD:
+        return False
+    shutil.copy(path, out / "signals.json")
+    return True
+
+
 def build(data: Path, out: Path) -> dict:
     cards = json.loads((data / "site" / "scorecards.json").read_text(encoding="utf-8"))
     about = json.loads((data / "site" / "relations.json").read_text(encoding="utf-8")
@@ -198,7 +215,7 @@ def build(data: Path, out: Path) -> dict:
         (out / "cards" / f"{n}.json").write_text(tight(part), encoding="utf-8")
     (out / "start.json").write_text(tight({
         "at": cards["generated_at"], "compared_with": cards["compared_with"],
-        "coverage": cards["coverage"], "companies": rows, "events": events,
+        "coverage": cards["coverage"], "labels": labels(out, now), "companies": rows, "events": events,
         "stories": stories(lines, news, events, now),
         "countries": {c["iso2"]: c["name"] for c in about.get("countries", [])}}),
         encoding="utf-8")

@@ -15,7 +15,7 @@ FROM="$DATA/out/network"
 [ "$(git branch --show-current)" = main ] || { echo "error: this is not the main branch"; exit 1; }
 
 git pull --ff-only --quiet
-rm -rf dashboard/cards
+rm -rf dashboard/cards dashboard/signals.json
 [ -s "$FROM/sentiment/overview.json" ] && rm -rf dashboard/sentiment    # an hourly run has none: keep the old
 for made in firms measures; do    # the page of a news run has no measures: keep the old
     if [ -d "$FROM/$made" ]; then rm -rf "dashboard/$made"; fi

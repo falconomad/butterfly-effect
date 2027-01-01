@@ -385,6 +385,21 @@ def test_an_attack_that_really_happens_gets_its_own_event():
     assert made([t.replace("strikes Cuba", "strikes deal with Cuba") for t in done]).turns() == []
 
 
+@pytest.mark.parametrize(("down", "stops"), [(1, False), (15, False), (16, True), (32, True)])
+def test_one_publisher_that_is_down_does_not_stop_the_news(down, stops, monkeypatch, tmp_path, capsys):
+    """On 1 January 2027 one of 32 feeds stopped 60 updates."""
+    feeds = {f"feed_{n}": "FAILED ValueError" if n < down else "5 seen, 0 added" for n in range(32)}
+    monkeypatch.setattr(events, "collect", lambda *a, **k: {"feeds": feeds, "gdelt": {
+        "files_read": 2, "files_missing": []}})
+    monkeypatch.setattr("sys.argv", ["events", "collect", "--data", str(tmp_path)])
+    if stops:
+        with pytest.raises(SystemExit, match="failed: feed_0"):
+            events.main()
+    else:
+        events.main()
+        assert "went on without: feed_0" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize(("gdelt", "fails"), [
     ({"files_read": 2, "files_missing": []}, False),
     ({"files_read": 0, "files_missing": []}, False),       # the last run was a few minutes ago

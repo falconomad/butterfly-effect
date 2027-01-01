@@ -20,6 +20,7 @@ import json
 import math
 import os
 import re
+import sys
 from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -1121,13 +1122,18 @@ def main() -> None:
         report = collect(args.data, hours=args.hours, days=args.days, every=args.every)
         print(json.dumps(report, indent=1))
         failed = [k for k, v in report["feeds"].items() if v.startswith("FAILED")]
+        # One publisher that is down must not stop the news. It is recorded, and the page shows an alarm.
+        stop = len(failed) >= max(2, len(report["feeds"]) / 2)
         # Nothing read is fine if the last run was minutes ago: the newest file is often late.
         due = (datetime.now(UTC) - timedelta(minutes=45)).strftime("%Y%m%d%H%M%S")
         if "error" in report["gdelt"] or (not report["gdelt"]["files_read"] and any(
                 name[:14] < due for name in report["gdelt"]["files_missing"])):
             failed.append("gdelt")
-        if failed:
+            stop = True
+        if stop:
             raise SystemExit(f"failed: {', '.join(failed)}")
+        if failed:
+            print(f"went on without: {', '.join(failed)}", file=sys.stderr)
     elif args.command == "reread":
         print(json.dumps(reread(args.data, days=args.days or 14, only=set(args.only))))
     elif args.command == "todo":

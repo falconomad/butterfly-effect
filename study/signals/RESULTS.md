@@ -37,7 +37,7 @@ not hold yet.
 ## Limits
 
 - Cash flow is known for only 60% of companies in 2014 to 2017, gross profit for 40% to 60%.
-- In 2011 and 2012, 2% to 5% of members have no free price. That touches only what B and C learned from.
+- From 2010 to 2012, 2% to 5% of members have no free price. That touches only what B and C learned from.
 - Sectors are those of today; for companies that left they are guessed from the SIC code.
 - Not tried: short interest and analyst estimates. We hold no free history of them long enough.
 

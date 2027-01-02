@@ -1,0 +1,143 @@
+{
+ "id": "us-dollar-exchange-rates",
+ "title": "The US dollar against other currencies, compared with a year ago",
+ "summary": "Sales in other countries are worth more or fewer dollars than a year ago. The dollar is 9% higher against the euro, 5% lower against the yuan, 4% higher against the yen, 4% higher against the pound, 4% higher against the Canadian dollar, 10% higher against the Mexican peso, 9% lower against the won, 3% higher against the rupee, 8% higher against the Swiss franc, 4% higher against the real, 20% higher against the lira.",
+ "status": "in force",
+ "first_public": "2026-12-31",
+ "as_of": "2027-01-02",
+ "sources": [
+  {
+   "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+   "what it shows": "Reference rates of each day. Average of the last 30 days against the same days a year ago."
+  }
+ ],
+ "assumptions": [
+  "Countries with other currencies are left out. No free official rate is collected for them.",
+  "Part of the sales abroad is priced in dollars: 20% for most goods, half for software, data and computers, 90% for oil, metals, chips, storage and aircraft. These shares are our judgement.",
+  "Costs in the same country fall and rise with the sales, so profit changes with the usual margin.",
+  "If a company does not report its sales in a country, its region or the exports of its industry stand in, with a wide range.",
+  "Hedges are not counted. They delay the effect.",
+  "News of interest rates in other countries belongs here, because the exchange rate is the way we can measure how it reaches a US company. A rate decision is not the only reason for a change of the dollar."
+ ],
+ "channels": [
+  {
+   "type": "currency",
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "DE",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PT",
+    "SI",
+    "SK"
+   ],
+   "change_low": 0.0764,
+   "change": 0.09,
+   "change_high": 0.1064
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "CN"
+   ],
+   "change_low": -0.0547,
+   "change": -0.0512,
+   "change_high": -0.0472
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "JP"
+   ],
+   "change_low": 0.0284,
+   "change": 0.0364,
+   "change_high": 0.0441
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "GB"
+   ],
+   "change_low": 0.026,
+   "change": 0.0411,
+   "change_high": 0.0542
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "CA"
+   ],
+   "change_low": 0.0301,
+   "change": 0.0401,
+   "change_high": 0.0466
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "MX"
+   ],
+   "change_low": 0.0847,
+   "change": 0.0997,
+   "change_high": 0.1088
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "KR"
+   ],
+   "change_low": -0.1054,
+   "change": -0.0926,
+   "change_high": -0.0787
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "IN"
+   ],
+   "change_low": 0.0216,
+   "change": 0.0301,
+   "change_high": 0.0403
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "CH"
+   ],
+   "change_low": 0.0649,
+   "change": 0.0821,
+   "change_high": 0.0934
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "BR"
+   ],
+   "change_low": 0.0254,
+   "change": 0.0442,
+   "change_high": 0.0602
+  },
+  {
+   "type": "currency",
+   "countries": [
+    "TR"
+   ],
+   "change_low": 0.1915,
+   "change": 0.202,
+   "change_high": 0.2143
+  }
+ ]
+}

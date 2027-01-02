@@ -1,0 +1,26 @@
+{
+ "id": "us-interest-rates",
+ "title": "US interest rates 0.50 points higher than a year ago",
+ "summary": "The Federal Reserve moved its key rate from 3.62% to 4.12% within a year (middle of its range). New loans and floating loans follow it, and so does interest on cash.",
+ "status": "in force",
+ "first_public": "2026-09-17",
+ "as_of": "2027-01-02",
+ "sources": [
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+   "what it shows": "Every change of the target range, with its day: 17 September 2026 to 3.88%, 10 December 2026 to 4.12% (middle of the range)."
+  }
+ ],
+ "assumptions": [
+  "The whole change of the key rate reaches new and floating debt, and most of the cash.",
+  "Loans with a fixed rate that run longer than a year stay as they are.",
+  "Banks and lenders get no figure: we do not estimate their interest income.",
+  "Weaker demand from households and other firms is not in the figure."
+ ],
+ "channels": [
+  {
+   "type": "interest_rate",
+   "change": 0.005
+  }
+ ]
+}

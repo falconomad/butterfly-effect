@@ -1,0 +1,71 @@
+{
+ "id": "hormuz-oil-shock-2026",
+ "title": "Oil price rise after the Strait of Hormuz closed, 2026",
+ "summary": "Military action on 28 February 2026 and the near closure of the Strait of Hormuz cut oil supply from the Middle East. Crude oil buyers worldwide paid more, and US oil producers earned more.",
+ "status": "in force",
+ "first_public": "2026-02-28",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67424",
+   "what it shows": "Brent rose from $61 to $72 a barrel in January and February 2026, passed $100 on 12 March and ended March at $118."
+  },
+  {
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67865",
+   "what it shows": "Brent peaked at $118 on 29 April and fell to $72 on 26 June 2026."
+  },
+  {
+   "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php?date=2026-11-10",
+   "what it shows": "December 2026 outlook: Brent averaged $96 in November, $28 less than in October; Hormuz flows still constrained."
+  },
+  {
+   "url": "https://www.eia.gov/pressroom/releases/press595.php",
+   "what it shows": "Brent average of $96 for 2026 against $69 for 2025, published 8 December 2026."
+  }
+ ],
+ "assumptions": [
+  "All changes are measured from $72, the Brent price at the end of February 2026 before the closure.",
+  "Central case, +33.3%: $96, which is both the November 2026 average and the 2026 average.",
+  "High case, +63.9%: $118, the level on 31 March and 29 April 2026.",
+  "Low case, 0%: $72, the level on 26 June 2026.",
+  "The October 2026 average was about $124, above the high case, but that figure is worked out from the November text rather than stated.",
+  "The industry code covers natural gas as well as oil. We found no matching rise for US gas, so only refineries pay more for crude, and gas users pay nothing extra.",
+  "Oil is taken as 60% of an oil and gas producer's sales (50 to 80%). This is our estimate, not a filing figure. EQT and Expand Energy sell almost only gas and get no gain.",
+  "Fuel prices rise just enough for an average refinery to cover its dearer crude, so +21% (0 to 41%). Refineries then neither gain nor lose much.",
+  "Stores and pipelines that resell fuel or oil sell it at the new price, so they show no direct effect.",
+  "Brent is the world price. US crude rose less in March 2026, when the gap widened to an average of $11.",
+  "Fuel makers' margins also rose, which is not included, so diesel and jet fuel users may face more than this.",
+  "Part of the rise to $72 before 28 February already reflected fear of conflict and is not counted.",
+  "Twelve airlines, cruise lines, railways and carriers use the fuel bill in their own annual report. The others use the 2017 average of their industry."
+ ],
+ "channels": [
+  {
+   "type": "input_price",
+   "bea": [
+    "211000"
+   ],
+   "users": [
+    "324110"
+   ],
+   "change_low": 0.0,
+   "change": 0.333,
+   "change_high": 0.639,
+   "makers_share_low": 0.5,
+   "makers_share": 0.6,
+   "makers_share_high": 0.8,
+   "not_makers": [
+    "EQT",
+    "EXE"
+   ]
+  },
+  {
+   "type": "input_price",
+   "bea": [
+    "324110"
+   ],
+   "change_low": 0.0,
+   "change": 0.214,
+   "change_high": 0.41
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "section-232-refined-copper-2027",
+ "title": "Section 232 duties on refined copper",
+ "summary": "From 1 January 2027 the US charges an extra 15% on imported refined copper, such as cathodes, and 30% from 1 January 2028. No country gets a lower rate. US imports were about $8.4 billion in 2024.",
+ "status": "in force",
+ "in_force_from": "2027-01-01",
+ "first_public": "2026-12-30",
+ "as_of": "2026-12-31",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+   "what it shows": "The proclamation: rates and start dates, and that the duty comes on top of others."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf",
+   "what it shows": "The product codes 7403.11 to 7403.29."
+  }
+ ],
+ "assumptions": [
+  "Rates are compared with no extra duty, which is also the day before the start.",
+  "Only the 15% of 2027 is counted, not the 30% of 2028.",
+  "Trade is from 2024. Buyers may have filled their stocks before the start, so the first months may cost less. That is not counted.",
+  "US-made copper may become dearer too. That would help US mines such as those of Freeport-McMoRan and cost US buyers more. Neither is counted, because we have no measured size for it.",
+  "The official table of who buys what puts copper together with other metals such as zinc and lead. So steel makers may get too large a share of the cost, and makers of wire and cable too small a one.",
+  "Refunds of the duty for goods that are exported again are not counted.",
+  "The order lets the Secretary of Commerce change the duty for countries that reach a trade agreement. No such change was found."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "740311",
+    "740312",
+    "740313",
+    "740319",
+    "740321",
+    "740322",
+    "740329"
+   ],
+   "exclude_hs": [],
+   "rate": 0.15
+  }
+ ]
+}

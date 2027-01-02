@@ -1,0 +1,34 @@
+{
+ "id": "coffee-price",
+ "title": "Coffee price 19% lower than a year ago",
+ "summary": "The average price of the last 3 months is 19% lower than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+ "status": "in force",
+ "first_public": "2026-11-01",
+ "as_of": "2027-01-02",
+ "sources": [
+  {
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "what it shows": "Prices up to 2026-11-01. We compare the average of 3 months with a year earlier."
+  }
+ ],
+ "assumptions": [
+  "Coffee beans are the only crop of the group 'fruit and nuts' that coffee makers are taken to buy.",
+  "Tea makers are in the same industry.",
+  "Only the price of the material itself is counted. Makers are assumed to sell all of it at the new price, and buyers to pay it. Contracts and hedges made earlier delay both."
+ ],
+ "channels": [
+  {
+   "type": "input_price",
+   "bea": [
+    "111300"
+   ],
+   "users": [
+    "311920"
+   ],
+   "makers_share": 0.0,
+   "change_low": -0.221,
+   "change": -0.1893,
+   "change_high": -0.1685
+  }
+ ]
+}

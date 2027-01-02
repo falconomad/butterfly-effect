@@ -1,0 +1,45 @@
+{
+ "id": "us-natural-gas-price",
+ "title": "US natural gas price 30% lower than a year ago",
+ "summary": "The average price of the last 30 days is 30% lower than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+ "status": "in force",
+ "first_public": "2026-12-29",
+ "as_of": "2027-01-02",
+ "sources": [
+  {
+   "url": "https://www.eia.gov/dnav/ng/hist/RNGWHHDD.htm",
+   "what it shows": "Prices up to 2026-12-29. We compare the average of 30 days with a year earlier."
+  }
+ ],
+ "assumptions": [
+  "Gas is taken as 90% of the sales of EQT and Expand Energy, which sell almost only gas. This is our estimate, not a filing figure. Other producers also sell gas, but we have no share for them.",
+  "Sales of gas at a price fixed earlier are not known to us. They can make the effect much smaller.",
+  "The industry table holds oil and gas together. Chemical, food, paper, glass and metal makers are taken to buy gas. Refineries buy oil and are left out.",
+  "Power and gas utilities are left out, because regulators let them pass fuel costs on to customers.",
+  "Only the price of the material itself is counted. Makers are assumed to sell all of it at the new price, and buyers to pay it. Contracts and hedges made earlier delay both."
+ ],
+ "channels": [
+  {
+   "type": "input_price",
+   "bea": [
+    "211000"
+   ],
+   "users": [
+    "325",
+    "327",
+    "331",
+    "311",
+    "312",
+    "322"
+   ],
+   "makers_share": 0.0,
+   "makers_share_of": {
+    "EQT": 0.9,
+    "EXE": 0.9
+   },
+   "change_low": -0.4052,
+   "change": -0.3025,
+   "change_high": -0.1687
+  }
+ ]
+}

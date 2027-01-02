@@ -1,0 +1,72 @@
+{
+ "id": "section-232-polysilicon-2026",
+ "title": "Section 232 duties on polysilicon, wafers and solar panels",
+ "summary": "Since 4 December 2026 the US has charged an extra 15% on imported silicon wafers, solar cells and solar panels, and on polysilicon ingots. The United Kingdom pays an extra 10%. A minimum import price applies as well and is not counted.",
+ "status": "in force",
+ "first_public": "2026-08-06",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/08/adjusting-imports-of-polysilicon-and-its-derivatives-into-the-united-states/",
+   "what it shows": "The proclamation: rates, start date, minimum prices, rates by country."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/08/ANNEX-I.pdf",
+   "what it shows": "Product codes and minimum prices."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-II.pdf",
+   "what it shows": "Tariff headings for the 15% and 10% duties."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-11/html/2026-16400.htm",
+   "what it shows": "Federal Register print of Proclamation 11052."
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-07/html/2026-24712.htm",
+   "what it shows": "Clarification of 7 December 2026: these goods no longer pay the July 2026 duties of 10% or 12.5%."
+  }
+ ],
+ "assumptions": [
+  "Rates are compared with no extra duty. Until 3 December 2026 most of these goods paid the 10% or 12.5% duty of July 2026, which has stopped for them. Against the day before, the change is 0 to 5 points. For this reason the file must not be added to `section-301-forced-labor-2026` for these goods.",
+  "The EU, Japan, South Korea, Taiwan, Switzerland and Liechtenstein pay 15% in total, including the normal duty. We count the full 15%, because we did not read the normal duty of these goods.",
+  "The minimum import prices ($0.38 per watt for panels, $0.22 for cells, $100 a kilogram for wafers, $21 a kilogram for polysilicon) act as a further duty when goods are sold below them. We have no import prices per watt, so this is left out. It can cost more than the 15%.",
+  "Only polysilicon in ingot form pays the 15%. The six-digit code also holds other forms, so too much is counted there. The trade was $0.12 billion in 2024.",
+  "Trade is from 2024. Importers with an approved plan to build in the US can bring goods in without the duty. That is not counted.",
+  "US makers of panels may gain from the protection. That is not counted, so the loss shown for First Solar is likely too large or has the wrong sign."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [
+    "GB"
+   ],
+   "hs": [
+    "280461",
+    "3818",
+    "854142",
+    "854143"
+   ],
+   "exclude_hs": [],
+   "rate": 0.15
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "GB"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "280461",
+    "3818",
+    "854142",
+    "854143"
+   ],
+   "exclude_hs": [],
+   "rate": 0.1
+  }
+ ]
+}

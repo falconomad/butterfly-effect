@@ -1,0 +1,47 @@
+{
+ "id": "maize-price",
+ "title": "Maize price 12% higher than a year ago",
+ "summary": "The average price of the last 3 months is 12% higher than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+ "status": "in force",
+ "first_public": "2026-11-01",
+ "as_of": "2027-01-02",
+ "sources": [
+  {
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "what it shows": "Prices up to 2026-11-01. We compare the average of 3 months with a year earlier."
+  }
+ ],
+ "assumptions": [
+  "Maize stands for all grain, because it is by far the largest grain crop of the United States.",
+  "Mills for sweeteners and soybeans are left out: they sell their products at new prices too.",
+  "Food makers pay the world price. The price that US farmers get can differ.",
+  "Only the price of the material itself is counted. Makers are assumed to sell all of it at the new price, and buyers to pay it. Contracts and hedges made earlier delay both."
+ ],
+ "channels": [
+  {
+   "type": "input_price",
+   "bea": [
+    "1111B0"
+   ],
+   "users": [
+    "112",
+    "3111",
+    "311210",
+    "311230",
+    "3114",
+    "3115",
+    "3116",
+    "3118",
+    "3119",
+    "312120",
+    "312140"
+   ],
+   "change_low": 0.0485,
+   "change": 0.1242,
+   "change_high": 0.2138,
+   "not_makers": [
+    "VYLR"
+   ]
+  }
+ ]
+}

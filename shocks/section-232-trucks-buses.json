@@ -1,0 +1,101 @@
+{
+ "id": "section-232-trucks-buses",
+ "title": "Section 232 duties on heavy trucks and buses",
+ "summary": "Since 1 November 2025 the US has charged an extra 25% on imported medium and heavy trucks and 10% on buses. Trucks from Mexico and Canada that qualify under USMCA pay only on their non-US content.",
+ "status": "in force",
+ "first_public": "2025-10-17",
+ "as_of": "2026-12-26",
+ "sources": [
+  {
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/10/adjusting-imports-of-medium-and-heavy-duty-vehicles-medium-and-heavy-duty-vehicle-parts-and-buses-into-the-united-states/",
+   "what it shows": "The proclamation: rates, start date and USMCA rule."
+  },
+  {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2025/10/2025MediumandHeavyDutyVehicles.Parts_.Buses_.section232.prc_.rel-ANNEX.pdf",
+   "what it shows": "Official list of truck, bus and part codes."
+  }
+ ],
+ "assumptions": [
+  "Rates are compared with 31 October 2025. Goods outside USMCA already paid other duties then, so the net change for them is smaller.",
+  "Truck parts are left out because most share codes with car parts, which are in the car file. This understates the cost.",
+  "Trucks from Canada and Mexico: no source we read gives their US content, so we assume half to all of the value is non-US. The central case is the midpoint.",
+  "Buses get no USMCA relief for US content under the order.",
+  "Codes 8704.60 and 8706.00 cover both light and heavy vehicles and are only in the car file.",
+  "Any lower rates agreed later with single countries are not included.",
+  "Hauliers that buy trucks are not shown, because investment is not in the calculation. PACCAR's own imports from Mexico and Canada are not known to us. So this event looks smaller than it is."
+ ],
+ "channels": [
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [
+    "CA",
+    "MX"
+   ],
+   "hs": [
+    "870121",
+    "870122",
+    "870123",
+    "870124",
+    "870129",
+    "870410",
+    "870422",
+    "870423",
+    "870432",
+    "870442",
+    "870443",
+    "870452",
+    "870490",
+    "870540",
+    "870911",
+    "870919"
+   ],
+   "exclude_hs": [],
+   "rate": 0.25
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "CA",
+    "MX"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "870121",
+    "870122",
+    "870123",
+    "870124",
+    "870129",
+    "870410",
+    "870422",
+    "870423",
+    "870432",
+    "870442",
+    "870443",
+    "870452",
+    "870490",
+    "870540",
+    "870911",
+    "870919"
+   ],
+   "exclude_hs": [],
+   "rate_low": 0.125,
+   "rate": 0.1875,
+   "rate_high": 0.25
+  },
+  {
+   "type": "import_duty",
+   "countries": [
+    "*"
+   ],
+   "exclude_countries": [],
+   "hs": [
+    "8702"
+   ],
+   "exclude_hs": [],
+   "rate": 0.1
+  }
+ ]
+}

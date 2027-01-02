@@ -1,0 +1,1781 @@
+{
+ "schema_version": "v1",
+ "generated_at": "2027-01-02T12:35:37+00:00",
+ "model_version": "0.1.0+ae8f1d0414f8",
+ "impacts": [
+  {
+   "impact_id": "ai-chip-limits-china-2026",
+   "title": "US law on advanced AI chips for China",
+   "status": "Becomes law on 1 Jan 2027 without signature",
+   "first": "2026-12-20",
+   "summary": "Section 2 of a US law on chip exports (S. 6088) bans the strongest AI chips for China and sets conditions for weaker ones. Most of this was already the rule. Nvidia and AMD sell almost no AI chips to China today, so the change is small.",
+   "totals": {
+    "cost": [
+     0,
+     0,
+     0
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     5783
+    ]
+   },
+   "sources": [
+    [
+     "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+     "govinfo.gov",
+     "Final text, section 2. Every covered AI chip needs a licence from the day it is law. No licence for chips with a processing performance of 21,000 or more, or memory bandwidth of 6,500 GB/s or more. Weaker ones: 15 days' notice to Congress and at most half of the number shipped to US users. Chips not made for data centres and ordinary processors are exempt. Rules on cloud access within 60 days."
+    ],
+    [
+     "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+     "govinfo.gov",
+     "Official record: passed by the Senate on 20 December 2026 and by the House 331 to 0 on 21 December, and presented to the President on 21 December."
+    ],
+    [
+     "https://www.ksat.com/news/politics/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him/",
+     "ksat.com",
+     "On 27 December the President said that he will not sign the bill but lets it go ahead. It becomes law on 1 January."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
+     "govinfo.gov",
+     "The rule in force since 15 January 2026 has the same two limits, the same cap of 50% of US shipments, and a presumption of denial for stronger chips and for Chinese-owned firms abroad."
+    ],
+    [
+     "https://www.kslaw.com/insights/articles/bis-issues-interim-final-rule-addressing-remote-access-to-american-super-intelligence-technology",
+     "kslaw.com",
+     "Chinese use of AI chips in data centres abroad has needed a licence since 19 November 2026, before this law."
+    ],
+    [
+     "https://www.trendforce.com/news/2026/12/10/news-nvidias-delayed-10-q-h200-china-shipments-halted-successor-licenses-not-being-pursued-key-takeaways/",
+     "trendforce.com",
+     "Nvidia's quarterly report to 25 October 2026: $2.4bn of licensed AI chip sales to China. All sales to customers based in China were $11.05bn, 9.5% of the total, including gaming and networking. It stopped H200 shipments in November and seeks no licence for a successor."
+    ],
+    [
+     "https://www.companyunfolded.com/nvda",
+     "companyunfolded.com",
+     "Quotes from Nvidia's results calls. August 2026: no China data centre computing sales in its outlook, and H200 sales to China were below 1% of data centre sales."
+    ],
+    [
+     "https://stockanalysis.com/stocks/amd/transcripts/805812-30th-annual-ubs-global-technology-and-ai-conference/",
+     "stockanalysis.com",
+     "AMD's finance chief, 1 December 2026: AI chip sales to China were not material, and AMD shipped only a very small part of what its licences allow."
+    ],
+    [
+     "https://finviz.com/news/298314/amd-amd-q4-2025-earnings-call-transcript",
+     "finviz.com",
+     "AMD's results call for the last quarter of 2025: about $390m of MI308 sales to China, in total sales of $10.3bn."
+    ],
+    [
+     "https://whtc.com/2026/12/22/analysis-new-us-chip-bill-threatens-to-widen-tech-war-pain-to-suppliers-allies/",
+     "whtc.com",
+     "News analysis: Nvidia and AMD have largely factored out China already."
+    ],
+    [
+     "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/22/intel-wins-major-china-ai-chip-commitments-as-nvidia-falters-reuters-exclusive/",
+     "bnnbloomberg.ca",
+     "Reuters: Chinese firms promised to buy a new Intel AI chip that goes into mass production in the second quarter of 2027. It is not clear how the law affects it."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/ai-chip-limits-china-2026.json"
+  },
+  {
+   "impact_id": "aluminium-price",
+   "title": "Aluminium price 14% higher than a year ago",
+   "status": "In force",
+   "first": "2026-11-01",
+   "summary": "The average price of the last 3 months is 14% higher than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+   "totals": {
+    "cost": [
+     -406.2,
+     -1426,
+     -3746
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+     "thedocs.worldbank.org",
+     "Prices up to 2026-11-01. We compare the average of 3 months with a year earlier."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/aluminium-price.json"
+  },
+  {
+   "impact_id": "canada-us-alcohol-ban-2025",
+   "title": "Canadian provinces take US alcohol off the shelves, since 2025",
+   "status": "In force",
+   "first": "2025-03-04",
+   "summary": "Most Canadian provinces stopped selling US wine and spirits in March 2025 in answer to US tariffs. Eight of ten still did in autumn 2026.",
+   "totals": {
+    "cost": [
+     0,
+     0,
+     0
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     14.86,
+     39.61,
+     64.37
+    ]
+   },
+   "sources": [
+    [
+     "https://www.winespectator.com/articles/white-house-ban-on-canadian-alcoholic-beverages-takes-effect",
+     "winespectator.com",
+     "US wine exports to Canada fell from $456 million to $60 million (87%), and spirits from $232 million to $72 million. US wine is still off the shelves in eight provinces."
+    ],
+    [
+     "https://www.cp24.com/local/toronto/2025/03/04/ontario-removing-us-alcohol-from-lcbo-as-first-round-of-retaliation-against-trumps-tariffs/",
+     "cp24.com",
+     "4 March 2025: Ontario takes US alcohol out of its stores."
+    ],
+    [
+     "https://www.vinetur.com/en/20261103110275/us-spirits-exports-to-canada-fell-70-after-provincial-bans.html",
+     "vinetur.com",
+     "3 November 2026: the same spirits figures from the Distilled Spirits Council. Alberta and Saskatchewan resumed sales in June 2025, the other eight have not."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/canada-us-alcohol-ban-2025.json"
+  },
+  {
+   "impact_id": "china-us-beef-lockout-2025",
+   "title": "China shuts out most US beef, 2025 to 2026",
+   "status": "In force",
+   "first": "2025-03-16",
+   "summary": "China let the export permits of more than 400 US beef plants run out in 2025. It renewed 425 of them in May 2026, but sales had recovered only in small part by October.",
+   "totals": {
+    "cost": [
+     0,
+     0,
+     0
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0.00983,
+     144.4,
+     365.7
+    ]
+   },
+   "sources": [
+    [
+     "https://www.drovers.com/news/ag-policy/china-grants-5-year-extension-hundreds-u-s-beef-plant-registrations-key-trade-brea",
+     "drovers.com",
+     "US beef sales to China fell from about $1.6 billion a year in 2023 and 2024 to a little under $500 million. 425 permits were renewed from 15 May 2026."
+    ],
+    [
+     "https://www.rfdtv.com/china-beef-access-improves-but-export-headwinds-remain?p=115",
+     "rfdtv.com",
+     "Beef exports to China in the first quarter of 2026 were 95% lower than a year earlier."
+    ],
+    [
+     "https://www.provisioneronline.com/articles/120101-us-beef-remains-locked-out-of-china",
+     "provisioneronline.com",
+     "China let the permits expire in mid-March 2025. From January to November 2025, beef exports to China fell 66% in value."
+    ],
+    [
+     "https://www.feedstuffs.com/agribusiness-news/u-s-red-meat-exports-gain-ground-in-october",
+     "feedstuffs.com",
+     "October 2026 beef exports to China were one-fourth of the October 2024 volume. Trade barriers still limit them."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/china-us-beef-lockout-2025.json"
+  },
+  {
+   "impact_id": "coffee-price",
+   "title": "Coffee price 19% lower than a year ago",
+   "status": "In force",
+   "first": "2026-11-01",
+   "summary": "The average price of the last 3 months is 19% lower than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+   "totals": {
+    "cost": [
+     0,
+     0,
+     0
+    ],
+    "gain": [
+     426.7,
+     496.4,
+     554.6
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+     "thedocs.worldbank.org",
+     "Prices up to 2026-11-01. We compare the average of 3 months with a year earlier."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/coffee-price.json"
+  },
+  {
+   "impact_id": "container-freight-2026",
+   "title": "Sea freight price rise on Asia to US routes, 2026",
+   "status": "In force",
+   "first": "2026-02-28",
+   "summary": "Container shipping prices from Asia to the US almost tripled after the Iran war began on 28 February 2026. Importers pay more to bring in goods.",
+   "totals": {
+    "cost": [
+     -1572,
+     -6755,
+     -15880
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.seatrade-maritime.com/regulations/geopolitics-shipping-and-trade-2026-in-review",
+     "seatrade-maritime.com",
+     "The war on Iran began on 28 February 2026. Iran declared the Strait of Hormuz closed on 2 March."
+    ],
+    [
+     "https://gcaptain.com/transpacific-defies-downtrend-as-container-spot-rates-climb-on-war-driven-demand/",
+     "gcaptain.com",
+     "1 May 2026: Shanghai to Los Angeles cost $2,930 per 40-foot container, 34% above the rate before the war. Carriers largely achieved an increase of about $1,000 in yearly contracts."
+    ],
+    [
+     "https://www.freshplaza.com/asia/article/9904131/global-container-freight-rates-rise-6-to-4-609/",
+     "freshplaza.com",
+     "Week of 17 December 2026: Shanghai to Los Angeles $6,316 and Shanghai to New York $7,660 per 40-foot container."
+    ],
+    [
+     "https://shipuniverse.com/news/drewry-world-container-index-rises-to-4358-as-december-freight-rate-recovery-continues",
+     "shipuniverse.com",
+     "10 December 2026: the world index was 123% higher than a year earlier. Demand, port congestion and carrier pricing are also named as causes."
+    ],
+    [
+     "https://www.thedcn.com.au/news/world-container-index-26-february-2026",
+     "thedcn.com.au",
+     "26 February 2026: the world index stood at $1,899 per 40-foot container after weeks of falls."
+    ],
+    [
+     "https://porteconomicsmanagement.org/pemp/contents/part1/maritime-shipping-and-international-trade/value-containerized-trade/",
+     "porteconomicsmanagement.org",
+     "World average value of goods: about $109,000 per 40-foot container (2020)."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/container-freight-2026.json"
+  },
+  {
+   "impact_id": "copper-price",
+   "title": "Copper price 33% higher than a year ago",
+   "status": "In force",
+   "first": "2026-11-01",
+   "summary": "The average price of the last 3 months is 33% higher than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+   "totals": {
+    "cost": [
+     0,
+     -1047,
+     -2784
+    ],
+    "gain": [
+     3958,
+     6236,
+     8377
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+     "thedocs.worldbank.org",
+     "Prices up to 2026-11-01. We compare the average of 3 months with a year earlier."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/copper-price.json"
+  },
+  {
+   "impact_id": "fertilizer-price-shock-2026",
+   "title": "Fertiliser price rise after the Strait of Hormuz closed, 2026",
+   "status": "In force",
+   "first": "2026-02-28",
+   "summary": "The closure of the Strait of Hormuz cut fertiliser supply from the Gulf. Farmers paid more and US fertiliser makers earned more. Prices peaked in spring and fell in the third quarter.",
+   "totals": {
+    "cost": [
+     0,
+     -1117,
+     -7638
+    ],
+    "gain": [
+     0,
+     789.3,
+     2846
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.seatrade-maritime.com/regulations/geopolitics-shipping-and-trade-2026-in-review",
+     "seatrade-maritime.com",
+     "The war on Iran began on 28 February 2026. Iran declared the Strait of Hormuz closed on 2 March."
+    ],
+    [
+     "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-May-2026.pdf",
+     "thedocs.worldbank.org",
+     "World Bank fertiliser price index: 138.7 on average in 2025, 145.0 in February 2026, 208.7 in April 2026."
+    ],
+    [
+     "https://www.worldbank.org/en/news/press-release/2026/10/28/commodity-markets-outlook-october-2026",
+     "worldbank.org",
+     "The World Bank expects fertiliser prices to rise 14% in 2026 and return to 2025 levels in 2027."
+    ],
+    [
+     "https://blogs.worldbank.org/en/developmenttalk/the-commodity-markets-outlook-in-eight-charts4",
+     "blogs.worldbank.org",
+     "The index fell 22% in the third quarter of 2026. Reasons for the swings include Middle East shipping disruption, input costs and trade limits."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/fertilizer-price-shock-2026.json"
+  },
+  {
+   "impact_id": "hormuz-oil-shock-2026",
+   "title": "Oil price rise after the Strait of Hormuz closed, 2026",
+   "status": "In force",
+   "first": "2026-02-28",
+   "summary": "Military action on 28 February 2026 and the near closure of the Strait of Hormuz cut oil supply from the Middle East. Crude oil buyers worldwide paid more, and US oil producers earned more.",
+   "totals": {
+    "cost": [
+     0,
+     -28990,
+     -76790
+    ],
+    "gain": [
+     0,
+     54920,
+     134900
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.eia.gov/todayinenergy/detail.php?id=67424",
+     "eia.gov",
+     "Brent rose from $61 to $72 a barrel in January and February 2026, passed $100 on 12 March and ended March at $118."
+    ],
+    [
+     "https://www.eia.gov/todayinenergy/detail.php?id=67865",
+     "eia.gov",
+     "Brent peaked at $118 on 29 April and fell to $72 on 26 June 2026."
+    ],
+    [
+     "https://www.eia.gov/outlooks/steo/report/global_oil.php?date=2026-11-10",
+     "eia.gov",
+     "December 2026 outlook: Brent averaged $96 in November, $28 less than in October; Hormuz flows still constrained."
+    ],
+    [
+     "https://www.eia.gov/pressroom/releases/press595.php",
+     "eia.gov",
+     "Brent average of $96 for 2026 against $69 for 2025, published 8 December 2026."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/hormuz-oil-shock-2026.json"
+  },
+  {
+   "impact_id": "maize-price",
+   "title": "Maize price 12% higher than a year ago",
+   "status": "In force",
+   "first": "2026-11-01",
+   "summary": "The average price of the last 3 months is 12% higher than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+   "totals": {
+    "cost": [
+     -267.1,
+     -2536,
+     -7514
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+     "thedocs.worldbank.org",
+     "Prices up to 2026-11-01. We compare the average of 3 months with a year earlier."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/maize-price.json"
+  },
+  {
+   "impact_id": "match-act-2026",
+   "title": "MATCH Act: chipmaking equipment for China",
+   "status": "Becomes law on 1 Jan 2027 without signature",
+   "first": "2026-04-02",
+   "summary": "Section 3 of a US law on chip exports (S. 6088) would stop the sale and servicing of key chipmaking equipment to Chinese chip plants. It would affect US toolmakers and, if their governments do not follow, Dutch and Japanese ones. The AI chip part of the same law is a separate event.",
+   "totals": {
+    "cost": [
+     0,
+     0,
+     0
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     7135,
+     14080
+    ]
+   },
+   "sources": [
+    [
+     "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+     "govinfo.gov",
+     "Final text, section 3. Tools: immersion lithography, the tools of control numbers 3B001 and 3B002, and advanced through-silicon-via and bonding tools. Lists within 90 days, rules within 150 days, one possible delay of 90 days, servicing needs a licence, existing foreign-owned plants are exempt, ends after five years."
+    ],
+    [
+     "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+     "govinfo.gov",
+     "Official record: passed by the Senate on 20 December 2026 and by the House 331 to 0 on 21 December, and presented to the President on 21 December."
+    ],
+    [
+     "https://www.ksat.com/news/politics/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him/",
+     "ksat.com",
+     "On 27 December the President said that he will not sign the bill but lets it go ahead. It becomes law on 1 January."
+    ],
+    [
+     "https://www.steptoe.com/en/news-publications/international-compliance-blog/congress-passes-sweeping-export-controls-package-with-key-details-to-follow-in-bis-rulemaking.html",
+     "steptoe.com",
+     "The MATCH Act is section 3 of S. 6088. Senate passed it on 20 December 2026, the House on 21 December. Covered tools, servicing ban, 90 and 150 day deadlines, and the exemption for existing foreign-owned plants."
+    ],
+    [
+     "https://baumgartner.house.gov/2026/04/02/baumgartner-introduces-bipartisan-bill-to-tighten-controls-on-sensitive-chipmaking-equipment",
+     "baumgartner.house.gov",
+     "House sponsor's announcement of the bill, dated 2 April 2026 (date and title only were read)."
+    ],
+    [
+     "https://www.semiconductors.org/sia-statement-on-congressional-passage-of-semiconductor-export-control-legislation",
+     "semiconductors.org",
+     "The industry association confirms that Congress passed it."
+    ],
+    [
+     "https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/selling-the-forges-of-the-future.pdf",
+     "chinaselectcommittee.house.gov",
+     "69% of the five largest toolmakers' 2024 China revenue came from state-owned companies."
+    ],
+    [
+     "https://www.the-market-corner.com/p/match-act-semicap-china-exposure-2026",
+     "the-market-corner.com",
+     "China share of sales in the latest reports: Lam Research 35.1% and KLA 34.5% in the quarter, Applied Materials 27.1% in the year. No estimate of the part that would stop."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/match-act-2026.json"
+  },
+  {
+   "impact_id": "reciprocal-tariffs-april-2025",
+   "title": "April 2025 \"reciprocal\" tariffs as first announced",
+   "status": "Withdrawn",
+   "first": "2025-04-02",
+   "summary": "On 2 April 2025 the US announced an extra 10% on goods from almost every country, rising to between 11% and 50% for 57 trading partners. The higher rates were paused a week later, so this file shows the original plan, not what importers paid.",
+   "totals": {
+    "cost": [
+     -102500,
+     -162200,
+     -233200
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/04/regulating-imports-with-a-reciprocal-tariff-to-rectify-trade-practices-that-contribute-to-large-and-persistent-annual-united-states-goods-trade-deficits/",
+     "whitehouse.gov",
+     "The order: 10% base rate, start dates, exemptions, and Canada and Mexico left out."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2025/04/Annex-I.pdf",
+     "whitehouse.gov",
+     "Rate for each listed trading partner."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2025/04/Annex-II.pdf",
+     "whitehouse.gov",
+     "Exempt tariff codes."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/04/modifying-reciprocal-tariff-rates-to-reflect-trading-partner-retaliation-and-alignment/",
+     "whitehouse.gov",
+     "The change of 9 April 2025 that paused the higher rates."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/02/ending-certain-tariff-actions/",
+     "whitehouse.gov",
+     "February 2026 order ending these duties."
+    ],
+    [
+     "https://www.thompsonhinesmartrade.com/?p=8206",
+     "thompsonhinesmartrade.com",
+     "Tariff codes for the cars, light trucks and parts in the annex (law firm copy; the official annex is in the Federal Register, which was not read)."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/reciprocal-tariffs-april-2025.json"
+  },
+  {
+   "impact_id": "russia-oil-buyers-duties-2026",
+   "title": "Duties on Russia and buyers of its oil (Graham Act), waived",
+   "status": "On hold",
+   "first": "2026-09-18",
+   "summary": "A US law signed on 18 September 2026 provides for an extra 500% on Russian goods and 100% on goods from the largest buyers of Russian oil and gas. The President waived the duties on 17 October 2026, so importers pay nothing now.",
+   "totals": {
+    "cost": [
+     -147100,
+     -234000,
+     -340300
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/10/implementing-the-lindsey-o-graham-sanctioning-russia-and-iran-act-of-2026/",
+     "whitehouse.gov",
+     "The order: rates, who is covered, stacking on all other duties, and the waiver."
+    ],
+    [
+     "https://energyandcleanair.org/october-2026-monthly-analysis-of-russian-fossil-fuel-exports-and-sanctions/",
+     "energyandcleanair.org",
+     "October 2026 buyers of Russian fossil fuels: China, India, the EU, Türkiye and South Korea; crude bought by China, India, Türkiye and the EU."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/russia-oil-buyers-duties-2026.json"
+  },
+  {
+   "impact_id": "section-201-quartz-2026",
+   "title": "Safeguard duties on quartz worktops",
+   "status": "In force",
+   "first": "2026-07-31",
+   "summary": "Since 15 August 2026 the US has charged an extra 25% on imported quartz slabs and worktops up to a yearly quota of 13 million square metres, and 50% above it. Canada, Mexico, South Korea and most developing countries are exempt.",
+   "totals": {
+    "cost": [
+     0,
+     -56.49,
+     -326.2
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/07/to-facilitate-positive-adjustment-to-competition-from-imports-of-quartz-surface-products/",
+     "whitehouse.gov",
+     "The proclamation: safeguard, start date, exempt countries."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/08/ANNEX.pdf",
+     "whitehouse.gov",
+     "Quota, rates by year, product codes, exempt countries."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-08-05/html/2026-15975.htm",
+     "govinfo.gov",
+     "Federal Register print."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-201-quartz-2026.json"
+  },
+  {
+   "impact_id": "section-232-anthracite-coal-2026",
+   "title": "Section 232 duties on anthracite coal",
+   "status": "Signed, not in force yet",
+   "first": "2026-12-21",
+   "summary": "From 11 January 2027 the US charges an extra 100% on imported anthracite coal. The United Kingdom pays an extra 10%. The EU, Japan, South Korea, Taiwan, Switzerland and Liechtenstein pay 15% in total. US imports were about $29 million in 2024, so the effect is very small.",
+   "totals": {
+    "cost": [
+     -5.42,
+     -9.709,
+     -16.26
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: rates by country and start date."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/12/Anthracite-Coal-Annex-12.18-Staff-Sec.pdf",
+     "whitehouse.gov",
+     "The product code 2701.11.00 and the three tariff headings."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-anthracite-coal-2026.json"
+  },
+  {
+   "impact_id": "section-232-autos-parts",
+   "title": "Section 232 duties on cars and car parts",
+   "status": "In force",
+   "first": "2025-03-26",
+   "summary": "Since April 2025 the US has charged an extra 25% on imported cars and light trucks, and since May 2025 on many parts. Japan, the EU, South Korea and the UK later agreed lower rates.",
+   "totals": {
+    "cost": [
+     -5223,
+     -8980,
+     -15960
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/03/adjusting-imports-of-automobiles-and-autombile-parts-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: 25% on cars from 3 April 2025 and parts by 3 May 2025, with USMCA rules."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2025-04-03/pdf/2025-05930.pdf",
+     "govinfo.gov",
+     "The official annex: tariff codes of cars, light trucks and parts. It is a scan, read with text recognition and checked by eye."
+    ],
+    [
+     "https://www.greenworldwide.com/wp-content/uploads/2026/10/Section-232-Automobile-Automobile-Parts-and-MHDVP.pdf",
+     "greenworldwide.com",
+     "October 2026 table of car and part codes and rates: 25% in general, 15% for Japan, the EU and South Korea, 7.5% within a quota for UK cars."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/06/implementing-the-general-terms-of-the-united-states-of-america-united-kingdom-economic-prosperity-deal/",
+     "whitehouse.gov",
+     "UK quota: 7.5% on top of the normal 2.5% for 100,000 cars a year."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/09/implementing-the-united-states-japan-agreement/",
+     "whitehouse.gov",
+     "The US-Japan agreement on a 15% total."
+    ],
+    [
+     "https://budgetmodel.wharton.upenn.edu/p/2026-11-16-effective-tariff-rates-and-revenues-updated-november-16-2026/",
+     "budgetmodel.wharton.upenn.edu",
+     "81.6% of imports from Canada and Mexico claimed the USMCA exemption in September 2026; the average US tariff was 2.3% in January 2025."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-05-28/html/2026-10571.htm",
+     "govinfo.gov",
+     "Taiwan: car parts at 15% in total."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-american-automotive-manufacturing-and-adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states/",
+     "whitehouse.gov",
+     "31 December 2026: carmakers that build new US capacity can ask for a rate of 10% in total on a matching number of cars and engines."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-autos-parts.json"
+  },
+  {
+   "impact_id": "section-232-canada-autos-2027",
+   "title": "Higher Section 232 duties on cars and core parts from Canada",
+   "status": "Signed, not in force yet",
+   "first": "2026-12-31",
+   "summary": "The US raises its extra duty on passenger cars from Canada from 25% to 35%. Engines, gearboxes, axles and other core parts from Canada will pay 35% too. Goods that qualify under USMCA pay it only on their non-US content. The start date is still to be published.",
+   "totals": {
+    "cost": [
+     -205.8,
+     -471.3,
+     -1004
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: 35%, the rule for non-US content, and that it starts at most one week after a notice in the Federal Register."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/12/2026CanadianAutosEngines.prc_.ANNEX_.pdf",
+     "whitehouse.gov",
+     "The codes of passenger vehicles and core parts."
+    ],
+    [
+     "https://budgetmodel.wharton.upenn.edu/p/2026-11-16-effective-tariff-rates-and-revenues-updated-november-16-2026/",
+     "budgetmodel.wharton.upenn.edu",
+     "81.6% of imports from Canada and Mexico claimed the USMCA exemption in September 2026."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-canada-autos-2027.json"
+  },
+  {
+   "impact_id": "section-232-copper",
+   "title": "Section 232 duties on copper products",
+   "status": "In force",
+   "first": "2025-07-30",
+   "summary": "Since 1 August 2025 the US has charged an extra 50% on imported copper pipes, wire, sheets and fittings. Refined copper is free until the end of 2026. Since April 2026 the duty is on the full value of the goods.",
+   "totals": {
+    "cost": [
+     -623.5,
+     -1433,
+     -3031
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: 50% from 1 August 2025, first on the copper content only."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2025-08-05/pdf/2025-14893.pdf",
+     "govinfo.gov",
+     "Official list of August 2025."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/04/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states/",
+     "whitehouse.gov",
+     "April 2026: duty on the full value."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-A.pdf",
+     "whitehouse.gov",
+     "Codes at 50% since June 2026."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-B.pdf",
+     "whitehouse.gov",
+     "Codes at 25%."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-copper.json"
+  },
+  {
+   "impact_id": "section-232-drones-2026",
+   "title": "Section 232 duties on drones",
+   "status": "In force",
+   "first": "2026-08-13",
+   "summary": "Since 3 September 2026 the US has charged an extra 100% on large drones and on drones with thermal cameras, and 25% on other small drones. US imports of whole drones were under $0.5 billion in 2024, so the effect is small.",
+   "totals": {
+    "cost": [
+     -0.0004529,
+     -0.00077,
+     -0.003168
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/08/adjusting-imports-of-unmanned-aircraft-systems-and-unmanned-aircraft-systems-components-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: rates, start dates, lower rates for allies under a condition."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/08/ANNEX-I-1.pdf",
+     "whitehouse.gov",
+     "Drones and parts at 100%, with the limits of the list."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-II-1.pdf",
+     "whitehouse.gov",
+     "Small drones at 25%."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-III.pdf",
+     "whitehouse.gov",
+     "Parts at 25% from 9 February 2027."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-08-19/html/2026-16979.htm",
+     "govinfo.gov",
+     "Federal Register print."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-drones-2026.json"
+  },
+  {
+   "impact_id": "section-232-polysilicon-2026",
+   "title": "Section 232 duties on polysilicon, wafers and solar panels",
+   "status": "In force",
+   "first": "2026-08-06",
+   "summary": "Since 4 December 2026 the US has charged an extra 15% on imported silicon wafers, solar cells and solar panels, and on polysilicon ingots. The United Kingdom pays an extra 10%. A minimum import price applies as well and is not counted.",
+   "totals": {
+    "cost": [
+     -279,
+     -463.6,
+     -695.9
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/08/adjusting-imports-of-polysilicon-and-its-derivatives-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: rates, start date, minimum prices, rates by country."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/08/ANNEX-I.pdf",
+     "whitehouse.gov",
+     "Product codes and minimum prices."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/08/Annex-II.pdf",
+     "whitehouse.gov",
+     "Tariff headings for the 15% and 10% duties."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-08-11/html/2026-16400.htm",
+     "govinfo.gov",
+     "Federal Register print of Proclamation 11052."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-12-07/html/2026-24712.htm",
+     "govinfo.gov",
+     "Clarification of 7 December 2026: these goods no longer pay the July 2026 duties of 10% or 12.5%."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-polysilicon-2026.json"
+  },
+  {
+   "impact_id": "section-232-refined-copper-2027",
+   "title": "Section 232 duties on refined copper",
+   "status": "In force",
+   "first": "2026-12-30",
+   "summary": "From 1 January 2027 the US charges an extra 15% on imported refined copper, such as cathodes, and 30% from 1 January 2028. No country gets a lower rate. US imports were about $8.4 billion in 2024.",
+   "totals": {
+    "cost": [
+     -90.99,
+     -203,
+     -403.5
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: rates and start dates, and that the duty comes on top of others."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf",
+     "whitehouse.gov",
+     "The product codes 7403.11 to 7403.29."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-refined-copper-2027.json"
+  },
+  {
+   "impact_id": "section-232-steel-aluminum-50",
+   "title": "Section 232 duties on steel, aluminium and products made of them",
+   "status": "In force",
+   "first": "2025-02-10",
+   "summary": "The US charges an extra 50% on imported steel and aluminium, and since April 2026 25% on the full value of many products made of them, such as fridges, tools and stoves. Some machines pay 15% in total until the end of 2027. US buyers of metal goods from abroad pay it.",
+   "totals": {
+    "cost": [
+     -12030,
+     -28240,
+     -63270
+    ],
+    "gain": [
+     -588.3,
+     510.9,
+     3173
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/06/adjusting-imports-of-aluminum-and-steel-into-the-united-states/",
+     "whitehouse.gov",
+     "Increase from 25% to 50% from 4 June 2025; UK stays at 25%; only the metal content of chapters 73 and 76 is charged."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/02/adjusting-imports-of-steel-into-the-united-states/",
+     "whitehouse.gov",
+     "February 2025 order for steel: which countries had been exempt or on quotas."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/02/adjusting-imports-of-aluminum-into-the-united-states/",
+     "whitehouse.gov",
+     "February 2025 order for aluminium: old rate of 10%, and which countries had been exempt."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/04/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states/",
+     "whitehouse.gov",
+     "April 2026: duty on the full value; three lists with 50%, 25% and 15%."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/06/further-adjusting-the-tariff-regimes-for-imports-of-aluminum-steel-and-copper-into-the-united-states/",
+     "whitehouse.gov",
+     "June 2026: the lists as they stand now, and lower rates for mobile machines."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-A.pdf",
+     "whitehouse.gov",
+     "Codes at 50%."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-B.pdf",
+     "whitehouse.gov",
+     "Codes at 25%."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-C.pdf",
+     "whitehouse.gov",
+     "Mobile machines: 25%, or 15% in total for allies."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-III.pdf",
+     "whitehouse.gov",
+     "Machines at 15% in total until the end of 2027."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-IV.pdf",
+     "whitehouse.gov",
+     "Rules for USMCA goods and parts."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2025-03-05/pdf/2025-03598.pdf",
+     "govinfo.gov",
+     "Official list of steel codes of March 2025."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2025-03-05/pdf/2025-03596.pdf",
+     "govinfo.gov",
+     "Official list of aluminium codes of March 2025."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-steel-aluminum-50.json"
+  },
+  {
+   "impact_id": "section-232-trucks-buses",
+   "title": "Section 232 duties on heavy trucks and buses",
+   "status": "In force",
+   "first": "2025-10-17",
+   "summary": "Since 1 November 2025 the US has charged an extra 25% on imported medium and heavy trucks and 10% on buses. Trucks from Mexico and Canada that qualify under USMCA pay only on their non-US content.",
+   "totals": {
+    "cost": [
+     -45.01,
+     -87.74,
+     -177.9
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/10/adjusting-imports-of-medium-and-heavy-duty-vehicles-medium-and-heavy-duty-vehicle-parts-and-buses-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: rates, start date and USMCA rule."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2025/10/2025MediumandHeavyDutyVehicles.Parts_.Buses_.section232.prc_.rel-ANNEX.pdf",
+     "whitehouse.gov",
+     "Official list of truck, bus and part codes."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-trucks-buses.json"
+  },
+  {
+   "impact_id": "section-232-wood-2025",
+   "title": "Section 232 duties on lumber, upholstered furniture and kitchen cabinets",
+   "status": "In force",
+   "first": "2025-09-29",
+   "summary": "The US charges an extra 10% on imported softwood lumber. Since 1 January 2027 it charges 30% on upholstered wooden furniture and 50% on kitchen cabinets, up from 25%. Countries with an agreement pay 10% or 15% in total.",
+   "totals": {
+    "cost": [
+     -365.9,
+     -890.6,
+     -1889
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/09/adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states/",
+     "whitehouse.gov",
+     "The proclamation: rates, start date, caps for the UK, the EU and Japan."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2025/09/timber-.pdf",
+     "whitehouse.gov",
+     "Product codes and tariff headings."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/12/amendments-to-adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states/",
+     "whitehouse.gov",
+     "The rise to 30% and 50% was moved to 1 January 2027."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2025-12-04/html/2025-21940.htm",
+     "govinfo.gov",
+     "South Korea: wood products at 15% in total."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-05-28/html/2026-10571.htm",
+     "govinfo.gov",
+     "Taiwan: wood products at 15% in total."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2025-10-06/html/2025-19482.htm",
+     "govinfo.gov",
+     "Federal Register print."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-232-wood-2025.json"
+  },
+  {
+   "impact_id": "section-301-brazil-2026",
+   "title": "Section 301 duties of 25% on goods from Brazil",
+   "status": "In force",
+   "first": "2026-07-15",
+   "summary": "Since 22 July 2026 the US has charged an extra 25% on goods from Brazil. Coffee, beef, orange juice, oil, iron ore, aircraft and many other goods are exempt.",
+   "totals": {
+    "cost": [
+     -526,
+     -950.5,
+     -1609
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-07-20/pdf/2026-14542.pdf",
+     "govinfo.gov",
+     "Notice of action with the official list of exempt goods."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-07-20/html/2026-14654.htm",
+     "govinfo.gov",
+     "The President's memorandum that directs the 25%."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-11-30/html/2026-24231.htm",
+     "govinfo.gov",
+     "Proposal of November 2026: a duty per kilogram on sugar and 10% on finished aircraft."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-301-brazil-2026.json"
+  },
+  {
+   "impact_id": "section-301-excess-capacity-2026",
+   "title": "Proposed Section 301 duties on 14 economies (excess factory capacity)",
+   "status": "Proposed",
+   "first": "2026-03-11",
+   "summary": "On 25 November 2026 the US proposed further duties on goods from 14 economies, including China, the EU, Japan, India and Vietnam. They would come on top of the July 2026 duties, up to a combined ceiling for each economy.",
+   "totals": {
+    "cost": [
+     -16220,
+     -32450,
+     -121100
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24549.pdf",
+     "govinfo.gov",
+     "The proposal for China: rates, goods at 10% (Annex A) and exempt goods (Annex B)."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24551.pdf",
+     "govinfo.gov",
+     "The proposal for Japan with its list of exempt goods."
+    ],
+    [
+     "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24542.htm",
+     "govinfo.gov",
+     "The proposal for Malaysia. The other eleven are on the same site as 2026-24543 to 24548, 24550, 24554, 24555, 24558 and 24559."
+    ],
+    [
+     "https://www.wiley.law/alert-USTR-Announces-Affirmative-Section-301-Determinations-and-Proposes-New-Tariffs-on-14-Trading-Partners-to-Address-Structural-Excess-Capacity",
+     "wiley.law",
+     "Proposed rate for each economy, higher and lower alternatives, how they net against other duties, and exemptions."
+    ],
+    [
+     "https://www.internationaltradeinsights.com/2026/11/ustr-announces-proposed-section-301-excess-capacity-tariffs-on-fourteen-economies/",
+     "internationaltradeinsights.com",
+     "Second account of the same rates; comments due 5 January 2027, hearings from 25 January 2027."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/07/actions-by-the-united-states-in-the-investigations-under-section-301-of-the-trade-act-of-1974-of-the-acts-policies-and-practices-of-60-economies-related-to-the-failure-of-each-economy-to-impose-and/",
+     "whitehouse.gov",
+     "The July 2026 rates that are subtracted."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/07/ANNEX.pdf",
+     "whitehouse.gov",
+     "Exempt codes of the July 2026 duties, used here as a stand-in."
+    ],
+    [
+     "https://budgetmodel.wharton.upenn.edu/p/2026-11-16-effective-tariff-rates-and-revenues-updated-november-16-2026/",
+     "budgetmodel.wharton.upenn.edu",
+     "81.6% of imports from Canada and Mexico claimed the USMCA exemption in September 2026; the average US tariff was 2.3% in January 2025."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-301-excess-capacity-2026.json"
+  },
+  {
+   "impact_id": "section-301-forced-labor-2026",
+   "title": "Section 301 duties on 60 economies (forced labour)",
+   "status": "In force",
+   "first": "2026-03-12",
+   "summary": "Since 24 July 2026 the US has charged an extra 10% or 12.5% on most goods from 60 economies. It took the place of the 10% import surcharge that ended the same day. Compared with that surcharge the change is only 0 to 2.5 points; the figures here compare with no duty at all.",
+   "totals": {
+    "cost": [
+     -23750,
+     -39170,
+     -61860
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/07/actions-by-the-united-states-in-the-investigations-under-section-301-of-the-trade-act-of-1974-of-the-acts-policies-and-practices-of-60-economies-related-to-the-failure-of-each-economy-to-impose-and/",
+     "whitehouse.gov",
+     "Rates by economy, the tariff cap for the EU, Taiwan, Japan, South Korea and Switzerland, and the exemptions."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/07/ANNEX.pdf",
+     "whitehouse.gov",
+     "Official annex: exempt tariff codes, and no stacking on Section 232 goods or USMCA goods."
+    ],
+    [
+     "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887",
+     "content.govdelivery.com",
+     "Customs guidance: start date and the full list of 12.5% and 10% economies."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/04/Metals-ANNEXES-I-A-I-B-II-III-IV.pdf",
+     "whitehouse.gov",
+     "Metal products that pay Section 232 duty instead."
+    ],
+    [
+     "https://www.thompsonhinesmartrade.com/?p=8206",
+     "thompsonhinesmartrade.com",
+     "Tariff codes for the cars, light trucks and parts in the annex (law firm copy; the official annex is in the Federal Register, which was not read)."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2025/10/2025MediumandHeavyDutyVehicles.Parts_.Buses_.section232.prc_.rel-ANNEX.pdf",
+     "whitehouse.gov",
+     "Trucks and buses that pay Section 232 duty instead."
+    ],
+    [
+     "https://budgetmodel.wharton.upenn.edu/p/2026-11-16-effective-tariff-rates-and-revenues-updated-november-16-2026/",
+     "budgetmodel.wharton.upenn.edu",
+     "81.6% of imports from Canada and Mexico claimed the USMCA exemption in September 2026; the average US tariff was 2.3% in January 2025."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-301-forced-labor-2026.json"
+  },
+  {
+   "impact_id": "section-338-canada-2026",
+   "title": "Section 338 duties of 50% on selected Canadian goods",
+   "status": "In force",
+   "first": "2026-07-20",
+   "summary": "Since 22 August 2026 the US has charged an extra 50% on several hundred kinds of Canadian goods. The White House links the duties to how Canada treats US alcohol, dairy and cars. The list was changed on 15 September and 30 October 2026. USMCA goods pay too.",
+   "totals": {
+    "cost": [
+     -857.2,
+     -2910,
+     -6980
+    ],
+    "gain": [
+     0,
+     0,
+     0
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/",
+     "whitehouse.gov",
+     "Alcohol order: 50% rate and first list."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-dairy/",
+     "whitehouse.gov",
+     "Dairy order: 50% rate and list."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/",
+     "whitehouse.gov",
+     "Motor vehicle order: 50% rate and first list."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/08/temporary-suspension-of-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages-dairy-and-motor-vehicles/",
+     "whitehouse.gov",
+     "Start moved from 19 to 22 August 2026."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/",
+     "whitehouse.gov",
+     "Alcohol list changed from 15 September 2026."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-united-states-with-respect-to-motor-vehicles/",
+     "whitehouse.gov",
+     "Motor vehicle list changed from 15 September 2026."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/10/further-modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/",
+     "whitehouse.gov",
+     "Motor vehicle list changed from 30 October 2026."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-alcoholic-beverages-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-bever/",
+     "whitehouse.gov",
+     "Import ban on Canadian alcoholic drinks from 29 September 2026."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-dairy/",
+     "whitehouse.gov",
+     "Import ban on some Canadian dairy goods, molasses and alcohol-free beer."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/",
+     "whitehouse.gov",
+     "Import ban on Canadian motorcycles above 800 cc."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/07/Annex-II-1.pdf",
+     "whitehouse.gov",
+     "Product codes in the alcohol order, and the rule that USMCA goods pay."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/07/Annex-II.pdf",
+     "whitehouse.gov",
+     "Product codes in the dairy order."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/07/Annex-II-2.pdf",
+     "whitehouse.gov",
+     "Product codes in the motor vehicle order."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/09/Alcohol-Scope-Modification-Annex-II.pdf",
+     "whitehouse.gov",
+     "Codes added and removed in September, alcohol list."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/09/ANNEX-II-AUTO.pdf",
+     "whitehouse.gov",
+     "Codes added and removed in September, motor vehicle list."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/10/2026ModifyingAuto338.prc_.AnnexII-2.pdf",
+     "whitehouse.gov",
+     "Codes added and removed on 30 October."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/section-338-canada-2026.json"
+  },
+  {
+   "impact_id": "ukraine-war-grain-fertilizer-2022",
+   "title": "Grain and fertiliser price rise after Russia invaded Ukraine, 2022",
+   "status": "Ended",
+   "first": "2022-02-24",
+   "summary": "Russia's invasion on 24 February 2022 cut grain and fertiliser supply. Food makers paid more for wheat and maize, and US fertiliser makers earned more.",
+   "totals": {
+    "cost": [
+     -1234,
+     -5908,
+     -17170
+    ],
+    "gain": [
+     445.6,
+     1111,
+     1747
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Pink-Sheet-July-2022.pdf",
+     "thedocs.worldbank.org",
+     "World Bank indices. Grains: 125.4 in the last quarter of 2021, 143.5 and 163.9 in the first two quarters of 2022, 169.0 in May 2022. Fertiliser: 194.7, then 210.0 and 233.1, and 255.0 in April 2022."
+    ],
+    [
+     "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Pink-Sheet-January-2024.pdf",
+     "thedocs.worldbank.org",
+     "The grain index averaged 150.4 in 2022 and 133.0 in 2023, against 123.8 in 2021."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/ukraine-war-grain-fertilizer-2022.json"
+  },
+  {
+   "impact_id": "us-dollar-exchange-rates",
+   "title": "The US dollar against other currencies, compared with a year ago",
+   "status": "In force",
+   "first": "2026-12-31",
+   "summary": "Sales in other countries are worth more or fewer dollars than a year ago. The dollar is 9% higher against the euro, 5% lower against the yuan, 4% higher against the yen, 4% higher against the pound, 4% higher against the Canadian dollar, 10% higher against the Mexican peso, 9% lower against the won, 3% higher against the rupee, 8% higher against the Swiss franc, 4% higher against the real, 20% higher against the lira.",
+   "totals": {
+    "cost": [
+     -769,
+     -17440,
+     -110900
+    ],
+    "gain": [
+     84.94,
+     142.9,
+     -516.6
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+     "ecb.europa.eu",
+     "Reference rates of each day. Average of the last 30 days against the same days a year ago."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/us-dollar-exchange-rates.json"
+  },
+  {
+   "impact_id": "us-interest-rates",
+   "title": "US interest rates 0.50 points higher than a year ago",
+   "status": "In force",
+   "first": "2026-09-17",
+   "summary": "The Federal Reserve moved its key rate from 3.62% to 4.12% within a year (middle of its range). New loans and floating loans follow it, and so does interest on cash.",
+   "totals": {
+    "cost": [
+     375.5,
+     -2202,
+     -4459
+    ],
+    "gain": [
+     10090,
+     6244,
+     2184
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+     "federalreserve.gov",
+     "Every change of the target range, with its day: 17 September 2026 to 3.88%, 10 December 2026 to 4.12% (middle of the range)."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/us-interest-rates.json"
+  },
+  {
+   "impact_id": "us-natural-gas-price",
+   "title": "US natural gas price 30% lower than a year ago",
+   "status": "In force",
+   "first": "2026-12-29",
+   "summary": "The average price of the last 30 days is 30% lower than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+   "totals": {
+    "cost": [
+     -6325,
+     -4721,
+     -2632
+    ],
+    "gain": [
+     991.5,
+     1535,
+     1297
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.eia.gov/dnav/ng/hist/RNGWHHDD.htm",
+     "eia.gov",
+     "Prices up to 2026-12-29. We compare the average of 30 days with a year earlier."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/us-natural-gas-price.json"
+  },
+  {
+   "impact_id": "us-tariffs-in-force-august-2025",
+   "title": "US tariffs added in 2025 and in force at the end of August 2025",
+   "status": "Withdrawn",
+   "first": "2025-02-01",
+   "summary": "By 31 August 2025 the US had added country duties of 10% to 50%, a 20% duty on China, and separate duties on metals, cars and copper. Importers of most foreign goods paid them.",
+   "totals": {
+    "cost": [
+     -89020,
+     -148000,
+     -234100
+    ],
+    "gain": [
+     -816.9,
+     293,
+     3018
+    ],
+    "sales": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sources": [
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/07/further-modifying-the-reciprocal-tariff-rates/",
+     "whitehouse.gov",
+     "Country rates from 7 August 2025, including the 15% cap for the EU."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/04/regulating-imports-with-a-reciprocal-tariff-to-rectify-trade-practices-that-contribute-to-large-and-persistent-annual-united-states-goods-trade-deficits/",
+     "whitehouse.gov",
+     "The base 10% rate and exemptions."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2025/04/Annex-II.pdf",
+     "whitehouse.gov",
+     "Exempt tariff codes."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/04/clarification-of-exceptions-under-executive-order-14257-of-april-2-2025-as-amended/",
+     "whitehouse.gov",
+     "Computers, smartphones and chips exempted."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/05/modifying-reciprocal-tariff-rates-to-reflect-discussions-with-the-peoples-republic-of-china/",
+     "whitehouse.gov",
+     "China's country rate cut to 10%."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/08/further-modifying-reciprocal-tariff-rates-to-reflect-ongoing-discussions-with-the-peoples-republic-of-china/",
+     "whitehouse.gov",
+     "That 10% rate extended in August 2025."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/03/further-amendment-to-duties-addressing-the-synthetic-opioid-supply-chain-in-the-peoples-republic-of-china/",
+     "whitehouse.gov",
+     "20% duty on all Chinese goods."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/07/amendment-to-duties-to-address-the-flow-of-illicit-drugs-across-our-northern-border-9350/",
+     "whitehouse.gov",
+     "35% on Canadian goods outside USMCA."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/02/imposing-duties-to-address-the-flow-of-illicit-drugs-across-our-national-border/",
+     "whitehouse.gov",
+     "10% on Canadian energy."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/02/imposing-duties-to-address-the-situation-at-our-southern-border/",
+     "whitehouse.gov",
+     "25% on Mexican goods."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/03/amendment-to-duties-to-address-the-flow-of-illicit-drugs-across-our-southern-border/",
+     "whitehouse.gov",
+     "USMCA goods from Mexico exempt."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/07/addressing-threats-to-the-us/",
+     "whitehouse.gov",
+     "Extra 40% on Brazil and its exempt codes."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/08/addressing-threats-to-the-united-states-by-the-government-of-the-russian-federation/",
+     "whitehouse.gov",
+     "Extra 25% on India from 27 August 2025."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/",
+     "whitehouse.gov",
+     "50% on copper products from 1 August 2025."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/04/addressing-certain-tariffs-on-imported-articles/",
+     "whitehouse.gov",
+     "Which duties do not stack."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/06/adjusting-imports-of-aluminum-and-steel-into-the-united-states/",
+     "whitehouse.gov",
+     "Increase from 25% to 50% from 4 June 2025; UK stays at 25%; only the metal content of chapters 73 and 76 is charged."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/02/adjusting-imports-of-steel-into-the-united-states/",
+     "whitehouse.gov",
+     "February 2025 order for steel: which countries had been exempt or on quotas."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/02/adjusting-imports-of-aluminum-into-the-united-states/",
+     "whitehouse.gov",
+     "February 2025 order for aluminium: old rate of 10%, and which countries had been exempt."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/03/adjusting-imports-of-automobiles-and-autombile-parts-into-the-united-states/",
+     "whitehouse.gov",
+     "Car and parts duties."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2025/06/implementing-the-general-terms-of-the-united-states-of-america-united-kingdom-economic-prosperity-deal/",
+     "whitehouse.gov",
+     "UK car quota."
+    ],
+    [
+     "https://www.thompsonhinesmartrade.com/?p=8206",
+     "thompsonhinesmartrade.com",
+     "Tariff codes for the cars, light trucks and parts in the annex (law firm copy; the official annex is in the Federal Register, which was not read)."
+    ],
+    [
+     "https://www.greenworldwide.com/wp-content/uploads/2026/10/Section-232-Automobile-Automobile-Parts-and-MHDVP.pdf",
+     "greenworldwide.com",
+     "October 2026 table of car and part codes and rates: 25% in general, 15% for Japan, the EU and South Korea, 7.5% within a quota for UK cars."
+    ],
+    [
+     "https://www.whitehouse.gov/wp-content/uploads/2026/04/Metals-ANNEXES-I-A-I-B-II-III-IV.pdf",
+     "whitehouse.gov",
+     "Tariff codes for steel, aluminium and copper products."
+    ],
+    [
+     "https://www.dallasfed.org/research/economics/2026/0804",
+     "dallasfed.org",
+     "About 80% of imports under USMCA qualified for duty-free treatment by July 2025."
+    ],
+    [
+     "https://budgetmodel.wharton.upenn.edu/p/2026-11-16-effective-tariff-rates-and-revenues-updated-november-16-2026/",
+     "budgetmodel.wharton.upenn.edu",
+     "81.6% of imports from Canada and Mexico claimed the USMCA exemption in September 2026; the average US tariff was 2.3% in January 2025."
+    ],
+    [
+     "https://www.whitehouse.gov/presidential-actions/2026/02/ending-certain-tariff-actions/",
+     "whitehouse.gov",
+     "February 2026 order ending the emergency duties."
+    ]
+   ],
+   "companies": 503,
+   "file": "impacts/us-tariffs-in-force-august-2025.json"
+  }
+ ]
+}

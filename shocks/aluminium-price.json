@@ -1,0 +1,36 @@
+{
+ "id": "aluminium-price",
+ "title": "Aluminium price 14% higher than a year ago",
+ "summary": "The average price of the last 3 months is 14% higher than in the same time a year ago. Those who sell it and those who buy it are touched in opposite ways.",
+ "status": "in force",
+ "first_public": "2026-11-01",
+ "as_of": "2027-01-02",
+ "sources": [
+  {
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "what it shows": "Prices up to 2026-11-01. We compare the average of 3 months with a year earlier."
+  }
+ ],
+ "assumptions": [
+  "Ball gets no cost: its annual report says that most contracts pass the aluminium price on.",
+  "Steel Dynamics gets no gain: it rolls aluminium and does not smelt it.",
+  "Only the price of the material itself is counted. Makers are assumed to sell all of it at the new price, and buyers to pay it. Contracts and hedges made earlier delay both."
+ ],
+ "channels": [
+  {
+   "type": "input_price",
+   "bea": [
+    "331313"
+   ],
+   "passes_on": [
+    "BALL"
+   ],
+   "change_low": 0.096,
+   "change": 0.1418,
+   "change_high": 0.2375,
+   "not_makers": [
+    "STLD"
+   ]
+  }
+ ]
+}
